@@ -1051,3 +1051,6 @@ table.t .tx .katex { font-size: 1.08em; }
   .strip.counters > div:first-child, .strip.counters > div:last-child { grid-column: 1 / 3; }
   .strip.counters .resume { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 }
+.mnav-top { display: none; }
+.sidebar.mopen .mnav-top { display: flex; gap: 6px; padding: 4px 4px 8px; position: sticky; top: -10px; background: var(--panel); z-index: 2; }
+.sidebar.mopen .mnav-top .field { flex: 1; min-width: 0; }

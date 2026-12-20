@@ -137,6 +137,7 @@ export default function App() {
   const [palette, setPalette] = useState(false);
   const [help, setHelp] = useState(false);
   const [mnav, setMnav] = useState(false); // phone: the full menu as a drawer
+  const [mq, setMq] = useState(''); // phone menu search
   const [toast, setToastRaw] = useState(''); const toastT = useRef(0);
   const setToast = (m: string) => { setToastRaw(m); window.clearTimeout(toastT.current); toastT.current = window.setTimeout(() => setToastRaw(''), 2600); };
   const restartArm = useRef(0);
@@ -385,14 +386,15 @@ export default function App() {
   const nb = Object.keys(bm).length;
   const dueN = useMemo(() => dueCards().length, [view]); // eslint-disable-line react-hooks/exhaustive-deps
   const group = (id: string, title: string, body: ReactNode) => (<>
-    <h6 className="sec" onClick={() => togglePanel(`side-${id}`)}>{title}<span>{ui.collapsed[`side-${id}`] ? '+' : '−'}</span></h6>
-    {!ui.collapsed[`side-${id}`] && body}
+    {!(mnav && mq.trim()) && <h6 className="sec" onClick={() => togglePanel(`side-${id}`)}>{title}<span>{ui.collapsed[`side-${id}`] ? '+' : '−'}</span></h6>}
+    {(!ui.collapsed[`side-${id}`] || (mnav && mq.trim())) && body}
   </>);
   const lastGameId = () => { let best = ''; let ts = 0; for (const [g, rs] of Object.entries(history)) { const x = rs[rs.length - 1]?.ts ?? 0; if (x > ts) { ts = x; best = g; } } return best; };
   /** Replay given maths questions in a mental-math review (history is never touched). */
   const retryMath = (qs: { text: string; display: string }[]) => { try { sessionStorage.setItem('ti.pendingReview', JSON.stringify(qs)); } catch { /* ignore */ } setStack([{ page: 'home' }, { page: 'game', id: 'mm-custom', tab: 'play' }]); };
   const continueTraining = () => { const g = lastGameId(); if (g) openGame(g); else root({ page: 'daily' }); };
-  const nav = (active: boolean, ico: ReactNode, label: string, count: ReactNode, onClick: () => void, extra?: ReactNode) => (
+  const fold = (x: string) => x.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+  const nav = (active: boolean, ico: ReactNode, label: string, count: ReactNode, onClick: () => void, extra?: ReactNode) => (mnav && mq.trim() && !fold(label).includes(fold(mq.trim())) ? null :
     <button className={`navitem ${active ? 'active' : ''}`} onClick={() => { setMnav(false); onClick(); }} title={ui.sidebarCollapsed ? label : undefined}><span className="ico">{ico}</span><span className="lbl">{label}</span><span className="count">{count}</span>{extra}</button>
   );
 
@@ -405,7 +407,7 @@ export default function App() {
             <div className="brand-name">TRADING INTERVIEW<small>{t('Quantitative trading training', 'Kantitatif trading eğitimi')}</small></div>
           </div>
           <div className="lead">
-            <button className="iconbtn menu-btn" onClick={() => setMnav((o) => !o)} aria-label={t('Menu', 'Menü')} aria-expanded={mnav} title={t('Menu', 'Menü')}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" /></svg></button>
+            <button className="iconbtn menu-btn" onClick={() => { setMq(''); setMnav((o) => !o); }} aria-label={t('Menu', 'Menü')} aria-expanded={mnav} title={t('Menu', 'Menü')}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" /></svg></button>
             {stack.length > 1 && <button className="iconbtn" onClick={back} aria-label={t('Back', 'Geri')} title={`${t('Back', 'Geri')} (Alt+←)`}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M10 3L5 8l5 5" /></svg></button>}
             <label className="search">
               <SearchIcon />
@@ -428,6 +430,10 @@ export default function App() {
         <div className="body">
           {mnav && <div className="mnav-scrim" onClick={() => setMnav(false)} />}
           <nav className={`sidebar ${ui.sidebarCollapsed ? 'collapsed' : ''} ${mnav ? 'mopen' : ''}`}>
+            {mnav && <div className="mnav-top">
+              <input className="field" type="search" value={mq} onChange={(e) => setMq(e.target.value)} placeholder={t('Search the menu', 'Menüde ara')} aria-label={t('Search the menu', 'Menüde ara')} />
+              <button className="btn sm" onClick={() => { setMnav(false); root({ page: 'settings' }); }}>{t('Settings', 'Ayarlar')}</button>
+            </div>}
             {group('ws', t('Workspace', 'Çalışma alanı'), <>
               {nav(view.page === 'home', IC.dash, t('Dashboard', 'Kontrol paneli'), '', home)}
               {nav(false, IC.play, t('Continue', 'Devam et'), '', continueTraining)}
