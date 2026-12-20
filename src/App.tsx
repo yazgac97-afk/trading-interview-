@@ -258,7 +258,7 @@ export default function App() {
   useEffect(() => { const id = setTimeout(() => { try { const sub = (document.querySelector('.main h1')?.textContent ?? '').replace(/[☆★]/g, '').trim(); localStorage.setItem('ti.aiCtx', JSON.stringify({ ...aiCtx, sub })); } catch { /* ignore */ } }, 300); return () => clearTimeout(id); }, [aiCtx]);
   const activeCat = view.page === 'cat' ? view.cat : view.page === 'game' ? gameById(view.id)?.cat : undefined;
   const openGame = useCallback((id: string, mode?: Mode, tab: Tab = 'play') => { setQuery(''); runStart.current[id] = Date.now(); go({ page: 'game', id, tab, mode }); }, [go]);
-  const libNav: LibNav = useMemo(() => ({ go: (v) => go(v), replace: (v) => replace(v), tab: (v) => switchTab(v), openGame: (id) => go({ page: 'game', id, tab: 'play' }) }), [go, replace, switchTab]);
+  const libNav: LibNav = useMemo(() => ({ go: (v) => go(v), replace: (v) => replace(v), tab: (v) => switchTab(v), openGame: (id) => go({ page: 'game', id, tab: 'play' }), back }), [go, replace, switchTab, back]);
   const sec = libSection(view);
   const libRoot = (v: LibView) => root(v);
   const cycleTab = (d: 1 | -1) => {
@@ -534,7 +534,7 @@ export default function App() {
               {view.page === 'flash' && <FlashcardsPage />}
               {view.page === 'labs' && <Labs />}
               {view.page === 'aiprov' && <div className="col"><h1>{t('AI providers', 'AI sağlayıcıları')}</h1><AiSettingsPanel /></div>}
-              {view.page === 'btlab' && <BtLab openQuestion={(id) => go({ page: 'q', id })} askAi={(p) => { try { sessionStorage.setItem('ti.aiPrompt', p); } catch { /* ignore */ } setAiOpen(true); window.dispatchEvent(new Event('ti-ai-prompt')); }} />}
+              {view.page === 'btlab' && <BtLab openQuestion={(id) => go({ page: 'q', id })} openLesson={(v) => go(v as View)} openFlash={() => go({ page: 'flash' })} askAi={(p) => { try { sessionStorage.setItem('ti.aiPrompt', p); } catch { /* ignore */ } setAiOpen(true); window.dispatchEvent(new Event('ti-ai-prompt')); }} />}
               {view.page === 'ai' && <AiWorkspace tab={view.mode ?? 'copilot'} setTab={(m) => switchTab({ page: 'ai', mode: m })} ctx={{ key: 'ai-ws', kind: 'home', title: t('AI workspace', 'AI çalışma alanı') }} history={history} lang={lang} host={aiHost} openSettings={() => root({ page: 'aiprov' })} retryMath={retryMath} />}
               {view.page === 'formulas' && <Formulas openGame={openGame} />}
               {view.page === 'mshort' && <MShort practise={() => openGame('mm-full', 'coach')} />}

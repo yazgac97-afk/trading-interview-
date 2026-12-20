@@ -9,6 +9,9 @@ import { srsUpdate } from '../lib/srs';
 import { toggleBookmark, useBookmarks } from '../lib/ui';
 import { Md, registerImages } from '../ui/Md';
 import { NO_FILTER, type IqFilter, type IqTab, type LibNav, type LibView } from './nav';
+import { findLessonFor } from './Courses';
+import { addCards } from '../lib/flashcards';
+import { parseExact, draftNote } from '../lib/rational';
 
 interface BT { n: number; a?: string; x?: string; r?: string[]; k?: string }
 export interface Q { id: number; s: string; t: string; c: string; u: string; d: string; q?: string; h?: string; a?: string; sol?: string; co?: number[]; bt?: BT }
@@ -71,14 +74,14 @@ const catName = (c: string, tr: boolean) => (tr ? CAT_TR[c] ?? c : c);
 
 // ---------------------------------------------------------------- pages
 export default function IQ({ view, nav }: { view: LibView; nav: LibNav }) {
-  if (view.page === 'iq') return <QuestionsHome tab={view.tab} nav={nav} />;
+  if (view.page === 'iq') return <QuestionsHome tab={view.tab} nav={nav} rule={view.rule} from={view.from} />;
   if (view.page === 'q') return <QuestionView key={view.id} id={view.id} list={view.list} session={view.session} nav={nav} />;
   if (view.page === 'plans') return <Plans nav={nav} />;
   if (view.page === 'plan') return <PlanView name={view.name} nav={nav} />;
   return null;
 }
 
-function QuestionsHome({ tab, nav }: { tab: IqTab; nav: LibNav }) {
+function QuestionsHome({ tab, nav, rule, from }: { tab: IqTab; nav: LibNav; rule?: string; from?: string }) {
   const t = useT(); const lang = useLang(); const tr = lang === 'tr';
   const m = useMarks();
   const [f, setF] = useFilter();
@@ -146,7 +149,7 @@ function QuestionsHome({ tab, nav }: { tab: IqTab; nav: LibNav }) {
         </section>
       )}
 
-      {tab === 'rules' && <RulesCatalogue />}
+      {tab === 'rules' && <RulesCatalogue open={rule} from={from} back={nav.back} />}
     </div>
   );
 }
@@ -207,17 +210,20 @@ function QuestionList({ f, setF, shown, m, nav }: { f: IqFilter; setF: (f: IqFil
   );
 }
 
-function RulesCatalogue() {
+function RulesCatalogue({ open, from, back }: { open?: string; from?: string; back?: () => void }) {
   const t = useT();
   const fams = [...new Set(DATA.rules.map((r) => r.fam))];
+  // opened for one tool from a teaser: that tool is expanded, scrolled into view and marked
+  useEffect(() => { if (!open) return; const el = document.querySelector(`[data-rule="${open}"]`); if (el) { el.scrollIntoView({ block: 'center' }); (el.querySelector('summary') as HTMLElement | null)?.focus(); } }, [open]);
   return (
     <div className="col" style={{ gap: 14 }}>
+      {open && from && back && <div className="banner info row" style={{ justifyContent: 'space-between' }}><span>{t(`Opened from ${from}: “${RULES.get(open)?.name ?? open}”.`, `${from} üzerinden açıldı: “${RULES.get(open)?.name ?? open}”.`)}</span><button className="btn sm primary" onClick={back}>← {t('Back to the question', 'Soruya dön')}</button></div>}
       <p className="muted" style={{ margin: 0 }}>{t('The 47 tools used in the step-by-step brain teaser solutions, grouped by family. Each question names the ones it uses.', 'Brain teaser adım adım çözümlerinde kullanılan 47 araç, ailelerine göre. Her soru hangilerini kullandığını gösterir.')}</p>
       {fams.map((fam) => (
         <section key={fam} className="panel">
           <div className="panel-h">{fam}<span className="faint">{DATA.rules.filter((r) => r.fam === fam).length}</span></div>
           {DATA.rules.filter((r) => r.fam === fam).map((r) => (
-            <details key={r.key} className="rule">
+            <details key={r.key} className={`rule ${open === r.key ? 'hl-para' : ''}`} data-rule={r.key} open={open === r.key ? true : undefined}>
               <summary><b>{r.name}</b> <span className="muted"><Md text={r.idea} className="inline" /></span></summary>
               {r.tex && <Tex src={r.tex} block />}
               {r.exp && <Md text={r.exp} />}
@@ -402,15 +408,22 @@ function PlanView({ name, nav }: { name: string; nav: LibNav }) {
 const BTS = QS.filter((q) => q.bt).sort((a, b) => (a.bt!.n - b.bt!.n));
 const firstStep = (x: string) => { const parts = x.split(/\n(?=\* \*\*)/); return parts.length > 2 ? parts.slice(0, 2).join('\n') : parts[0]; };
 const numAnswer = (s?: string) => { if (!s) return null; const m = s.replace(/^Correct Answer:\s*/i, '').trim().match(/^[-−]?\d[\d.,]*(?:\s*\/\s*\d+)?%?$/); if (!m) return null; const t = m[0].replace('−', '-').replace(/,/g, ''); if (t.includes('/')) { const [a, b] = t.split('/').map(Number); return a / b; } return t.endsWith('%') ? parseFloat(t) / 100 : parseFloat(t); };
-export function BrainteaserLab({ askAi, openQuestion }: { askAi?: (prompt: string) => void; openQuestion: (id: number) => void }) {
+export function BrainteaserLab({ askAi, openQuestion, openLesson, openFlash }: { askAi?: (prompt: string) => void; openQuestion: (id: number) => void; openLesson?: (v: LibView) => void; openFlash?: () => void }) {
   const t = useT(); const m = useMarks();
-  const [sel, setSel] = useState<number>(() => loadPrefs('bt-lab', { id: BTS[0]?.id ?? 0 }).id);
-  const [filterS, setFilterS] = useState<'all' | 'open' | 'review'>('all'); const [qtext, setQtext] = useState('');
+  // the screen comes back exactly as it was left: teaser, filter, search, list scroll (and hypothesis / hints below)
+  const saved = useMemo(() => loadPrefs('bt-lab', { id: BTS[0]?.id ?? 0, filter: 'all' as 'all' | 'open' | 'review', q: '', scroll: 0 }), []);
+  const [sel, setSel] = useState<number>(saved.id);
+  const [filterS, setFilterS] = useState<'all' | 'open' | 'review'>(saved.filter ?? 'all'); const [qtext, setQtext] = useState(saved.q ?? '');
+  const listRef = useRef<HTMLDivElement>(null);
+  const [cardMsg, setCardMsg] = useState(''); const [draftMsg, setDraftMsg] = useState(''); const lang = useLang();
+  const [assisted, setAssisted] = useState<Record<number, 1>>(() => loadPrefs('bt-assisted', {} as Record<number, 1>));
+  useEffect(() => { if (listRef.current) listRef.current.scrollTop = saved.scroll ?? 0; }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { savePrefs('bt-lab', { id: sel, filter: filterS, q: qtext, scroll: listRef.current?.scrollTop ?? 0 }); }, [sel, filterS, qtext]);
   const [levels, setLevels] = useState<Record<number, number>>(() => loadPrefs('bt-hints', {} as Record<number, number>));
   const [hyp, setHyp] = useState<Record<number, string>>(() => loadPrefs('bt-hyp', {} as Record<number, string>));
   const [ans, setAns] = useState(''); const [verdict, setVerdict] = useState<null | boolean>(null);
   const q = BTS.find((x) => x.id === sel) ?? BTS[0];
-  useEffect(() => { savePrefs('bt-lab', { id: sel }); setAns(''); setVerdict(null); }, [sel]);
+  useEffect(() => { setAns(''); setVerdict(null); setCardMsg(''); }, [sel]);
   if (!q) return null;
   const lvl = levels[q.id] ?? 0;
   const up = (n: number) => { const l = { ...levels, [q.id]: Math.max(lvl, n) }; setLevels(l); savePrefs('bt-hints', l); };
@@ -420,17 +433,26 @@ export function BrainteaserLab({ askAi, openQuestion }: { askAi?: (prompt: strin
   const idx = list.findIndex((x) => x.id === q.id);
   const check = () => {
     if (target === null) return;
-    const s = ans.trim().replace('−', '-').replace(',', '.'); let v = NaN;
-    if (/^-?\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(s)) { const [a, b] = s.split('/').map(Number); v = a / b; } else if (/%$/.test(s)) v = parseFloat(s) / 100; else v = Number(s);
-    const ok = Number.isFinite(v) && Math.abs(v - target) <= Math.max(1e-6, Math.abs(target) * 1e-4); setVerdict(ok);
-    if (ok) setMark(q.id, lvl >= 4 ? 'review' : 'solved');
+    // exact for fractions / mixed numbers / decimals (same parser as the maths games); % and irrational answers keep the tolerance check
+    const raw0 = ans.trim(); const px = parseExact(raw0);
+    if (!/%$/.test(raw0) && (px.kind === 'incomplete' || px.kind === 'ambiguous')) { setVerdict(null); setDraftMsg(draftNote(px, lang)); return; }
+    setDraftMsg('');
+    let v = NaN;
+    if (px.kind === 'ok') v = Number(px.value.n) / Number(px.value.d); else if (/%$/.test(raw0)) v = parseFloat(raw0.replace(',', '.')) / 100;
+    const ok = Number.isFinite(v) && Math.abs(v - target) <= Math.max(1e-9, Math.abs(target) * 1e-4); setVerdict(ok);
+    // a teaser solved with any help is "assisted": it stays on the review list and never counts as an independent solve
+    if (ok) { if (lvl >= 1) { const a = { ...assisted, [q.id]: 1 as const }; setAssisted(a); savePrefs('bt-assisted', a); } setMark(q.id, lvl >= 1 ? 'review' : 'solved'); }
   };
+  const ruleKeys = q.bt?.r || [];
+  /** an unsolved teaser that uses the same tool, opened with no help: a new example to measure independently */
+  const fresh = BTS.find((x) => x.id !== q.id && (x.bt?.r || []).some((k) => ruleKeys.includes(k)) && m[x.id]?.s !== 'solved' && !(levels[x.id] ?? 0));
+  const lessonFor = (r: Rule) => findLessonFor(r);
   return (
     <div className="col">
       <h1>{t('Brainteaser lab', 'Bulmaca laboratuvarı')}</h1>
       <p className="muted" style={{ margin: 0 }}>{t('Write your hypothesis first, then open help one level at a time: hint, the tools that apply, the first step, the full solution. A teaser solved after opening the full solution is marked “review later”.', 'Önce hipotezinizi yazın, sonra yardımı birer seviye açın: ipucu, uygulanacak araçlar, ilk adım, tam çözüm. Tam çözüm açıldıktan sonra çözülen bulmaca “tekrar bakacağım” olarak işaretlenir.')}</p>
       <div className="lab-grid">
-        <div className="col panel bt-list" style={{ maxHeight: '75vh', overflow: 'auto', padding: 8 }}>
+        <div ref={listRef} className="col panel bt-list" style={{ maxHeight: '75vh', overflow: 'auto', padding: 8 }} onScroll={(e) => savePrefs('bt-lab', { id: sel, filter: filterS, q: qtext, scroll: (e.target as HTMLDivElement).scrollTop })}>
           <input className="field" placeholder={t('Search teasers', 'Bulmacalarda ara')} value={qtext} onChange={(e) => setQtext(e.target.value)} />
           <div className="seg sm">{([['all', t('All', 'Tümü')], ['open', t('Not solved', 'Çözülmemiş')], ['review', t('Review', 'Tekrar')]] as const).map(([v, l]) => <button key={v} className={filterS === v ? 'on' : ''} onClick={() => setFilterS(v)}>{l}</button>)}</div>
           <span className="faint">{list.length} / {BTS.length} · {t('solved', 'çözülen')} {BTS.filter((x) => m[x.id]?.s === 'solved').length}</span>
@@ -441,7 +463,9 @@ export function BrainteaserLab({ askAi, openQuestion }: { askAi?: (prompt: strin
           <section className="panel"><Md text={q.q || ''} /></section>
           <label className="col" style={{ gap: 4 }}><b>{t('Your hypothesis and reasoning', 'Hipoteziniz ve akıl yürütmeniz')}</b>
             <textarea className="field" rows={3} value={hyp[q.id] ?? ''} placeholder={t('What is going on? What would you try first?', 'Burada ne oluyor? İlk neyi denerdiniz?')} onChange={(e) => { const h = { ...hyp, [q.id]: e.target.value }; setHyp(h); savePrefs('bt-hyp', h); }} /></label>
-          {target !== null && <div className="row"><input className="field" inputMode="decimal" style={{ width: 160 }} value={ans} placeholder={t('Your answer', 'Cevabınız')} onChange={(e) => { setAns(e.target.value); setVerdict(null); }} onKeyDown={(e) => { if (e.key === 'Enter') check(); }} /><button className="btn primary" onClick={check} disabled={!ans.trim()}>{t('Check', 'Kontrol et')}</button>{verdict !== null && <span className={verdict ? 'up' : 'down'}>{verdict ? t('Correct', 'Doğru') : t('Not yet — try again or take the next hint', 'Henüz değil — tekrar deneyin veya sonraki ipucunu alın')}</span>}</div>}
+          {(hyp[q.id] ?? '').trim() && <div className="row"><button className="btn sm" onClick={() => { const n = addCards([{ front: `${q.t}: ${t('my approach', 'yaklaşımım')}`, back: hyp[q.id], kind: 'principle', deck: t('Teaser notes', 'Bulmaca notları') }]); setCardMsg(n ? t('Card added to “Teaser notes”.', 'Kart “Bulmaca notları” destesine eklendi.') : t('This card already exists.', 'Bu kart zaten var.')); }}>{t('Turn my note into a card', 'Notumu karta dönüştür')}</button>{cardMsg && <span className="faint" role="status">{cardMsg} {openFlash && <button className="btn ghost sm" onClick={openFlash}>{t('Open cards', 'Kartları aç')}</button>}</span>}</div>}
+          {assisted[q.id] && <div className="banner info row" style={{ justifyContent: 'space-between' }}><span>{t('Solved with help: kept for review, not counted as an independent solve.', 'Yardımla çözüldü: tekrar listesinde kalır, bağımsız çözüm sayılmaz.')}</span>{fresh && <button className="btn sm primary" onClick={() => setSel(fresh.id)}>{t(`Measure again on a new teaser (${fresh.t})`, `Yeni bulmacayla yeniden ölç (${fresh.t})`)}</button>}</div>}
+          {target !== null && <div className="row"><input className="field" inputMode="decimal" style={{ width: 160 }} value={ans} placeholder={t('Your answer', 'Cevabınız')} aria-label={t('Your answer', 'Cevabınız')} onChange={(e) => { setAns(e.target.value); setVerdict(null); setDraftMsg(''); }} onKeyDown={(e) => { if (e.key === 'Enter') check(); }} /><button className="btn primary" onClick={check} disabled={!ans.trim()}>{t('Check', 'Kontrol et')}</button>{verdict !== null && <span className={verdict ? 'up' : 'down'}>{verdict ? (lvl >= 1 ? t('Correct — with help (counts as review, not independent)', 'Doğru — yardımla (tekrar sayılır, bağımsız değil)') : t('Correct — independent', 'Doğru — bağımsız')) : t('Not yet — try again or take the next hint', 'Henüz değil — tekrar deneyin veya sonraki ipucunu alın')}</span>}{draftMsg && <span className="draft-note" role="status">{draftMsg}</span>}</div>}
           <div className="bt-hints">
             <div className="row" style={{ flexWrap: 'wrap' }}>
               {[[1, t('1 · Hint', '1 · İpucu')], [2, t('2 · Tools that apply', '2 · Uygulanacak araçlar')], [3, t('3 · First step', '3 · İlk adım')], [4, t('4 · Full solution', '4 · Tam çözüm')]].map(([n, l]) => <button key={n} className={`btn sm ${lvl >= (n as number) ? 'sel' : ''}`} disabled={(n as number) > lvl + 1} onClick={() => up(n as number)}>{l}</button>)}
@@ -449,7 +473,12 @@ export function BrainteaserLab({ askAi, openQuestion }: { askAi?: (prompt: strin
               <button className="btn sm ghost" onClick={() => openQuestion(q.id)}>{t('Open in question bank', 'Soru bankasında aç')}</button>
             </div>
             {lvl >= 1 && q.h && <section className="panel"><div className="panel-h">{t('Hint', 'İpucu')}</div><Md text={q.h} /></section>}
-            {lvl >= 2 && <section className="panel"><div className="panel-h">{t('Tools that apply', 'Uygulanacak araçlar')}</div>{rules.length ? <ul>{rules.map((r) => <li key={r.key}><b>{r.name}</b> <span className="faint">({r.fam})</span>: <Md text={r.idea} className="inline" /></li>)}</ul> : <span className="faint">—</span>}</section>}
+            {lvl >= 2 && <section className="panel"><div className="panel-h">{t('Tools that apply', 'Uygulanacak araçlar')}</div>{rules.length ? <ul>{rules.map((r) => { const les = lessonFor(r); return <li key={r.key}><b>{r.name}</b> <span className="faint">({r.fam})</span>: <Md text={r.idea} className="inline" />
+                <div className="row" style={{ gap: 6, margin: '4px 0 8px' }}>
+                  {openLesson && <button className="btn sm" onClick={() => openLesson({ page: 'iq', tab: 'rules', rule: r.key, from: t('the brainteaser lab', 'Bulmaca laboratuvarı') })}>{t('Open the tool lesson', 'Aracın dersini aç')}</button>}
+                  {les && openLesson && <button className="btn sm" onClick={() => openLesson({ page: 'lesson', c: les.c, i: les.i, find: les.find, from: t('the brainteaser lab', 'Bulmaca laboratuvarı') })}>{t(`Course paragraph: ${les.title}`, `Kurs paragrafı: ${les.title}`)}</button>}
+                  {r.tex && <details><summary className="btn sm ghost">{t('Short exercise with the formula', 'Formülle kısa alıştırma')}</summary><div className="col" style={{ gap: 4, padding: '6px 0' }}><Tex src={r.tex} block /><div className="muted">{t('Try it on this example before reading the answer:', 'Cevabı okumadan önce bu örnekte deneyin:')}</div><details><summary className="btn sm ghost">{t('Example and answer', 'Örnek ve cevap')}</summary><Md text={r.ex} /></details></div></details>}
+                </div></li>; })}</ul> : <span className="faint">—</span>}</section>}
             {lvl >= 3 && lvl < 4 && q.bt?.x && <section className="panel"><div className="panel-h">{t('First step', 'İlk adım')}</div><Md text={firstStep(q.bt.x)} /></section>}
             {lvl >= 4 && <section className="panel ans"><div className="panel-h">{t('Answer and step-by-step solution', 'Cevap ve adım adım çözüm')}</div>{answer && <Md text={answer} />}{q.bt?.x && <Md text={q.bt.x} />}{q.bt?.k && <><h3>{t('Takeaway', 'Akılda kalsın')}</h3><Md text={q.bt.k} /></>}</section>}
           </div>

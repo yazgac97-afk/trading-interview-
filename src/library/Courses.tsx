@@ -1,7 +1,7 @@
 // The site's 13 courses as an offline reader: outline, lessons, topics, and the course games linked to Trading Interview's own versions.
 import raw from '../content/library/courses.json';
 import { toggleBookmark, useBookmarks } from '../lib/ui';
-import { useRef, useState } from 'react';
+import { useRef, useState , useEffect} from 'react';
 import { NotesBox } from './Notes';
 import { loadRead, saveRead, useLang, useT, type ReadMarks } from '../lib/store';
 import { Md, registerImages } from '../ui/Md';
@@ -29,7 +29,7 @@ const kindLabel = (k: Item['k'], t: (a: string, b: string) => string) => (k === 
 
 export default function Courses({ view, nav }: { view: LibView; nav: LibNav }) {
   if (view.page === 'course') return <CourseView c={view.c} nav={nav} />;
-  if (view.page === 'lesson') return <LessonView key={`${view.c}-${view.i}`} c={view.c} i={view.i} nav={nav} />;
+  if (view.page === 'lesson') return <LessonView key={`${view.c}-${view.i}`} c={view.c} i={view.i} nav={nav} find={view.find} from={view.from} />;
   return <CourseList nav={nav} />;
 }
 
@@ -88,8 +88,35 @@ function CourseView({ c, nav }: { c: number; nav: LibNav }) {
   );
 }
 
-function LessonView({ c, i, nav }: { c: number; i: number; nav: LibNav }) {
+/** Course paragraph for a brain-teaser tool: searched only in the course of that tool's family, so a tool never links to an unrelated course. */
+const FAMILY_COURSES: Record<string, string[]> = { Probability: ['Probability and Statistics Theory'], Counting: ['Probability and Statistics Theory'], 'Strategy and logic': ['Probability and Statistics Theory', 'Brain Teasers'], 'Rates, geometry and algebra': ['Mental Arithmetic', 'Sequences'], 'Number theory': ['Mental Arithmetic'], 'Invariants and symmetry': ['Brain Teasers'] };
+export function findLessonFor(r: { key?: string; name: string; fam: string }): { c: number; i: number; find: string; title: string } | null {
+  const allowed = FAMILY_COURSES[r.fam] ?? [];
+  if (r.key === 'indep') return null; // the only paragraph naming it is about hypothesis tests, not the teaser idea
+  const terms = [r.name, ...r.name.split(/[()/:]/).map((x) => x.trim())].filter((x) => x.length >= 9);
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const pass of ['title', 'body'] as const) for (const term of terms) {
+    const re = new RegExp(`\\b${esc(term)}\\b`, 'i');
+    for (let c = 0; c < COURSES.length; c++) {
+      if (!allowed.includes(COURSES[c].name)) continue;
+      for (let i = 0; i < COURSES[c].items.length; i++) {
+        const it = COURSES[c].items[i]; if (!it.b) continue;
+        if (re.test(pass === 'title' ? it.t : it.b)) return { c, i, find: term, title: it.t };
+      }
+    }
+  }
+  return null;
+}
+
+function LessonView({ c, i, nav, find, from }: { c: number; i: number; nav: LibNav; find?: string; from?: string }) {
   const textRef = useRef<HTMLElement>(null);
+  // opened from a question for one idea: bring the paragraph that holds it into view and mark it
+  useEffect(() => {
+    if (!find || !textRef.current) return;
+    const needle = find.toLowerCase();
+    const el = [...textRef.current.querySelectorAll('p, li, h2, h3, h4')].find((x) => (x.textContent || '').toLowerCase().includes(needle));
+    if (el) { el.classList.add('hl-para'); el.scrollIntoView({ block: 'center' }); }
+  }, [find]);
   const t = useT(); const tr = useLang() === 'tr';
   const [m, setRead] = useReadMarks();
   const bm = useBookmarks();
@@ -109,6 +136,7 @@ function LessonView({ c, i, nav }: { c: number; i: number; nav: LibNav }) {
         </div>
         {readable(it) && <div className="gstats"><div><div className="k">{t('Status', 'Durum')}</div><div className="v" style={{ fontSize: 14 }}>{m[k] ? <span className="st st-solved">{t('Read', 'Okundu')}</span> : <span className="faint">{t('Not read', 'Okunmadı')}</span>}</div></div></div>}
       </div>
+      {from && nav.back && <div className="banner info row" style={{ justifyContent: 'space-between' }}><span>{t(`Opened from ${from}${find ? ` for “${find}”` : ''}. Reading a lesson does not mark it as done.`, `${from} üzerinden açıldı${find ? ` (“${find}”)` : ''}. Dersi açmak onu tamamlandı yapmaz.`)}</span><button className="btn sm primary" onClick={nav.back}>← {t('Back to the question', 'Soruya dön')}</button></div>}
       <article ref={textRef} className="panel reader"><Md text={it.b || t('This page has no text of its own.', 'Bu sayfanın kendi metni yok.')} /></article>
       {it.b && <NotesBox id={`l:${c}:${i}`} title={`${it.t} · ${course.name}`} target={textRef} />}
       <div className="panel tight mark-bar">

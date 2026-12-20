@@ -2,13 +2,13 @@
 export type IqTab = 'cats' | 'list' | 'firms' | 'rules';
 export type ReadTab = 'profiles' | 'guides' | 'lists' | 'overviews' | 'articles' | 'videos';
 export type LibView =
-  | { page: 'iq'; tab: IqTab }
+  | { page: 'iq'; tab: IqTab; rule?: string; from?: string }
   | { page: 'q'; id: number; list?: number[]; session?: boolean }
   | { page: 'plans' }
   | { page: 'plan'; name: string }
   | { page: 'courses' }
   | { page: 'course'; c: number }
-  | { page: 'lesson'; c: number; i: number }
+  | { page: 'lesson'; c: number; i: number; find?: string; from?: string }
   | { page: 'read'; tab: ReadTab }
   | { page: 'article'; i: number };
 
@@ -18,6 +18,8 @@ export interface LibNav {
   /** switch a tab or menu: recorded in the back history (phone back gesture returns to the previous tab) */
   tab?: (v: LibView) => void;
   openGame: (id: string) => void;
+  /** previous screen, as the Back button would (keeps the state of the screen you came from) */
+  back?: () => void;
 }
 
 /** Filter state of the question list, kept between visits. */
