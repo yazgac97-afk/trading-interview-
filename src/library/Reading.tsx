@@ -1,7 +1,7 @@
 // Firms and articles: company profiles, firm interview guides, prop firm lists, industry overviews, blog articles and videos.
 import raw from '../content/library/reading.json';
 import { toggleBookmark, useBookmarks } from '../lib/ui';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NotesBox } from './Notes';
 import { loadRead, saveRead, useT } from '../lib/store';
 import { Md, registerImages } from '../ui/Md';
@@ -73,12 +73,24 @@ function Article({ i, nav }: { i: number; nav: LibNav }) {
   const toggle = () => { const m = { ...loadRead() }; if (isRead) delete m[rk(i)]; else m[rk(i)] = Date.now(); saveRead(m); setIsRead(!isRead); };
   const tab: ReadTab = p.sec === 'articles' ? 'articles' : (Object.entries(GROUP).find(([, g]) => g === p.g)?.[0] as ReadTab) ?? 'profiles';
   const sib = pagesOf(tab).map(([, j]) => j); const pos = sib.indexOf(i);
+  // question tables with an "Answer" column: answers hidden for practice until asked for (whole column or one cell)
+  const hasAnswers = /\|\s*Answer\s*\|/.test(p.b);
+  const [showAns, setShowAns] = useState(false);
+  useEffect(() => {
+    const root = textRef.current; if (!root || !hasAnswers) return;
+    root.querySelectorAll('table').forEach((tb) => {
+      const idx = [...tb.querySelectorAll('thead th')].findIndex((th) => th.textContent?.trim() === 'Answer');
+      if (idx < 0) return;
+      tb.querySelectorAll('tbody tr').forEach((tr) => { const td = tr.children[idx] as HTMLElement | undefined; if (td) { td.classList.add('ans-cell'); td.tabIndex = 0; td.title = 'Göster / Show'; td.onclick = () => td.classList.toggle('peek'); td.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); td.classList.toggle('peek'); } }; } });
+    });
+  }, [hasAnswers, i]);
   return (
     <div className="col lesson" style={{ gap: 14 }}>
       <div className="ghead"><div>
         <div className="crumb"><button onClick={() => nav.go({ page: 'read', tab })}>{t('Firms and articles', 'Firmalar ve makaleler')}</button><span className="faint">›</span><span>{p.g}</span></div>
         <h1>{p.t} <button className={`star ${bm[`a:${i}`] ? 'on' : ''}`} onClick={() => toggleBookmark(`a:${i}`, p.t)} title={t('Bookmark', 'Yer imi')} aria-label={t('Bookmark', 'Yer imi')}>{bm[`a:${i}`] ? '★' : '☆'}</button></h1></div></div>
-      <article ref={textRef} className="panel reader"><Md text={p.b} /></article>
+      {hasAnswers && <div className="row"><button className="btn sm" aria-pressed={showAns} onClick={() => setShowAns(!showAns)}>{showAns ? t('Hide answers', 'Cevapları gizle') : t('Show all answers', 'Tüm cevapları göster')}</button><span className="faint">{t('Answers are hidden for practice. Click a cell to see one.', 'Pratik için cevaplar gizli. Tek bir cevap için hücresine tıklayın.')}</span></div>}
+      <article ref={textRef} className={`panel reader ${hasAnswers && !showAns ? 'hide-answers' : ''}`}><Md text={p.b} /></article>
       <NotesBox id={`a:${i}`} title={p.t} target={textRef} />
       <div className="panel tight mark-bar">
         <button className={`btn ${isRead ? 'buy' : ''}`} onClick={toggle}>{isRead ? t('Read ✓', 'Okundu ✓') : t('Mark as read', 'Okundu olarak işaretle')}</button>
