@@ -5,6 +5,7 @@ import { useSyncExternalStore } from 'react';
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import { desktop } from './persist';
 import { loadPrefs, savePrefs } from './store';
+import { examLocked } from './examlock';
 
 export type Provider = 'anthropic' | 'openai' | 'compatible' | 'local';
 export const PROVIDERS: { id: Provider; en: string; tr: string; base: string; needsKey: boolean }[] = [
@@ -80,6 +81,7 @@ export function explainError(kind: string | undefined, msg: string, tr: boolean)
     case 'timeout': return T('The request timed out (Settings → AI providers → timeout).', 'İstek zaman aşımına uğradı (Ayarlar → AI sağlayıcıları → zaman aşımı).');
     case 'cancelled': return T('Stopped.', 'Durduruldu.');
     case 'config': return msg;
+    case 'locked': return T('AI is paused while a Reference run is in progress. It is back as soon as you finish.', 'Bir Referans oyunu sürerken AI duraklatılır. Bitirince geri gelir.');
     default: return msg;
   }
 }
@@ -89,6 +91,9 @@ let seq = 0;
 export function streamChat(system: string, messages: Msg[], onChunk: (d: string) => void, onStatus?: (s: string) => void): StreamHandle {
   const p = loadAi();
   if (!p.enabled) return { cancel: () => {}, done: Promise.resolve({ error: 'AI is switched off in Settings.', kind: 'config' }) };
+  // the exam lock sits at the transport, under every caller (panel, workspace, generator, detached window): during a
+  // Reference run no request is built and nothing leaves the device, whatever the screen asked for
+  if (examLocked()) return { cancel: () => {}, done: Promise.resolve({ error: 'AI is paused during a Reference run.', kind: 'locked' }) };
   const req = { provider: p.provider, model: p.model, baseUrl: p.baseUrl[p.provider], max_tokens: p.maxTokens, timeoutSec: p.timeoutSec, system, messages };
   const d = desktop();
   if (d?.aiStream) {
