@@ -19,13 +19,13 @@ const ETF_DEFS: [string, string, string[]][] = [
   ['CONS', 'Consumer', ['SHOP', 'BRND', 'FOOD', 'DRNK']], ['INDU', 'Industrials', ['RAIL', 'AERO']],
   ['UTIL', 'Utilities', ['GRID', 'WATR', 'POWR']], ['RETL', 'Retail', ['MART', 'OUTL']],
 ];
-interface Stock { tk: string; fair: number; half: number }
-interface Etf { tk: string; name: string; stocks: Stock[]; mis: number; half: number; news?: { text: string; until: number }; fixed?: EtfQuote }
+export interface Stock { tk: string; fair: number; half: number }
+export interface Etf { tk: string; name: string; stocks: Stock[]; mis: number; half: number; news?: { text: string; until: number }; fixed?: EtfQuote }
 /** One package: the quotes it used (snapshot), the price version they belonged to and the cash of every leg. */
 interface Fill { at: number; etf: string; dir: 'buyETF' | 'sellETF'; edge: number; pnl: number; who: string; ver: number; snap: EtfQuote; pkg: Pkg }
 
-const q = (x: number, tick: number) => round(Math.round(x / tick) * tick, 2);
-function quotes(e: Etf, tick: number) {
+export const q = (x: number, tick: number) => round(Math.round(x / tick) * tick, 2);
+export function quotes(e: Etf, tick: number) {
   if (e.fixed) return { stocks: e.fixed.stocks.map((x) => ({ ...x })), bid: e.fixed.bid, ask: e.fixed.ask };
   const s = e.stocks.map((st) => { const bid = q(st.fair - st.half, tick); return { tk: st.tk, bid, ask: round(bid + Math.max(tick, q(2 * st.half, tick)), 2) }; });
   const fairE = sum(e.stocks.map((st) => st.fair)) + e.mis;
@@ -52,7 +52,7 @@ export default function ETFChallenge({ gameId, onFinish }: GameProps) {
           <Field label={`${t('Price update every', 'Fiyat güncelleme')}: ${p.update} s`}><input type="range" min={1} max={5} value={p.update} onChange={(e) => setP({ ...p, update: +e.target.value })} style={{ width: '100%' }} /></Field>
         </div>
         <Field label={t('Duration', 'Süre')}><Seg value={p.minutes} options={[2, 5, 10, 20, 30, 60].map((m) => ({ v: m, label: `${m} ${t('min', 'dk')}` }))} onChange={(v) => setP({ ...p, minutes: v })} /></Field>
-        <div className="row"><Check checked={p.news} onChange={(b) => setP({ ...p, news: b })}>{t('News events', 'Haber olayları')}</Check><Check checked={p.showSums} onChange={(b) => setP({ ...p, showSums: b })}>{t('Show basket sums (practice)', 'Sepet toplamlarını göster (pratik)')}</Check></div>
+        <div className="row"><Check checked={p.news} onChange={(b) => setP({ ...p, news: b })}>{t('News events', 'Haber olayları')}</Check><Check checked={p.showSums} onChange={(b) => setP({ ...p, showSums: b })}>{t('Show basket sums (practice — the round counts as assisted, never as your best)', 'Sepet toplamlarını göster (pratik — tur yardımlı sayılır, en iyi skorunuz olmaz)')}</Check></div>
         <p className="muted" style={{ fontSize: 12.5 }}>{t(`Each click trades a full package: ${SHARES} ETF units against ${SHARES} of each component.`, `Her tıklama tam paket işler: ${SHARES} ETF birimine karşı her bileşenden ${SHARES} adet.`)}</p>
         <div><button className="btn primary lg" data-go="1" onClick={() => { savePrefs(gameId, p); setRun(1); }}>{t('Start', 'Başla')}</button></div>
       </div>
@@ -181,7 +181,7 @@ function Game({ p, onDone, onAgain, onSetup }: { p: Prefs; onDone: GameProps['on
 
   const total = round(fills.reduce((s, f) => s + f.pnl, 0), 2);
   useEffect(() => {
-    if (over && !reported.current) { reported.current = true; onDone({ score: total, label: `${p.minutes} min · ${p.bots} ${p.botLevel} bots · ${p.tick === 0.01 ? '1c' : '5c'} · ${p.update}s · news ${p.news ? 'on' : 'off'}${p.showSums ? ' · sums shown' : ''}`, detail: `${fills.length} packages · ${fills.filter((f) => f.pnl > 0).length} profitable` }); }
+    if (over && !reported.current) { reported.current = true; onDone({ score: total, label: `${p.minutes} min · ${p.bots} ${p.botLevel} bots · ${p.tick === 0.01 ? '1c' : '5c'} · ${p.update}s · news ${p.news ? 'on' : 'off'}${p.showSums ? ' · sums shown' : ''}`, detail: `${fills.length} packages · ${fills.filter((f) => f.pnl > 0).length} profitable${p.showSums ? ' · with help (sums shown)' : ''}`, extra: { assisted: p.showSums ? 1 : 0 } }); }
   }, [over]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (over) {

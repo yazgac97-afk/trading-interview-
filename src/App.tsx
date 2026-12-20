@@ -107,7 +107,8 @@ const LIB_ICON: Record<LibSection, ReactNode> = {
 const SearchIcon = () => <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="7" cy="7" r="5" /><path d="M11 11l3.5 3.5" /></svg>;
 const Chevron = () => <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4.5 2.5L8 6l-3.5 3.5" /></svg>;
 
-const bestOf = (g: GameMeta, rs: Result[]) => (rs.length ? (g.higherIsBetter === false ? Math.min(...rs.map((r) => r.score)) : Math.max(...rs.map((r) => r.score))) : null);
+/** Best independent result: a round played with practice help (e.g. ETF basket sums shown) never becomes the best. */
+const bestOf = (g: GameMeta, all: Result[]) => { const rs = all.filter((r) => !r.extra?.assisted); return rs.length ? (g.higherIsBetter === false ? Math.min(...rs.map((r) => r.score)) : Math.max(...rs.map((r) => r.score))) : null; };
 const ago = (ts: number, tr: boolean) => {
   const d = Math.floor((Date.now() - ts) / 86400000);
   if (d <= 0) return tr ? 'bugün' : 'today';
