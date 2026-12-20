@@ -1,0 +1,32 @@
+[
+ {
+  "ekran": "Masaüstü 1920×1080",
+  "tus_n": 80,
+  "tus_p50_ms": 11.9,
+  "tus_p95_ms": 32.9,
+  "gonder_n": 80,
+  "gonder_p50_ms": 16.4,
+  "gonder_p95_ms": 30.7,
+  "hata": []
+ },
+ {
+  "ekran": "Telefon 390×860 (benzetim)",
+  "tus_n": 80,
+  "tus_p50_ms": 10.3,
+  "tus_p95_ms": 30.4,
+  "gonder_n": 40,
+  "gonder_p50_ms": 22.7,
+  "gonder_p95_ms": 33.2,
+  "hata": []
+ },
+ {
+  "ekran": "Fold açık 904×1086 (benzetim)",
+  "tus_n": 80,
+  "tus_p50_ms": 7.7,
+  "tus_p95_ms": 31.7,
+  "gonder_n": 80,
+  "gonder_p50_ms": 15.4,
+  "gonder_p95_ms": 31.4,
+  "hata": []
+ }
+]
