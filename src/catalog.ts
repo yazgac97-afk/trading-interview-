@@ -85,9 +85,9 @@ export const GAMES: GameMeta[] = [
   { id: 'mt-flow', cat: 'mathtest', name: 'Flow Traders Math Test', time: ['60 q · 6 min', '60 soru · 6 dk'], phase: 1, higherIsBetter: true, measures: [['Multiple-choice arithmetic, no skipping', 'Atlamasız çoktan seçmeli işlem']], Comp: Mental },
 
   // ---------- Sequences Practice ----------
-  { id: 'seq-easy', cat: 'seqprac', name: 'Easy Sequences', time: ['12.5 / 25 min', '12,5 / 25 dk'], phase: 1, higherIsBetter: true, measures: [['Pattern recognition', 'Örüntü tanıma']], Comp: Seq },
-  { id: 'seq-med', cat: 'seqprac', name: 'Medium Sequences', time: ['12.5 / 25 min', '12,5 / 25 dk'], phase: 1, higherIsBetter: true, measures: [['Pattern recognition', 'Örüntü tanıma']], Comp: Seq },
-  { id: 'seq-hard', cat: 'seqprac', name: 'Hard Sequences', time: ['12.5 / 25 min', '12,5 / 25 dk'], phase: 1, higherIsBetter: true, measures: [['Layered and interleaved patterns', 'Katmanlı ve iç içe örüntüler']], Comp: Seq },
+  { id: 'seq-easy', cat: 'seqprac', name: 'Easy Sequences', time: ['12:30 / 25:00', '12:30 / 25:00'], phase: 1, higherIsBetter: true, measures: [['Pattern recognition', 'Örüntü tanıma']], Comp: Seq },
+  { id: 'seq-med', cat: 'seqprac', name: 'Medium Sequences', time: ['12:30 / 25:00', '12:30 / 25:00'], phase: 1, higherIsBetter: true, measures: [['Pattern recognition', 'Örüntü tanıma']], Comp: Seq },
+  { id: 'seq-hard', cat: 'seqprac', name: 'Hard Sequences', time: ['12:30 / 25:00', '12:30 / 25:00'], phase: 1, higherIsBetter: true, measures: [['Layered and interleaved patterns', 'Katmanlı ve iç içe örüntüler']], Comp: Seq },
 
   // ---------- Sequences Tests ----------
   { id: 'st-akuna', cat: 'seqtest', name: 'Akuna Capital Sequences Test', time: ['24 q · 12 min', '24 soru · 12 dk'], phase: 1, higherIsBetter: true, measures: [['Typed number and letter sequences', 'Yazarak sayı ve harf dizileri']], Comp: Seq },

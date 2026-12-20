@@ -70,3 +70,14 @@ describe('E04 multiple choice never has two equivalent right answers', () => {
     }
   });
 });
+
+import { genSeq } from '../src/lib/seqgen';
+describe('47_diziler: sum-of-three rule shows its last step', () => {
+  it('3, 2, 6, 11, 19, 36 → 66 by the rule, and generated questions show the numbers', () => {
+    const s = [3, 2, 6]; while (s.length < 7) s.push(s[s.length - 1] + s[s.length - 2] + s[s.length - 3]);
+    expect(s).toEqual([3, 2, 6, 11, 19, 36, 66]);
+    let seen = 0;
+    for (let i = 0; i < 3000 && seen < 5; i++) { const q = genSeq((['easy', 'medium', 'hard'] as const)[i % 3]); if (/three before/.test(q.rule[0])) { seen++; expect(q.rule[0]).toMatch(/Last step: \d+ \+ \d+ \+ \d+ = /); expect(q.rule[0]).toContain(`= ${q.answer}.`); } }
+    expect(seen).toBeGreaterThan(0);
+  });
+});

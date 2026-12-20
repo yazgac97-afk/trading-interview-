@@ -84,7 +84,7 @@ export default function Sequences({ gameId, onFinish }: GameProps) {
               `${firm.minutes} dakikada ${firm.count} soru, ${firm.typed ? 'cevabı yazarak (sayı ve harf)' : 'çoktan seçmeli'}. Sorular arasında serbestçe gezinin; boş soru 0, doğru +1, yanlış −1.${firm.target ? ` Hedef ${firm.target}+.` : ''}`)}</p>
           ) : (
             <>
-              <Seg value={prefs.full} options={[{ v: false, label: t('Quick · 13 q · 12.5 min', 'Kısa · 13 soru · 12,5 dk') }, { v: true, label: t('Full · 26 q · 25 min', 'Tam · 26 soru · 25 dk') }]} onChange={(v) => setPrefs({ ...prefs, full: v })} />
+              <Seg value={prefs.full} options={[{ v: false, label: t('Quick · 13 q · 12:30', 'Kısa · 13 soru · 12:30') }, { v: true, label: t('Full · 26 q · 25:00', 'Tam · 26 soru · 25:00') }]} onChange={(v) => setPrefs({ ...prefs, full: v })} />
               {mode === 'reference' && <p className="muted">{t('Target', 'Hedef')}: <b className="mono">{TARGET[level][prefs.full ? 1 : 0]}</b> · {t('multiple choice, free navigation, skip = 0', 'çoktan seçmeli, serbest gezinme, boş = 0')}</p>}
             </>
           )}

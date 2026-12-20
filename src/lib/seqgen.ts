@@ -109,7 +109,11 @@ function numSeq(level: Level): SeqQ {
     const show = Math.min(seq.length - 1, level === 'easy' ? 5 : 6);
     const start = Math.max(0, seq.length - 1 - show);
     const w = seq.slice(start, start + show + 1);
-    return { terms: S(w.slice(0, -1)), answer: String(w[w.length - 1]), rule: g.rule, kind: 'num', level };
+    // show the last step of the rule with the actual numbers (e.g. 11 + 19 + 36 = 66)
+    const n = w.length; let rule = g.rule;
+    if (/sum of the three before/.test(g.rule[0]) && n >= 4) { const st = `${w[n - 4]} + ${w[n - 3]} + ${w[n - 2]} = ${w[n - 1]}`; rule = [`${g.rule[0]} Last step: ${st}.`, `${g.rule[1]} Son adım: ${st}.`]; }
+    else if (/sum of the two before/.test(g.rule[0]) && n >= 3) { const st = `${w[n - 3]} + ${w[n - 2]} = ${w[n - 1]}`; rule = [`${g.rule[0]} Last step: ${st}.`, `${g.rule[1]} Son adım: ${st}.`]; }
+    return { terms: S(w.slice(0, -1)), answer: String(w[w.length - 1]), rule, kind: 'num', level };
   }
   return numSeq('easy');
 }
