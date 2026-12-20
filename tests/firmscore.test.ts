@@ -29,3 +29,9 @@ describe('45_citadel_kurulum tally', () => {
     expect(tally(oks, { right: 1, wrong: -1, blank: 0 } as never).score).toBe(5);
   });
 });
+describe('19_etkilesimli_laboratuvarlar default EV', () => {
+  it('10 @ 0.2, 0 @ 0.5, −5 @ 0.3 → mean 0.5, variance 27.25', () => {
+    const r = ev([{ x: 10, p: 0.2 }, { x: 0, p: 0.5 }, { x: -5, p: 0.3 }]);
+    expect(r.mean).toBeCloseTo(0.5, 12); expect(r.variance).toBeCloseTo(27.25, 12);
+  });
+});
