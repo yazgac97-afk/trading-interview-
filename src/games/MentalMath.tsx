@@ -330,7 +330,7 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
           <CoachCard ok={card.a.ok} given={card.a.timedOut ? '' : card.a.given} answer={card.a.q.display} fast={ex?.fast} std={ex?.std} rule={ex?.rule} onNext={next} autoNext={conf.autoNext} />
         ) : conf.format === 'open' ? (
           <div className="col">
-            <div className="row"><div className="grow"><NumBox value={val} onChange={(v) => { setVal(v); setTried(false); }} onEnter={() => submit(val)} big autoFocus padOnly placeholder={q.frac ? 'a/b' : ''} /></div><button className="btn primary lg" onClick={() => submit(val)}>↵</button></div>
+            <div className="row"><div className="grow"><NumBox value={val} onChange={(v) => { setVal(v); setTried(false); }} onEnter={() => submit(val)} big autoFocus padOnly placeholder={q.frac ? 'a/b' : ''} /></div><button className="btn primary lg submit-side" onClick={() => submit(val)} aria-label={t('Submit', 'Gönder')}>↵</button></div>
             {(() => { const p = parseExact(val); const note = val.trim() && (tried || p.kind === 'zero' || p.kind === 'ambiguous' || p.kind === 'invalid') ? draftNote(p, lang) : ''; return note ? <div className="draft-note" role="status" data-plain="1">{note}</div> : null; })()}
             <Keypad value={val} onChange={(v) => { setVal(v); setTried(false); }} onEnter={() => submit(val)} allowFrac={!!q.frac || q.kind === 'frac'} />
           </div>

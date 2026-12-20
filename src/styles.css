@@ -1054,3 +1054,7 @@ table.t .tx .katex { font-size: 1.08em; }
 .mnav-top { display: none; }
 .sidebar.mopen .mnav-top { display: flex; gap: 6px; padding: 4px 4px 8px; position: sticky; top: -10px; background: var(--panel); z-index: 2; }
 .sidebar.mopen .mnav-top .field { flex: 1; min-width: 0; }
+.keypad .kp-submit { background: var(--accent); color: var(--accent-ink); font-size: 15px; font-weight: 600; }
+.keypad .kp-space { font-size: 13px; }
+/* touch screens show the keypad: its Submit is the only one, the extra ↵ beside the box goes */
+@media (pointer: coarse) { .col:has(> .keypad.auto) .submit-side { display: none; } }

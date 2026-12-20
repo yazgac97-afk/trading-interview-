@@ -97,7 +97,9 @@ export function NumBox({ value, onChange, onEnter, placeholder, big, autoFocus, 
 export function Keypad({ value, onChange, onEnter, allowNeg = true, allowFrac = false, force }: {
   value: string; onChange: (s: string) => void; onEnter: () => void; allowNeg?: boolean; allowFrac?: boolean; force?: boolean;
 }) {
+  const t = useT();
   const keys = ['7', '8', '9', '⌫', '4', '5', '6', allowNeg ? '−' : '', '1', '2', '3', allowFrac ? '/' : '', '0', '.', allowFrac ? '␣' : '', '↵'];
+  const label: Record<string, string> = { '⌫': t('Delete', 'Sil'), '−': t('Minus', 'Eksi'), '␣': t('Space (mixed number: 5 1/2)', 'Boşluk (tam sayılı kesir: 5 1/2)'), '↵': t('Submit', 'Gönder'), '/': t('Fraction bar', 'Kesir çizgisi'), '.': t('Decimal point', 'Ondalık nokta') };
   const press = (k: string) => {
     if (k === '⌫') onChange(value.slice(0, -1));
     else if (k === '↵') onEnter();
@@ -105,9 +107,10 @@ export function Keypad({ value, onChange, onEnter, allowNeg = true, allowFrac = 
     else if (k === '␣') onChange(value + ' ');
     else if (k) onChange(value + k);
   };
+  // the keypad's own Submit is the only submit button on touch screens; the space key says what it is for
   return (
     <div className={`keypad ${force ? '' : 'auto'}`}>
-      {keys.map((k, i) => <button key={i} type="button" disabled={!k} onClick={() => press(k)} style={k === '↵' ? { background: 'var(--accent)', color: 'var(--accent-ink)' } : undefined}>{k}</button>)}
+      {keys.map((k, i) => <button key={i} type="button" disabled={!k} onClick={() => press(k)} aria-label={label[k]} className={k === '↵' ? 'kp-submit' : k === '␣' ? 'kp-space' : undefined}>{k === '↵' ? t('Submit', 'Gönder') : k === '␣' ? t('space', 'boşluk') : k}</button>)}
     </div>
   );
 }
