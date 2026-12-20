@@ -15,7 +15,7 @@ const etfPrice = (): DQ => {
 };
 const etfHedge = (): DQ => {
   const w = randInt(2, 6), units = pick([500, 1000, 2500, 4000]); const side = pick(['bought', 'sold']);
-  return { q: [`You ${side} ${units.toLocaleString('en-US')} ETF units. Each unit holds ${w} shares of stock A. How many shares of A do you ${side === 'bought' ? 'sell' : 'buy'} to hedge?`, `${units.toLocaleString('en-US')} ETF birimi ${side === 'bought' ? 'aldınız' : 'sattınız'}. Her birim ${w} adet A hissesi içeriyor. Hedge için kaç adet A ${side === 'bought' ? 'satarsınız' : 'alırsınız'}?`], ans: units * w, sol: [`${units} × ${w} = ${units * w}.`, `${units} × ${w} = ${units * w}.`] };
+  return { q: [`You ${side} ${units.toLocaleString('en-US')} ETF units. Each unit holds ${w} shares of stock A. How many shares of A do you ${side === 'bought' ? 'sell' : 'buy'} to hedge?`, `${units.toLocaleString('tr-TR')} ETF birimi ${side === 'bought' ? 'aldınız' : 'sattınız'}. Her birim ${w} adet A hissesi içeriyor. Hedge için kaç adet A ${side === 'bought' ? 'satarsınız' : 'alırsınız'}?`], ans: units * w, sol: [`${units} × ${w} = ${units * w}.`, `${units} × ${w} = ${units * w}.`] };
 };
 const etfArb = (): DQ => {
   const n = randInt(2, 3); const fair = Array.from({ length: n }, () => d2(20 + Math.random() * 60));

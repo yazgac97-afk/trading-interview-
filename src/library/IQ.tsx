@@ -83,8 +83,10 @@ export default function IQ({ view, nav }: { view: LibView; nav: LibNav }) {
 
 function QuestionsHome({ tab, nav, rule, from }: { tab: IqTab; nav: LibNav; rule?: string; from?: string }) {
   const t = useT(); const lang = useLang(); const tr = lang === 'tr';
+  const N = (n: number) => n.toLocaleString(tr ? 'tr-TR' : 'en-US');
+  const [both, setBoth] = useState(() => loadPrefs('iq-bilingual', false));
   const m = useMarks();
-  const [f, setF] = useFilter();
+  const [f, setF] = useFilter()
   const all = countBy(QS, m);
   const shown = useMemo(() => applyFilter(f, m), [f, m]);
   const setTab = (tb: IqTab) => (nav.tab ?? nav.replace)({ page: 'iq', tab: tb });
@@ -96,19 +98,20 @@ function QuestionsHome({ tab, nav, rule, from }: { tab: IqTab; nav: LibNav; rule
         <p className="muted" style={{ maxWidth: 760 }}>{t('All 1,071 questions of the site with hints, answers and full solutions, the firms that ask them, and your own progress.', 'Sitedeki 1.071 sorunun tamamı: ipuçları, cevaplar ve tam çözümler, hangi firmaların sorduğu ve kendi ilerlemeniz.')}</p>
       </div>
       <div className="strip lib-strip">
-        <div><span className="k">{t('Questions', 'Soru')}</span><div className="v">{QS.length.toLocaleString('en-US')}</div></div>
+        <div><span className="k">{t('Questions', 'Soru')}</span><div className="v">{QS.length.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US')}</div></div>
         <div><span className="k">{t('Solved', 'Çözüldü')}</span><div className="v up">{all.solved}</div></div>
         <div><span className="k">{t('To review', 'Tekrar bakılacak')}</span><div className="v gold">{all.review}</div></div>
         <div><span className="k">{t('Missed', 'Yapılamadı')}</span><div className="v down">{all.missed}</div></div>
-        <div><span className="k">{t('Not started', 'Başlanmadı')}</span><div className="v">{QS.length - all.solved - all.review - all.missed}</div></div>
+        <div><span className="k">{t('Not started', 'Başlanmadı')}</span><div className="v">{N(QS.length - all.solved - all.review - all.missed)}</div></div>
       </div>
       <div className="tabs" style={{ margin: '4px 0 0' }}>
         <button className={tab === 'cats' ? 'on' : ''} onClick={() => setTab('cats')}>{t('By category', 'Kategoriye göre')}</button>
-        <button className={tab === 'list' ? 'on' : ''} onClick={() => setTab('list')}>{t('Questions', 'Sorular')} ({shown.length})</button>
+        <button className={tab === 'list' ? 'on' : ''} onClick={() => setTab('list')}>{t('Questions', 'Sorular')} ({N(shown.length)})</button>
         <button className={tab === 'firms' ? 'on' : ''} onClick={() => setTab('firms')}>{t('By firm', 'Firmaya göre')}</button>
         <button className={tab === 'rules' ? 'on' : ''} onClick={() => setTab('rules')}>{t('Brain teaser rules', 'Brain teaser kuralları')} (47)</button>
       </div>
 
+      {tab === 'cats' && tr && <label className="row faint" style={{ gap: 6, fontSize: 12.5 }}><input type="checkbox" checked={both} onChange={(e) => { setBoth(e.target.checked); savePrefs('iq-bilingual', e.target.checked); }} />Kategori adlarının İngilizcesini de göster</label>}
       {tab === 'cats' && (
         <section className="wl">
           <div className="lib-cols cat"><span>{t('Category', 'Kategori')}</span><span>{t('Subcategories', 'Alt kategoriler')}</span><span className="r">{t('Easy', 'Kolay')}</span><span className="r">{t('Medium', 'Orta')}</span><span className="r">{t('Hard', 'Zor')}</span><span>{t('Progress', 'İlerleme')}</span><span /></div>
@@ -116,17 +119,17 @@ function QuestionsHome({ tab, nav, rule, from }: { tab: IqTab; nav: LibNav; rule
             const qs = QS.filter((q) => q.c === c); const k = countBy(qs, m); const subsN = new Set(qs.map((q) => q.u)).size;
             return (
               <button key={c} className="lib-row cat" onClick={() => pick({ cat: c })}>
-                <span className="nm">{catName(c, tr)}{tr && <small className="faint"> {c}</small>}</span>
+                <span className="nm">{catName(c, tr)}{tr && both && <small className="faint"> {c}</small>}</span>
                 <span className="ms">{subsN}</span>
                 {(['Easy', 'Medium', 'Hard'] as const).map((d) => <span key={d} className="r mono">{qs.filter((q) => q.d === d).length}</span>)}
-                <span className="pg"><Prog done={k.solved} total={qs.length} /><span className="mono faint">{k.solved} / {qs.length}</span></span>
+                <span className="pg"><Prog done={k.solved} total={qs.length} /><span className="mono faint">{N(k.solved)} / {N(qs.length)}</span></span>
                 <span className="go">›</span>
               </button>
             );
           })}
           <div className="lib-row cat total"><span className="nm">{t('Total', 'Toplam')}</span><span className="ms">{new Set(QS.map((q) => q.c + q.u)).size}</span>
             {(['Easy', 'Medium', 'Hard'] as const).map((d) => <span key={d} className="r mono">{QS.filter((q) => q.d === d).length}</span>)}
-            <span className="pg"><Prog done={all.solved} total={QS.length} /><span className="mono faint">{all.solved} / {QS.length}</span></span><span /></div>
+            <span className="pg"><Prog done={all.solved} total={QS.length} /><span className="mono faint">{N(all.solved)} / {N(QS.length)}</span></span><span /></div>
         </section>
       )}
 

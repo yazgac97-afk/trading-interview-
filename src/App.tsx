@@ -442,7 +442,7 @@ export default function App() {
               return <span key={c.id}>{nav(activeCat === c.id, CAT_ICON[c.id], t(TRAIN_NAME[c.id][0], TRAIN_NAME[c.id][1]), played ? `${played}/${gs.length}` : gs.length, () => root({ page: 'cat', cat: c.id }), <span className={`prog ${played ? '' : 'empty'}`}><i style={{ width: `${(played / gs.length) * 100}%` }} /></span>)}</span>;
             }))}
             {group('lib', t('Knowledge center', 'Bilgi merkezi'), <>
-              {nav(sec === 'iq', LIB_ICON.iq, t('Questions', 'Sorular'), '1,071', () => libRoot({ page: 'iq', tab: 'cats' }))}
+              {nav(sec === 'iq', LIB_ICON.iq, t('Questions', 'Sorular'), t('1,071', '1.071'), () => libRoot({ page: 'iq', tab: 'cats' }))}
               {nav(view.page === 'btlab', IC.puzzle, t('Brainteaser library', 'Bulmaca kütüphanesi'), '110', () => root({ page: 'btlab' }))}
               {nav(view.page === 'mshort', IC.bolt, t('Mental shortcuts', 'Zihinsel kısayollar'), '', () => root({ page: 'mshort' }))}
               {nav(view.page === 'formulas', IC.sigma, t('Formula library', 'Formül kütüphanesi'), '', () => root({ page: 'formulas' }))}

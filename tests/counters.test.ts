@@ -13,3 +13,15 @@ it('signed score rules stay text', () => {
   expect(autoMath('Scoring +1 / −1').every((x) => !x.tex)).toBe(true);
   expect(autoMath('6 / 3 × 2 = 4').some((x) => x.tex)).toBe(true);
 });
+
+import raw from '../src/content/library/questions.json';
+describe('13_mulakat_sorulari bank reconciles', () => {
+  it('428 easy + 506 medium + 137 hard = 1,071 (TR 1.071)', () => {
+    const qs = (raw as unknown as { questions: { d: string }[] }).questions;
+    const c = (d: string) => qs.filter((q) => q.d === d).length;
+    expect([c('Easy'), c('Medium'), c('Hard')]).toEqual([428, 506, 137]);
+    expect(qs.length).toBe(1071);
+    expect((1071).toLocaleString('tr-TR')).toBe('1.071');
+    expect((1071).toLocaleString('en-US')).toBe('1,071');
+  });
+});
