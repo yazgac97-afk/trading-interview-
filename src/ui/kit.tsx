@@ -114,12 +114,14 @@ export function Keypad({ value, onChange, onEnter, allowNeg = true, allowFrac = 
 
 export { PlayingCard, Die } from './table';
 
-export function Quote({ bid, ask, d = 0, bidLabel, askLabel }: { bid: number; ask: number; d?: number; bidLabel?: string; askLabel?: string }) {
+export function Quote({ bid, ask, d = 0, bidLabel, askLabel, sides }: { bid: number; ask: number; d?: number; bidLabel?: string; askLabel?: string; sides?: boolean }) {
   const t = useT();
+  // sides: the panels describe the market only (neutral colour) and say which action of yours trades at that price,
+  // so the red SELL / blue BUY buttons below are never read against a differently coloured price
   return (
-    <div className="quote">
-      <div className="bid"><div className="lab">{bidLabel ?? t('Bid', 'Alış (Bid)')}</div><div className="px"><M v={fmt(bid, d)} /></div></div>
-      <div className="ask"><div className="lab">{askLabel ?? t('Ask', 'Satış (Ask)')}</div><div className="px"><M v={fmt(ask, d)} /></div></div>
+    <div className={`quote ${sides ? 'neutral' : ''}`}>
+      <div className="bid"><div className="lab">{bidLabel ?? t('Bid', 'Alış (Bid)')}</div><div className="px"><M v={fmt(bid, d)} /></div>{sides && <div className="side-note" data-plain="1">{t('market buys here · you SELL at this price', 'piyasa burada alır · siz bu fiyattan SATARSINIZ')}</div>}</div>
+      <div className="ask"><div className="lab">{askLabel ?? t('Ask', 'Satış (Ask)')}</div><div className="px"><M v={fmt(ask, d)} /></div>{sides && <div className="side-note" data-plain="1">{t('market sells here · you BUY at this price', 'piyasa burada satar · siz bu fiyattan ALIRSINIZ')}</div>}</div>
     </div>
   );
 }

@@ -50,6 +50,11 @@ export function valueOfFirstCard(rem: Card[], n: number, bid: number, ask: numbe
   return tot / N - blind;
 }
 
+/** P&L of one round: BUY pays the ask, SELL receives the bid, PASS changes nothing. Settled at the card sum. */
+export function cardsPnl(side: 'buy' | 'sell' | 'pass', bid: number, ask: number, actual: number, size: number): number {
+  return side === 'buy' ? (actual - ask) * size : side === 'sell' ? (bid - actual) * size : 0;
+}
+
 interface RoundLog { cards: Card[]; ev: MktEvent | null; bid: number; ask: number; fair: number; side: 'buy' | 'sell' | 'pass'; size: number; actual: number; pnl: number; said: number | null; booked: number }
 
 export default function CardsMM({ gameId, onFinish }: GameProps) {
@@ -124,7 +129,7 @@ function Game({ p, coach, onDone, onAgain, onSetup }: { p: Prefs; coach?: boolea
     const cards = market.pool.slice(0, p.n);
     setRem(market.pool.slice(p.n));
     const actual = cards.reduce((s, c) => s + cardValue(c, p.aceHigh, market.ev), 0);
-    const pnl = side === 'buy' ? (actual - market.ask) * sz : side === 'sell' ? (market.bid - actual) * sz : 0;
+    const pnl = cardsPnl(side, market.bid, market.ask, actual, sz);
     setCur({ cards, ev: market.ev, bid: market.bid, ask: market.ask, fair: market.fair, side, size: sz, actual, pnl, said: null, booked: 0 });
     setPhase('reveal'); setMsg(null); setReshuffled(false);
     sfx.fill();
@@ -204,13 +209,13 @@ function Game({ p, coach, onDone, onAgain, onSetup }: { p: Prefs; coach?: boolea
       )}
       {phase === 'trade' && (
         <div className="panel col">
-          <Quote bid={market.bid} ask={market.ask} />
+          <Quote bid={market.bid} ask={market.ask} sides />
           {p.hint && <div className="muted">{t('EV hint', 'BD ipucu')}: <b className="mono">{fmt(market.fair, 2)}</b></div>}
           <div className="row">
             <div style={{ width: 110 }}><label className="lbl">{t('Size', 'Miktar')} (1–{maxSize})</label><NumBox value={size} onChange={setSize} /></div>
-            <button className="btn sell lg grow" onClick={() => trade('sell')}>{t('SELL at', 'SAT')} {market.bid}</button>
-            <button className="btn buy lg grow" onClick={() => trade('buy')}>{t('BUY at', 'AL')} {market.ask}</button>
-            <button className="btn lg pass" onClick={() => trade('pass')}>{t('Pass', 'Pas')}</button>
+            <button className="btn sell lg grow col-btn" onClick={() => trade('sell')} aria-label={t(`Sell at the bid ${market.bid}`, `Bid fiyatından sat ${market.bid}`)}><span>{t('SELL', 'SAT')} {market.bid}</span><small data-plain="1">{t(`at the bid · you receive ${market.bid} per lot`, `bid'e · lot başına ${market.bid} alırsınız`)}</small></button>
+            <button className="btn buy lg grow col-btn" onClick={() => trade('buy')} aria-label={t(`Buy at the ask ${market.ask}`, `Ask fiyatından al ${market.ask}`)}><span>{t('BUY', 'AL')} {market.ask}</span><small data-plain="1">{t(`at the ask · you pay ${market.ask} per lot`, `ask'tan · lot başına ${market.ask} ödersiniz`)}</small></button>
+            <button className="btn lg pass col-btn" onClick={() => trade('pass')}><span>{t('Pass', 'Pas')}</span><small data-plain="1">{t('no trade · balance unchanged', 'işlem yok · bakiye değişmez')}</small></button>
           </div>
         </div>
       )}
