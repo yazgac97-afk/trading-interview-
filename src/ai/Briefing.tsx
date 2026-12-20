@@ -26,7 +26,10 @@ export function briefingFacts(history: History, tr: boolean): { lines: string[];
   const lines = [
     s1 ? `${tr ? 'Son 7 gün' : 'Last 7 days'}: ${w1.length} ${tr ? 'cevap' : 'answers'}, ${Math.round(s1.acc * 100)}% ${tr ? 'doğru' : 'correct'}${s0 ? ` (${tr ? 'önceki 7 gün' : 'previous 7 days'} ${Math.round(s0.acc * 100)}%)` : ''}, ${tr ? 'medyan' : 'median'} ${(s1.medMs / 1000).toFixed(1)} s` : (tr ? 'Son 7 günde kayıtlı cevap yok.' : 'No recorded answers in the last 7 days.'),
     `${tr ? 'Seri' : 'Streak'}: ${streak} ${tr ? 'gün' : streak === 1 ? 'day' : 'days'}`,
-    scored.length ? `${tr ? 'En zayıf beceri' : 'Weakest skill'}: ${tr ? scored[0].name[1] : scored[0].name[0]} ${scored[0].score} (n=${scored[0].n}); ${tr ? 'en güçlü' : 'strongest'}: ${tr ? scored[scored.length - 1].name[1] : scored[scored.length - 1].name[0]} ${scored[scored.length - 1].score}` : (tr ? 'Beceri puanı için yeterli veri yok (beceri başına 15 cevap gerekir).' : 'Not enough data for skill scores yet (15 answers per skill).'),
+    // a ranking needs at least two scored skills: with one, it is reported once, never as both weakest and strongest
+    scored.length >= 2 ? `${tr ? 'En zayıf beceri' : 'Weakest skill'}: ${tr ? scored[0].name[1] : scored[0].name[0]} ${scored[0].score} (n=${scored[0].n}); ${tr ? 'en güçlü' : 'strongest'}: ${tr ? scored[scored.length - 1].name[1] : scored[scored.length - 1].name[0]} ${scored[scored.length - 1].score}`
+      : scored.length === 1 ? (tr ? `Puanlanan tek beceri: ${scored[0].name[1]} ${scored[0].score} (n=${scored[0].n}). Sıralama için en az iki puanlı beceri gerekir.` : `Only scored skill: ${scored[0].name[0]} ${scored[0].score} (n=${scored[0].n}). A ranking needs at least two scored skills.`)
+      : (tr ? 'Beceri puanı için yeterli veri yok (beceri başına 15 cevap gerekir).' : 'Not enough data for skill scores yet (15 answers per skill).'),
     `${tr ? 'Puanlanmamış beceri' : 'Skills without a score'}: ${untested}/${SKILLS.length}`,
     `${tr ? 'Tekrarı gelen kart' : 'Flashcards due'}: ${due}`,
     ...(curLine ? [curLine] : []),
