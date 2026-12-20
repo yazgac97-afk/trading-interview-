@@ -92,10 +92,10 @@ function Run({ gen, conf, label, setId, onDone, onAgain, onSetup }: { gen: () =>
         <div style={{ fontSize: 16.5, lineHeight: 1.55 }}><MathText dfrac text={t(q.q[0], q.q[1])} /></div>
         {!shown && (q.choices
           ? <div className="choices">{q.choices.map((c) => <button key={c} className="btn" onClick={() => answer(c)}>{c === 'Buy ETF, sell stocks' ? t(c, 'ETF al, hisse sat') : c === 'Sell ETF, buy stocks' ? t(c, 'ETF sat, hisse al') : c === 'No arbitrage' ? t(c, 'Arbitraj yok') : c}</button>)}</div>
-          : <div className="row"><div className="grow"><NumBox value={val} onChange={setVal} onEnter={() => answer(val)} autoFocus big /></div><button className="btn primary lg" onClick={() => answer(val)}>{t('Check', 'Kontrol')}</button></div>)}
+          : <div className="row"><div className="grow"><NumBox value={val} onChange={setVal} onEnter={() => answer(val)} autoFocus big /></div>{q.unit && <span className="muted" data-plain="1" aria-label={t('unit', 'birim')}>{q.unit}</span>}<button className="btn primary lg" onClick={() => answer(val)}>{t('Check', 'Kontrol')}</button></div>)}
         {shown && (
           <div className="col fade-in">
-            <div className={`banner ${shown.ok ? 'good' : 'bad'}`}>{shown.ok ? t('Correct', 'Doğru') : t(`Not quite — answer: ${q.ans}`, `Tam değil — cevap: ${q.ans}`)}</div>
+            <div className={`banner ${shown.ok ? 'good' : 'bad'}`}>{shown.ok ? t('Correct', 'Doğru') : t(`Not quite — answer: ${q.ans}${q.unit ? ` ${q.unit}` : ''}`, `Tam değil — cevap: ${q.ans}${q.unit ? ` ${q.unit}` : ''}`)}</div>
             <div className="muted"><MathText dfrac text={t(q.sol[0], q.sol[1])} /></div>
             <div><button className="btn primary" onClick={next} autoFocus>{i + 1 < qs.length || (conf.retry && !shown.ok) ? t('Next', 'Sonraki') : t('Results', 'Sonuçlar')}</button></div>
           </div>
