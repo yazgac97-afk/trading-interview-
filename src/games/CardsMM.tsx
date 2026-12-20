@@ -78,7 +78,7 @@ export default function CardsMM({ gameId, onFinish }: GameProps) {
           </div>
         )}
         <div className="grid2">
-          <Field label={t('Ace', 'As')}><Seg value={p.aceHigh} options={[{ v: true, label: t('High = 14', 'Yüksek = 14') }, { v: false, label: t('Low = 1', 'Düşük = 1') }]} onChange={(v) => setP({ ...p, aceHigh: v })} /></Field>
+          <Field label={t('Ace', 'As')}><Seg value={p.aceHigh} options={[{ v: true, label: t('High = 14', 'Yüksek = 14') }, { v: false, label: t('Low = 1', 'Düşük = 1') }]} onChange={(v) => setP({ ...p, aceHigh: v })} /><span className="faint" data-plain="1" style={{ fontSize: 12 }}>{p.aceHigh ? t('Full-deck average card: 8 (values 2–14)', 'Tam destede ortalama kart: 8 (değerler 2–14)') : t('Full-deck average card: 7 (values 1–13)', 'Tam destede ortalama kart: 7 (değerler 1–13)')}</span></Field>
           <Field label={`${t('Reveal time', 'Gösterim süresi')}: ${p.revealSec}s`}><input type="range" min={1} max={8} value={p.revealSec} onChange={(e) => setP({ ...p, revealSec: +e.target.value })} style={{ width: '100%' }} /></Field>
         </div>
         {mode === 'custom' && <Check checked={p.hint} onChange={(b) => setP({ ...p, hint: b })}>{t('Show EV hint (practice)', 'BD ipucunu göster (pratik)')}</Check>}

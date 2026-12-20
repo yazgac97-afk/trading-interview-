@@ -10,3 +10,9 @@ describe('cards market making P&L (44_kart_piyasa)', () => {
     expect(cardsPnl('pass', 18, 20, 40, 9)).toBe(0);
   });
 });
+describe('44_kart_piyasa_kurulum', () => {
+  it('full-deck average card is 8 with ace high, 7 with ace low', () => {
+    const avg = (lo: number) => { const v = Array.from({ length: 13 }, (_, i) => lo + i); return v.reduce((a, b) => a + b, 0) / 13; };
+    expect(avg(2)).toBe(8); expect(avg(1)).toBe(7);
+  });
+});
