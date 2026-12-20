@@ -488,7 +488,7 @@ export default function App() {
             {notice && <div className="banner warn" style={{ marginBottom: 12 }}>{t('The app was closed during a session. It is kept as an interrupted session; no extra time was added to the test.', 'Uygulama bir oturum sırasında kapandı. Oturum yarıda kalmış olarak saklandı; teste ek süre verilmedi.')} <span className="muted">{notice}</span> <button className="btn sm ghost" onClick={() => setNotice(null)}>×</button></div>}
             {view.page === 'home' && <Home history={history} query={query} open={openGame} openLib={libRoot} openAnalytics={() => root({ page: 'analytics' })} openPage={(p) => p === 'curriculum' ? root({ page: 'ai', mode: 'curriculum' }) : p === 'fix' ? go({ page: 'fix' }) : root({ page: p } as View)} openDue={(ids) => go({ page: 'q', id: ids[0], list: ids, session: true })} />}
             {view.page === 'fix' && <FixRoundPage openMistake={(key) => { try { sessionStorage.setItem('ti.openMistake', key); } catch { /* ignore */ } go({ page: 'mistakes' }); }} done={() => root({ page: 'home' })} />}
-            {view.page === 'cat' && <CategoryPage cat={view.cat} history={history} open={openGame} />}
+            {view.page === 'cat' && <CategoryPage key={view.cat} cat={view.cat} history={history} open={openGame} />}
             {view.page === 'game' && (
               <>
                 <GamePage
@@ -812,14 +812,18 @@ function TodayCard({ history, plan, open, openPage, openDue }: { history: Histor
 function CategoryPage({ cat, history, open }: { cat: string; history: History; open: (id: string, mode?: Mode, tab?: Tab) => void }) {
   const t = useT(); const lang = useLang(); const ui = useUi();
   const c = catById(cat);
-  const [hover, setHover] = useState(GAMES.find((g) => g.cat === cat)!.id);
+  const games = GAMES.filter((g) => g.cat === cat);
+  const [hover, setHover] = useState(games[0].id);
+  // the inspector only ever shows a game of THIS list: moving from one category to another never leaves the
+  // previous category's game in the pane (33_turevler, 34_firma_testleri, 35_diziler)
+  const shown = games.some((g) => g.id === hover) ? hover : games[0].id;
   return (
     <div className={`home ${ui.inspector ? 'with-insp' : ''}`}>
       <div className="col" style={{ gap: 14, minWidth: 0 }}>
         <div><h1>{lang === 'tr' ? c.tr : c.name}</h1><p className="muted" style={{ margin: 0 }}>{t(c.blurb[0], c.blurb[1])}{lang === 'tr' && <span className="faint"> ({c.name})</span>}</p></div>
-        <Watchlist catId={cat} games={GAMES.filter((g) => g.cat === cat)} history={history} open={open} showHead={false} onHover={setHover} />
+        <Watchlist catId={cat} games={games} history={history} open={open} showHead={false} onHover={setHover} />
       </div>
-      {ui.inspector && <div className="insp-col"><Inspector id={hover} history={history} open={open} /></div>}
+      {ui.inspector && <div className="insp-col"><Inspector id={shown} history={history} open={open} /></div>}
     </div>
   );
 }
