@@ -55,3 +55,18 @@ describe('exact answers', () => {
     expect(show(q(-109n, 4n))).toBe('-27.25');
   });
 });
+
+import { choices, genPreset } from '../src/lib/mathgen';
+import { parseCanonical as pc } from '../src/lib/rational';
+describe('E04 multiple choice never has two equivalent right answers', () => {
+  it('2000 generated fraction and decimal questions: options are distinct values with exactly one equal to the answer', () => {
+    for (let i = 0; i < 2000; i++) {
+      const q = genPreset((['frac', 'dec', 'full', 'int'] as const)[i % 4]);
+      const opts = choices(q);
+      const vals = opts.map((o) => { const v = pc(o); return v ? `${v.n}/${v.d}` : o; });
+      expect(new Set(vals).size).toBe(vals.length);
+      const a = pc(q.display); const key = a ? `${a.n}/${a.d}` : q.display;
+      expect(vals.filter((v) => v === key).length).toBe(1);
+    }
+  });
+});
