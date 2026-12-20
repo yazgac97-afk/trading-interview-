@@ -35,6 +35,8 @@ const AiSettingsPanel = lazy(() => import('./ui/AiSettings'));
 const GameplaySettingsPanel = lazy(() => import('./ui/GameplaySettings'));
 import { dailyPlan, typeLabel } from './Analytics';
 import { exportAll, importAll, restoreSnapshot, runMigrations, snapshotInfo, storageReport } from './lib/backup';
+import FixRoundPage, { startRound } from './FixRound';
+import { latestOpenMathMistake, loadRound, skillName } from './lib/fixround';
 import { clearActive, collectInterrupted, dailyDiskBackup, desktop, loadNav, mirrorToIdb, recoverFromIdb, saveNav } from './lib/persist';
 
 runMigrations();
@@ -56,7 +58,7 @@ type LibSection = 'iq' | 'plans' | 'courses' | 'read';
 const libSection = (v: View): LibSection | undefined => (LIB_PAGES as Record<string, LibSection>)[v.page];
 
 type Tab = 'play' | 'rules' | 'history';
-type Simple = 'flash' | 'labs' | 'btlab' | 'aiprov' | 'home' | 'progress' | 'settings' | 'bookmarks' | 'daily' | 'favorites' | 'recent' | 'formulas' | 'mshort' | 'mistakes' | 'index' | 'calendar' | 'records' | 'reports' | 'appearance' | 'workspaces' | 'backup' | 'keys';
+type Simple = 'fix' | 'flash' | 'labs' | 'btlab' | 'aiprov' | 'home' | 'progress' | 'settings' | 'bookmarks' | 'daily' | 'favorites' | 'recent' | 'formulas' | 'mshort' | 'mistakes' | 'index' | 'calendar' | 'records' | 'reports' | 'appearance' | 'workspaces' | 'backup' | 'keys';
 type AiView = { page: 'ai'; mode?: 'copilot' | 'tutor' | 'interview' | 'generator' | 'reports' | 'curriculum' | 'mistakes' };
 type View = { page: Simple } | AiView | { page: 'cat'; cat: string } | { page: 'game'; id: string; tab: Tab; mode?: Mode } | { page: 'analytics'; tab?: string } | LibView;
 
@@ -483,7 +485,8 @@ export default function App() {
           {!ui.sidebarCollapsed && <div className="side-resizer" onPointerDown={(e) => { dragging.current = true; document.body.classList.add('resizing'); e.preventDefault(); }} onDoubleClick={() => setUi({ sidebarW: 248 })} title={t('Drag to resize, double-click to reset', 'Boyutlandırmak için sürükleyin, sıfırlamak için çift tıklayın')} />}
           <main className="main">
             {notice && <div className="banner warn" style={{ marginBottom: 12 }}>{t('The app was closed during a session. It is kept as an interrupted session; no extra time was added to the test.', 'Uygulama bir oturum sırasında kapandı. Oturum yarıda kalmış olarak saklandı; teste ek süre verilmedi.')} <span className="muted">{notice}</span> <button className="btn sm ghost" onClick={() => setNotice(null)}>×</button></div>}
-            {view.page === 'home' && <Home history={history} query={query} open={openGame} openLib={libRoot} openAnalytics={() => root({ page: 'analytics' })} openPage={(p) => p === 'curriculum' ? root({ page: 'ai', mode: 'curriculum' }) : root({ page: p } as View)} />}
+            {view.page === 'home' && <Home history={history} query={query} open={openGame} openLib={libRoot} openAnalytics={() => root({ page: 'analytics' })} openPage={(p) => p === 'curriculum' ? root({ page: 'ai', mode: 'curriculum' }) : p === 'fix' ? go({ page: 'fix' }) : root({ page: p } as View)} openDue={(ids) => go({ page: 'q', id: ids[0], list: ids, session: true })} />}
+            {view.page === 'fix' && <FixRoundPage openMistake={(key) => { try { sessionStorage.setItem('ti.openMistake', key); } catch { /* ignore */ } go({ page: 'mistakes' }); }} done={() => root({ page: 'home' })} />}
             {view.page === 'cat' && <CategoryPage cat={view.cat} history={history} open={openGame} />}
             {view.page === 'game' && (
               <>
@@ -524,7 +527,7 @@ export default function App() {
               {view.page === 'appearance' && <Appearance settings={settings} setSettings={setSettings} />}
               {view.page === 'index' && <Perf.Index history={history} />}
               {view.page === 'daily' && <Perf.Plan history={history} openGame={openGame} train={train} openDue={(ids) => go({ page: 'q', id: ids[0], list: ids, session: true })} openCourse={(c) => go({ page: 'course', c } as LibView)} />}
-              {view.page === 'mistakes' && <Perf.Mistakes train={train} retryMath={retryMath} />}
+              {view.page === 'mistakes' && <Perf.Mistakes train={train} retryMath={retryMath} startFix={(a) => { startRound(a); go({ page: 'fix' }); }} />}
               {view.page === 'calendar' && <Perf.Calendar history={history} />}
               {view.page === 'records' && <Perf.Records history={history} openGame={openGame} />}
               {view.page === 'reports' && <Perf.Reports history={history} />}
@@ -553,6 +556,7 @@ export default function App() {
 
 function ShortcutHelp({ onClose }: { onClose: () => void }) {
   const t = useT();
+  const about = t('Every practice game from the site, rebuilt to run offline. Each game has its rules, tricks and your history one tab away.', 'Sitedeki tüm pratik oyunları, çevrimdışı çalışacak şekilde yeniden yazıldı. Her oyunun kuralları, taktikleri ve geçmişiniz bir sekme uzakta.');
   const rows: [string, string][] = [
     ['Ctrl/⌘ K  ·  /', t('Command palette: search games, questions, lessons, articles, commands', 'Komut paleti: oyun, soru, ders, makale, komut ara')],
     ['?', t('This list', 'Bu liste')],
@@ -569,6 +573,7 @@ function ShortcutHelp({ onClose }: { onClose: () => void }) {
     <div className="overlay" onMouseDown={onClose}>
       <div className="dialog" role="dialog" aria-label={t('Keyboard shortcuts', 'Klavye kısayolları')} onMouseDown={(e) => e.stopPropagation()}>
         <div className="panel-h">{t('Keyboard shortcuts', 'Klavye kısayolları')}<button className="btn sm ghost" onClick={onClose}>×</button></div>
+        <p className="muted" style={{ margin: '0 0 8px', maxWidth: 640 }}>{about}</p>
         <table className="t dense"><tbody>{rows.map(([k, d]) => <tr key={k}><td style={{ whiteSpace: 'nowrap' }}><kbd>{k}</kbd></td><td>{d}</td></tr>)}</tbody></table>
       </div>
     </div>
@@ -724,7 +729,7 @@ function Inspector({ id, history, open }: { id: string; history: History; open: 
   );
 }
 
-function Home({ history, query, open, openLib, openAnalytics, openPage }: { history: History; query: string; open: (id: string, mode?: Mode, tab?: Tab) => void; openLib: (v: LibView) => void; openAnalytics: () => void; openPage: (p: string) => void }) {
+function Home({ history, query, open, openLib, openAnalytics, openPage, openDue }: { history: History; query: string; open: (id: string, mode?: Mode, tab?: Tab) => void; openLib: (v: LibView) => void; openAnalytics: () => void; openPage: (p: string) => void; openDue: (ids: number[]) => void }) {
   const t = useT(); const lang = useLang(); const ui = useUi();
   const [hover, setHover] = useState<string>('mmm');
   const all = Object.entries(history).flatMap(([id, rs]) => rs.map((r) => ({ id, ...r }))).sort((a, b) => b.ts - a.ts);
@@ -742,24 +747,18 @@ function Home({ history, query, open, openLib, openAnalytics, openPage }: { hist
       <div className="col" style={{ gap: 14, minWidth: 0 }}>
         {!q && (
           <>
-            <div>
-              <h1>{t('Your trading interview desk', 'Trading mülakat masanız')}</h1>
-              <p className="muted" style={{ maxWidth: 720, margin: 0 }}>{t('Every practice game from the site, rebuilt to run offline. Each game has its rules, tricks and your history one tab away.', 'Sitedeki tüm pratik oyunları, çevrimdışı çalışacak şekilde yeniden yazıldı. Her oyunun kuralları, taktikleri ve geçmişiniz bir sekme uzakta.')}</p>
-            </div>
-            <div className="strip">
-              <div className="resume">
-                {lastGame ? (<div style={{ minWidth: 0 }}><span className="k">{t('Pick up where you left off', 'Kaldığınız yerden devam')}</span><b>{lastGame.name}</b><span className="faint" style={{ fontSize: 12.5 }}>{ago(last.ts, lang === 'tr')}, {t('score', 'skor')} {fmtAuto(last.score, 1)}</span></div>)
-                  : (<div style={{ minWidth: 0 }}><span className="k">{t('Start here', 'Buradan başlayın')}</span><b>Make Me a Market - Facts & Guesstimates</b><span className="faint" style={{ fontSize: 12.5 }}>{t('the most common interview exercise', 'en yaygın mülakat egzersizi')}</span></div>)}
-                <button className="btn primary" onClick={() => open(lastGame ? lastGame.id : 'mmm')}>{lastGame ? t('Resume', 'Devam et') : t('Play', 'Oyna')}</button>
-              </div>
-              <div><span className="k">{t('Games tried', 'Denenen oyun')}</span><div className="v">{tried}<span className="faint" style={{ fontSize: 14 }}> / {GAMES.length}</span></div></div>
-              <div><span className="k">{t('Runs today', 'Bugünkü oyun')}</span><div className="v">{today}</div></div>
-              <div><span className="k">{t('All runs', 'Toplam oyun')}</span><div className="v">{all.length}</div></div>
+            <h1 className="sr-only">{t('Your trading interview desk', 'Trading mülakat masanız')}</h1>
+            <TodayCard history={history} plan={plan} open={open} openPage={openPage} openDue={openDue} />
+            <div className="strip counters" data-plain="1">
+              <div><span className="k">{t('Different games tried', 'Denenen farklı oyun')}</span><div className="v">{tried}<span className="faint" style={{ fontSize: 14 }}> {t(`of ${GAMES.length}`, `/ ${GAMES.length} oyun`)}</span></div></div>
+              <div><span className="k">{t('Sessions today', 'Bugünkü oturum')}</span><div className="v">{today}</div></div>
+              <div><span className="k">{t('All sessions', 'Toplam oturum')}</span><div className="v">{all.length}</div></div>
+              {lastGame && <div className="resume" style={{ minWidth: 0 }}><div style={{ minWidth: 0 }}><span className="k">{t('Last finished game', 'Son biten oyun')}</span><b>{lastGame.name}</b><span className="faint" style={{ fontSize: 12.5 }}>{ago(last.ts, lang === 'tr')}, {t('score', 'skor')} {fmtAuto(last.score, 1)}</span></div><button className="btn sm" onClick={() => open(lastGame.id)}>{t('Play again', 'Tekrar oyna')}</button></div>}
             </div>
             <div className="plan-strip">
               <span className="k">{t('Today', 'Bugün')}</span>
-              <span>{plan.due.length} {t('questions due', 'soru tekrar zamanı')}</span>
-              <span>{plan.mistakes} {t('math mistakes to fix', 'düzeltilecek matematik hatası')}</span>
+              <span>{t('Library review', 'Kütüphane tekrarı')}: {plan.due.length} {t('due', 'soru')}</span>
+              <span>{t('Open maths mistakes', 'Açık matematik yanlışı')}: {plan.mistakes}</span>
               {plan.weak[0] && <span>{t('weakest', 'en zayıf')}: <b>{typeLabel(plan.weak[0].k, t)}</b></span>}
               <button className="btn sm" onClick={openAnalytics}>{t('Open plan and analytics', 'Plan ve analizi aç')}</button>
             </div>
@@ -781,6 +780,31 @@ function Home({ history, query, open, openLib, openAnalytics, openPage }: { hist
       </div>
       {ui.inspector && <div className="insp-col"><Inspector id={hover} history={history} open={open} /></div>}
     </div>
+  );
+}
+
+/** Today: one recommended task, why, how long, and one main action (Enter or one tap). */
+function TodayCard({ history, plan, open, openPage, openDue }: { history: History; plan: ReturnType<typeof dailyPlan>; open: (id: string, mode?: Mode, tab?: Tab) => void; openPage: (p: string) => void; openDue: (ids: number[]) => void }) {
+  const t = useT(); const lang = useLang();
+  const round = loadRound();
+  const miss = latestOpenMathMistake();
+  const played = Object.values(history).some((rs) => rs.length);
+  let task: { title: string; why: string; min: number; act: () => void; label: string };
+  if (round && !round.finishedAt) task = { title: `${skillName(round.k, lang)} · ${t('fix round', 'hata turu')}`, why: t(`In progress: ${round.q}`, `Devam ediyor: ${round.q}`), min: 5, act: () => openPage('fix'), label: t('Continue', 'Devam et') };
+  else if (miss) task = { title: `${skillName(miss.k, lang)}`, why: t(`Last attempt: you wrote ${miss.u} for ${miss.q}`, `Son denemede ${miss.q} için ${miss.u} yazdın`), min: 5, act: () => { startRound(miss); openPage('fix'); }, label: t('Start practising', 'Çalışmaya başla') };
+  else if (plan.due.length) task = { title: t('Library review', 'Kütüphane tekrarı'), why: t(`${plan.due.length} questions are due today`, `Bugün ${plan.due.length} sorunun tekrar zamanı geldi`), min: Math.min(15, Math.ceil(plan.due.length * 1.2)), act: () => openDue(plan.due), label: t('Start practising', 'Çalışmaya başla') };
+  else if (!played) task = { title: t('Mental maths · integers', 'Zihinden matematik · tam sayı'), why: t('A short first measurement: it shows where to start.', 'Kısa bir ilk ölçüm: nereden başlayacağınızı gösterir.'), min: 2, act: () => open('mm-int'), label: t('Start practising', 'Çalışmaya başla') };
+  else { const g = gameById(plan.stale ?? 'mmm')!; task = { title: g.name, why: t('Market making you have not practised for the longest time.', 'En uzun süredir çalışmadığınız piyasa yapıcılık oyunu.'), min: 10, act: () => open(g.id), label: t('Start practising', 'Çalışmaya başla') }; }
+  return (
+    <section className="today-card panel" aria-label={t('Today', 'Bugün')}>
+      <div className="today-k" data-plain="1">{t('Today', 'Bugün')} · {task.min} {t('min', 'dk')}</div>
+      <div className="today-title" data-plain="1">{task.title}</div>
+      <div className="today-why"><MathText text={task.why} /></div>
+      <div className="row">
+        <button className="btn primary lg" data-go="1" autoFocus onClick={task.act}>{task.label}</button>
+        <button className="btn ghost sm" onClick={() => openPage('daily')}>{t('Choose another task', 'Başka görev seç')}</button>
+      </div>
+    </section>
   );
 }
 

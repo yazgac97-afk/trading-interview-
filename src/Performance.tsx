@@ -1,6 +1,7 @@
 // PERFORMANCE section: Trading Interview Performance Index, per-game scoring panel, daily training plan,
 // mistake database, training calendar, personal records and reports. All from local data only.
-import { useMemo, useState, useSyncExternalStore } from 'react';
+import { evidence } from './lib/fixround';
+import { useMemo, useState, useSyncExternalStore, useEffect } from 'react';
 import { CATEGORIES, GAMES, gameById, type B } from './catalog';
 import { attemptsVersion, groupBy, loadAttempts, quantile, stats, subscribeAttempts, weaknesses, type Attempt } from './lib/attempts';
 import { explainMath } from './lib/mathexplain';
@@ -201,7 +202,7 @@ const MKEY = 'mistakes';
 const MBOX = [0, 1, 3, 7, 21, 60];
 export const CLASSES: Record<string, B> = {
   timeout: ['Timeout / skipped', 'Süre doldu / boş'], sign: ['Sign error', 'İşaret hatası'], place: ['Decimal place / power of ten', 'Ondalık basamak / 10’un kuvveti'],
-  denominator: ['Incorrect denominator', 'Yanlış payda'], slip: ['Arithmetic slip (close)', 'Aritmetik dikkatsizlik (yakın)'], arithmetic: ['Arithmetic error', 'Aritmetik hata'],
+  denominator: ['Incorrect denominator', 'Yanlış payda'], slip: ['Close result (within 3% or 2)', 'Yakın sonuç (%3 veya 2 içinde)'], arithmetic: ['Arithmetic error', 'Aritmetik hata'],
   pattern: ['Incorrect pattern recognition', 'Yanlış örüntü'], memory: ['Memory failure', 'Hafıza hatası'], reaction: ['Reaction delay', 'Tepki gecikmesi'], response: ['Wrong response', 'Yanlış tepki'],
   estimate: ['Estimate off by a factor', 'Tahmin kat farkıyla uzak'], formula: ['Incorrect formula or method', 'Yanlış formül veya yöntem'], prob: ['Probability misconception', 'Olasılık yanılgısı'],
   fair: ['Incorrect fair value / direction', 'Yanlış adil değer / yön'], missed: ['Missed opportunity (pass with edge)', 'Kaçırılan fırsat (avantajlı pas)'],
@@ -228,10 +229,12 @@ export function classify(r: Attempt): string {
   return /prob|olas/i.test(`${r.k} ${r.d ?? ''}`) ? 'prob' : 'formula';
 }
 
-export function MistakesPage({ train, retryMath }: { train: (g: string, k: string) => void; retryMath: (qs: { text: string; display: string }[]) => void }) {
+export function MistakesPage({ train, retryMath, startFix }: { train: (g: string, k: string) => void; retryMath: (qs: { text: string; display: string }[]) => void; startFix?: (a: Attempt) => void }) {
   const t = useT(); const lang = useLang(); useAttemptsVersion();
   const [meta, setMeta] = useState<MistakeMeta>(() => loadPrefs(MKEY, {} as MistakeMeta));
-  const [cls, setCls] = useState(''); const [onlyDue, setOnlyDue] = useState(false); const [open, setOpen] = useState<string | null>(null);
+  const [cls, setCls] = useState(''); const [onlyDue, setOnlyDue] = useState(false);
+  const [open, setOpen] = useState<string | null>(() => { try { const k = sessionStorage.getItem('ti.openMistake'); sessionStorage.removeItem('ti.openMistake'); return k; } catch { return null; } });
+  useEffect(() => { if (open) document.querySelector(`[data-mkey="${CSS.escape(open)}"]`)?.scrollIntoView({ block: 'center' }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const save = (m: MistakeMeta) => { setMeta(m); savePrefs(MKEY, m); };
   const rows = loadAttempts();
   const byQ = groupBy(rows, (r) => `${r.g}|${r.q}`);
@@ -259,16 +262,17 @@ export function MistakesPage({ train, retryMath }: { train: (g: string, k: strin
           <tbody>{items.slice(0, 300).map((x) => {
             const ex = isMath(x.last.k) ? explainMath(x.last.q, x.last.a) : null;
             return [
-              <tr key={x.key} className="click" onClick={() => setOpen(open === x.key ? null : x.key)}>
+              <tr key={x.key} data-mkey={x.key} className="click" onClick={() => setOpen(open === x.key ? null : x.key)}>
                 <td className="muted">{gameById(x.last.g)?.name ?? x.last.g}</td><td className="mono">{x.last.q}</td><td className="r mono down">{x.lastWrong.u || '—'}</td><td className="r mono">{x.last.a}</td><td className="r mono faint">{x.lastWrong.ms ? fmt(x.lastWrong.ms / 1000, 1) : ''}</td>
                 <td onClick={(e) => e.stopPropagation()}><select className="field" style={{ width: 'auto', padding: '2px 6px', minHeight: 26 }} value={x.cls} onChange={(e) => save({ ...meta, [x.key]: { box: meta[x.key]?.box ?? 0, due: meta[x.key]?.due ?? x.due, cls: e.target.value } })}>{Object.entries(CLASSES).map(([k, v]) => <option key={k} value={k}>{t(v[0], v[1])}</option>)}</select></td>
                 <td className="r">{x.wrong.length}</td><td className={x.due <= Date.now() ? 'gold' : 'muted'}>{x.due <= Date.now() ? t('due', 'zamanı geldi') : new Date(x.due).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB')}</td>
                 <td className="r" onClick={(e) => e.stopPropagation()}><button className="btn sm" onClick={() => review(x.key, true)} title={t('I can do it now: push the next review later', 'Artık yapabiliyorum: sonraki tekrarı ileri al')}>✓</button><button className="btn sm ghost" onClick={() => review(x.key, false)} title={t('Still hard: review again tomorrow', 'Hâlâ zor: yarın tekrar')}>✗</button></td>
               </tr>,
               open === x.key && <tr key={`${x.key}-d`}><td colSpan={9}><div className="col" style={{ gap: 6, padding: '6px 4px' }}>
+                {isMath(x.last.k) && x.lastWrong.u && <div className="col" style={{ gap: 2 }}>{evidence(x.last.q, x.last.a, x.lastWrong.u, lang === 'tr' ? 'tr' : 'en').map((l, i) => <div key={i} className={i === 0 ? 'down' : ''}>{l}</div>)}<div className="faint" style={{ fontSize: 12 }}>{t('Only what the numbers show. If you know the cause, choose it in the Type column.', 'Yalnızca sayıların gösterdiği. Nedenini biliyorsanız Tür sütunundan seçin.')}</div></div>}
                 {ex ? <><div><span className="muted">{t('Fastest solution', 'En hızlı çözüm')}: </span><MathText text={t(ex.fast[0], ex.fast[1])} /></div><div className="muted"><MathText text={t(ex.std[0], ex.std[1])} /></div>{ex.rule && <div className="mono muted">{t(ex.rule[0], ex.rule[1])}</div>}</> : <div className="muted">{t('See the game’s rules page for the method.', 'Yöntem için oyunun kurallar sayfasına bakın.')}</div>}
                 <div className="muted">{t('Previous attempts', 'Önceki denemeler')}: {x.rs.map((r, i) => <span key={i} className={r.ok ? 'up' : 'down'}>{new Date(r.ts).toLocaleDateString()} {r.ok ? '✓' : `✗ ${r.u || '—'}`}{i < x.rs.length - 1 ? ' · ' : ''}</span>)}</div>
-                <div className="row"><button className="btn sm" onClick={() => train(x.last.g, x.last.k)}>{t('Practise this weakness', 'Bu zayıflığı çalış')}</button>{isMath(x.last.k) && <button className="btn sm" onClick={() => retryMath([{ text: x.last.q, display: x.last.a }])}>{t('Retry this question', 'Bu soruyu tekrar çöz')}</button>}</div>
+                <div className="row"><button className="btn sm" onClick={() => train(x.last.g, x.last.k)}>{t('Practise this weakness', 'Bu zayıflığı çalış')}</button>{isMath(x.last.k) && <button className="btn sm" onClick={() => retryMath([{ text: x.last.q, display: x.last.a }])}>{t('Retry this question', 'Bu soruyu tekrar çöz')}</button>}{isMath(x.last.k) && startFix && x.lastWrong.u && <button className="btn sm primary" onClick={() => startFix(x.lastWrong)}>{t('Fix round: retry + 3 new', 'Hata turu: tekrar + 3 yeni')}</button>}</div>
               </div></td></tr>,
             ];
           })}</tbody>
