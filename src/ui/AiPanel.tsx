@@ -219,8 +219,8 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
             <div className="ai-off col">
               <p>{t('AI is optional. Three things are needed — nothing is sent before all three are done. Games, lessons, notes and statistics work offline without it.', 'AI isteğe bağlıdır. Üç şey gerekir — üçü tamamlanmadan hiçbir şey gönderilmez. Oyunlar, dersler, notlar ve istatistikler onsuz da çevrimdışı çalışır.')}</p>
               <ul className="ai-check-list">
-                <li className={ai.enabled ? 'up' : 'down'}>{ai.enabled ? '✓' : '✗'} {t('AI switched on', 'AI açık')}{!ai.enabled && <button className="btn sm primary" style={{ marginLeft: 8 }} onClick={() => saveAi({ enabled: true })}>{t('Switch on', 'Aç')}</button>}</li>
-                <li className={!providerNeedsKey(ai.provider) || key?.set ? 'up' : 'down'}>{!providerNeedsKey(ai.provider) || key?.set ? '✓' : '✗'} {t('API key saved', 'API anahtarı kayıtlı')} <span className="faint">({ai.provider})</span></li>
+                <li className={ai.enabled ? 'up' : 'down'}>{ai.enabled ? '✓' : '✗'} {ai.enabled ? t('AI on', 'AI açık') : t('AI off', 'AI kapalı')}{!ai.enabled && <button className="btn sm primary" style={{ marginLeft: 8 }} onClick={() => saveAi({ enabled: true })}>{t('Switch on', 'Aç')}</button>}</li>
+                <li className={!providerNeedsKey(ai.provider) || key?.set ? 'up' : 'down'}>{!providerNeedsKey(ai.provider) || key?.set ? '✓' : '✗'} {!providerNeedsKey(ai.provider) ? t('No key needed', 'Anahtar gerekmez') : key?.set ? t('API key saved', 'API anahtarı kayıtlı') : t('No API key saved', 'Anahtar kayıtlı değil')} <span className="faint">({ai.provider})</span></li>
                 <li className={ai.model ? 'up' : 'down'}>{ai.model ? '✓' : '✗'} {t('Model chosen', 'Model seçili')}{ai.model ? <span className="faint"> ({ai.model})</span> : null}</li>
               </ul>
               <button className="btn primary" onClick={openSettings}>{t('Open AI settings', 'AI ayarlarını aç')}</button>
