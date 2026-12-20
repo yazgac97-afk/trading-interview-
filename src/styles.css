@@ -1018,7 +1018,7 @@ table.t .tx .katex { font-size: 1.08em; }
 .etf-review td, .etf-review th { font-size: 12.5px; }
 
 /* Today: one task, its reason, its length and one main action */
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap; border: 0 !important; }
 .today-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-left: 3px solid var(--accent); }
 .today-k { font-size: 12px; color: var(--muted); letter-spacing: .02em; }
 .today-title { font-size: 22px; font-weight: 700; line-height: 1.25; }
@@ -1044,4 +1044,10 @@ table.t .tx .katex { font-size: 1.08em; }
   .strip.counters { grid-template-columns: repeat(2, 1fr); }
   .strip.counters > div:first-child { grid-column: auto; }
   .navitem .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+.sr-only::after, .sr-only::before { display: none !important; }
+@media (max-width: 760px) {
+  .strip.counters { grid-template-columns: 1fr 1fr; }
+  .strip.counters > div:first-child, .strip.counters > div:last-child { grid-column: 1 / 3; }
+  .strip.counters .resume { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 }
