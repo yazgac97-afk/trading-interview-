@@ -36,7 +36,16 @@ export function handleGameHotkey(e: KeyboardEvent): boolean {
   }
   if (gp.tradeKeys && (k === 'b' || k === 's' || k === 'p')) {
     const sel = k === 'b' ? '.btn.buy' : k === 's' ? '.btn.sell' : '.btn.pass';
-    const b = [...main.querySelectorAll(sel)].find((x) => visible(x) && enabled(x));
+    // games with several markets on screen (ETF) mark each market as a trade scope: the key acts on the selected
+    // one only, and does nothing at all while no market is selected
+    const scopes = [...main.querySelectorAll('[data-trade-scope]')].filter(visible);
+    let root: Element = main;
+    if (scopes.length) {
+      const chosen = scopes.find((x) => x.getAttribute('data-selected') === '1');
+      if (!chosen) { e.preventDefault(); main.dispatchEvent(new CustomEvent('trade-needs-selection')); return true; }
+      root = chosen;
+    }
+    const b = [...root.querySelectorAll(sel)].find((x) => visible(x) && enabled(x));
     if (b) return click(b);
   }
   // Enter with nothing focused presses the game's main button (Start, Again, New scenario…)

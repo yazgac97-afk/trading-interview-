@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { parseExact, parseCanonical, sameValue, q, eq, show } from '../src/lib/rational';
+
+const kabul = JSON.parse(readFileSync(new URL('../docs/gelistirme/Kabul-Verileri.json', import.meta.url), 'utf8'));
+
+describe('exact answers', () => {
+  it('equal fractions, mixed numbers and both decimal separators are the same value', () => {
+    expect(sameValue('6/15', '2/5')).toBe(true);
+    expect(sameValue('2/5', '6/15')).toBe(true);
+    expect(sameValue('5 1/2', '11/2')).toBe(true);
+    expect(sameValue('5,5', '11/2')).toBe(true);
+    expect(sameValue('5.5', '5 1/2')).toBe(true);
+    expect(sameValue('-2 1/3', '-7/3')).toBe(true);
+    expect(sameValue('0,1', '1/10')).toBe(true);
+    expect(sameValue('0.1', '1/10')).toBe(true);
+    expect(sameValue('1/10', '0.1')).toBe(true);
+    expect(sameValue('−96.06', '-96.06')).toBe(true);
+    expect(sameValue('2430', '2,430')).toBe(true);
+    expect(sameValue('19000000', '19,000,000')).toBe(true);
+    expect(sameValue('144/14', '72/7')).toBe(true);
+    expect(sameValue('3/21', '1/7')).toBe(true);
+  });
+  it('no float tolerance: close is not equal', () => {
+    expect(sameValue('0.3333', '1/3')).toBe(false);
+    expect(sameValue('4', '40')).toBe(false);
+    expect(sameValue('5', '6')).toBe(false);
+  });
+  it('drafts, zero denominators and ambiguous input are never scored', () => {
+    expect(parseExact('1/').kind).toBe('incomplete');      // E01
+    expect(parseExact('5 1/').kind).toBe('incomplete');
+    expect(parseExact('-').kind).toBe('incomplete');
+    expect(parseExact('0,').kind).toBe('incomplete');
+    expect(parseExact('1/0').kind).toBe('zero');           // E02
+    expect(parseExact('5 1/0').kind).toBe('zero');
+    expect(parseExact('1.200').kind).toBe('ambiguous');    // E05
+    expect(parseExact('1,200').kind).toBe('ambiguous');
+    expect(parseExact('abc').kind).toBe('invalid');
+    expect(sameValue('1/', '1')).toBe(false);
+    expect(sameValue('1/0', '0')).toBe(false);
+  });
+  it('acceptance data M01–M14: expected value and the listed equivalent form', () => {
+    const ids = ['M01', 'M02', 'M03', 'M04', 'M05', 'M06', 'M09', 'M10', 'M11', 'M12', 'M13', 'M14'];
+    for (const m of kabul.math.filter((x: { id: string }) => ids.includes(x.id))) {
+      const exp = parseCanonical(m.expectedRational)!;
+      const alt = parseExact(m.equivalent);
+      expect(alt.kind, m.id).toBe('ok');
+      if (alt.kind === 'ok') expect(eq(alt.value, exp), m.id).toBe(true);
+    }
+  });
+  it('shows exact values readably', () => {
+    expect(show(q(11n, 2n))).toBe('5.5');
+    expect(show(q(11n, 2n), 'tr')).toBe('5,5');
+    expect(show(q(1n, 3n))).toBe('1/3');
+    expect(show(q(-109n, 4n))).toBe('-27.25');
+  });
+});

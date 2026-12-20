@@ -7,11 +7,12 @@
 import { answerNow } from '../lib/gameplay';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { GameProps } from '../catalog';
-import { choices, genPreset, genQ, isCorrect, PRESET, type GenOpts, type MathQ, type Op } from '../lib/mathgen';
+import { choices, genPreset, genQ, isCorrectText, PRESET, type GenOpts, type MathQ, type Op } from '../lib/mathgen';
 import { explainMath } from '../lib/mathexplain';
 import { loadAttempts } from '../lib/attempts';
 import { useAttemptLog, useMode } from '../lib/mode';
-import { loadPrefs, savePrefs, useT } from '../lib/store';
+import { loadPrefs, savePrefs, useLang, useT } from '../lib/store';
+import { draftNote, parseExact } from '../lib/rational';
 import { sfx } from '../lib/sound';
 import { fmt, mean, mmss, parseNum } from '../lib/util';
 import { Check, Countdown, Field, Keypad, M, NumBox, ResultScreen, Seg, useNow, MathText } from '../ui/kit';
@@ -213,6 +214,9 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
   const [over, setOver] = useState(false);
   const [card, setCard] = useState<{ a: Answered; at: number } | null>(null);
   const [hint, setHint] = useState(false);
+  const [tried, setTried] = useState(false); // Enter pressed on a draft: show why it was not sent
+  const answeredQ = useRef<MathQ | null>(null); // one answer per question, whatever fires (Enter + click, double tap, timeout)
+  const lang = useLang();
   const now = useNow(100, !over && !card);
   const reported = useRef(false);
   const penalty = conf.penalty ?? 1;
@@ -241,12 +245,16 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
       if (c) setEndAt((e) => (Number.isFinite(e) ? e + (Date.now() - c.at) : e)); // the clock did not run while the card was open
       return null;
     });
-    setVal(''); setHint(false); setQ(gen()); setShownAt(Date.now());
+    setVal(''); setHint(false); setTried(false); setQ(gen()); setShownAt(Date.now());
   }, [gen]);
 
   const submit = (given: string, timedOut = false) => {
     if (over || card || (!given.trim() && !timedOut)) return;
-    const ok = !timedOut && isCorrect(q, parseNum(given));
+    if (answeredQ.current === q) return;
+    // a draft ("1/", "5 1/"), a zero denominator or an ambiguous "1.200" is kept, not scored
+    if (!timedOut && conf.format === 'open') { const p = parseExact(given); if (p.kind !== 'ok') { setTried(true); return; } }
+    answeredQ.current = q;
+    const ok = !timedOut && isCorrectText(q, given);
     ok ? sfx.good() : sfx.bad();
     const ms = answerNow() - shownAt;
     const a: Answered = { q, given, ok, ms, timedOut };
@@ -264,7 +272,7 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
     setFlash(ok ? 'flash-up' : 'flash-down');
     setTimeout(() => setFlash(''), 400);
     if (coach) { setCard({ a, at: Date.now() }); return; }
-    setVal(''); setHint(false); setQ(gen()); setShownAt(Date.now());
+    setVal(''); setHint(false); setTried(false); setQ(gen()); setShownAt(Date.now());
   };
 
   // per-question time limit
@@ -311,10 +319,10 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
     <div className="col" style={{ maxWidth: 640, margin: '0 auto' }}>
       <div className="row run-bar">
         {Number.isFinite(endAt) ? <Countdown endAt={endAt} now={card ? card.at : now} warn={15} /> : <span className="timer"><M v={mmss(elapsed).replace(':', '{:}')} /></span>}
-        <span>{conf.count ? <M v={`${log.length + 1} / ${conf.count}`} /> : <>#<M v={log.length + 1} /></>}</span>
+        <span className="mono" data-plain="1">{conf.count ? `${log.length + 1} / ${conf.count}` : `#${log.length + 1}`}</span>
         {conf.perQ ? <span className="faint"><M v={Math.max(0, conf.perQ - (now - shownAt) / 1000).toFixed(1)} /> s</span> : null}
         {conf.adaptive && <span className="pill" title={t('Range multiplier set by your last five answers', 'Son beş cevabınıza göre aralık çarpanı')}>{t('level', 'seviye')} <M v={`×${fmt(lvl, 2)}`} /></span>}
-        <span>{t('Score', 'Skor')} <b className={score >= 0 ? 'up' : 'down'}><M v={score} /></b>{conf.target ? <span className="faint"> / <M v={conf.target} /></span> : null}</span>
+        <span data-plain="1">{t('Score', 'Skor')} <b className={`mono ${score >= 0 ? 'up' : 'down'}`}>{score}</b>{conf.target ? <span className="faint"> · {t('target', 'hedef')} {conf.target}</span> : null}</span>
       </div>
       <div className={`panel ${flash}`}>
         <div className="qbig"><M big v={(card ? card.a.q : q).text.includes('?') ? (card ? card.a.q : q).text : `${(card ? card.a.q : q).text} = ?`} /></div>
@@ -322,8 +330,9 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
           <CoachCard ok={card.a.ok} given={card.a.timedOut ? '' : card.a.given} answer={card.a.q.display} fast={ex?.fast} std={ex?.std} rule={ex?.rule} onNext={next} autoNext={conf.autoNext} />
         ) : conf.format === 'open' ? (
           <div className="col">
-            <div className="row"><div className="grow"><NumBox value={val} onChange={setVal} onEnter={() => submit(val)} big autoFocus padOnly placeholder={q.frac ? 'a/b' : ''} /></div><button className="btn primary lg" onClick={() => submit(val)}>↵</button></div>
-            <Keypad value={val} onChange={setVal} onEnter={() => submit(val)} allowFrac={!!q.frac || q.kind === 'frac'} />
+            <div className="row"><div className="grow"><NumBox value={val} onChange={(v) => { setVal(v); setTried(false); }} onEnter={() => submit(val)} big autoFocus padOnly placeholder={q.frac ? 'a/b' : ''} /></div><button className="btn primary lg" onClick={() => submit(val)}>↵</button></div>
+            {(() => { const p = parseExact(val); const note = val.trim() && (tried || p.kind === 'zero' || p.kind === 'ambiguous' || p.kind === 'invalid') ? draftNote(p, lang) : ''; return note ? <div className="draft-note" role="status" data-plain="1">{note}</div> : null; })()}
+            <Keypad value={val} onChange={(v) => { setVal(v); setTried(false); }} onEnter={() => submit(val)} allowFrac={!!q.frac || q.kind === 'frac'} />
           </div>
         ) : (
           <div className="choices">{opts.map((o, i) => <button key={o + i} className="btn" onClick={() => submit(o)}><M v={o} big /></button>)}</div>

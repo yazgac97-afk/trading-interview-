@@ -1,0 +1,473 @@
+{
+  "version": 1,
+  "scope": "Görsellerden türetilmiş kabul örnekleri. Eşdeğer değerler matematiksel eşitliği gösterir. Her giriş biçiminin tüm modlarda açık olduğu varsayılmaz.",
+  "math": [
+    {
+      "id": "M01",
+      "source": "41_kesirler.png",
+      "question": "1/3 × 6/5",
+      "expectedRational": "2/5",
+      "equivalent": "6/15"
+    },
+    {
+      "id": "M02",
+      "source": "72_telefon_kesirler.png",
+      "question": "(2/3) ÷ x = 6 + 2/3",
+      "expectedRational": "1/10",
+      "equivalent": "0,1"
+    },
+    {
+      "id": "M03",
+      "source": "72_fold_acik_kesirler.png",
+      "question": "1/5 − x = 0",
+      "expectedRational": "1/5",
+      "equivalent": "0.2"
+    },
+    {
+      "id": "M04",
+      "source": "41_kesirler_kurulum.png",
+      "question": "5 tam 1/2",
+      "expectedRational": "11/2",
+      "equivalent": "5,5"
+    },
+    {
+      "id": "M05",
+      "source": "42_tam_matematik.png",
+      "question": "8 × 5",
+      "expectedRational": "40",
+      "equivalent": "40"
+    },
+    {
+      "id": "M06",
+      "source": "27_hata_analizi.png",
+      "question": "126 ÷ 21",
+      "expectedRational": "6",
+      "equivalent": "6"
+    },
+    {
+      "id": "M07",
+      "source": "27_hata_analizi.png",
+      "question": "%55 × 220",
+      "expectedRational": "121",
+      "equivalent": "121"
+    },
+    {
+      "id": "M08",
+      "source": "27_hata_analizi.png",
+      "question": "22 = x% × 440. Yüzde alanına yazılacak sayı.",
+      "expectedRational": "5",
+      "equivalent": "5"
+    },
+    {
+      "id": "M09",
+      "source": "51_kaydedilen_sorular.png",
+      "question": "8 × (9/7)",
+      "expectedRational": "72/7",
+      "equivalent": "144/14"
+    },
+    {
+      "id": "M10",
+      "source": "51_kaydedilen_sorular.png",
+      "question": "(9/70) ÷ (9/10)",
+      "expectedRational": "1/7",
+      "equivalent": "3/21"
+    },
+    {
+      "id": "M11",
+      "source": "51_kaydedilen_sorular.png",
+      "question": "16/28 + 13/14",
+      "expectedRational": "3/2",
+      "equivalent": "21/14"
+    },
+    {
+      "id": "M12",
+      "source": "51_kaydedilen_sorular.png",
+      "question": "9/11 + 11/10",
+      "expectedRational": "211/110",
+      "equivalent": "211/110"
+    },
+    {
+      "id": "M13",
+      "source": "51_kaydedilen_sorular.png",
+      "question": "1/x = x/144, x > 0",
+      "expectedRational": "12",
+      "equivalent": "12"
+    },
+    {
+      "id": "M14",
+      "source": "51_kaydedilen_sorular.png",
+      "question": "0,4 + x = 0,95",
+      "expectedRational": "11/20",
+      "equivalent": "0,55"
+    },
+    {
+      "id": "M15",
+      "source": "45_citadel.png",
+      "question": "26 kişinin rastgele tam eşleşmesinde geri gelen eski çiftlerin beklenen sayısı",
+      "expectedRational": "13/25",
+      "equivalent": "0,52"
+    },
+    {
+      "id": "M16",
+      "source": "47_diziler.png",
+      "question": "3, 2, 6, 11, 19, 36, x. Kural son üç terimi topla.",
+      "expectedRational": "66",
+      "equivalent": "66"
+    },
+    {
+      "id": "M17",
+      "source": "46_opsiyon_mm.png",
+      "question": "+1000 opsiyon, birim gamma 0,1, çarpan 1, fiyat hareketi +5. Yalnız gamma katkısı.",
+      "expectedRational": "1250",
+      "equivalent": "1250"
+    },
+    {
+      "id": "M18",
+      "source": "46_opsiyon_mm.png",
+      "question": "+1000 opsiyon, birim gamma 0,1, çarpan 1, fiyat hareketi −5. Yalnız gamma katkısı.",
+      "expectedRational": "1250",
+      "equivalent": "1250"
+    },
+    {
+      "id": "M19",
+      "source": "19_etkilesimli_laboratuvarlar.png",
+      "question": "X değerleri 10, 0, −5 ve olasılıklar %20, %50, %30. E[X].",
+      "expectedRational": "1/2",
+      "equivalent": "0,5"
+    },
+    {
+      "id": "M20",
+      "source": "19_etkilesimli_laboratuvarlar.png",
+      "question": "X değerleri 10, 0, −5 ve olasılıklar %20, %50, %30. Var(X).",
+      "expectedRational": "109/4",
+      "equivalent": "27,25"
+    },
+    {
+      "id": "M21",
+      "source": "44_kart_piyasa_kurulum.png",
+      "question": "Tam 52 kart, As yüksek 14. Üç kartın beklenen toplamı.",
+      "expectedRational": "24",
+      "equivalent": "24"
+    },
+    {
+      "id": "M22",
+      "source": "44_kart_piyasa_kurulum.png",
+      "question": "Tam 52 kart, As düşük 1. Üç kartın beklenen toplamı.",
+      "expectedRational": "21",
+      "equivalent": "21"
+    },
+    {
+      "id": "M23",
+      "source": "45_citadel_kurulum.png",
+      "question": "+1, −1, 0 örnek kuralıyla 9 doğru, 4 yanlış, 2 boş.",
+      "expectedRational": "5",
+      "equivalent": "5"
+    },
+    {
+      "id": "M24",
+      "source": "15_zihinsel_kisayollar.png",
+      "question": "487 + 296",
+      "expectedRational": "783",
+      "equivalent": "783"
+    },
+    {
+      "id": "M25",
+      "source": "15_zihinsel_kisayollar.png",
+      "question": "823 − 397",
+      "expectedRational": "426",
+      "equivalent": "426"
+    },
+    {
+      "id": "M26",
+      "source": "27_hata_analizi.png",
+      "question": "66²",
+      "expectedRational": "4356",
+      "equivalent": "4356"
+    },
+    {
+      "id": "M27",
+      "source": "14_bulmaca_laboratuvari.png",
+      "question": "100 şekil. 60 daire, 40 üçgen. 30 mavi, 20 kırmızı, 50 yeşil. Mavi VEYA daire olanlar çıkarılırsa en fazla kaç yeşil kalır?",
+      "expectedRational": "40",
+      "equivalent": "40"
+    },
+    {
+      "id": "M28",
+      "source": "14_bulmaca_laboratuvari.png",
+      "question": "100 şekil. 60 daire, 40 üçgen. 30 mavi, 20 kırmızı, 50 yeşil. Yalnızca mavi daireler çıkarılırsa kaç yeşil kalır?",
+      "expectedRational": "50",
+      "equivalent": "50"
+    }
+  ],
+  "etf": {
+    "source": [
+      "43_etf.png",
+      "43_etf_kurulum.png"
+    ],
+    "terms": "SIM. Ağırlıklar 1. Aynı anda tam gerçekleşme, komisyon, kayma ve ek nakit sıfır. USD cinsinden paket başına brüt fark.",
+    "unitsEach": 100,
+    "quotes": [
+      {
+        "symbol": "TECH",
+        "bid": "479.65",
+        "ask": "479.69",
+        "components": [
+          {
+            "symbol": "NOVA",
+            "bid": "112.24",
+            "ask": "112.25"
+          },
+          {
+            "symbol": "BYTE",
+            "bid": "153.29",
+            "ask": "153.30"
+          },
+          {
+            "symbol": "CHIP",
+            "bid": "106.88",
+            "ask": "106.89"
+          },
+          {
+            "symbol": "CLDX",
+            "bid": "107.25",
+            "ask": "107.27"
+          }
+        ],
+        "expected": {
+          "basketBid": "479.66",
+          "basketAsk": "479.71",
+          "buyEtfSellBasketGrossUSD": -3,
+          "sellEtfBuyBasketGrossUSD": -6
+        }
+      },
+      {
+        "symbol": "BANK",
+        "bid": "233.83",
+        "ask": "233.85",
+        "components": [
+          {
+            "symbol": "MRGN",
+            "bid": "98.63",
+            "ask": "98.64"
+          },
+          {
+            "symbol": "CITX",
+            "bid": "23.45",
+            "ask": "23.46"
+          },
+          {
+            "symbol": "WLFG",
+            "bid": "111.71",
+            "ask": "111.72"
+          }
+        ],
+        "expected": {
+          "basketBid": "233.79",
+          "basketAsk": "233.82",
+          "buyEtfSellBasketGrossUSD": -6,
+          "sellEtfBuyBasketGrossUSD": 1
+        }
+      },
+      {
+        "symbol": "ENRG",
+        "bid": "212.45",
+        "ask": "212.47",
+        "components": [
+          {
+            "symbol": "PETR",
+            "bid": "101.91",
+            "ask": "101.92"
+          },
+          {
+            "symbol": "GASX",
+            "bid": "110.54",
+            "ask": "110.55"
+          }
+        ],
+        "expected": {
+          "basketBid": "212.45",
+          "basketAsk": "212.47",
+          "buyEtfSellBasketGrossUSD": -2,
+          "sellEtfBuyBasketGrossUSD": -2
+        }
+      },
+      {
+        "symbol": "HLTH",
+        "bid": "130.75",
+        "ask": "130.79",
+        "components": [
+          {
+            "symbol": "PFZR",
+            "bid": "47.12",
+            "ask": "47.14"
+          },
+          {
+            "symbol": "MEDX",
+            "bid": "38.36",
+            "ask": "38.38"
+          },
+          {
+            "symbol": "GENO",
+            "bid": "45.22",
+            "ask": "45.23"
+          }
+        ],
+        "expected": {
+          "basketBid": "130.70",
+          "basketAsk": "130.75",
+          "buyEtfSellBasketGrossUSD": -9,
+          "sellEtfBuyBasketGrossUSD": 0
+        }
+      },
+      {
+        "symbol": "CONS",
+        "bid": "326.06",
+        "ask": "326.10",
+        "components": [
+          {
+            "symbol": "SHOP",
+            "bid": "92.62",
+            "ask": "92.63"
+          },
+          {
+            "symbol": "BRND",
+            "bid": "99.79",
+            "ask": "99.81"
+          },
+          {
+            "symbol": "FOOD",
+            "bid": "23.10",
+            "ask": "23.12"
+          },
+          {
+            "symbol": "DRNK",
+            "bid": "110.49",
+            "ask": "110.51"
+          }
+        ],
+        "expected": {
+          "basketBid": "326.00",
+          "basketAsk": "326.07",
+          "buyEtfSellBasketGrossUSD": -10,
+          "sellEtfBuyBasketGrossUSD": -1
+        }
+      },
+      {
+        "symbol": "INDU",
+        "bid": "104.35",
+        "ask": "104.39",
+        "components": [
+          {
+            "symbol": "RAIL",
+            "bid": "53.26",
+            "ask": "53.27"
+          },
+          {
+            "symbol": "AERO",
+            "bid": "51.08",
+            "ask": "51.09"
+          }
+        ],
+        "expected": {
+          "basketBid": "104.34",
+          "basketAsk": "104.36",
+          "buyEtfSellBasketGrossUSD": -5,
+          "sellEtfBuyBasketGrossUSD": -1
+        }
+      },
+      {
+        "symbol": "UTIL",
+        "bid": "237.35",
+        "ask": "237.37",
+        "components": [
+          {
+            "symbol": "GRID",
+            "bid": "99.63",
+            "ask": "99.64"
+          },
+          {
+            "symbol": "WATR",
+            "bid": "50.95",
+            "ask": "50.96"
+          },
+          {
+            "symbol": "POWR",
+            "bid": "86.77",
+            "ask": "86.78"
+          }
+        ],
+        "expected": {
+          "basketBid": "237.35",
+          "basketAsk": "237.38",
+          "buyEtfSellBasketGrossUSD": -2,
+          "sellEtfBuyBasketGrossUSD": -3
+        }
+      },
+      {
+        "symbol": "RETL",
+        "bid": "158.71",
+        "ask": "158.73",
+        "components": [
+          {
+            "symbol": "MART",
+            "bid": "38.68",
+            "ask": "38.70"
+          },
+          {
+            "symbol": "OUTL",
+            "bid": "120.02",
+            "ask": "120.04"
+          }
+        ],
+        "expected": {
+          "basketBid": "158.70",
+          "basketAsk": "158.74",
+          "buyEtfSellBasketGrossUSD": -3,
+          "sellEtfBuyBasketGrossUSD": -3
+        }
+      }
+    ]
+  },
+  "edgeCases": [
+    {
+      "id": "E01",
+      "input": "1/",
+      "expected": "Eksik taslak. Puan ve soru sayısı sabit."
+    },
+    {
+      "id": "E02",
+      "input": "1/0",
+      "expected": "Geçersiz payda. Sıfıra dönüştürme."
+    },
+    {
+      "id": "E03",
+      "input": "1/x = x/144, x sıfırdan farklı gerçek",
+      "expected": "−12 ve +12. Tek cevaplı soru için alanı sınırla."
+    },
+    {
+      "id": "E04",
+      "input": "Hedef 2/5 ve şıklar 2/5, 6/15, 1/2, 3/7",
+      "expected": "İki eşdeğer doğru şık var. Tek seçimli üretimi reddet."
+    },
+    {
+      "id": "E05",
+      "input": "1.200",
+      "expected": "Bölge ve alan türüne göre anlamı önizlet. Belirsizlikte sessiz dönüşüm yok."
+    },
+    {
+      "id": "E06",
+      "input": "Aynı soruda çift gönder ve süre sonu",
+      "expected": "Tek kesin kayıt ve tek kuyruk etkisi. Öncelik zaman kuralına uygun."
+    },
+    {
+      "id": "E07",
+      "input": "Aynı yedeği iki kez içe al",
+      "expected": "İkinci birleştirmede yeni kayıt yok."
+    },
+    {
+      "id": "E08",
+      "input": "Olasılıklar 0,2 + 0,5 + 0,2",
+      "expected": "Toplam 0,9. Geçersiz dağılımı sessiz normalleştirme."
+    }
+  ]
+}

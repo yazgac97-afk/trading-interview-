@@ -8,8 +8,8 @@ describe('maths formatting in games', () => {
     expect(fracs('1/2/3')).toBe('\\frac{\\frac{1}{2}}{3}');
   });
   it('a spaced "a / b" counter keeps its slash', () => {
-    expect(valueTex('1 / 5')).toBe('1\\,/\\,5');
-    expect(valueTex('3 / 10')).not.toContain('frac');
+    expect(valueTex('1 / 5')).toBe(null); // counters stay plain text
+    expect(valueTex('3 / 10')).toBe(null);
     expect(valueTex('1 / 6 + 1 / 6')).toContain('\\frac{1}{6}');
   });
   it('values: signs, money, percent, thousands, powers, clocks', () => {

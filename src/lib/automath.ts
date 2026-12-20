@@ -49,6 +49,7 @@ export function valueTex(v: string | number): string | null {
   const words = s.replace(/\b(ln|log|exp|sin|cos|tan|sqrt|max|min|E|Var|P|N)\b/g, '').match(/[A-Za-zÀ-ž]{2,}/);
   if (words) return null;
   if (!/[0-9xyzn?]/.test(s)) return null;
+  if (/^\d+(?: \/ \d+)+$/.test(s)) return null; // counter, not a fraction
   s = s.replace(/(\d):(\d)/g, '$1{:}$2'); // clock times 2:58
   s = s.replace(/\$/g, '\\$').replace(/€/g, '\\text{€}').replace(/£/g, '\\pounds ')
     .replace(/±/g, '\\pm ').replace(/∞/g, '\\infty ').replace(/π/g, '\\pi ').replace(/σ/g, '\\sigma ').replace(/μ/g, '\\mu ').replace(/Δ/g, '\\Delta ');
@@ -86,6 +87,9 @@ export function autoMath(text: string): Seg[] {
     // a candidate span must start at a digit, a bracket, a minus sign or a root
     const prev = i > 0 ? text[i - 1] : ' ';
     const startOk = (isDigit(c) || c === '(' || c === '−' || c === '√' || ((c === '-' || c === '×' || c === '÷' || c === '·') && isDigit(text[i + 1] ?? ''))) && !/[A-Za-z0-9_$£€]/.test(prev === '(' ? ' ' : prev);
+    // "1 / 15", "2 / 6 / 8": counters and option lists written with spaced slashes stay plain text, never fractions
+    const counter = startOk && (isDigit(c) || ((c === '−' || c === '-') && isDigit(text[i + 1] ?? ''))) ? text.slice(i).match(/^[−-]?\d+(?: \/ [+−-]?\d+)+(?![\d.,]|\s*[×÷*+^=−-]\s*\d)/) : null;
+    if (counter) { buf += counter[0]; i += counter[0].length; continue; }
     if (startOk) {
       let j = i;
       while (j < text.length && SPAN_CH.has(text[j])) {

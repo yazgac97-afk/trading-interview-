@@ -1005,3 +1005,14 @@ table.t .tx .katex { font-size: 1.08em; }
 .ai-check-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
 .ai-check-list li { display: flex; align-items: center; gap: 6px; }
 .probe-line { position: fixed; left: 8px; bottom: 34px; z-index: 90; background: var(--panel); border: 1px solid var(--line2); padding: 6px 10px; border-radius: 6px; font-size: 13px; }
+
+/* answer drafts: why an entry was not sent (incomplete, zero denominator, ambiguous separator) */
+.draft-note { font-size: 13px; color: var(--gold, #b7791f); margin: 6px 2px 0; }
+
+/* ETF: one selected market; the B/S key hints appear on it only */
+[data-trade-scope]:not([data-selected="1"]) .btn.buy::after, [data-trade-scope]:not([data-selected="1"]) .btn.sell::after { content: none; }
+.panel.trade-scope { cursor: pointer; position: relative; }
+.panel.trade-scope:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel.trade-scope[data-selected="1"] { border: 2px solid var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+.sel-badge { font-size: 11px; font-weight: 700; color: var(--accent); margin-left: 6px; }
+.etf-review td, .etf-review th { font-size: 12.5px; }

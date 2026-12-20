@@ -1,7 +1,7 @@
 // Firm assessment formats (Company Assessments) built from the question generators.
 import type { B } from '../catalog';
 import { BANK, compact } from '../lib/bank';
-import { choices as mathChoices, genPreset, isCorrect as mathOk } from '../lib/mathgen';
+import { choices as mathChoices, genPreset, isCorrectText as mathOk } from '../lib/mathgen';
 import { genQuant, quantChoices, quantCorrect, type QQ, type Topic } from '../lib/quantgen';
 import { genSeq, normSeqAnswer, reduceFrac, seqChoices, type Level } from '../lib/seqgen';
 import { parseNum, pick, sample, shuffle } from '../lib/util';
@@ -38,7 +38,7 @@ const seqItems = (n: number, levels: Level[], typed: boolean, letters: boolean):
 };
 const mathItems = (n: number, mc: boolean, preset: 'firm' | 'full' | 'int' = 'firm'): Item[] => Array.from({ length: n }, () => {
   const q = genPreset(preset);
-  return { text: [q.text.includes('?') ? q.text : `${q.text} = ?`, q.text.includes('?') ? q.text : `${q.text} = ?`], answer: q.display, big: true, check: (s) => mathOk(q, parseNum(s)), choices: mc ? mathChoices(q) : undefined };
+  return { text: [q.text.includes('?') ? q.text : `${q.text} = ?`, q.text.includes('?') ? q.text : `${q.text} = ?`], answer: q.display, big: true, check: (s) => mathOk(q, s), choices: mc ? mathChoices(q) : undefined };
 });
 const imcItems = (n: number): Item[] => sampleFresh('imc', imc as { q: string; a: string; sol: string }[], n, (x) => x.q).map((x) => {
   const isPct = x.a.trim().endsWith('%');

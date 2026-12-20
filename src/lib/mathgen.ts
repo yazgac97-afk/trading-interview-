@@ -1,6 +1,7 @@
 // Mental-arithmetic question generator (integers, decimals, fractions, percentages, missing operands).
 import { gcd, pick, randInt, rand, shuffle, round } from './util';
 import { fresh } from './fresh';
+import { parseCanonical, parseExact, eq } from './rational';
 
 export type Op = '+' | '-' | '×' | '÷';
 export type QKind = 'int' | 'dec' | 'frac' | 'pct';
@@ -192,10 +193,23 @@ export function choices(q: MathQ): string[] {
     const r = (x: number) => decText(round(x, Math.max(dp, 0) + (Math.abs(x) < 1 ? 2 : 0)));
     cands.push(r(a * 10), r(a / 10), r(a + (dp ? 10 ** -dp : 1)), r(a - (dp ? 10 ** -dp : 1)), r(a + (dp ? 10 ** -dp * 10 : 10)), r(a - (dp ? 10 ** -dp * 10 : 10)), r(a * 1.1), r(a + 2));
   }
-  for (const c of shuffle(cands)) { if (out.size >= 4) break; if (c !== q.display && c !== 'NaN' && !c.includes('Infinity')) out.add(c); }
+  // options must be different VALUES, not just different strings: 6/15 next to 2/5 would be two right answers
+  const val = (x: string) => { const v = parseCanonical(x); return v ? `${v.n}/${v.d}` : x; };
+  const seen = new Set([...out].map(val));
+  const put = (c: string) => { const k = val(c); if (seen.has(k)) return; seen.add(k); out.add(c); };
+  for (const c of shuffle(cands)) { if (out.size >= 4) break; if (c !== 'NaN' && !c.includes('Infinity')) put(c); }
   let k = 1;
-  while (out.size < 4) { out.add(decText(round(a + k * 3, 6))); k++; }
+  while (out.size < 4) { put(decText(round(a + k * 3, 6))); k++; }
   return shuffle([...out]);
+}
+
+/** Exact check of a typed or chosen answer against the canonical answer: a/b, unreduced fractions, mixed "5 1/2",
+ *  decimals with "." or ",". Drafts ("1/"), zero denominators and ambiguous "1.200" are never correct. */
+export function isCorrectText(q: MathQ, given: string): boolean {
+  const c = parseCanonical(q.display); const p = parseExact(given);
+  if (c && p.kind === 'ok') return eq(c, p.value);
+  if (c) return false;
+  return isCorrect(q, p.kind === 'ok' ? Number(p.value.n) / Number(p.value.d) : null);
 }
 
 /** Does a typed answer match? Accepts a/b, mixed "5 1/2" and equal decimals. */
