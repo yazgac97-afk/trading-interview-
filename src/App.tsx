@@ -1068,7 +1068,7 @@ const SET_PAGES: { page: string; en: string; tr: string; k: string[] }[] = [
 ];
 function SettingsPage({ settings, setSettings, onImported, section, openPage }: { settings: Settings; setSettings: (s: Settings) => void; onImported: () => void; section: 'general' | 'workspaces' | 'backup'; openPage: (p: string) => void }) {
   const t = useT(); const ui = useUi();
-  const [msg, setMsg] = useState('');
+  const [msg, setMsg] = useState(() => { try { const m = sessionStorage.getItem('ti.importMsg') || ''; sessionStorage.removeItem('ti.importMsg'); return m; } catch { return ''; } });
   const [text, setText] = useState('');
   const [wsName, setWsName] = useState('');
   const [sq, setSq] = useState(''); const [hits, setHits] = useState(-1); const wrap = useRef<HTMLDivElement>(null);
@@ -1112,8 +1112,13 @@ function SettingsPage({ settings, setSettings, onImported, section, openPage }: 
   const doImport = (s: string) => {
     download(exportAll(), `trading-interview-before-import-${stamp()}.json`); // a copy of what is here now, always, before anything changes
     const r = importAll(s);
-    setMsg(r.ok ? t('Backup merged. Nothing already here was removed; a snapshot of the previous state was kept and also downloaded.', 'Yedek birleştirildi. Buradaki hiçbir veri silinmedi; önceki durumun anlık görüntüsü saklandı ve ayrıca indirildi.') : t('That is not a Trading Interview backup. Export one from Settings on the other device.', 'Bu bir Trading Interview yedeği değil. Diğer cihazda Ayarlar\'dan dışa aktarın.'));
-    if (r.ok) { onImported(); setTimeout(() => location.reload(), 600); }
+    const m = r.ok
+      ? (r.added + r.updated === 0 ? t('Backup checked: nothing new — every record in it is already here (0 new records).', 'Yedek kontrol edildi: yeni bir şey yok — içindeki her kayıt zaten burada (0 yeni kayıt).')
+        : t(`Backup merged: ${r.added} new records, ${r.updated} updated. Nothing already here was removed; a snapshot of the previous state was kept and also downloaded.`, `Yedek birleştirildi: ${r.added} yeni kayıt, ${r.updated} güncellendi. Buradaki hiçbir veri silinmedi; önceki durumun anlık görüntüsü saklandı ve ayrıca indirildi.`))
+      : r.msg === 'storage full' ? t('Not enough storage: the import was stopped and everything was put back as it was.', 'Depolama dolu: içe alma durduruldu ve her şey eski haline getirildi.')
+      : t('That is not a complete Trading Interview backup (file cut short or another file). Nothing was changed.', 'Bu eksiksiz bir Trading Interview yedeği değil (dosya yarım kalmış ya da başka bir dosya). Hiçbir şey değişmedi.');
+    setMsg(m);
+    if (r.ok && r.added + r.updated > 0) { try { sessionStorage.setItem('ti.importMsg', m); } catch { /* ignore */ } onImported(); setTimeout(() => location.reload(), 600); }
   };
   const snap = snapshotInfo();
   const rep = storageReport();

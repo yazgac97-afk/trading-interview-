@@ -45,7 +45,8 @@ function persist() {
   clearTimeout(timer);
   timer = setTimeout(flush, 300);
 }
-export function flush() {
+/** Writes the attempts to storage. Returns false when storage is full (the rows stay in memory for this session). */
+export function flush(): boolean {
   const all = loadAttempts();
   if (all.length > MAX) {
     const old = all.splice(0, all.length - MAX);
@@ -59,8 +60,10 @@ export function flush() {
     }
     try { localStorage.setItem(AGG, JSON.stringify(agg)); } catch { /* full */ }
   }
-  try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* full: kept in memory for this session */ }
+  try { localStorage.setItem(KEY, JSON.stringify(all)); return true; } catch { return false; /* full: kept in memory for this session */ }
 }
+/** Drop the in-memory copy so the next read comes from storage (used after a backup snapshot is put back). */
+export function reloadAttempts() { cache = null; version++; subs.forEach((f) => f()); }
 if (typeof window !== 'undefined') window.addEventListener('beforeunload', flush);
 
 export function logAttempt(a: Attempt) {
@@ -75,18 +78,20 @@ export const attemptsVersion = () => version;
 export const newSession = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 /** Replace or merge (by ts+g+q) imported attempts. */
-export function mergeAttempts(rows: Attempt[], agg?: Agg[]) {
-  const cur = loadAttempts();
+/** Adds rows not already present (same time, game and question). Returns how many rows and day-aggregates were new. */
+export function mergeAttempts(rows: Attempt[], agg?: Agg[]): number {
+  const cur = loadAttempts(); let added = 0;
   const seen = new Set(cur.map((r) => `${r.ts}|${r.g}|${r.q}`));
-  for (const r of rows) if (r && typeof r.ts === 'number' && !seen.has(`${r.ts}|${r.g}|${r.q}`)) cur.push(r);
+  for (const r of rows) { const k = r && `${r.ts}|${r.g}|${r.q}`; if (r && typeof r.ts === 'number' && !seen.has(k)) { cur.push(r); seen.add(k); added++; } }
   cur.sort((a, b) => a.ts - b.ts);
   if (agg?.length) {
     const mine = loadAgg();
     const keys = new Set(mine.map((a) => `${a.day}|${a.g}|${a.m}|${a.k}`));
-    for (const a of agg) if (!keys.has(`${a.day}|${a.g}|${a.m}|${a.k}`)) mine.push(a);
-    try { localStorage.setItem(AGG, JSON.stringify(mine)); } catch { /* full */ }
+    for (const a of agg) { const k = `${a.day}|${a.g}|${a.m}|${a.k}`; if (!keys.has(k)) { mine.push(a); keys.add(k); added++; } }
+    try { localStorage.setItem(AGG, JSON.stringify(mine)); } catch { throw new Error('storage full'); }
   }
-  version++; flush(); subs.forEach((f) => f());
+  if (added) { version++; const ok = flush(); subs.forEach((f) => f()); if (!ok) throw new Error('storage full'); }
+  return added;
 }
 export function clearAttempts(gameId?: string) {
   const cur = loadAttempts();

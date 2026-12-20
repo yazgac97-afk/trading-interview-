@@ -2,7 +2,7 @@
 // restore of that snapshot, storage report and schema migrations. Nothing here talks to the network.
 import { loadQMarks } from './store';
 import { seedSrs } from './srs';
-import { mergeAttempts, type Agg, type Attempt } from './attempts';
+import { mergeAttempts, reloadAttempts, type Agg, type Attempt } from './attempts';
 
 const P = 'spreaddesk.v1.';
 const SNAP = `${P}__snapshot`;
@@ -41,37 +41,48 @@ export function restoreSnapshot(): boolean {
 }
 
 function mergeHistory(cur: Record<string, { ts: number }[]>, inc: Record<string, { ts: number }[]>) {
+  let added = 0;
   for (const [g, arr] of Object.entries(inc || {})) {
     if (!Array.isArray(arr)) continue;
     const seen = new Set((cur[g] || []).map((r) => r.ts));
-    cur[g] = [...(cur[g] || []), ...arr.filter((r) => r && !seen.has(r.ts))].sort((a, b) => a.ts - b.ts);
+    const fresh = arr.filter((r) => r && typeof r.ts === 'number' && !seen.has(r.ts) && (seen.add(r.ts), true));
+    added += fresh.length;
+    if (fresh.length) cur[g] = [...(cur[g] || []), ...fresh].sort((a, b) => a.ts - b.ts);
   }
-  return cur;
+  return { cur, added };
 }
 
-/** Merge a backup into the current data. Existing progress is never removed; a snapshot is taken first. */
-export function importAll(json: string): { ok: boolean; msg?: string } {
+export interface ImportResult { ok: boolean; msg?: string; added: number; updated: number }
+/** Merge a backup into the current data. Existing progress is never removed; a snapshot is taken first.
+ *  Importing the same backup twice adds nothing the second time (added = 0, updated = 0).
+ *  A truncated file changes nothing; if storage fills up half way the snapshot is put back. */
+export function importAll(json: string): ImportResult {
   let d: { app?: string; version?: number; data?: Record<string, string>; history?: unknown; qmarks?: unknown; read?: unknown; settings?: unknown };
-  try { d = JSON.parse(json); } catch { return { ok: false, msg: 'not json' }; }
-  if (d?.app !== 'trading-interview' && d?.app !== 'spread-desk') return { ok: false, msg: 'not a Trading Interview backup' };
-  takeSnapshot();
+  try { d = JSON.parse(json); } catch { return { ok: false, msg: 'not json', added: 0, updated: 0 }; }
+  if (d?.app !== 'trading-interview' && d?.app !== 'spread-desk') return { ok: false, msg: 'not a Trading Interview backup', added: 0, updated: 0 };
+  if (!takeSnapshot()) return { ok: false, msg: 'storage full', added: 0, updated: 0 };
   // version 1 backups: settings, history, qmarks, read
   const inc: Record<string, string> = d.version && d.version >= 2 && d.data ? d.data
     : { history: JSON.stringify(d.history ?? {}), qmarks: JSON.stringify(d.qmarks ?? {}), read: JSON.stringify(d.read ?? {}), settings: JSON.stringify(d.settings ?? {}) };
+  let added = 0, updated = 0, failed = false;
+  const put = (k: string, v: string) => { if (get(k) === v) return; if (!set(k, v)) failed = true; };
   for (const [short, raw] of Object.entries(inc)) {
+    if (failed) break;
     const k = P + short; const cur = get(k);
-    if (short === 'history') set(k, JSON.stringify(mergeHistory(parse(cur, {}), parse(raw, {}))));
-    else if (short === 'attempts') mergeAttempts(parse<Attempt[]>(raw, []));
-    else if (short === 'attempts.agg') mergeAttempts([], parse<Agg[]>(raw, []));
+    if (short === 'history') { const h = mergeHistory(parse(cur, {}), parse(raw, {})); if (h.added) { added += h.added; put(k, JSON.stringify(h.cur)); } }
+    else if (short === 'attempts' || short === 'attempts.agg') { try { added += short === 'attempts' ? mergeAttempts(parse<Attempt[]>(raw, [])) : mergeAttempts([], parse<Agg[]>(raw, [])); } catch { failed = true; } }
     else if (short === 'qmarks') {
-      const m = parse<Record<string, { s: string; ts: number }>>(cur, {});
-      for (const [n, v] of Object.entries(parse<Record<string, { s: string; ts: number }>>(raw, {}))) if (!m[n] || m[n].ts < v.ts) m[n] = v;
-      set(k, JSON.stringify(m));
+      const m = parse<Record<string, { s: string; ts: number }>>(cur, {}); let ch = 0;
+      for (const [n, v] of Object.entries(parse<Record<string, { s: string; ts: number }>>(raw, {}))) { if (!m[n]) { m[n] = v; added++; ch++; } else if (m[n].ts < v.ts) { m[n] = v; updated++; ch++; } }
+      if (ch) put(k, JSON.stringify(m));
     } else if (short === 'read' || short === 'bookmarks' || short === 'srs' || short === 'seen') {
-      set(k, JSON.stringify({ ...parse<object>(raw, {}), ...parse<object>(cur, {}) })); // current entries win
-    } else if (cur === null) set(k, raw); // settings, ui, prefs.*: only fill what is missing here
+      const c = parse<Record<string, unknown>>(cur, {}); const r = parse<Record<string, unknown>>(raw, {});
+      const n = Object.keys(r).filter((x) => !(x in c)).length;
+      if (n) { added += n; put(k, JSON.stringify({ ...r, ...c })); } // current entries win
+    } else if (cur === null) { put(k, raw); added++; } // settings, ui, prefs.*: only fill what is missing here
   }
-  return { ok: true };
+  if (failed) { restoreSnapshot(); reloadAttempts(); return { ok: false, msg: 'storage full', added: 0, updated: 0 }; }
+  return { ok: true, added, updated };
 }
 
 export function storageReport() {
