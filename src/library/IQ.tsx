@@ -84,7 +84,7 @@ export default function IQ({ view, nav }: { view: LibView; nav: LibNav }) {
 function QuestionsHome({ tab, nav, rule, from }: { tab: IqTab; nav: LibNav; rule?: string; from?: string }) {
   const t = useT(); const lang = useLang(); const tr = lang === 'tr';
   const N = (n: number) => n.toLocaleString(tr ? 'tr-TR' : 'en-US');
-  const [both, setBoth] = useState(() => loadPrefs('iq-bilingual', false));
+  const [both, setBoth] = useState<boolean>(() => loadPrefs('iq-bilingual', { on: false }).on);
   const m = useMarks();
   const [f, setF] = useFilter()
   const all = countBy(QS, m);
@@ -111,7 +111,7 @@ function QuestionsHome({ tab, nav, rule, from }: { tab: IqTab; nav: LibNav; rule
         <button className={tab === 'rules' ? 'on' : ''} onClick={() => setTab('rules')}>{t('Brain teaser rules', 'Brain teaser kuralları')} (47)</button>
       </div>
 
-      {tab === 'cats' && tr && <label className="row faint" style={{ gap: 6, fontSize: 12.5 }}><input type="checkbox" checked={both} onChange={(e) => { setBoth(e.target.checked); savePrefs('iq-bilingual', e.target.checked); }} />Kategori adlarının İngilizcesini de göster</label>}
+      {tab === 'cats' && tr && <label className="row faint" style={{ gap: 6, fontSize: 12.5 }}><input type="checkbox" checked={both} onChange={(e) => { setBoth(e.target.checked); savePrefs('iq-bilingual', { on: e.target.checked }); }} />Kategori adlarının İngilizcesini de göster</label>}
       {tab === 'cats' && (
         <section className="wl">
           <div className="lib-cols cat"><span>{t('Category', 'Kategori')}</span><span>{t('Subcategories', 'Alt kategoriler')}</span><span className="r">{t('Easy', 'Kolay')}</span><span className="r">{t('Medium', 'Orta')}</span><span className="r">{t('Hard', 'Zor')}</span><span>{t('Progress', 'İlerleme')}</span><span /></div>
