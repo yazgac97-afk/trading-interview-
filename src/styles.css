@@ -1035,3 +1035,13 @@ table.t .tx .katex { font-size: 1.08em; }
 .hide-answers .ans-cell:not(.peek) > * { visibility: hidden; }
 .hide-answers .ans-cell:not(.peek) { background: repeating-linear-gradient(45deg, var(--panel2), var(--panel2) 6px, var(--panel3) 6px, var(--panel3) 12px); cursor: pointer; }
 .hide-answers .ans-cell:not(.peek)::after { content: '?'; color: var(--muted); }
+/* 70_fold_acik_panel: unfolded Fold / small tablets (761–1100 px): narrower rail, the Go… button shrinks to an icon so it never
+   covers the EN/TR switch, and the game name in the rail is not cut */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .topbar, .body { --side-w: 212px; }
+  .cmdk { padding: 0 10px; } .cmdk-t, .cmdk kbd { display: none; } .cmdk-i { display: inline-grid; }
+  .topbar .brand small, .topbar .brand .sub { display: none; }
+  .strip.counters { grid-template-columns: repeat(2, 1fr); }
+  .strip.counters > div:first-child { grid-column: auto; }
+  .navitem .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
