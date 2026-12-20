@@ -40,13 +40,15 @@ export function bayes(prior: number, pEgivenH: number, pEgivenNotH: number): num
   return den === 0 ? NaN : num / den;
 }
 
-/** Expected value and variance of a discrete distribution (probabilities are normalised). */
-export function ev(outcomes: { x: number; p: number }[]): { mean: number; variance: number; sd: number; total: number } {
+/** Expected value and variance of a discrete distribution. A distribution whose probabilities are negative or do not add
+ *  to 1 is invalid: nothing is computed (no silent normalisation, E08: 0.2 + 0.5 + 0.2 = 0.9). */
+export function ev(outcomes: { x: number; p: number }[]): { mean: number; variance: number; sd: number; total: number; valid: boolean } {
   const total = outcomes.reduce((a, o) => a + o.p, 0);
-  if (!total) return { mean: NaN, variance: NaN, sd: NaN, total };
-  const mean = outcomes.reduce((a, o) => a + (o.x * o.p) / total, 0);
-  const variance = outcomes.reduce((a, o) => a + ((o.x - mean) ** 2 * o.p) / total, 0);
-  return { mean, variance, sd: Math.sqrt(variance), total };
+  const valid = outcomes.length > 0 && outcomes.every((o) => Number.isFinite(o.p) && o.p >= 0 && Number.isFinite(o.x)) && Math.abs(total - 1) <= 1e-9;
+  if (!valid) return { mean: NaN, variance: NaN, sd: NaN, total, valid };
+  const mean = outcomes.reduce((a, o) => a + o.x * o.p, 0);
+  const variance = outcomes.reduce((a, o) => a + (o.x - mean) ** 2 * o.p, 0);
+  return { mean, variance, sd: Math.sqrt(variance), total, valid };
 }
 
 /** Cost-of-carry fair futures price with continuous rates: F = S·e^{(r−q)T}. */

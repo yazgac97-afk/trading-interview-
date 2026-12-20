@@ -28,7 +28,7 @@ describe('lab maths', () => {
   });
   it('Bayes and EV', () => {
     expect(bayes(0.01, 0.99, 0.05)).toBeCloseTo(0.0099 / (0.0099 + 0.0495), 10);
-    const d = ev([1, 2, 3, 4, 5, 6].map((x) => ({ x, p: 1 })));
+    const d = ev([1, 2, 3, 4, 5, 6].map((x) => ({ x, p: 1 / 6 })));
     expect(d.mean).toBeCloseTo(3.5, 10); expect(d.variance).toBeCloseTo(35 / 12, 10);
   });
   it('futures carry', () => {

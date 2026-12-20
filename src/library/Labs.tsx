@@ -23,11 +23,11 @@ function EvLab() {
     <div className="lab-ctl panel">
       {rows.map((o, i) => <div key={i} className="row"><input className="field sm" type="number" value={o.x} onChange={(e) => setRows(rows.map((y, j) => j === i ? { ...y, x: +e.target.value } : y))} aria-label="x" style={{ width: 80 }} /><input className="field sm" type="number" step="0.05" min="0" value={o.p} onChange={(e) => setRows(rows.map((y, j) => j === i ? { ...y, p: Math.max(0, +e.target.value) } : y))} aria-label="p" style={{ width: 80 }} /><button className="btn sm ghost" onClick={() => setRows(rows.filter((_, j) => j !== i))} disabled={rows.length < 2}>×</button></div>)}
       <button className="btn sm" onClick={() => setRows([...rows, { x: 0, p: 0.1 }])}>+ {t('Outcome', 'Sonuç')}</button>
-      {Math.abs(r.total - 1) > 1e-9 && <span className="faint">{t('Probabilities add to', 'Olasılıklar toplamı')} {fmt(r.total, 3)} — {t('normalised', 'normalize edildi')}</span>}
+      {!r.valid && <div className="banner bad" role="alert" data-plain="1">{t(`Not a valid distribution: the probabilities add to ${fmt(r.total, 3)} (they must be non-negative and add to 1). Nothing is computed until they do.`, `Geçerli bir dağılım değil: olasılıkların toplamı ${fmt(r.total, 3)} (negatif olmamalı ve toplamı 1 olmalı). Düzeltilene kadar hesap yapılmaz.`)}</div>}
     </div>
     <div className="col">
       <Tex block src={'E[X]=\\sum_i x_i\\,p_i,\\qquad \\operatorname{Var}(X)=\\sum_i (x_i-E[X])^2 p_i'} />
-      <div className="tiles"><div className="tile"><b>{fmt(r.mean, 4)}</b><small>E[X]</small></div><div className="tile"><b>{fmt(r.variance, 4)}</b><small>Var</small></div><div className="tile"><b>{fmt(r.sd, 4)}</b><small>σ</small></div></div>
+      <div className="tiles"><div className="tile"><b>{r.valid ? fmt(r.mean, 4) : '—'}</b><small>E[X]</small></div><div className="tile"><b>{r.valid ? fmt(r.variance, 4) : '—'}</b><small>Var</small></div><div className="tile"><b>{r.valid ? fmt(r.sd, 4) : '—'}</b><small>σ</small></div></div>
       <p className="muted">{t('A positive expected value is a reason to take the bet only if you can survive its variance: size the position so a run of the bad outcome does not stop you out.', 'Pozitif beklenen değer, ancak varyansına dayanabiliyorsanız bahse girmek için sebeptir: pozisyonu, kötü sonucun art arda gelmesi sizi oyundan atmayacak büyüklükte tutun.')}</p>
     </div>
   </div>;

@@ -12,3 +12,20 @@ describe('firm scoring', () => {
     expect(ruleText({ right: 1, wrong: 0 }, true)).toBe('doğru +1 · yanlış 0 · boş 0');
   });
 });
+
+import { ev } from '../src/lib/labmath';
+describe('E08 invalid distribution', () => {
+  it('0.2 + 0.5 + 0.2 = 0.9 is refused, not normalised', () => {
+    const r = ev([{ x: 10, p: 0.2 }, { x: 0, p: 0.5 }, { x: -5, p: 0.2 }]);
+    expect(r.valid).toBe(false); expect(r.total).toBeCloseTo(0.9, 12); expect(Number.isNaN(r.mean)).toBe(true);
+    const ok = ev([{ x: 10, p: 0.1 }, { x: 0, p: 0.2 }, { x: -5, p: 0.7 }]);
+    expect(ok.valid).toBe(true); expect(ok.mean).toBeCloseTo(-2.5, 12);
+  });
+});
+describe('45_citadel_kurulum tally', () => {
+  it('+1 / −1 / 0 with 9 right, 4 wrong, 2 blank = 5', async () => {
+    const { tally } = await import('../src/lib/firmscore');
+    const oks = [...Array(9).fill(true), ...Array(4).fill(false), ...Array(2).fill(null)];
+    expect(tally(oks, { right: 1, wrong: -1, blank: 0 } as never).score).toBe(5);
+  });
+});
