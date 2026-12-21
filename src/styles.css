@@ -1038,7 +1038,8 @@ table.t .tx .katex { font-size: 1.08em; }
 /* 70_fold_acik_panel: unfolded Fold / small tablets (761–1100 px): narrower rail, the Go… button shrinks to an icon so it never
    covers the EN/TR switch, and the game name in the rail is not cut */
 @media (min-width: 761px) and (max-width: 1100px) {
-  .topbar, .body { --side-w: 212px; }
+  .topbar, .body { --side-w: 236px; }
+  .side-items .navitem { font-size: 13px; padding: 6px 6px; } .side-items .navitem .count { font-size: 11px; }
   .cmdk { padding: 0 10px; } .cmdk-t, .cmdk kbd { display: none; } .cmdk-i { display: inline-grid; }
   .topbar .brand small, .topbar .brand .sub { display: none; }
   .strip.counters { grid-template-columns: repeat(2, 1fr); }
@@ -1066,9 +1067,9 @@ table.t .tx .katex { font-size: 1.08em; }
 .side-head .ico { color: var(--muted); display: grid; place-items: center; }
 .side-group.here > .side-head .ico { color: var(--accent); }
 .side-head .chev { color: var(--faint); font-size: 11px; }
-.side-items { padding: 2px 0 8px 12px; border-left: 1px solid var(--line); margin-left: 19px; }
+.side-items { padding: 2px 0 8px 4px; border-left: 1px solid var(--line); margin-left: 14px; }
 .side-items .navitem { padding: 6px 10px; }
-.side-items .navitem.active::before { left: -13px; }
+.side-items .navitem.active::before { left: -5px; }
 .side-bottom { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
 .sidebar.collapsed .side-head { grid-template-columns: 1fr; justify-items: center; padding: 9px 0; }
 .sidebar.collapsed .side-head .lbl, .sidebar.collapsed .side-head .chev { display: none; }
@@ -1164,3 +1165,22 @@ body.playing-generic .main { grid-column: 1 / -1 !important; grid-row: 1 / -1 !i
 .stage-qnav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: min(96vw, 760px); padding: 3px 4px; scrollbar-width: thin; }
 .stage-qnav button { flex: 0 0 auto; }
 .stage-answer input.field::placeholder { font-size: 26px; }
+.view-menu { position: relative; }
+.view-menu > summary { list-style: none; cursor: pointer; }
+.view-menu > summary::-webkit-details-marker { display: none; }
+.view-menu-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; background: var(--panel); border: 1px solid var(--line2); border-radius: 10px; box-shadow: var(--shadow); padding: 8px; min-width: 260px; display: flex; flex-direction: column; }
+.view-menu-pop label { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 13.5px; }
+.view-menu-pop label:hover { background: var(--panel2); }
+/* 3.2.1 look: a little more air and larger type in the normal density (compact keeps the terminal look) */
+html[data-density='normal'] body { font-size: 14.5px; }
+html[data-density='normal'] table.t { font-size: 14px; }
+html[data-density='normal'] .main { padding-top: 22px; }
+html[data-density='normal'] .gamepage .tabs button { padding: 9px 16px; font-size: 14px; }
+.top-view .view-menu-pop { min-width: 280px; gap: 2px; }
+.menu-row { display: flex; gap: 6px; align-items: center; width: 100%; background: none; border: 0; padding: 9px 10px; border-radius: 6px; color: var(--text); cursor: pointer; text-align: left; font-size: 13.5px; }
+.menu-row:hover { background: var(--panel2); }
+.menu-row .faint { margin-left: auto; font-size: 12px; }
+.top-view > summary { list-style: none; }
+.top-view > summary::-webkit-details-marker { display: none; }
+.modebar .mode-desc { display: none; }
+.side-items .navitem .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

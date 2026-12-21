@@ -425,20 +425,26 @@ export default function App() {
             {stack.length > 1 && <button className="iconbtn" onClick={back} aria-label={t('Back', 'Geri')} title={`${t('Back', 'Geri')} (Alt+←)`}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M10 3L5 8l5 5" /></svg></button>}
             <label className="search">
               <SearchIcon />
-              <input value={query} placeholder={t('Filter games by name, firm or skill…', 'Oyunları ad, firma veya beceriyle süz…')} onChange={(e) => { setQuery(e.target.value); if (view.page !== 'home') setStack([{ page: 'home' }]); }} />
+              <input value={query} placeholder={t('Find a game (name, firm, skill)…', 'Oyun bul (ad, firma, beceri)…')} onChange={(e) => { setQuery(e.target.value); if (view.page !== 'home') setStack([{ page: 'home' }]); }} />
             </label>
-            <button className="btn sm cmdk" onClick={() => setPalette(true)} title={t('Search everything and run commands', 'Her şeyde ara ve komut çalıştır')} aria-label={t('Search everything', 'Her şeyde ara')}><span className="cmdk-i"><SearchIcon /></span><span className="cmdk-t">{t('Go to…', 'Git…')}</span> <kbd>Ctrl K</kbd></button>
+            <button className="btn sm cmdk" onClick={() => setPalette(true)} title={t('Search everything and run commands', 'Her şeyde ara ve komut çalıştır')} aria-label={t('Search everything', 'Her şeyde ara')}><span className="cmdk-i"><SearchIcon /></span><span className="cmdk-t">{t('Search everything', 'Her yerde ara')}</span> <kbd>Ctrl K</kbd></button>
           </div>
           <div className="tools">
             <Seg value={lang} options={[{ v: 'en', label: 'EN' }, { v: 'tr', label: 'TR' }]} onChange={(v) => setSettings({ ...settings, lang: v })} />
-            <select className="field theme-pick" title={t('Theme', 'Tema')} value={settings.theme} onChange={(e) => setSettings({ ...settings, theme: e.target.value as Settings['theme'] })}>
-              {THEMES.map((th) => <option key={th.id} value={th.id}>{t(th.en, th.tr)}</option>)}
-            </select>
-            <button className="iconbtn hide-s" onClick={toggleFull} title={`${t('Full screen', 'Tam ekran')} (F11)`} aria-label={t('Full screen', 'Tam ekran')}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M6 2H2v4M14 6V2h-4M10 14h4v-4M2 10v4h4" /></svg></button>
-            <button className="iconbtn hide-m" onClick={cycleDensity} title={`${t('Density', 'Yoğunluk')}: ${ui.density === 'compact' ? t('Compact Terminal', 'Sıkı Terminal') : ui.density === 'normal' ? t('Balanced Professional', 'Dengeli Profesyonel') : t('Comfortable Learning', 'Rahat Öğrenme')} (Alt+D)`} aria-label={t('Density', 'Yoğunluk')}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">{ui.density === 'compact' ? <path d="M2 4h12M2 7h12M2 10h12M2 13h12" /> : ui.density === 'normal' ? <path d="M2 4h12M2 8h12M2 12h12" /> : <path d="M2 5h12M2 11h12" />}</svg></button>
-            <button className={`iconbtn ${ui.focus ? 'on' : ''}`} onClick={() => setUi((u) => ({ focus: !u.focus }))} title={`${t('Focus mode', 'Odak modu')} (Alt+F)`} aria-label={t('Focus mode', 'Odak modu')}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="8" cy="8" r="5.5" /><circle cx="8" cy="8" r="1.6" fill="currentColor" /></svg></button>
+            <details className="view-menu top-view">
+              <summary className="iconbtn" title={t('Display: theme, density, full screen, focus', 'Görünüm: tema, yoğunluk, tam ekran, odak')} aria-label={t('Display settings', 'Görünüm ayarları')}><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="8" cy="8" r="2.2" /><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" /></svg></summary>
+              <div className="view-menu-pop">
+                <label className="col" style={{ alignItems: 'stretch', gap: 4 }}><span className="faint" style={{ fontSize: 12 }}>{t('Theme', 'Tema')}</span>
+                  <select className="field" value={settings.theme} onChange={(e) => setSettings({ ...settings, theme: e.target.value as Settings['theme'] })}>
+                    {THEMES.map((th) => <option key={th.id} value={th.id}>{t(th.en, th.tr)}</option>)}
+                  </select></label>
+                <button className="menu-row" onClick={cycleDensity}>{t('Density', 'Yoğunluk')}: <b>{ui.density === 'compact' ? t('Compact', 'Sıkı') : ui.density === 'normal' ? t('Balanced', 'Dengeli') : t('Comfortable', 'Rahat')}</b><span className="faint">Alt+D</span></button>
+                <button className="menu-row" onClick={toggleFull}>{t('Full screen', 'Tam ekran')}<span className="faint">F11</span></button>
+                <button className="menu-row" onClick={() => setUi((u) => ({ focus: !u.focus }))}>{t('Focus mode', 'Odak modu')}: <b>{ui.focus ? t('on', 'açık') : t('off', 'kapalı')}</b><span className="faint">Alt+F</span></button>
+                <button className="menu-row" onClick={() => setHelp(true)}>{t('Keyboard shortcuts', 'Klavye kısayolları')}<span className="faint">?</span></button>
+              </div>
+            </details>
             <button className={`btn sm ai-btn ${aiOpen ? 'on' : ''}`} onClick={() => setAiOpen((o) => !o)} title={`${t('AI coach on this page', 'Bu sayfada AI koç')} (Ctrl+J)`} aria-pressed={aiOpen}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M8 1.5l1.6 3.9 3.9 1.6-3.9 1.6L8 12.5 6.4 8.6 2.5 7l3.9-1.6z" /><path d="M13 11l.6 1.4 1.4.6-1.4.6L13 15l-.6-1.4-1.4-.6 1.4-.6z" /></svg>AI{!ai.enabled && <span className="ai-dot" title={t('switched off', 'kapalı')} />}</button>
-            <button className="iconbtn hide-m" onClick={() => setHelp(true)} title={`${t('Keyboard shortcuts', 'Klavye kısayolları')} (?)`} aria-label={t('Keyboard shortcuts', 'Klavye kısayolları')}>?</button>
           </div>
         </header>
         <div className="body">
@@ -453,7 +459,7 @@ export default function App() {
                 time (the one you are in opens by itself), Settings sits at the bottom. Every page is still one click away. */}
             {sideGroup('today', IC.dash, t('Today', 'Bugün'), view.page === 'home' || ['daily', 'favorites', 'recent', 'fix'].includes(view.page), <>
               {nav(view.page === 'home', IC.dash, t('Dashboard', 'Kontrol paneli'), '', home)}
-              {nav(false, IC.play, t('Continue where I left off', 'Kaldığım yerden devam'), '', continueTraining)}
+              {nav(false, IC.play, t('Continue', 'Devam et'), '', continueTraining)}
               {nav(view.page === 'daily', IC.plan, t('Daily plan', 'Günlük plan'), '', () => root({ page: 'daily' }))}
               {nav(view.page === 'favorites', IC.star, t('Favorites', 'Favoriler'), ui.pinned.length || '', () => root({ page: 'favorites' }))}
               {nav(view.page === 'recent', IC.clock, t('Recently played', 'Son oynananlar'), '', () => root({ page: 'recent' }))}
@@ -764,9 +770,10 @@ function Home({ history, query, open, openLib, openAnalytics, openPage, openDue 
   const cats = CATEGORIES.map((c) => ({ c, games: GAMES.filter((g) => g.cat === c.id && match(g)) })).filter((x) => x.games.length);
   const pinned = GAMES.filter((g) => ui.pinned.includes(g.id) && match(g));
   const plan = useMemo(() => dailyPlan(history), [history]);
+  // the dashboard is one calm column; the game preview pane stays on the category pages
   return (
-    <div className={`home ${ui.inspector ? 'with-insp' : ''}`}>
-      <div className="col" style={{ gap: 14, minWidth: 0 }}>
+    <div className="home">
+      <div className="col" style={{ gap: 14, minWidth: 0, maxWidth: 1100 }}>
         {!q && (
           <>
             <h1 className="sr-only">{t('Your trading interview desk', 'Trading mülakat masanız')}</h1>
@@ -800,7 +807,7 @@ function Home({ history, query, open, openLib, openAnalytics, openPage, openDue 
         {cats.map(({ c, games }) => <Watchlist key={c.id} catId={c.id} games={games} history={history} open={open} onHover={setHover} />)}
         {q && !cats.length && <div className="banner info">{t('No game matches that. Try a firm name (Citadel, IMC) or a skill (Kelly, sequences). Ctrl K also searches the library.', 'Eşleşen oyun yok. Bir firma adı (Citadel, IMC) veya beceri (Kelly, dizi) deneyin. Ctrl K kütüphanede de arar.')}</div>}
       </div>
-      {ui.inspector && <div className="insp-col"><Inspector id={hover} history={history} open={open} /></div>}
+
     </div>
   );
 }
@@ -930,12 +937,15 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
         <button onClick={openAi} title="Ctrl+J">AI</button>
         <span style={{ flex: 1 }} />
         {RULES[meta.id] && <button className="btn sm" style={{ alignSelf: 'center' }} onClick={() => setWatch(true)} title={t('Animated walkthrough of the rules, scoring and strategy — pause, rewind or take control at any time', 'Kuralların, puanlamanın ve stratejinin animasyonlu anlatımı — istediğiniz an durdurun, geri alın veya kontrolü alın')}><svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style={{ marginRight: 6, verticalAlign: -1 }}><path d="M3 1.5v13L14 8z" /></svg>{t('Watch and learn', 'İzle ve öğren')}</button>}
-        {tab === 'play' && RULES[meta.id] && <button className={`btn ghost sm hide-m ${ui.rulesDock ? 'sel' : ''}`} style={{ alignSelf: 'center' }} onClick={() => setUi((u) => ({ rulesDock: !u.rulesDock }))} title={t('Show the rules next to the game without stopping it (Alt+R)', 'Kuralları oyunu durdurmadan yanında göster (Alt+R)')}>{t('Rules alongside', 'Kurallar yanda')}</button>}
-        {tab === 'play' && <div className="seg sm hide-m" style={{ alignSelf: 'center' }} role="group" aria-label={t('Table layout', 'Masa düzeni')}>
-          <button className={ui.statsPane ? 'on' : ''} onClick={() => setUi((u) => ({ statsPane: !u.statsPane }))} title={t('Live statistics to the right of the board', 'Tahtanın sağında canlı istatistikler')}>{t('Stats', 'İstatistik')}</button>
-          <button className={ui.blotter ? 'on' : ''} onClick={() => setUi((u) => ({ blotter: !u.blotter }))} title={t('Blotter of this session’s answers under the board', 'Bu oturumun cevap defteri tahtanın altında')}>{t('Blotter', 'Defter')}</button>
-          <button className={ui.boardMax ? 'on' : ''} onClick={() => setUi((u) => ({ boardMax: !u.boardMax }))} title={t('Wide table: the board uses the whole window width', 'Geniş masa: tahta tüm pencere genişliğini kullanır')}>{t('Wide', 'Geniş')}</button>
-        </div>}
+        {tab === 'play' && <details className="view-menu hide-m" style={{ alignSelf: 'center' }}>
+          <summary className="btn ghost sm">{t('View', 'Görünüm')} ▾</summary>
+          <div className="view-menu-pop" role="group" aria-label={t('Table layout', 'Masa düzeni')}>
+            {RULES[meta.id] && <label><input type="checkbox" checked={ui.rulesDock} onChange={() => setUi((u) => ({ rulesDock: !u.rulesDock }))} />{t('Rules alongside (Alt+R)', 'Kurallar yanda (Alt+R)')}</label>}
+            <label><input type="checkbox" checked={ui.statsPane} onChange={() => setUi((u) => ({ statsPane: !u.statsPane }))} />{t('Live statistics on the right', 'Sağda canlı istatistik')}</label>
+            <label><input type="checkbox" checked={ui.blotter} onChange={() => setUi((u) => ({ blotter: !u.blotter }))} />{t('Answer blotter under the board', 'Tahtanın altında cevap defteri')}</label>
+            <label><input type="checkbox" checked={ui.boardMax} onChange={() => setUi((u) => ({ boardMax: !u.boardMax }))} />{t('Wide table', 'Geniş masa')}</label>
+          </div>
+        </details>}
         {tab === 'play' && <button className="btn ghost sm" style={{ alignSelf: 'center' }} onClick={restart}>{t('Restart', 'Yeniden başlat')}</button>}
       </div>
       {generic && tab === 'play' && <div className={`mode-note m-${mode}`} style={{ marginBottom: 10 }}><b>{t(m.name[0], m.name[1])}</b><span>{mode === 'coach'
