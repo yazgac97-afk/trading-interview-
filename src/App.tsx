@@ -145,8 +145,20 @@ export default function App() {
   const setToast = (m: string) => { setToastRaw(m); window.clearTimeout(toastT.current); toastT.current = window.setTimeout(() => setToastRaw(''), 2600); };
   const restartArm = useRef(0);
   const ai = useAi();
-  const [aiOpen, setAiOpenRaw] = useState(() => { try { return localStorage.getItem('spreaddesk.v1.aiOpen') === '1'; } catch { return false; } });
+  // the AI panel reopens by itself only on wide screens; on the phone it would cover the page you opened
+  const [aiOpen, setAiOpenRaw] = useState(() => { try { return localStorage.getItem('spreaddesk.v1.aiOpen') === '1' && window.innerWidth > 1100; } catch { return false; } });
   const setAiOpen = (f: boolean | ((o: boolean) => boolean)) => setAiOpenRaw((o) => { const n = typeof f === 'function' ? f(o) : f; try { localStorage.setItem('spreaddesk.v1.aiOpen', n ? '1' : '0'); } catch { /* ignore */ } return n; });
+  // drop-down menus (Display, View) close on a click elsewhere or Esc, like any menu
+  useEffect(() => {
+    const close = (keep?: Node | null) => document.querySelectorAll('details.view-menu[open]').forEach((d) => { if (!keep || !d.contains(keep)) d.removeAttribute('open'); });
+    const down = (e: PointerEvent) => close(e.target as Node);
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && document.querySelector('details.view-menu[open]')) { close(); e.stopPropagation(); } };
+    const click = (e: MouseEvent) => { const b = (e.target as HTMLElement).closest('.view-menu-pop .menu-row'); if (b) close(); };
+    document.addEventListener('pointerdown', down); window.addEventListener('keydown', key, true); document.addEventListener('click', click);
+    return () => { document.removeEventListener('pointerdown', down); window.removeEventListener('keydown', key, true); document.removeEventListener('click', click); };
+  }, []);
+  // Esc closes the AI panel (it used to stay over the page until its own ✕ was found)
+  useEffect(() => { if (!aiOpen) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('.overlay, .stage')) { setAiOpen(false); } }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [aiOpen]); // eslint-disable-line react-hooks/exhaustive-deps
   const ui = useUi(); const gp = useGameplay();
   const view = stack[stack.length - 1];
 

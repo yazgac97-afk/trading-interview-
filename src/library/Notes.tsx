@@ -44,9 +44,13 @@ export function NotesBox({ id, title, target }: { id: string; title: string; tar
   useEffect(() => () => { window.clearTimeout(timer.current); saveNote(id, cur.current); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const id2 = setTimeout(() => paint(target.current, n.hl), 50); return () => clearTimeout(id2); }, [n.hl, target]);
   useEffect(() => () => paint(null, []), []);
+  const [hint, setHint] = useState('');
   const addSel = () => {
     const sel = window.getSelection(); const s = sel?.toString().trim();
-    if (!s || s.length > 400 || !target.current || !sel?.anchorNode || !target.current.contains(sel.anchorNode)) return;
+    // a press with nothing selected used to do nothing at all: say what to do instead
+    if (!s || !target.current || !sel?.anchorNode || !target.current.contains(sel.anchorNode)) { setHint(t('Select some text in the page above first, then press again.', 'Önce yukarıdaki metinden bir bölüm seçin, sonra tekrar basın.')); return; }
+    if (s.length > 400) { setHint(t('That selection is too long to highlight (400 characters at most).', 'Seçim vurgulamak için çok uzun (en fazla 400 karakter).')); return; }
+    setHint('');
     if (!cur.current.hl.includes(s)) update({ hl: [...cur.current.hl, s] }, true);
     sel.removeAllRanges(); setOpen(true);
   };
@@ -54,7 +58,7 @@ export function NotesBox({ id, title, target }: { id: string; title: string; tar
     <section className="panel notes-box">
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <button className="btn ghost sm" onClick={() => setOpen((o) => !o)} aria-expanded={open}>{open ? '▾' : '▸'} {t('My notes', 'Notlarım')}{n.text.trim() || n.hl.length ? ` · ${n.hl.length} ${t('highlights', 'vurgu')}` : ''}</button>
-        <button className="btn sm" onMouseDown={(e) => e.preventDefault()} onClick={addSel} title={t('Select text above, then click to highlight it', 'Yukarıda bir metin seçin, sonra vurgulamak için tıklayın')}>{t('Highlight selection', 'Seçimi vurgula')}</button>
+        <button className="btn sm" onMouseDown={(e) => e.preventDefault()} onClick={addSel} title={t('Select text above, then click to highlight it', 'Yukarıda bir metin seçin, sonra vurgulamak için tıklayın')}>{t('Highlight selection', 'Seçimi vurgula')}</button>{hint && <span className="faint" role="status" style={{ fontSize: 12.5 }}>{hint}</span>}
       </div>
       {open && <>
         <textarea className="field" rows={4} value={n.text} placeholder={t('Your own notes on this page — saved automatically, only on this device.', 'Bu sayfaya kendi notlarınız — otomatik kaydedilir, yalnızca bu cihazda.')} onChange={(e) => update({ text: e.target.value })} />
