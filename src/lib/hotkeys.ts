@@ -21,12 +21,13 @@ export function handleGameHotkey(e: KeyboardEvent): boolean {
   const typing = (tag === 'INPUT' && !inNum) || tag === 'TEXTAREA' || tag === 'SELECT' || !!tgt?.isContentEditable;
   if (typing) return false;
   if (document.querySelector('.overlay')) return false; // palette, help, watch-and-learn own the keyboard
-  const main = document.querySelector('.main'); if (!main) return false;
+  // the full-screen play stage (a portal on <body>) owns the keys while a round runs
+  const main = document.querySelector('.stage') || document.querySelector('.main'); if (!main) return false;
   const k = e.key.toLowerCase();
   const click = (b: Element | undefined) => { if (!b) return false; e.preventDefault(); (b as HTMLButtonElement).click(); return true; };
 
   if (gp.instantChoice) {
-    const box = [...main.querySelectorAll('.choices')].find(visible);
+    const box = [...main.querySelectorAll('.choices, .stage-choices')].find(visible);
     if (box) {
       const btns = [...box.querySelectorAll(':scope > button')].filter((b) => visible(b) && enabled(b));
       if (!inNum && /^[1-9]$/.test(k)) return click(btns[+k - 1]);

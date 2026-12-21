@@ -1058,3 +1058,109 @@ table.t .tx .katex { font-size: 1.08em; }
 .keypad .kp-space { font-size: 13px; }
 /* touch screens show the keypad: its Submit is the only one, the extra ↵ beside the box goes */
 @media (pointer: coarse) { .col:has(> .keypad.auto) .submit-side { display: none; } }
+
+/* ---- 3.2.1 navigation: five accordion sections + settings at the bottom ---- */
+.side-group { display: block; margin-bottom: 2px; }
+.side-head { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 0 10px; width: 100%; padding: 9px 10px; background: none; border: 0; border-radius: 6px; cursor: pointer; color: var(--text); font-weight: 600; font-size: 13.5px; text-align: left; }
+.side-head:hover { background: var(--panel2); }
+.side-head .ico { color: var(--muted); display: grid; place-items: center; }
+.side-group.here > .side-head .ico { color: var(--accent); }
+.side-head .chev { color: var(--faint); font-size: 11px; }
+.side-items { padding: 2px 0 8px 12px; border-left: 1px solid var(--line); margin-left: 19px; }
+.side-items .navitem { padding: 6px 10px; }
+.side-items .navitem.active::before { left: -13px; }
+.side-bottom { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
+.sidebar.collapsed .side-head { grid-template-columns: 1fr; justify-items: center; padding: 9px 0; }
+.sidebar.collapsed .side-head .lbl, .sidebar.collapsed .side-head .chev { display: none; }
+.sys-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; border-bottom: 1px solid var(--line); }
+.sys-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; color: var(--muted); cursor: pointer; font-size: 13.5px; margin-bottom: -1px; }
+.sys-tabs button.on { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+.sys-tabs button:hover { color: var(--text); }
+
+/* ---- 3.2.1 play stage: full screen while a round runs (like the original TI mobile trainer) ---- */
+body.playing { overflow: hidden; }
+.stage { position: fixed; inset: 0; z-index: 900; display: flex; flex-direction: column; background: #212a3b; color: #f2f5fa;
+  font-family: Roboto, system-ui, sans-serif; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.stage-bar { display: flex; justify-content: space-between; align-items: flex-start; padding: 18px 22px 0; }
+.stage-left { display: flex; gap: 14px; }
+.stage-icon { background: none; border: 0; color: #b8c1cf; padding: 8px; border-radius: 10px; cursor: pointer; line-height: 0; }
+.stage-icon:hover, .stage-icon:focus-visible { background: rgba(255,255,255,.08); color: #fff; outline: none; }
+.stage-right { display: flex; gap: 34px; text-align: right; }
+.stage-stat > span { display: block; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: #b8c1cf; }
+.stage-stat b { display: block; font-size: 30px; font-weight: 400; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.stage-stat b .katex { font-size: 1em; }
+.stage-stat b .timer { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+.stage-stat b .low { color: #ff8a80; }
+.stage-stat.score b { color: #5b8def; }
+.stage-stat b .neg { color: #ff8a80; }
+.stage-stat b small { font-size: 16px; color: #8d97a8; }
+.stage-sub { display: flex; gap: 18px; justify-content: center; color: #8d97a8; font-size: 14px; padding-top: 6px; min-height: 22px; }
+.stage-body { flex: 1; display: flex; flex-direction: column; align-items: center; min-height: 0; overflow-y: auto; }
+.stage-body.paused { visibility: hidden; }
+.stage-q { flex: 1 1 auto; min-height: 120px; display: flex; align-items: flex-end; justify-content: center; padding: 0 20px 26px; font-size: 54px; font-weight: 700; color: #fff; text-align: center; }
+.stage-q .katex { font-size: 1em; color: #fff; }
+.stage-q.flash-up .katex { color: #7ee2a8; } .stage-q.flash-down .katex { color: #ff8a80; }
+.stage-answer { width: min(82%, 560px); border-bottom: 2px solid #4a5568; display: flex; justify-content: center; position: relative; }
+.stage-answer .numbox-wrap { width: 100%; display: block; position: relative; }
+.stage-answer input.field { width: 100% !important; background: transparent !important; border: 0 !important; box-shadow: none !important; color: #fff !important;
+  text-align: center; font-size: 42px !important; height: 64px !important; padding: 0 !important; font-family: Roboto, system-ui, sans-serif; caret-color: #5b8def; }
+.stage-answer input.field::placeholder { color: #8d97a8; opacity: 1; }
+.stage-answer .num-preview { position: absolute; right: 0; top: 50%; transform: translate(105%, -50%); color: #b8c1cf; }
+.stage-note { min-height: 22px; color: #ffcf73; font-size: 14px; padding: 8px 20px 0; text-align: center; }
+.stage-hint, .stage-last { color: #b8c1cf; font-size: 15px; padding: 4px 20px; text-align: center; }
+.stage-last.up { color: #7ee2a8; } .stage-last.down { color: #ff8a80; }
+.stage-last .katex { color: inherit; }
+.stage-link { background: none; border: 0; color: #8fb0ff; font-size: 15px; cursor: pointer; padding: 6px 10px; }
+.stage-pad { margin-top: auto; width: 100%; background: #343f51; border-radius: 34px 34px 0 0; padding: 14px 0 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.stage-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: min(80%, 520px); }
+.stage-key { background: #475264; color: #e9edf3; border: 0; border-radius: 16px; height: 70px; font-size: 34px; font-weight: 500; cursor: pointer; font-family: Roboto, system-ui, sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 10px; transition: background .08s; touch-action: manipulation; user-select: none; }
+@media (hover: hover) { .stage-key:hover { background: #525e72; } } .stage-key:active { background: #5d6a80; }
+.stage-key.del { color: #ff6b6b; font-weight: 700; font-size: 26px; }
+.stage-key.ok, .stage-ok { background: #3b62e6; color: #fff; font-weight: 700; font-size: 28px; }
+.stage-key.ok:hover, .stage-ok:hover { background: #4a70f0; }
+.stage-key.space { width: min(80%, 520px); height: 44px; font-size: 16px; color: #c9d1dd; }
+.stage-key:focus-visible, .stage-ok:focus-visible { outline: 3px solid #8fb0ff; outline-offset: 2px; }
+.stage-ok { border: 0; border-radius: 16px; height: 60px; padding: 0 36px; cursor: pointer; }
+.stage-choices { margin-top: auto; width: 100%; background: #343f51; border-radius: 34px 34px 0 0; padding: 18px 0 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; justify-content: center; padding-left: max(10%, calc(50% - 260px)); padding-right: max(10%, calc(50% - 260px)); }
+.stage-choices .stage-key { height: 84px; font-size: 26px; position: relative; }
+.stage-choices .stage-key .katex { color: #fff; }
+.stage-kn { position: absolute; left: 12px; top: 8px; font-size: 13px; color: #8d97a8; }
+.stage-card { width: min(92%, 620px); background: #f7f8fb; color: #1b2230; border-radius: 16px; padding: 16px; margin-bottom: 18px; }
+.stage-cover { position: absolute; inset: 0; background: rgba(20,26,38,.96); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; z-index: 2; text-align: center; padding: 24px; }
+.stage-cover-t { font-size: 28px; font-weight: 600; }
+.stage-cover-s { color: #b8c1cf; max-width: 420px; }
+.stage-cover .stage-key { height: 60px; font-size: 20px; padding: 0 28px; }
+@media (max-width: 420px) { .stage-q { font-size: 44px; } .stage-key { height: 62px; font-size: 30px; } .stage-stat b { font-size: 26px; } .stage-right { gap: 22px; } }
+@media (min-width: 900px) and (min-height: 700px) { .stage-keys { width: 440px; } .stage-key { height: 64px; } .stage-q { font-size: 64px; } }
+@media (max-height: 640px) { .stage-key { height: 50px; font-size: 24px; } .stage-q { min-height: 70px; font-size: 40px; padding-bottom: 12px; } }
+/* the question keeps its maths layout (fractions, powers) but in the bold sans of the original trainer */
+.stage-q .katex .mord, .stage-q .katex .mbin, .stage-q .katex .mrel, .stage-q .katex .mopen, .stage-q .katex .mclose, .stage-q .katex .mpunct, .stage-q .katex .mord * { font-family: Roboto, system-ui, sans-serif !important; font-style: normal !important; font-weight: 700; }
+.stage-choices .katex .mord, .stage-choices .katex .mbin, .stage-choices .katex .mord *, .stage-answer .num-preview .katex .mord * { font-family: Roboto, system-ui, sans-serif !important; font-style: normal !important; }
+/* play mode for the other games: the board gets the screen */
+body.playing-generic .topbar, body.playing-generic .sidebar, body.playing-generic .side-resizer, body.playing-generic .statusbar,
+body.playing-generic .gamepage .ghead, body.playing-generic .gamepage .modebar, body.playing-generic .gamepage > .tabs, body.playing-generic .gamepage .mode-note { display: none !important; }
+body.playing-generic .body { grid-template-columns: minmax(0, 1fr) !important; height: 100vh; }
+body.playing-generic .app, body.playing-generic #root > div { grid-template-rows: minmax(0, 1fr) !important; }
+body.playing-generic .main { grid-column: 1 / -1 !important; grid-row: 1 / -1 !important; padding: 12px 20px 20px; height: 100vh; overflow: auto; }
+.run-strip { display: flex; align-items: center; gap: 12px; padding: 4px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.run-strip b { font-size: 16px; }
+.stage-q.seq { font-size: 40px; flex-wrap: wrap; line-height: 1.3; }
+@media (max-width: 420px) { .stage-q.seq { font-size: 30px; } }
+.stage-qnav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 92vw; }
+.stage-qnav button { min-width: 34px; height: 34px; border-radius: 10px; border: 1px solid #4a5568; background: transparent; color: #b8c1cf; font-size: 14px; cursor: pointer; }
+.stage-qnav button.ans { background: #475264; color: #fff; border-color: #475264; }
+.stage-qnav button.cur { border-color: #5b8def; color: #fff; box-shadow: 0 0 0 2px #5b8def inset; }
+.stage-navrow { display: flex; gap: 10px; justify-content: space-between; width: min(92%, 620px); padding: 10px 0; }
+.stage-link:disabled { opacity: .35; cursor: default; }
+.stage-key.sel { background: #3b62e6; color: #fff; }
+.stage-key.sel .katex { color: #fff; }
+.stage-choices .stage-key { font-size: 24px; }
+.stage-text { width: min(92%, 760px); margin-top: auto; padding: 10px 0 22px; font-size: 21px; line-height: 1.55; color: #fff; }
+.stage-text .katex { color: #fff; }
+.stage-tag { margin-top: 8px; font-size: 13px; color: #b8c1cf; border: 1px solid #4a5568; border-radius: 999px; padding: 2px 10px; }
+.stage-choices .stage-key { height: auto; min-height: 76px; padding: 12px 16px 12px 28px; white-space: normal; line-height: 1.3; text-align: center; }
+@media (max-width: 520px) { .stage-choices { grid-template-columns: 1fr; padding-left: 6%; padding-right: 6%; } .stage-choices .stage-key { min-height: 60px; font-size: 20px; } }
+.stage-qnav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: min(96vw, 760px); padding: 3px 4px; scrollbar-width: thin; }
+.stage-qnav button { flex: 0 0 auto; }
+.stage-answer input.field::placeholder { font-size: 26px; }

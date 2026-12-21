@@ -10,6 +10,7 @@ import { loadPrefs, savePrefs, useT } from '../lib/store';
 import { sfx } from '../lib/sound';
 import { fmt, mmss } from '../lib/util';
 import { Check, Countdown, MathText, NumBox, ResultScreen, Seg, useNow } from '../ui/kit';
+import { AnswerLine, BigPad, PlayStage, StageClock } from '../ui/PlayStage';
 import { useAttemptLog, useMode } from '../lib/mode';
 import { CoachCard, ModeNote, SavedConfigs } from '../ui/train';
 import { FIRMS, type FirmConf, type Item, type SectionDef } from './firms';
@@ -158,41 +159,44 @@ function Runner({ conf, opts, label, onDone, onAgain, onSetup }: { conf: FirmCon
 
   const it = sec.items[cur];
   const answered = answers[si].filter((a) => a.given.trim()).length;
+  const numeric = /^[-−\d.,/ %]+$/.test(String(it.answer ?? ''));
+  const goTo = (k: number) => { if (!def.mc) setAnswer(cur, draft); setCur(k); setDraft(answers[si][k].given); };
   return (
-    <div className="col" style={{ maxWidth: 860, margin: '0 auto' }}>
-      <div className="row" style={{ justifyContent: 'space-between' }}>
-        <span><b>{t(def.title[0], def.title[1])}</b> {sections.length > 1 && <span className="faint">({si + 1} / {sections.length})</span>}</span>
-        {opts.timeMul ? <Countdown endAt={endAt} now={card ? endAt - 1 : now} warn={def.clock.kind === 'per' ? 8 : 30} /> : <span className="faint">{t('untimed', 'süresiz')}</span>}
-        <span className="mono" data-plain="1">{t('Question', 'Soru')} {cur + 1} / {sec.items.length}{def.nav === 'free' ? ` · ${answered} ${t('answered', 'cevaplı')}` : ''}</span>
-        {def.nav === 'free' && <button className="btn sm" onClick={() => setConfirmOpen(true)}>{t('Submit section', 'Bölümü teslim et')}</button>}
-      </div>
+    <PlayStage
+      time={opts.timeMul ? <StageClock endAt={endAt} now={card ? endAt - 1 : now} warn={def.clock.kind === 'per' ? 8 : 30} /> : undefined}
+      score={<span data-plain="1">{answered}<small data-plain="1"> / {sec.items.length}</small></span>} scoreLabel={t('ANSWERED', 'CEVAPLI')}
+      onExit={() => { if (!def.mc) setAnswer(cur, draft); nextSection(); }}
+      sub={<div className="col" style={{ alignItems: 'center', gap: 8 }}>
+        <span data-plain="1">{t(def.title[0], def.title[1])}{sections.length > 1 ? ` · ${t('section', 'bölüm')} ${si + 1} / ${sections.length}` : ''} · {t('Question', 'Soru')} {cur + 1} / {sec.items.length}</span>
+        {def.nav === 'free' && <div className="stage-qnav">{sec.items.map((_, k) => <button key={k} data-plain="1" aria-label={`${t('Question', 'Soru')} ${k + 1}${answers[si][k].given.trim() ? ` · ${t('answered', 'cevaplı')}` : ` · ${t('blank', 'boş')}`}`} aria-current={k === cur ? 'step' : undefined} className={`${k === cur ? 'cur' : ''} ${answers[si][k].given.trim() ? 'ans' : ''}`} onClick={() => goTo(k)}>{k + 1}</button>)}</div>}
+      </div>}
+    >
       {confirmOpen && def.nav === 'free' && (
-        <div className="banner warn row" role="alertdialog" aria-label={t('Submit section', 'Bölümü teslim et')} data-plain="1" style={{ justifyContent: 'space-between' }}>
-          <span>{t(`Hand in now? ${answered} answered, ${sec.items.length - answered} blank. Your choices are drafts until you hand in; after that they are final.`, `Şimdi teslim edilsin mi? ${answered} cevaplı, ${sec.items.length - answered} boş. Seçimleriniz teslime kadar taslaktır; teslimden sonra kesinleşir.`)}</span>
-          <span className="row"><button className="btn sm ghost" onClick={() => setConfirmOpen(false)} autoFocus>{t('Keep working', 'Çalışmaya devam')}</button><button className="btn sm primary" onClick={() => { if (!def.mc) setAnswer(cur, draft); nextSection(); }}>{t('Hand in', 'Teslim et')}</button></span>
+        <div className="stage-cover" role="alertdialog" aria-label={t('Submit section', 'Bölümü teslim et')} data-plain="1">
+          <div className="stage-cover-t">{t('Hand in this section?', 'Bölüm teslim edilsin mi?')}</div>
+          <div className="stage-cover-s" data-plain="1">{t(`${answered} answered, ${sec.items.length - answered} blank. Your choices are drafts until you hand in; after that they are final.`, `${answered} cevaplı, ${sec.items.length - answered} boş. Seçimleriniz teslime kadar taslaktır; teslimden sonra kesinleşir.`)}</div>
+          <div className="row" style={{ gap: 12, justifyContent: 'center' }}><button className="stage-key" onClick={() => setConfirmOpen(false)} autoFocus>{t('Keep working', 'Çalışmaya devam')}</button><button className="stage-ok" onClick={() => { if (!def.mc) setAnswer(cur, draft); nextSection(); }}>{t('Hand in', 'Teslim et')}</button></div>
         </div>
       )}
-      {def.nav === 'free' && <div className="qnav" data-plain="1">{sec.items.map((_, k) => <button key={k} aria-label={`${t('Question', 'Soru')} ${k + 1}${answers[si][k].given.trim() ? ` · ${t('answered', 'cevaplı')}` : ` · ${t('blank', 'boş')}`}`} aria-current={k === cur ? 'step' : undefined} className={`${k === cur ? 'cur' : ''} ${answers[si][k].given.trim() ? 'ans' : ''}`} onClick={() => { if (!def.mc) setAnswer(cur, draft); setCur(k); setDraft(answers[si][k].given); }}>{k + 1}</button>)}</div>}
-      <div className="panel">
-        {it.tag && <div className="row" style={{ gap: 6, marginBottom: 6 }}><span className="pill">{t(it.tag[0], it.tag[1])}</span></div>}
-        <div style={{ fontSize: it.big ? 28 : 16.5, lineHeight: 1.55, textAlign: it.big ? 'center' : undefined, fontFamily: it.big ? 'var(--font-q)' : undefined, padding: it.big ? '14px 0' : undefined }}><MathText dfrac text={t(it.text[0], it.text[1])} /></div>
-        {card ? <CoachCard ok={card.ok} given={card.given} answer={it.answer} fast={it.sol} onNext={coachNext} /> : <div style={{ marginTop: 12 }}>
-          {def.mc && it.choices ? (
-            <div className="choices">{it.choices.map((c) => <button key={c} className={`btn ${answers[si][cur].given === c ? 'sel' : ''}`} onClick={() => choose(c)}>{c}</button>)}</div>
-          ) : (
-            <div className="row"><div className="grow"><NumBox value={draft} onChange={setDraft} onEnter={submitTyped} autoFocus big placeholder={it.placeholder ? t(it.placeholder[0], it.placeholder[1]) : ''} /></div>
-              <button className="btn primary lg" onClick={submitTyped}>{def.nav === 'free' ? t('Save', 'Kaydet') : t('Save and proceed', 'Kaydet ve ilerle')}</button></div>
-          )}
-        </div>}
-        {def.nav === 'free' && (
-          <div className="row" style={{ justifyContent: 'space-between', marginTop: 12 }}>
-            <button className="btn" disabled={cur === 0} onClick={() => { if (!def.mc) setAnswer(cur, draft); setCur(cur - 1); setDraft(answers[si][cur - 1].given); }}>← {t('Previous', 'Önceki')}</button>
-            <button className="btn" disabled={cur === sec.items.length - 1} onClick={() => { if (!def.mc) setAnswer(cur, draft); setCur(cur + 1); setDraft(answers[si][cur + 1].given); }}>{t('Next', 'Sonraki')} →</button>
-          </div>
-        )}
-        {def.nav === 'seq' && def.mc && <div className="row" style={{ justifyContent: 'flex-end', marginTop: 10 }}><button className="btn ghost sm" onClick={advance}>{t('Skip', 'Geç')}</button></div>}
-      </div>
-    </div>
+      {it.tag && <div className="stage-tag" data-plain="1">{t(it.tag[0], it.tag[1])}</div>}
+      <div className={it.big ? 'stage-q' : 'stage-text'}><MathText dfrac text={t(it.text[0], it.text[1])} /></div>
+      {card ? <div className="stage-card"><CoachCard ok={card.ok} given={card.given} answer={it.answer} fast={it.sol} onNext={coachNext} /></div> : def.mc && it.choices ? (<>
+        <div className="stage-navrow">
+          {def.nav === 'free' ? <button className="stage-link" disabled={cur === 0} onClick={() => goTo(cur - 1)}>← {t('Previous', 'Önceki')}</button> : <span />}
+          {def.nav === 'free' && <button className="stage-link" onClick={() => setConfirmOpen(true)}>{t('Submit section', 'Bölümü teslim et')}</button>}
+          {def.nav === 'free' ? <button className="stage-link" disabled={cur === sec.items.length - 1} onClick={() => goTo(cur + 1)}>{t('Next', 'Sonraki')} →</button> : <button className="stage-link" onClick={advance}>{t('Skip', 'Geç')}</button>}
+        </div>
+        <div className="stage-choices">{it.choices.map((c, k) => <button key={c} className={`stage-key ${answers[si][cur].given === c ? 'sel' : ''}`} aria-pressed={answers[si][cur].given === c} onClick={() => choose(c)}><span className="stage-kn" data-plain="1">{k + 1}</span><MathText dfrac text={c} /></button>)}</div>
+      </>) : (<>
+        <AnswerLine value={draft}><NumBox value={draft} onChange={setDraft} onEnter={submitTyped} autoFocus big padOnly={numeric} placeholder={it.placeholder ? t(it.placeholder[0], it.placeholder[1]) : '?'} /></AnswerLine>
+        <div className="stage-navrow">
+          {def.nav === 'free' ? <button className="stage-link" disabled={cur === 0} onClick={() => goTo(cur - 1)}>← {t('Previous', 'Önceki')}</button> : <span />}
+          {def.nav === 'free' && <button className="stage-link" onClick={() => setConfirmOpen(true)}>{t('Submit section', 'Bölümü teslim et')}</button>}
+          {def.nav === 'free' ? <button className="stage-link" disabled={cur === sec.items.length - 1} onClick={() => goTo(cur + 1)}>{t('Next', 'Sonraki')} →</button> : <span />}
+        </div>
+        {numeric ? <BigPad value={draft} onChange={setDraft} onEnter={submitTyped} /> : <button className="stage-ok" style={{ marginTop: 'auto', marginBottom: 24 }} onClick={submitTyped}>{def.nav === 'free' ? t('Save', 'Kaydet') : t('Save and proceed', 'Kaydet ve ilerle')}</button>}
+      </>)}
+    </PlayStage>
   );
 }
 export type { SectionDef, B };

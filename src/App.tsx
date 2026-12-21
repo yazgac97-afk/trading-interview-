@@ -58,6 +58,7 @@ type LibSection = 'iq' | 'plans' | 'courses' | 'read';
 const libSection = (v: View): LibSection | undefined => (LIB_PAGES as Record<string, LibSection>)[v.page];
 
 type Tab = 'play' | 'rules' | 'history';
+const SYS_PAGES = ['settings', 'appearance', 'keys', 'workspaces', 'aiprov', 'backup'];
 type Simple = 'fix' | 'flash' | 'labs' | 'btlab' | 'aiprov' | 'home' | 'progress' | 'settings' | 'bookmarks' | 'daily' | 'favorites' | 'recent' | 'formulas' | 'mshort' | 'mistakes' | 'index' | 'calendar' | 'records' | 'reports' | 'appearance' | 'workspaces' | 'backup' | 'keys';
 type AiView = { page: 'ai'; mode?: 'copilot' | 'tutor' | 'interview' | 'generator' | 'reports' | 'curriculum' | 'mistakes' };
 type View = { page: Simple } | AiView | { page: 'cat'; cat: string } | { page: 'game'; id: string; tab: Tab; mode?: Mode } | { page: 'analytics'; tab?: string } | LibView;
@@ -138,6 +139,8 @@ export default function App() {
   const [help, setHelp] = useState(false);
   const [mnav, setMnav] = useState(false); // phone: the full menu as a drawer
   const [mq, setMq] = useState(''); // phone menu search
+  // the drawer covers the ☰ button, so Escape and the ✕ in the drawer close it too (not only Back and the dimmed area)
+  useEffect(() => { if (!mnav) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setMnav(false); } }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [mnav]);
   const [toast, setToastRaw] = useState(''); const toastT = useRef(0);
   const setToast = (m: string) => { setToastRaw(m); window.clearTimeout(toastT.current); toastT.current = window.setTimeout(() => setToastRaw(''), 2600); };
   const restartArm = useRef(0);
@@ -385,6 +388,17 @@ export default function App() {
   const bm = useBookmarks();
   const nb = Object.keys(bm).length;
   const dueN = useMemo(() => dueCards().length, [view]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [sideOpen, setSideOpen] = useState<string>(() => loadPrefs('side-open', { g: 'train' }).g);
+  /** an accordion section of the rail: its heading is a real button, only one section is open, the current one opens itself */
+  const sideGroup = (id: string, ico: ReactNode, title: string, here: boolean, body: ReactNode) => {
+    const open = (mnav && mq.trim()) || sideOpen === id || (here && sideOpen !== `-${id}`);
+    const toggle = () => { const v = open ? `-${id}` : id; setSideOpen(v); savePrefs('side-open', { g: v }); };
+    return (<div className={`side-group ${open ? 'open' : ''} ${here ? 'here' : ''}`}>
+      {!(mnav && mq.trim()) && <button className="side-head" onClick={() => { if (ui.sidebarCollapsed) setUi({ sidebarCollapsed: false }); toggle(); }} aria-expanded={!!open} title={ui.sidebarCollapsed ? title : undefined}>
+        <span className="ico">{ico}</span><span className="lbl">{title}</span><span className="chev" aria-hidden="true">{open ? '▾' : '▸'}</span></button>}
+      {open && !ui.sidebarCollapsed && <div className="side-items">{body}</div>}
+    </div>);
+  };
   const group = (id: string, title: string, body: ReactNode) => (<>
     {!(mnav && mq.trim()) && <h6 className="sec" onClick={() => togglePanel(`side-${id}`)}>{title}<span>{ui.collapsed[`side-${id}`] ? '+' : '−'}</span></h6>}
     {(!ui.collapsed[`side-${id}`] || (mnav && mq.trim())) && body}
@@ -433,34 +447,46 @@ export default function App() {
             {mnav && <div className="mnav-top">
               <input className="field" type="search" value={mq} onChange={(e) => setMq(e.target.value)} placeholder={t('Search the menu', 'Menüde ara')} aria-label={t('Search the menu', 'Menüde ara')} />
               <button className="btn sm" onClick={() => { setMnav(false); root({ page: 'settings' }); }}>{t('Settings', 'Ayarlar')}</button>
+              <button className="iconbtn" onClick={() => setMnav(false)} aria-label={t('Close the menu', 'Menüyü kapat')} title={t('Close the menu', 'Menüyü kapat')}>✕</button>
             </div>}
-            {group('ws', t('Workspace', 'Çalışma alanı'), <>
+            {/* Five sections instead of six long lists: Today, Games, Learn, Progress, AI. Only one section is open at a
+                time (the one you are in opens by itself), Settings sits at the bottom. Every page is still one click away. */}
+            {sideGroup('today', IC.dash, t('Today', 'Bugün'), view.page === 'home' || ['daily', 'favorites', 'recent', 'fix'].includes(view.page), <>
               {nav(view.page === 'home', IC.dash, t('Dashboard', 'Kontrol paneli'), '', home)}
-              {nav(false, IC.play, t('Continue', 'Devam et'), '', continueTraining)}
+              {nav(false, IC.play, t('Continue where I left off', 'Kaldığım yerden devam'), '', continueTraining)}
               {nav(view.page === 'daily', IC.plan, t('Daily plan', 'Günlük plan'), '', () => root({ page: 'daily' }))}
-              {nav(view.page === 'flash', IC.queue, t('Learning queue', 'Öğrenme kuyruğu'), dueN || '', () => root({ page: 'flash' }))}
               {nav(view.page === 'favorites', IC.star, t('Favorites', 'Favoriler'), ui.pinned.length || '', () => root({ page: 'favorites' }))}
               {nav(view.page === 'recent', IC.clock, t('Recently played', 'Son oynananlar'), '', () => root({ page: 'recent' }))}
             </>)}
-            {group('train', t('Training', 'Antrenman'), CATEGORIES.map((c) => {
+            {sideGroup('train', IC.play, t('Games', 'Oyunlar'), view.page === 'cat' || view.page === 'game', CATEGORIES.map((c) => {
               const gs = GAMES.filter((g) => g.cat === c.id);
               const played = gs.filter((g) => history[g.id]?.length).length;
               return <span key={c.id}>{nav(activeCat === c.id, CAT_ICON[c.id], t(TRAIN_NAME[c.id][0], TRAIN_NAME[c.id][1]), played ? `${played}/${gs.length}` : gs.length, () => root({ page: 'cat', cat: c.id }), <span className={`prog ${played ? '' : 'empty'}`}><i style={{ width: `${(played / gs.length) * 100}%` }} /></span>)}</span>;
             }))}
-            {group('lib', t('Knowledge center', 'Bilgi merkezi'), <>
-              {nav(sec === 'iq', LIB_ICON.iq, t('Questions', 'Sorular'), t('1,071', '1.071'), () => libRoot({ page: 'iq', tab: 'cats' }))}
-              {nav(view.page === 'btlab', IC.puzzle, t('Brainteaser library', 'Bulmaca kütüphanesi'), '110', () => root({ page: 'btlab' }))}
-              {nav(view.page === 'mshort', IC.bolt, t('Mental shortcuts', 'Zihinsel kısayollar'), '', () => root({ page: 'mshort' }))}
-              {nav(view.page === 'formulas', IC.sigma, t('Formula library', 'Formül kütüphanesi'), '', () => root({ page: 'formulas' }))}
+            {sideGroup('lib', LIB_ICON.courses, t('Learn', 'Öğren'), !!sec || ['btlab', 'mshort', 'formulas', 'labs', 'flash', 'bookmarks'].includes(view.page), <>
+              {nav(sec === 'iq', LIB_ICON.iq, t('Interview questions', 'Mülakat soruları'), t('1,071', '1.071'), () => libRoot({ page: 'iq', tab: 'cats' }))}
+              {nav(view.page === 'btlab', IC.puzzle, t('Brainteaser lab', 'Bulmaca laboratuvarı'), '110', () => root({ page: 'btlab' }))}
               {nav(sec === 'courses', LIB_ICON.courses, t('Courses', 'Kurslar'), '13', () => libRoot({ page: 'courses' }))}
+              {nav(sec === 'plans', LIB_ICON.plans, t('Study plans', 'Çalışma planları'), '4', () => libRoot({ page: 'plans' }))}
+              {nav(view.page === 'flash', IC.cards, t('Flashcards and review queue', 'Kartlar ve tekrar sırası'), dueN || '', () => root({ page: 'flash' }))}
+              {nav(view.page === 'formulas', IC.sigma, t('Formula library', 'Formül kütüphanesi'), '', () => root({ page: 'formulas' }))}
+              {nav(view.page === 'mshort', IC.bolt, t('Mental shortcuts', 'Zihinsel kısayollar'), '', () => root({ page: 'mshort' }))}
+              {nav(view.page === 'labs', IC.flask, t('Interactive labs', 'Etkileşimli laboratuvarlar'), '7', () => root({ page: 'labs' }))}
               {nav(sec === 'read' && (view as { tab?: string }).tab !== 'profiles', LIB_ICON.read, t('Articles', 'Makaleler'), '', () => libRoot({ page: 'read', tab: 'articles' }))}
               {nav(sec === 'read' && (view as { tab?: string }).tab === 'profiles', IC.firm, t('Companies', 'Firmalar'), '', () => libRoot({ page: 'read', tab: 'profiles' }))}
-              {nav(sec === 'plans', LIB_ICON.plans, t('Study plans', 'Çalışma planları'), '4', () => libRoot({ page: 'plans' }))}
-              {nav(view.page === 'labs', IC.flask, t('Interactive labs', 'Etkileşimli laboratuvarlar'), '7', () => root({ page: 'labs' }))}
-              {nav(view.page === 'flash', IC.cards, t('Flashcards', 'Kartlar'), '', () => root({ page: 'flash' }))}
               {nav(view.page === 'bookmarks', IC.bookmark, t('Notes and bookmarks', 'Notlar ve yer imleri'), nb || '', () => root({ page: 'bookmarks' }))}
             </>)}
-            {group('ai', t('AI workspace', 'AI çalışma alanı'), <>
+            {sideGroup('perf', IC.chart, t('Progress', 'İlerleme'), ['analytics', 'index', 'records', 'mistakes', 'calendar', 'reports', 'progress'].includes(view.page), <>
+              {nav(view.page === 'analytics' && !(view as { tab?: string }).tab, IC.chart, t('Analytics', 'Analitik'), '', () => root({ page: 'analytics' }))}
+              {nav(view.page === 'mistakes', IC.x, t('Mistake review', 'Hata tekrarı'), '', () => root({ page: 'mistakes' }))}
+              {nav(view.page === 'index', IC.skill, t('Skill map', 'Beceri haritası'), '', () => root({ page: 'index' }))}
+              {nav(view.page === 'records', IC.trophy, t('Records', 'Rekorlar'), '', () => root({ page: 'records' }))}
+              {nav(view.page === 'calendar', IC.cal, t('Calendar', 'Takvim'), '', () => root({ page: 'calendar' }))}
+              {nav(view.page === 'analytics' && (view as { tab?: string }).tab === 'sessions', IC.list, t('Sessions', 'Oturumlar'), '', () => root({ page: 'analytics', tab: 'sessions' }))}
+              {nav(view.page === 'analytics' && (view as { tab?: string }).tab === 'replay', IC.replay, t('Session replay', 'Oturum tekrarı'), '', () => root({ page: 'analytics', tab: 'replay' }))}
+              {nav(view.page === 'reports' || view.page === 'progress', IC.doc, t('Reports', 'Raporlar'), '', () => root({ page: 'reports' }))}
+            </>)}
+            {sideGroup('ai', IC.spark, t('AI coach', 'AI koç'), view.page === 'ai', <>
               {nav(view.page === 'ai' && (view.mode ?? 'copilot') === 'copilot', IC.spark, t('Copilot', 'Copilot'), '', () => root({ page: 'ai', mode: 'copilot' }))}
               {nav(view.page === 'ai' && view.mode === 'tutor', IC.tutor, t('Tutor', 'Öğretmen'), '', () => root({ page: 'ai', mode: 'tutor' }))}
               {nav(view.page === 'ai' && view.mode === 'interview', IC.mic, t('Interviewer', 'Mülakatçı'), '', () => root({ page: 'ai', mode: 'interview' }))}
@@ -469,24 +495,9 @@ export default function App() {
               {nav(view.page === 'ai' && view.mode === 'generator', IC.wand, t('AI question generator', 'AI soru üretici'), '', () => root({ page: 'ai', mode: 'generator' }))}
               {nav(view.page === 'ai' && view.mode === 'reports', IC.doc, t('AI study reports', 'AI çalışma raporları'), '', () => root({ page: 'ai', mode: 'reports' }))}
             </>)}
-            {group('perf', t('Performance', 'Performans'), <>
-              {nav(view.page === 'analytics' && !(view as { tab?: string }).tab, IC.chart, t('Analytics', 'Analitik'), '', () => root({ page: 'analytics' }))}
-              {nav(view.page === 'index', IC.skill, t('Skill map', 'Beceri haritası'), '', () => root({ page: 'index' }))}
-              {nav(view.page === 'records', IC.trophy, t('Records', 'Rekorlar'), '', () => root({ page: 'records' }))}
-              {nav(view.page === 'mistakes', IC.x, t('Mistake review', 'Hata tekrarı'), '', () => root({ page: 'mistakes' }))}
-              {nav(view.page === 'calendar', IC.cal, t('Calendar', 'Takvim'), '', () => root({ page: 'calendar' }))}
-              {nav(view.page === 'analytics' && (view as { tab?: string }).tab === 'sessions', IC.list, t('Sessions', 'Oturumlar'), '', () => root({ page: 'analytics', tab: 'sessions' }))}
-              {nav(view.page === 'analytics' && (view as { tab?: string }).tab === 'replay', IC.replay, t('Session replay', 'Oturum tekrarı'), '', () => root({ page: 'analytics', tab: 'replay' }))}
-              {nav(view.page === 'reports' || view.page === 'progress', IC.doc, t('Reports', 'Raporlar'), '', () => root({ page: 'reports' }))}
-            </>)}
-            {group('sys', t('System', 'Sistem'), <>
-              {nav(view.page === 'settings', IC.gear, t('Settings', 'Ayarlar'), '', () => root({ page: 'settings' }))}
-              {nav(view.page === 'appearance', IC.palette, t('Themes', 'Temalar'), '', () => root({ page: 'appearance' }))}
-              {nav(view.page === 'keys', IC.key, t('Keyboard shortcuts', 'Klavye kısayolları'), '', () => root({ page: 'keys' }))}
-              {nav(view.page === 'workspaces', IC.layout, t('Workspaces', 'Çalışma alanları'), '', () => root({ page: 'workspaces' }))}
-              {nav(view.page === 'aiprov', IC.spark, t('AI providers', 'AI sağlayıcıları'), ai.enabled ? '●' : '', () => root({ page: 'aiprov' }))}
-              {nav(view.page === 'backup', IC.save, t('Backup and privacy', 'Yedek ve gizlilik'), '', () => root({ page: 'backup' }))}
-            </>)}
+            <div className="side-bottom">
+              {nav(SYS_PAGES.includes(view.page), IC.gear, t('Settings', 'Ayarlar'), ai.enabled ? <span title={t('AI on', 'AI açık')}>●</span> : '', () => root({ page: 'settings' }))}
+            </div>
             <button className="side-collapse" onClick={() => setUi((u) => ({ sidebarCollapsed: !u.sidebarCollapsed }))} title={`${ui.sidebarCollapsed ? t('Expand', 'Genişlet') : t('Collapse', 'Daralt')} (Alt+B)`}>{ui.sidebarCollapsed ? '»' : '«'}</button>
           </nav>
           {!ui.sidebarCollapsed && <div className="side-resizer" onPointerDown={(e) => { dragging.current = true; document.body.classList.add('resizing'); e.preventDefault(); }} onDoubleClick={() => setUi({ sidebarW: 248 })} title={t('Drag to resize, double-click to reset', 'Boyutlandırmak için sürükleyin, sıfırlamak için çift tıklayın')} />}
@@ -524,6 +535,10 @@ export default function App() {
                 {sec === 'read' && <Reading view={view as LibView} nav={libNav} />}
               </Suspense>
             )}
+            {SYS_PAGES.includes(view.page) && <div className="sys-tabs" role="tablist" aria-label={t('Settings sections', 'Ayar bölümleri')}>
+              {([['settings', t('General', 'Genel')], ['appearance', t('Themes', 'Temalar')], ['keys', t('Keyboard shortcuts', 'Klavye kısayolları')], ['workspaces', t('Workspaces', 'Çalışma alanları')], ['aiprov', t('AI providers', 'AI sağlayıcıları')], ['backup', t('Backup and privacy', 'Yedek ve gizlilik')]] as [Simple, string][]).map(([pg, lb]) =>
+                <button key={pg} role="tab" aria-selected={view.page === pg} className={view.page === pg ? 'on' : ''} onClick={() => replace({ page: pg })}>{lb}</button>)}
+            </div>}
             {view.page === 'settings' && <SettingsPage section="general" settings={settings} setSettings={setSettings} onImported={() => setHistory(loadHistory())} openPage={(p) => root({ page: p } as View)} />}
             {view.page === 'workspaces' && <SettingsPage section="workspaces" settings={settings} setSettings={setSettings} onImported={() => setHistory(loadHistory())} openPage={(p) => root({ page: p } as View)} />}
             {view.page === 'backup' && <SettingsPage section="backup" settings={settings} setSettings={setSettings} onImported={() => setHistory(loadHistory())} openPage={(p) => root({ page: p } as View)} />}
@@ -868,8 +883,29 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
     return () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
   }, []);
   const m = MODES.find((x) => x.id === mode)!;
+  // Play mode: once a round is under way (no Start / Play again button on the board, no full-screen math stage),
+  // the menus, header, mode bar and tabs step aside and the board gets the whole screen. "Show menus" brings them back.
+  const boardRef = useRef<HTMLDivElement>(null);
+  const [running, setRunning] = useState(false);
+  const [chrome, setChrome] = useState(false);
+  useEffect(() => {
+    const el = boardRef.current; if (!el || tab !== 'play') { setRunning(false); return; }
+    const check = () => { const r = !el.querySelector('[data-go]') && !document.querySelector('.stage') && el.childElementCount > 0 && !!el.textContent?.trim(); setRunning(r); if (!r) setChrome(false); };
+    check();
+    const mo = new MutationObserver(() => window.requestAnimationFrame(check));
+    mo.observe(el, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, [tab, playKey, modeKey]);
+  const focusPlay = running && !chrome;
+  useEffect(() => { document.body.classList.toggle('playing-generic', focusPlay); return () => document.body.classList.remove('playing-generic'); }, [focusPlay]);
   return (
-    <div className={`gamepage ${ui.boardMax ? 'board-max' : ''}`}>
+    <div className={`gamepage ${ui.boardMax ? 'board-max' : ''} ${focusPlay ? 'running' : ''}`}>
+      {focusPlay && <div className="run-strip">
+        <b>{meta.name}</b><span className="faint">{t(m.name[0], m.name[1])}</span>
+        <span className="grow" />
+        <button className="btn sm ghost" onClick={restart}>{t('Restart', 'Yeniden başlat')}</button>
+        <button className="btn sm" onClick={() => setChrome(true)}>{t('Show menus', 'Menüleri göster')}</button>
+      </div>}
       <div className="ghead">
         <div>
           <div className="crumb"><span style={{ color: 'var(--accent)', display: 'grid' }}>{CAT_ICON[meta.cat]}</span><button onClick={() => openCat(meta.cat)}>{lang === 'tr' ? c.tr : c.name}</button></div>
@@ -907,7 +943,7 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
         : t('In this game Custom mode uses every parameter of the game’s own setup screen; results are stored separately from Reference runs.', 'Bu oyunda Özel mod, oyunun kendi ayar ekranındaki tüm parametreleri kullanır; sonuçlar Referans oyunlarından ayrı saklanır.')}</span></div>}
       {/* The game stays mounted while you read the rules, so a running game is not lost. */}
       <div className={dock || side ? 'dock' : ''} style={dock ? { gridTemplateColumns: `minmax(0, 1fr) 6px ${ui.rulesW}px` } : side ? { gridTemplateColumns: `minmax(0, 1fr) 6px ${ui.statsW}px` } : undefined}>
-        <div className="board" style={{ display: tab === 'play' ? 'block' : 'none', minWidth: 0 }}>
+        <div className="board" ref={boardRef} style={{ display: tab === 'play' ? 'block' : 'none', minWidth: 0 }}>
           {Comp ? (
             <ModeCtx.Provider value={{ mode, gameId: meta.id }}>
               <GameHistoryCtx.Provider value={{ scores: modeHist.map((r) => r.score), lower: meta.higherIsBetter === false }}>

@@ -9,6 +9,7 @@ import { loadPrefs, savePrefs, useT } from '../lib/store';
 import { sfx } from '../lib/sound';
 import { pick } from '../lib/util';
 import { Check, Countdown, Field, NumBox, ResultScreen, Seg, useNow } from '../ui/kit';
+import { AnswerLine, BigPad, PlayStage, StageClock } from '../ui/PlayStage';
 import { useAttemptLog, useMode } from '../lib/mode';
 import { CoachCard, ModeNote, SavedConfigs } from '../ui/train';
 
@@ -151,23 +152,26 @@ function Drill({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GamePro
   const { q, opts } = cur;
   const h = seqHint(q);
   return (
-    <div className="col" style={{ maxWidth: 760, margin: '0 auto' }}>
-      <div className="row run-bar">
-        {Number.isFinite(endAt) ? <Countdown endAt={endAt} now={now} warn={60} /> : <span className="faint">{t('untimed', 'süresiz')}</span>}
-        <span className="mono">{log.length + (card ? 0 : 1)} / {conf.count}</span>
-        {conf.adaptive && <span className="pill">{t('level', 'seviye')}: {lvl === 'easy' ? t('easy', 'kolay') : lvl === 'medium' ? t('medium', 'orta') : t('hard', 'zor')}</span>}
-        <span className="mono">{t('Score', 'Skor')} <b className={score >= 0 ? 'up' : 'down'}>{score}</b></span>
-        <button className="btn sm ghost" onClick={() => setOver(true)}>{t('Finish now', 'Şimdi bitir')}</button>
-      </div>
-      <div className="panel">
-        <div className="muted" style={{ fontSize: 12 }}>{q.level} · {q.kind === 'letter' ? t('letters', 'harfler') : q.kind === 'frac' ? t('fractions', 'kesirler') : t('numbers', 'sayılar')}</div>
-        <div className="qbig">{q.terms.join(',  ')},  ?</div>
-        {card ? <CoachCard ok={card.ok} given={card.given} answer={q.answer} fast={q.rule} rule={undefined} onNext={next} />
-          : conf.typed ? <div className="row"><div className="grow"><NumBox value={val} onChange={setVal} onEnter={() => submit(val)} big autoFocus placeholder={t('next term', 'sonraki terim')} /></div><button className="btn primary lg" onClick={() => submit(val)}>↵</button></div>
-            : <div className="choices">{opts.map((o) => <button key={o} className="btn" onClick={() => submit(o)}>{o}</button>)}</div>}
-        {!card && (hint ? <div className="hint">{t(h[0], h[1])}</div> : <button className="btn ghost sm" style={{ marginTop: 8 }} onClick={() => setHint(true)}>{t('Hint', 'İpucu')}</button>)}
-      </div>
-    </div>
+    <PlayStage
+      time={Number.isFinite(endAt) ? <StageClock endAt={endAt} now={now} warn={60} /> : undefined}
+      score={<span data-plain="1" className={score >= 0 ? '' : 'neg'}>{score}</span>}
+      onExit={() => setOver(true)}
+      sub={<>
+        <span data-plain="1">{`${t('Question', 'Soru')} ${log.length + (card ? 0 : 1)} / ${conf.count}`}</span>
+        {conf.adaptive && <span data-plain="1">{t('level', 'seviye')}: {lvl === 'easy' ? t('easy', 'kolay') : lvl === 'medium' ? t('medium', 'orta') : t('hard', 'zor')}</span>}
+      </>}
+    >
+      <div className="stage-q seq">{q.terms.join(',  ')},  ?</div>
+      {card ? <div className="stage-card"><CoachCard ok={card.ok} given={card.given} answer={q.answer} fast={q.rule} rule={undefined} onNext={next} /></div>
+        : conf.typed ? <>
+          <AnswerLine value={val}><NumBox value={val} onChange={setVal} onEnter={() => submit(val)} big autoFocus padOnly={q.kind !== 'letter'} letters={q.kind === 'letter'} placeholder="?" /></AnswerLine>
+          {hint ? <div className="stage-hint">{t(h[0], h[1])}</div> : <button className="stage-link" onClick={() => setHint(true)}>{t('Hint', 'İpucu')}</button>}
+          {q.kind !== 'letter' && <BigPad value={val} onChange={setVal} onEnter={() => submit(val)} allowFrac={q.kind === 'frac'} />}
+        </> : <>
+          {hint ? <div className="stage-hint">{t(h[0], h[1])}</div> : <button className="stage-link" onClick={() => setHint(true)}>{t('Hint', 'İpucu')}</button>}
+          <div className="stage-choices">{opts.map((o, k) => <button key={o} className="stage-key" onClick={() => submit(o)}><span className="stage-kn" data-plain="1">{k + 1}</span>{o}</button>)}</div>
+        </>}
+    </PlayStage>
   );
 }
 
@@ -241,28 +245,31 @@ function Test({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GameProp
 
   const { q, opts } = qs[cur];
   const setA = (v: string) => setAns((a) => a.map((x, i) => (i === cur ? v : x)));
+  const answered = ans.filter((a) => a.trim()).length;
   return (
-    <div className="col" style={{ maxWidth: 760, margin: '0 auto' }}>
-      <div className="row" style={{ justifyContent: 'space-between' }}>
-        {Number.isFinite(endAt) ? <Countdown endAt={endAt} now={now} warn={60} /> : <span className="faint">{t('untimed', 'süresiz')}</span>}
-        <span className="mono">{ans.filter((a) => a.trim()).length} / {conf.count} {t('answered', 'cevaplı')}</span>
-        <button className="btn sm" onClick={() => { if (confirm(t('Submit the test now?', 'Test şimdi teslim edilsin mi?'))) setOver(true); }}>{t('Submit test', 'Testi teslim et')}</button>
-      </div>
-      <div className="qnav">{qs.map((_, i) => <button key={i} className={`${i === cur ? 'cur' : ''} ${ans[i].trim() ? 'ans' : ''}`} onClick={() => setCur(i)}>{i + 1}</button>)}</div>
-      <div className="panel">
-        <div className="muted" style={{ fontSize: 12 }}>{t('Question', 'Soru')} {cur + 1} · {q.kind === 'letter' ? t('letters', 'harfler') : q.kind === 'frac' ? t('fractions', 'kesirler') : t('numbers', 'sayılar')}</div>
-        <div className="qbig">{q.terms.join(',  ')},  ?</div>
-        {conf.typed ? (
-          <div className="row"><div className="grow"><NumBox value={ans[cur]} onChange={setA} onEnter={() => setCur((c) => Math.min(qs.length - 1, c + 1))} big autoFocus placeholder={t('next term', 'sonraki terim')} /></div></div>
-        ) : (
-          <div className="choices">{opts.map((o) => <button key={o} className={`btn ${ans[cur] === o ? 'sel' : ''}`} onClick={() => setA(ans[cur] === o ? '' : o)}>{o}</button>)}</div>
-        )}
-        <div className="row" style={{ justifyContent: 'space-between', marginTop: 12 }}>
-          <button className="btn" disabled={cur === 0} onClick={() => setCur(cur - 1)}>← {t('Previous', 'Önceki')}</button>
-          {ans[cur] && <button className="btn ghost sm" onClick={() => setA('')}>{t('Clear (skip)', 'Temizle (boş bırak)')}</button>}
-          <button className="btn" disabled={cur === qs.length - 1} onClick={() => setCur(cur + 1)}>{t('Next', 'Sonraki')} →</button>
+    <PlayStage
+      time={Number.isFinite(endAt) ? <StageClock endAt={endAt} now={now} warn={60} /> : undefined}
+      score={<span data-plain="1">{answered}<small data-plain="1"> / {conf.count}</small></span>} scoreLabel={t('ANSWERED', 'CEVAPLI')}
+      onExit={() => setOver(true)}
+      sub={<div className="stage-qnav" role="navigation" aria-label={t('Questions', 'Sorular')}>{qs.map((_, i) => <button key={i} data-plain="1" aria-current={i === cur ? 'true' : undefined} className={`${i === cur ? 'cur' : ''} ${ans[i].trim() ? 'ans' : ''}`} onClick={() => setCur(i)}>{i + 1}</button>)}</div>}
+    >
+      <div className="stage-q seq">{q.terms.join(',  ')},  ?</div>
+      {conf.typed ? <>
+        <AnswerLine value={ans[cur]}><NumBox value={ans[cur]} onChange={setA} onEnter={() => setCur((c) => Math.min(qs.length - 1, c + 1))} big autoFocus padOnly={q.kind !== 'letter'} letters={q.kind === 'letter'} placeholder="?" /></AnswerLine>
+        <div className="stage-navrow">
+          <button className="stage-link" disabled={cur === 0} onClick={() => setCur(cur - 1)}>← {t('Previous', 'Önceki')}</button>
+          {ans[cur] && <button className="stage-link" onClick={() => setA('')}>{t('Clear (skip)', 'Temizle (boş bırak)')}</button>}
+          <button className="stage-link" disabled={cur === qs.length - 1} onClick={() => setCur(cur + 1)}>{t('Next', 'Sonraki')} →</button>
         </div>
-      </div>
-    </div>
+        {q.kind !== 'letter' && <BigPad value={ans[cur]} onChange={setA} onEnter={() => setCur((c) => Math.min(qs.length - 1, c + 1))} allowFrac={q.kind === 'frac'} />}
+      </> : <>
+        <div className="stage-navrow">
+          <button className="stage-link" disabled={cur === 0} onClick={() => setCur(cur - 1)}>← {t('Previous', 'Önceki')}</button>
+          {ans[cur] && <button className="stage-link" onClick={() => setA('')}>{t('Clear (skip)', 'Temizle (boş bırak)')}</button>}
+          <button className="stage-link" disabled={cur === qs.length - 1} onClick={() => setCur(cur + 1)}>{t('Next', 'Sonraki')} →</button>
+        </div>
+        <div className="stage-choices">{opts.map((o, k) => <button key={o} className={`stage-key ${ans[cur] === o ? 'sel' : ''}`} aria-pressed={ans[cur] === o} onClick={() => setA(ans[cur] === o ? '' : o)}><span className="stage-kn" data-plain="1">{k + 1}</span>{o}</button>)}</div>
+      </>}
+    </PlayStage>
   );
 }

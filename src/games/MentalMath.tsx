@@ -15,7 +15,8 @@ import { loadPrefs, savePrefs, useLang, useT } from '../lib/store';
 import { draftNote, parseExact } from '../lib/rational';
 import { sfx } from '../lib/sound';
 import { fmt, mean, mmss, parseNum } from '../lib/util';
-import { Check, Countdown, Field, Keypad, M, NumBox, ResultScreen, Seg, useNow, MathText } from '../ui/kit';
+import { Check, Countdown, Field, M, NumBox, ResultScreen, Seg, useNow, MathText } from '../ui/kit';
+import { AnswerLine, BigPad, PlayStage, StageClock } from '../ui/PlayStage';
 import { CoachCard, ModeNote, SavedConfigs } from '../ui/train';
 
 type Fmt = 'open' | 'mc';
@@ -29,6 +30,7 @@ interface Conf {
   adaptive?: boolean;
   autoNext?: number;          // coach card: continue automatically after n seconds (0 = wait for Enter)
   review?: MathQ[];           // replay these questions (mistake review)
+  pausable?: boolean;         // practice and coach rounds may pause; reference tests may not
 }
 
 const TARGETS: Record<string, Record<number, number>> = {
@@ -95,6 +97,7 @@ export default function MentalMath({ gameId, onFinish }: GameProps) {
     else c = { minutes: prefs.minutes, format: prefs.format, target: TARGETS[gameId]?.[prefs.minutes], preset: PRESET_OF[gameId] };
     if (mode === 'coach') { c.feedback = 'coach'; c.adaptive = prefs.adaptive; c.autoNext = prefs.autoNext; c.target = undefined; }
     if (review) { c = { minutes: 0, format: 'open', review, count: review.length, feedback: mode === 'reference' ? 'each' : c.feedback === 'end' ? 'each' : c.feedback, penalty: 1 }; }
+    c.pausable = mode !== 'reference';
     setConf(c);
     setPhase('play');
   };
@@ -217,7 +220,15 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
   const [tried, setTried] = useState(false); // Enter pressed on a draft: show why it was not sent
   const answeredQ = useRef<MathQ | null>(null); // one answer per question, whatever fires (Enter + click, double tap, timeout)
   const lang = useLang();
-  const now = useNow(100, !over && !card);
+  const [paused, setPaused] = useState(false);
+  const pausedAt = useRef(0);
+  const now = useNow(100, !over && !card && !paused);
+  const togglePause = () => {
+    if (!paused) { pausedAt.current = Date.now(); setPaused(true); return; }
+    // the clock, the question timer and the answer time all skip the pause
+    const dt = Date.now() - pausedAt.current;
+    setEndAt((e) => (Number.isFinite(e) ? e + dt : e)); startedAt.current += dt; setShownAt((x) => x + dt); setPaused(false);
+  };
   const reported = useRef(false);
   const penalty = conf.penalty ?? 1;
   const coach = conf.feedback === 'coach';
@@ -249,7 +260,7 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
   }, [gen]);
 
   const submit = (given: string, timedOut = false) => {
-    if (over || card || (!given.trim() && !timedOut)) return;
+    if (over || card || paused || (!given.trim() && !timedOut)) return;
     if (answeredQ.current === q) return;
     // a draft ("1/", "5 1/"), a zero denominator or an ambiguous "1.200" is kept, not scored
     if (!timedOut && conf.format === 'open') { const p = parseExact(given); if (p.kind !== 'ok') { setTried(true); return; } }
@@ -315,38 +326,33 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
   const ex = card || hint ? explainMath((card ? card.a.q : q).text, (card ? card.a.q : q).display) : null;
   const elapsed = (Number.isFinite(endAt) ? now - (endAt - conf.minutes * 60_000) : now - startedAt.current) / 1000;
   const last = log[log.length - 1];
+  const shownQ = card ? card.a.q : q;
   return (
-    <div className="col" style={{ maxWidth: 640, margin: '0 auto' }}>
-      <div className="row run-bar">
-        {Number.isFinite(endAt) ? <Countdown endAt={endAt} now={card ? card.at : now} warn={15} /> : <span className="timer"><M v={mmss(elapsed).replace(':', '{:}')} /></span>}
-        <span className="mono" data-plain="1">{conf.count ? `${log.length + 1} / ${conf.count}` : `#${log.length + 1}`}</span>
-        {conf.perQ ? <span className="faint"><M v={Math.max(0, conf.perQ - (now - shownAt) / 1000).toFixed(1)} /> s</span> : null}
-        {conf.adaptive && <span className="pill" title={t('Range multiplier set by your last five answers', 'Son beş cevabınıza göre aralık çarpanı')}>{t('level', 'seviye')} <M v={`×${fmt(lvl, 2)}`} /></span>}
-        <span data-plain="1">{t('Score', 'Skor')} <b className={`mono ${score >= 0 ? 'up' : 'down'}`}>{score}</b>{conf.target ? <span className="faint"> · {t('target', 'hedef')} {conf.target}</span> : null}</span>
-      </div>
-      <div className={`panel ${flash}`}>
-        <div className="qbig"><M big v={(card ? card.a.q : q).text.includes('?') ? (card ? card.a.q : q).text : `${(card ? card.a.q : q).text} = ?`} /></div>
-        {card ? (
-          <CoachCard ok={card.a.ok} given={card.a.timedOut ? '' : card.a.given} answer={card.a.q.display} fast={ex?.fast} std={ex?.std} rule={ex?.rule} onNext={next} autoNext={conf.autoNext} />
-        ) : conf.format === 'open' ? (
-          <div className="col">
-            <div className="row"><div className="grow"><NumBox value={val} onChange={(v) => { setVal(v); setTried(false); }} onEnter={() => submit(val)} big autoFocus padOnly placeholder={q.frac ? 'a/b' : ''} /></div><button className="btn primary lg submit-side" onClick={() => submit(val)} aria-label={t('Submit', 'Gönder')}>↵</button></div>
-            {(() => { const p = parseExact(val); const note = val.trim() && (tried || p.kind === 'zero' || p.kind === 'ambiguous' || p.kind === 'invalid') ? draftNote(p, lang) : ''; return note ? <div className="draft-note" role="status" data-plain="1">{note}</div> : null; })()}
-            <Keypad value={val} onChange={(v) => { setVal(v); setTried(false); }} onEnter={() => submit(val)} allowFrac={!!q.frac || q.kind === 'frac'} />
-          </div>
-        ) : (
-          <div className="choices">{opts.map((o, i) => <button key={o + i} className="btn" onClick={() => submit(o)}><M v={o} big /></button>)}</div>
-        )}
-        {coach && !card && (hint && ex ? <div className="hint"><MathText dfrac text={t(ex.fast[0].split(':')[0], ex.fast[1].split(':')[0])} />…</div>
-          : <button className="btn ghost sm" style={{ marginTop: 8 }} onClick={() => setHint(true)}>{t('Hint', 'İpucu')}</button>)}
-        {conf.feedback === 'each' && last && !card && (
-          <div className={`last-strip ${last.ok ? 'up' : 'down'}`}>{last.ok ? '✓' : '✗'} <M v={`${last.q.text} = ${last.q.display}`} />{!last.ok && <span className="faint"> · {t('you', 'siz')}: {last.timedOut ? t('time', 'süre') : <M v={last.given} />}</span>}</div>
-        )}
-      </div>
-      <div className="row" style={{ justifyContent: 'space-between' }}>
-        <span className="faint" style={{ fontSize: 12 }}>{t('Elapsed', 'Geçen')} <M v={mmss(elapsed).replace(':', '{:}')} /></span>
-        <button className="btn sm ghost" onClick={() => { setCard(null); setOver(true); }}>{t('Finish now', 'Şimdi bitir')}</button>
-      </div>
-    </div>
+    <PlayStage
+      time={Number.isFinite(endAt) ? <StageClock endAt={endAt} now={card ? card.at : now} /> : <StageClock now={now} elapsed={elapsed} />}
+      score={<span data-plain="1" className={score >= 0 ? '' : 'neg'}>{score}{conf.target ? <small data-plain="1"> / {conf.target}</small> : null}</span>}
+      onExit={() => { setCard(null); setOver(true); }}
+      pause={conf.pausable && !card ? { paused, toggle: togglePause } : undefined}
+      sub={<>
+        <span data-plain="1">{conf.count ? `${t('Question', 'Soru')} ${log.length + 1} / ${conf.count}` : `${t('Question', 'Soru')} ${log.length + 1}`}</span>
+        {conf.perQ ? <span data-plain="1">{Math.max(0, conf.perQ - (now - shownAt) / 1000).toFixed(1)} s</span> : null}
+        {conf.adaptive && <span data-plain="1">{t('level', 'seviye')} ×{fmt(lvl, 2)}</span>}
+      </>}
+    >
+      <div className={`stage-q ${flash}`}><M big v={shownQ.text} /></div>
+      {card ? (
+        <div className="stage-card"><CoachCard ok={card.a.ok} given={card.a.timedOut ? '' : card.a.given} answer={card.a.q.display} fast={ex?.fast} std={ex?.std} rule={ex?.rule} onNext={next} autoNext={conf.autoNext} /></div>
+      ) : conf.format === 'open' ? (<>
+        <AnswerLine value={val}><NumBox value={val} onChange={(v) => { setVal(v); setTried(false); }} onEnter={() => submit(val)} big autoFocus padOnly placeholder="?" /></AnswerLine>
+        {(() => { const p = parseExact(val); const note = val.trim() && (tried || p.kind === 'zero' || p.kind === 'ambiguous' || p.kind === 'invalid') ? draftNote(p, lang) : ''; return <div className="stage-note" role="status" data-plain="1">{note}</div>; })()}
+        {coach && (hint && ex ? <div className="stage-hint"><MathText dfrac text={t(ex.fast[0].split(':')[0], ex.fast[1].split(':')[0])} />…</div>
+          : <button className="stage-link" onClick={() => setHint(true)}>{t('Hint', 'İpucu')}</button>)}
+        {conf.feedback === 'each' && last && <div className={`stage-last ${last.ok ? 'up' : 'down'}`}>{last.ok ? '✓' : '✗'} <M v={`${last.q.text} = ${last.q.display}`} />{!last.ok && <span> · {t('you', 'siz')}: {last.timedOut ? t('time', 'süre') : <M v={last.given} />}</span>}</div>}
+        <BigPad value={val} onChange={(v) => { setVal(v); setTried(false); }} onEnter={() => submit(val)} allowFrac={!!q.frac || q.kind === 'frac' || conf.preset === 'full' || !!conf.custom?.fractions} allowSpace={!!q.frac || q.kind === 'frac' || conf.preset === 'full' || !!conf.custom?.fractions} />
+      </>) : (<>
+        {conf.feedback === 'each' && last && <div className={`stage-last ${last.ok ? 'up' : 'down'}`}>{last.ok ? '✓' : '✗'} <M v={`${last.q.text} = ${last.q.display}`} /></div>}
+        <div className="stage-choices">{opts.map((o, i) => <button key={o + i} className="stage-key" onClick={() => submit(o)}><span className="stage-kn">{i + 1}</span><M v={o} big /></button>)}</div>
+      </>)}
+    </PlayStage>
   );
 }

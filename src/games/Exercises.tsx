@@ -9,6 +9,7 @@ import { loadPrefs, savePrefs, useT } from '../lib/store';
 import { sfx } from '../lib/sound';
 import { parseNum, pick } from '../lib/util';
 import { Countdown, Field, MathText, NumBox, ResultScreen, Seg, useNow } from '../ui/kit';
+import { AnswerLine, BigPad, PlayStage, StageClock } from '../ui/PlayStage';
 import { useAttemptLog, useMode } from '../lib/mode';
 import { ModeNote, SavedConfigs } from '../ui/train';
 
@@ -85,22 +86,28 @@ function Run({ gen, conf, label, setId, onDone, onAgain, onSetup }: { gen: () =>
   useEffect(() => { if (done && !reported.current) { reported.current = true; onDone({ score, label, detail: `${firstRes.filter((r) => r.ok).length}/${first}` }); } }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
   if (done) return <ResultScreen score={`${score}%`} tiles={[{ k: t('First-try correct', 'İlk denemede doğru'), v: `${firstRes.filter((r) => r.ok).length} / ${first}` }, { k: t('Retries', 'Tekrarlar'), v: res.length - first }, { k: t('Sec / question', 'Sn / soru'), v: (firstRes.reduce((a, r) => a + r.ms, 0) / first / 1000).toFixed(1) }]} onAgain={onAgain} onSetup={onSetup} />;
   const q = qs[i];
+  const label$ = (c: string) => (c === 'Buy ETF, sell stocks' ? t(c, 'ETF al, hisse sat') : c === 'Sell ETF, buy stocks' ? t(c, 'ETF sat, hisse al') : c === 'No arbitrage' ? t(c, 'Arbitraj yok') : c);
   return (
-    <div className="col" style={{ maxWidth: 820 }}>
-      <div className="row" style={{ justifyContent: 'space-between' }}><span className="mono">{i + 1} / {qs.length}{i >= first ? ` · ${t('retry', 'tekrar')}` : ''}</span>{conf.perQ ? <Countdown endAt={endAt} now={shown ? endAt : now} warn={5} /> : null}<span className="mono">{t('Correct', 'Doğru')} {res.filter((r) => r.ok).length}</span></div>
-      <div className="panel col">
-        <div style={{ fontSize: 16.5, lineHeight: 1.55 }}><MathText dfrac text={t(q.q[0], q.q[1])} /></div>
-        {!shown && (q.choices
-          ? <div className="choices">{q.choices.map((c) => <button key={c} className="btn" onClick={() => answer(c)}>{c === 'Buy ETF, sell stocks' ? t(c, 'ETF al, hisse sat') : c === 'Sell ETF, buy stocks' ? t(c, 'ETF sat, hisse al') : c === 'No arbitrage' ? t(c, 'Arbitraj yok') : c}</button>)}</div>
-          : <div className="row"><div className="grow"><NumBox value={val} onChange={setVal} onEnter={() => answer(val)} autoFocus big /></div>{q.unit && <span className="muted" data-plain="1" aria-label={t('unit', 'birim')}>{q.unit}</span>}<button className="btn primary lg" onClick={() => answer(val)}>{t('Check', 'Kontrol')}</button></div>)}
-        {shown && (
-          <div className="col fade-in">
-            <div className={`banner ${shown.ok ? 'good' : 'bad'}`}>{shown.ok ? t('Correct', 'Doğru') : t(`Not quite — answer: ${q.ans}${q.unit ? ` ${q.unit}` : ''}`, `Tam değil — cevap: ${q.ans}${q.unit ? ` ${q.unit}` : ''}`)}</div>
-            <div className="muted"><MathText dfrac text={t(q.sol[0], q.sol[1])} /></div>
-            <div><button className="btn primary" onClick={next} autoFocus>{i + 1 < qs.length || (conf.retry && !shown.ok) ? t('Next', 'Sonraki') : t('Results', 'Sonuçlar')}</button></div>
-          </div>
-        )}
-      </div>
-    </div>
+    <PlayStage
+      time={conf.perQ ? <StageClock endAt={endAt} now={shown ? endAt : now} warn={5} /> : undefined}
+      score={<span data-plain="1">{res.filter((r) => r.ok).length + (shown?.ok ? 1 : 0)}</span>} scoreLabel={t('CORRECT', 'DOĞRU')}
+      onExit={() => { const n = res.length + (shown ? 1 : 0); if (shown) setRes((r) => [...r, shown]); setShown(null); setQs((x) => x.slice(0, n)); }}
+      sub={<span data-plain="1">{`${t('Question', 'Soru')} ${i + 1} / ${qs.length}${i >= first ? ` · ${t('retry', 'tekrar')}` : ''}`}</span>}
+    >
+      <div className="stage-text"><MathText dfrac text={t(q.q[0], q.q[1])} /></div>
+      {shown ? (
+        <div className="stage-card">
+          <div className={`banner ${shown.ok ? 'good' : 'bad'}`}>{shown.ok ? t('Correct', 'Doğru') : t(`Not quite — answer: ${q.ans}${q.unit ? ` ${q.unit}` : ''}`, `Tam değil — cevap: ${q.ans}${q.unit ? ` ${q.unit}` : ''}`)}</div>
+          <div className="muted" style={{ margin: '10px 0' }}><MathText dfrac text={t(q.sol[0], q.sol[1])} /></div>
+          <button className="btn primary" onClick={next} autoFocus>{i + 1 < qs.length || (conf.retry && !shown.ok) ? t('Next', 'Sonraki') : t('Results', 'Sonuçlar')}</button>
+        </div>
+      ) : q.choices ? (
+        <div className="stage-choices">{q.choices.map((c, k) => <button key={c} className="stage-key" onClick={() => answer(c)}><span className="stage-kn" data-plain="1">{k + 1}</span>{label$(c)}</button>)}</div>
+      ) : (<>
+        <AnswerLine value={val}><NumBox value={val} onChange={setVal} onEnter={() => answer(val)} autoFocus big padOnly placeholder="?" /></AnswerLine>
+        <div className="stage-note" data-plain="1">{q.unit ? `${t('unit', 'birim')}: ${q.unit}` : ''}</div>
+        <BigPad value={val} onChange={setVal} onEnter={() => answer(val)} />
+      </>)}
+    </PlayStage>
   );
 }
