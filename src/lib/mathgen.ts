@@ -41,12 +41,14 @@ export interface GenOpts {
   negatives?: boolean;          // allow negative results in subtraction (enhancement, Custom mode)
 }
 
-export const PRESET: Record<'int' | 'dec' | 'frac' | 'full' | 'firm', GenOpts> = {
+export const PRESET: Record<'int' | 'dec' | 'frac' | 'full' | 'firm' | 'firmhk', GenOpts> = {
   int: { ops: ['+', '-', '×', '÷'], addRange: [10, 999], mulRange: [2, 99], decShare: 0, decPlaces: 1, fractions: false, missing: true, percent: true, extras: true },
   dec: { ops: ['+', '-', '×', '÷'], addRange: [1, 99], mulRange: [2, 50], decShare: 1, decPlaces: 2, fractions: false, missing: true, percent: false },
   frac: { ops: ['+', '-', '×', '÷'], addRange: [1, 12], mulRange: [1, 12], decShare: 0, decPlaces: 1, fractions: true, missing: true, percent: false },
   full: { ops: ['+', '-', '×', '÷'], addRange: [10, 999], mulRange: [2, 99], decShare: 0.35, decPlaces: 2, fractions: true, missing: true, percent: true, extras: true },
   firm: { ops: ['+', '-', '×', '÷'], addRange: [10, 999], mulRange: [2, 99], decShare: 0.3, decPlaces: 2, fractions: true, missing: true, percent: true, extras: true },
+  // Flow Traders Hong Kong / New York: integers, decimals and fractions with missing terms; no percentages or extra tricks
+  firmhk: { ops: ['+', '-', '×', '÷'], addRange: [10, 999], mulRange: [2, 49], decShare: 0.36, decPlaces: 2, fractions: true, missing: true, percent: false, extras: false },
 };
 
 function intQ(o: GenOpts): MathQ {
@@ -150,7 +152,7 @@ function extraQ(o: GenOpts): MathQ | null {
   }
 }
 
-function genQRaw(o: GenOpts): MathQ {
+export function genQRaw(o: GenOpts): MathQ {
   const r = rand();
   if (o.fractions && r < 0.22) return fracQ(o);
   if (o.percent && r < 0.32) return pctQ();

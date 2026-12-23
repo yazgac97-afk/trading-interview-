@@ -13,7 +13,7 @@ import type { B } from '../catalog';
 type Slide = { kind: 'text' | 'step' | 'formula' | 'demo'; title: B; body?: B; tex?: string; n?: number; of?: number; demo?: Demo };
 interface Demo { q: string; a: string; method: B }
 
-const MATH: Record<string, 'int' | 'dec' | 'frac' | 'full' | 'firm'> = { 'mm-int': 'int', 'mm-dec': 'dec', 'mm-frac': 'frac', 'mm-full': 'full', 'mm-custom': 'full', 'mt-akuna': 'firm', 'mt-ao': 'firm', 'mt-flow': 'firm' };
+const MATH: Record<string, 'int' | 'dec' | 'frac' | 'full' | 'firm' | 'firmhk'> = { 'mt-flow-hk': 'firmhk', 'mm-int': 'int', 'mm-dec': 'dec', 'mm-frac': 'frac', 'mm-full': 'full', 'mm-custom': 'full', 'mt-akuna': 'firm', 'mt-ao': 'firm', 'mt-flow': 'firm' };
 const SEQ: Record<string, 'easy' | 'medium' | 'hard'> = { 'seq-easy': 'easy', 'seq-med': 'medium', 'seq-hard': 'hard', 'st-akuna': 'medium', 'st-ao': 'medium', 'st-flow': 'hard' };
 
 export const hasLiveDemo = (id: string) => id in MATH || id in SEQ;

@@ -1,6 +1,6 @@
 // Views of the Library part of the app, and the navigation callbacks the pages get from App.
 export type IqTab = 'cats' | 'list' | 'firms' | 'rules';
-export type ReadTab = 'profiles' | 'guides' | 'lists' | 'overviews' | 'articles' | 'videos';
+export type ReadTab = 'profiles' | 'guides' | 'lists' | 'overviews' | 'examples' | 'site' | 'articles' | 'videos';
 export type LibView =
   | { page: 'iq'; tab: IqTab; rule?: string; from?: string }
   | { page: 'q'; id: number; list?: number[]; session?: boolean }

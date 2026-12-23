@@ -36,7 +36,7 @@ describe('library data', () => {
     const C = c as unknown as { courses: { items: { g?: string }[] }[] };
     expect(C.courses.length).toBe(13);
     for (const co of C.courses) for (const it of co.items) if (it.g) expect(CATALOG_IDS).toContain(it.g);
-    expect((r as unknown as { reading: unknown[] }).reading.length).toBe(126);
+    expect((r as unknown as { reading: unknown[] }).reading.length).toBe(154);
   });
   it('renders Markdown with math and keeps raw HTML inert', () => {
     const h = renderMd('**Bold** and $x\\_1 + y^2$ and $$\\frac{a}{b}$$ <script>alert(1)</script>');

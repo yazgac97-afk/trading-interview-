@@ -1184,3 +1184,40 @@ html[data-density='normal'] .gamepage .tabs button { padding: 9px 16px; font-siz
 .top-view > summary::-webkit-details-marker { display: none; }
 .modebar .mode-desc { display: none; }
 .side-items .navitem .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Interview Questions Trainer (3.2.2) ---------- */
+.trainer .tg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .trainer .tg-grid { grid-template-columns: 1fr; } }
+.trainer input[type=range] { width: 100%; }
+.trainer .btn.sel { border-color: var(--accent); background: var(--accent); color: var(--accent-ink, #fff); }
+.trainer .btn:not(.sel) { opacity: .75; }
+.trainer .diffbtn.sel { background: transparent; border-width: 2px; font-weight: 600; }
+.trainer .diffbtn.d1.sel { border-color: var(--up); color: var(--up); background: color-mix(in srgb, var(--up) 12%, transparent); }
+.trainer .diffbtn.d2.sel { border-color: var(--gold); color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, transparent); }
+.trainer .diffbtn.d3.sel { border-color: var(--down); color: var(--down); background: color-mix(in srgb, var(--down) 12%, transparent); }
+.tg-topic { padding: 6px 0; border-top: 1px solid var(--line); }
+.tg-topic:first-of-type { border-top: 0; }
+.tg-subs { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 16px; padding: 6px 0 2px 26px; }
+.tg-rev { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.tg-rev:first-of-type { border-top: 0; }
+.tg-rev.ok > .row:first-child b { color: var(--up); }
+.tg-rev.bad > .row:first-child b { color: var(--down); }
+.tg-sol { background: var(--panel2, rgba(127,127,127,.06)); border-radius: 8px; padding: 10px 14px; }
+.md.inline { display: inline; } .md.inline p { display: inline; margin: 0; }
+.tg-chart { width: 100%; height: auto; max-height: 200px; }
+.tg-chart .ax { stroke: var(--line); }
+.tg-chart polyline { fill: none; stroke-width: 2; }
+.tg-chart .rate { stroke: var(--accent); fill: var(--accent); }
+.tg-chart polyline.rate { fill: none; }
+.tg-chart .acc { stroke: var(--gold); stroke-dasharray: 4 3; }
+.tg-key::before { content: ''; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--accent); }
+.tg-key.acc::before { background: var(--gold); }
+.stage .trainer-q { max-width: 760px; text-align: left; }
+.stage .trainer-q .trainer-title { margin: 0 0 8px; font-size: 18px; color: #c9d1dd; font-weight: 600; }
+.stage .trainer-q .md { font-size: 18px; line-height: 1.55; color: #e9edf3; }
+.stage-choices .stage-key .md.opt { display: inline; font-size: 22px; }
+.stage-choices .stage-key .md.opt p { display: inline; margin: 0; }
+
+.stage-navrow.trainer-nav .stage-key, .stage-navrow.trainer-nav .stage-ok { height: 54px; min-width: 140px; font-size: 20px; padding: 0 22px; border-radius: 14px; }
+.stage-navrow.trainer-nav .stage-ok:disabled { opacity: .45; cursor: default; }
+.stage .trainer-q .md .katex, .stage-choices .md.opt .katex { color: inherit; }

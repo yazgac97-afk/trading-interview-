@@ -40,9 +40,10 @@ const FIRM: Record<string, Conf> = {
   'mt-akuna': { minutes: 8, format: 'open', count: 80, target: 56, preset: 'firm' },
   'mt-ao': { minutes: 8, format: 'mc', count: 80, preset: 'firm' },
   'mt-flow': { minutes: 6, format: 'mc', count: 60, preset: 'firm' },
+  'mt-flow-hk': { minutes: 8, format: 'mc', count: 80, preset: 'firmhk' },
 };
 const PRESET_OF: Record<string, keyof typeof PRESET> = { 'mm-int': 'int', 'mm-dec': 'dec', 'mm-frac': 'frac', 'mm-full': 'full', 'mm-custom': 'int' };
-const MATH_GAMES = ['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom', 'mt-akuna', 'mt-ao', 'mt-flow'];
+const MATH_GAMES = ['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom', 'mt-akuna', 'mt-ao', 'mt-flow', 'mt-flow-hk'];
 
 interface Answered { q: MathQ; given: string; ok: boolean; ms: number; timedOut?: boolean }
 

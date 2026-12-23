@@ -28,7 +28,7 @@ function download(name: string, data: string, type = 'text/plain') {
 interface Skill { id: string; name: B; games: string[]; kinds?: string[]; fast: number; slow: number }
 /** Which games and question types feed each skill, and the response-time range used for the speed score. */
 export const SKILLS: Skill[] = [
-  { id: 'mental', name: ['Mental Mathematics', 'Zihinden Matematik'], games: ['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom', 'mt-akuna', 'mt-ao', 'mt-flow'], fast: 2500, slow: 15000 },
+  { id: 'mental', name: ['Mental Mathematics', 'Zihinden Matematik'], games: ['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom', 'mt-akuna', 'mt-ao', 'mt-flow', 'mt-flow-hk'], fast: 2500, slow: 15000 },
   { id: 'prob', name: ['Probability', 'Olasılık'], games: ['co-citadel', 'co-akuna-tt', 'co-maven'], kinds: ['prob', 'Prob', 'olas'], fast: 15000, slow: 120000 },
   { id: 'stats', name: ['Statistics', 'İstatistik'], games: ['co-citadel', 'co-sig', 'co-maven'], kinds: ['stat', 'Stat', 'var', 'Var', 'mean', 'SD'], fast: 15000, slow: 120000 },
   { id: 'comb', name: ['Combinatorics', 'Kombinatorik'], games: ['co-citadel', 'co-drw', 'co-sig', 'co-fiverings'], kinds: ['comb', 'Comb', 'count'], fast: 20000, slow: 180000 },

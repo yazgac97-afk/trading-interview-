@@ -88,8 +88,9 @@ const IC = {
   queue: G(<><path d="M2.5 4h11M2.5 8h11M2.5 12h7" /><path d="M12 11l2 1.5-2 1.5z" /></>), skill: G(<><path d="M8 2l5.5 3.2v5.6L8 14l-5.5-3.2V5.2z" /><path d="M8 5l2.6 1.5v3L8 11l-2.6-1.5v-3z" /></>),
 };
 /** Training section names (same eight categories as before). */
-const TRAIN_NAME: Record<string, [string, string]> = { mm: ['Market making', 'Piyasa yapıcılık'], mental: ['Mental mathematics', 'Zihinden matematik'], mathtest: ['Mathematical assessments', 'Matematik testleri'], seqprac: ['Sequences', 'Diziler'], seqtest: ['Sequence assessments', 'Dizi testleri'], company: ['Firm assessments', 'Firma testleri'], deriv: ['Derivatives', 'Türevler'], cog: ['Cognitive training', 'Bilişsel antrenman'] };
+const TRAIN_NAME: Record<string, [string, string]> = { prep: ['Interview Questions Trainer', 'Mülakat soruları antrenörü'], mm: ['Market making', 'Piyasa yapıcılık'], mental: ['Mental mathematics', 'Zihinden matematik'], mathtest: ['Mathematical assessments', 'Matematik testleri'], seqprac: ['Sequences', 'Diziler'], seqtest: ['Sequence assessments', 'Dizi testleri'], company: ['Firm assessments', 'Firma testleri'], deriv: ['Derivatives', 'Türevler'], cog: ['Cognitive training', 'Bilişsel antrenman'] };
 const CAT_ICON: Record<string, ReactNode> = {
+  prep: G(<><circle cx="8" cy="8" r="6" /><path d="M8 4.5V8l2.4 1.6" /><path d="M6.4 1.5h3.2" /></>),
   mm: G(<><path d="M2 4h6M2 7h4M2 10h5" /><path d="M14 6h-5M14 9h-3M14 12h-4" /></>),
   mental: G(<><path d="M3 5h4M5 3v4M9 11h4M10 4l3 3M13 4l-3 3M3 11h4" /></>),
   mathtest: G(<><circle cx="8" cy="9" r="5" /><path d="M8 9V6.5M6.5 2h3" /></>),
@@ -198,6 +199,8 @@ export default function App() {
   const forward = useCallback(() => { const v = fwd.current.shift(); if (v) setStack((s) => [...s, v]); }, []);
   const home = () => { fwd.current = []; setStack([{ page: 'home' }]); };
   const root = useCallback((v: View) => { fwd.current = []; setStack([{ page: 'home' }, v]); }, []);
+  // games link to a question of the bank (the Interview Questions Trainer review): pushed on top, Back returns to the results
+  useEffect(() => { const f = (e: Event) => { const id = (e as CustomEvent<number>).detail; if (typeof id === 'number') go({ page: 'q', id }); }; window.addEventListener('ti-open-question', f); return () => window.removeEventListener('ti-open-question', f); }, [go]);
 
   // Android back button / back gesture: close what is open on top first, then go to the previous menu, tab or
   // page; on the start page a second back within 2 s closes the app (the first one only says so)
@@ -288,7 +291,7 @@ export default function App() {
   /** A targeted session for a weak question type: mental math types open the custom builder set to that type. */
   const train = useCallback((g: string, k: string) => {
     const [kind, op] = k.split(':');
-    if (['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom', 'mt-akuna', 'mt-ao', 'mt-flow'].includes(g) && kind) {
+    if (['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom', 'mt-akuna', 'mt-ao', 'mt-flow', 'mt-flow-hk'].includes(g) && kind) {
       const cur = loadPrefs('mm-custom', {} as Record<string, unknown>);
       const ops = ['+', '-', '×', '÷'].includes(op) ? [op] : ['+', '-', '×', '÷'];
       savePrefs('mm-custom', { ...cur, minutes: 3, format: 'open', count: 0, perQ: 0, penalty: 1, feedback: 'coach',
@@ -870,7 +873,9 @@ function CategoryPage({ cat, history, open }: { cat: string; history: History; o
 
 /** Games whose own code implements Coach and Custom behaviour. The rest get the generic treatment:
  *  Coach docks the rules and strategy next to the game; Custom uses the game's own setup parameters. */
-const MODE_DEDICATED = new Set(['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom', 'mt-akuna', 'mt-ao', 'mt-flow', 'seq-easy', 'seq-med', 'seq-hard', 'st-akuna', 'st-ao', 'st-flow',
+/** Games with one way to play (the Trainer is configured on its own setup screen): no mode bar. */
+const NO_MODES = new Set(['iq-trainer']);
+const MODE_DEDICATED = new Set(['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom', 'mt-akuna', 'mt-ao', 'mt-flow', 'mt-flow-hk', 'seq-easy', 'seq-med', 'seq-hard', 'st-akuna', 'st-ao', 'st-flow',
   'co-akuna-tt', 'co-akuna-abc', 'co-citadel', 'co-drw', 'co-davinci', 'co-fiverings', 'co-imc', 'co-mako', 'co-maven', 'co-sig', 'dv-etf', 'dv-fut', 'dv-be', 'dv-omm', 'cards', 'dicecards', 'fermi']);
 
 function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onClear, openCat, initialMode, openAi, openAnalytics }: {
@@ -937,10 +942,12 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
           <div><div className="k">{t('Last', 'Son')}</div><div className="v">{last ? fmtAuto(last.score, 1) : '–'}</div></div>
         </div>
       </div>
+      {!NO_MODES.has(meta.id) && (
       <div className="modebar" role="radiogroup" aria-label={t('Training mode', 'Çalışma modu')}>
-        {MODES.map((x) => <button key={x.id} role="radio" aria-checked={mode === x.id} className={`mode-btn m-${x.id} ${mode === x.id ? 'on' : ''}`} onClick={() => setMode(x.id)} title={t(x.desc[0], x.desc[1])}>{t(x.name[0], x.name[1])}{x.id !== 'reference' && <small>{t('enhancement', 'geliştirme')}</small>}</button>)}
-        <span className="mode-desc">{t(m.desc[0], m.desc[1])}</span>
-      </div>
+          {MODES.map((x) => <button key={x.id} role="radio" aria-checked={mode === x.id} className={`mode-btn m-${x.id} ${mode === x.id ? 'on' : ''}`} onClick={() => setMode(x.id)} title={t(x.desc[0], x.desc[1])}>{t(x.name[0], x.name[1])}{x.id !== 'reference' && <small>{t('enhancement', 'geliştirme')}</small>}</button>)}
+          <span className="mode-desc">{t(m.desc[0], m.desc[1])}</span>
+        </div>
+      )}
       <div className="tabs">
         <button className={tab === 'play' ? 'on' : ''} onClick={() => setTab('play')} title="Alt+1">{t('Play', 'Oyna')}</button>
         <button className={tab === 'rules' ? 'on' : ''} onClick={() => setTab('rules')} title="Alt+2">{t('Learn: rules & tricks', 'Öğren: kurallar ve taktikler')}</button>

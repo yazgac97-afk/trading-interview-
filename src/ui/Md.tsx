@@ -34,7 +34,7 @@ function texHtml(src: string, display: boolean): string {
 }
 
 /** Markdown with $…$, $$…$$, \(…\), \[…\] and equation environments. */
-export function renderMd(src: string): string {
+export function renderMd(src: string, nums = false): string {
   if (!src) return '';
   const store: string[] = [];
   const hold = (html: string) => `@@M${store.push(html) - 1}@@`;
@@ -48,12 +48,18 @@ export function renderMd(src: string): string {
   s = s.replace(/\\\[([\s\S]+?)\\\]/g, (_m, t: string) => hold(texHtml(t, true)));
   s = s.replace(/\\\(([\s\S]+?)\\\)/g, (_m, t: string) => hold(texHtml(t, false)));
   s = s.replace(/\$(?=\S)([^$\n]*?\S)\$(?!\d)/g, (_m, t: string) => hold(texHtml(t, false)));
+  // games typeset every bare number as math too ("0.6", "20%", "1,000"); list markers, words like Q1 and figure ids stay text
+  if (nums) s = s.split(/(@@M\d+@@|!\[[^\]]*\]\([^)]*\))/).map((part, i) => (i % 2 ? part : part.replace(/(^|[^\w.\/$-])(-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?)(%?)(?![\w.]\w|\.\d)/gm, (m0, pre: string, n: string, pc: string, off: number, all: string) => {
+    const lineStart = all.lastIndexOf('\n', off) + 1; const before = all.slice(lineStart, off + pre.length);
+    if (/^\s*$/.test(before) && /^\.\s/.test(all.slice(off + m0.length, off + m0.length + 2))) return m0; // ordered-list marker "1. "
+    return pre + hold(texHtml(n.replace(/,/g, '{,}') + (pc ? '\\%' : ''), false));
+  }))).join('');
   let html = md.parse(s, { async: false }) as string;
   html = html.replace(/@@M(\d+)@@/g, (_m, i: string) => store[+i]).replace(/@@DOLLAR@@/g, '$');
   return html;
 }
 
-export const Md = memo(function Md({ text, className }: { text: string; className?: string }) {
-  const html = useMemo(() => renderMd(text), [text]);
+export const Md = memo(function Md({ text, className, nums }: { text: string; className?: string; nums?: boolean }) {
+  const html = useMemo(() => renderMd(text, nums), [text, nums]);
   return <div className={`md ${className ?? ''}`} dangerouslySetInnerHTML={{ __html: html }} />;
 });

@@ -11,7 +11,7 @@ import { fmt, fmtAuto, mean } from './lib/util';
 import { LineChart, MathText, Seg, Tiles } from './ui/kit';
 
 export interface Plan { due: number[]; weak: ReturnType<typeof weaknesses>; mistakes: number; stale?: string }
-const MATH = ['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom', 'mt-akuna', 'mt-ao', 'mt-flow'];
+const MATH = ['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom', 'mt-akuna', 'mt-ao', 'mt-flow', 'mt-flow-hk'];
 export function dailyPlan(history: History): Plan {
   const rows = loadAttempts();
   const last = new Map<string, Attempt>(); for (const r of rows) if (MATH.includes(r.g)) last.set(r.q, r);

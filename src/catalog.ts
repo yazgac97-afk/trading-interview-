@@ -20,6 +20,7 @@ export interface GameMeta {
 
 // The site's eight "More Practice" categories, original names kept.
 export const CATEGORIES: Category[] = [
+  { id: 'prep', name: 'Interview Preparation', tr: 'Mülakat Hazırlığı', blurb: ['Timed sessions drawn from the interview question bank, configured by topic, difficulty and length.', 'Mülakat soru bankasından konu, zorluk ve uzunluğa göre ayarlanan süreli oturumlar.'] },
   { id: 'mm', name: 'Market Making Games', tr: 'Piyasa Yapıcılık Oyunları', blurb: ['Quote, take and size trades on cards, dice, fruit, ETFs and live sports.', 'Kart, zar, meyve, ETF ve canlı maç piyasalarında kotasyon ver, işlem al, pozisyon boyutla.'] },
   { id: 'mental', name: 'Mental Math Practice', tr: 'Zihinden Matematik Pratiği', blurb: ['Endless timed drills by topic, plus a fully custom builder.', 'Konuya göre süreli sınırsız alıştırmalar ve tamamen özelleştirilebilir test.'] },
   { id: 'mathtest', name: 'Math Tests', tr: 'Matematik Testleri', blurb: ['Firm-format arithmetic tests: fixed question count, one clock, +1 / −1.', 'Firma formatında aritmetik testleri: sabit soru sayısı, tek saat, +1 / −1.'] },
@@ -37,6 +38,8 @@ const Assess = L(() => import('./games/Assessment'));
 const Exer = L(() => import('./games/Exercises'));
 
 export const GAMES: GameMeta[] = [
+  // ---------- Interview Preparation ----------
+  { id: 'iq-trainer', cat: 'prep', name: 'Interview Questions Trainer', short: ['Build your own timed assessment from the question bank.', 'Soru bankasından kendi süreli testinizi kurun.'], time: ['~15 min', '~15 dk'], phase: 1, higherIsBetter: true, measures: [['Correct answers per minute', 'Dakikada doğru cevap'], ['Accuracy by topic and difficulty', 'Konu ve zorluğa göre doğruluk'], ['Pace on short and long questions', 'Kısa ve uzun sorularda tempo']], Comp: L(() => import('./games/Trainer')) },
   // ---------- Market Making Games ----------
   { id: 'mmm', cat: 'mm', name: 'Make Me a Market - Facts & Guesstimates', time: ['~10 min', '~10 dk'], phase: 1, higherIsBetter: true,
     measures: [['Making a two-sided market under pressure', 'Baskı altında iki yönlü piyasa kurmak'], ['Calibrated 95% intervals', 'Kalibre %95 aralıklar'], ['Position, P&L and break-even arithmetic', 'Pozisyon, K/Z ve başabaş hesabı']],
@@ -82,6 +85,7 @@ export const GAMES: GameMeta[] = [
   // ---------- Math Tests ----------
   { id: 'mt-akuna', cat: 'mathtest', name: 'Akuna Capital Math Test', time: ['80 q · 8 min', '80 soru · 8 dk'], phase: 1, higherIsBetter: true, measures: [['Typed mental arithmetic under one clock', 'Tek saatte yazarak zihinden işlem']], Comp: Mental },
   { id: 'mt-ao', cat: 'mathtest', name: 'All Options Math Test', time: ['80 q · 8 min', '80 soru · 8 dk'], phase: 1, higherIsBetter: true, measures: [['Multiple-choice arithmetic, no skipping', 'Atlamasız çoktan seçmeli işlem']], Comp: Mental },
+  { id: 'mt-flow-hk', cat: 'mathtest', name: 'Flow Traders Math Test - Hong Kong and New York', time: ['80 q · 8 min', '80 soru · 8 dk'], phase: 1, higherIsBetter: true, measures: [['Multiple-choice arithmetic, no skipping', 'Atlamasız çoktan seçmeli işlem'], ['Integers, decimals and fractions with missing terms', 'Eksik terimli tam sayı, ondalık ve kesir']], Comp: Mental },
   { id: 'mt-flow', cat: 'mathtest', name: 'Flow Traders Math Test', time: ['60 q · 6 min', '60 soru · 6 dk'], phase: 1, higherIsBetter: true, measures: [['Multiple-choice arithmetic, no skipping', 'Atlamasız çoktan seçmeli işlem']], Comp: Mental },
 
   // ---------- Sequences Practice ----------

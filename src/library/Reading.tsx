@@ -1,4 +1,5 @@
-// Firms and articles: company profiles, firm interview guides, prop firm lists, industry overviews, blog articles and videos.
+// Firms and articles: company profiles, firm interview guides, prop firm lists, industry overviews, example-question pages
+// by topic and firm, the site's guide pages (about trading, practice resources, resume template…), blog articles and videos.
 import raw from '../content/library/reading.json';
 import { toggleBookmark, useBookmarks } from '../lib/ui';
 import { useEffect, useRef, useState } from 'react';
@@ -12,7 +13,7 @@ const DATA = raw as unknown as { reading: Page[]; videos: { t: string; u: string
 registerImages(DATA.imgs);
 export const PAGES = DATA.reading;
 export const VIDEOS = DATA.videos;
-const GROUP: Record<Exclude<ReadTab, 'articles' | 'videos'>, string> = { profiles: 'Company profiles', guides: 'Firm interview guides', lists: 'Prop trading firm lists', overviews: 'Industry overviews' };
+const GROUP: Record<Exclude<ReadTab, 'articles' | 'videos'>, string> = { profiles: 'Company profiles', guides: 'Firm interview guides', lists: 'Prop trading firm lists', overviews: 'Industry overviews', examples: 'Example questions', site: 'Site guides' };
 const pagesOf = (tab: ReadTab) => PAGES.map((p, i) => [p, i] as const).filter(([p]) => (tab === 'articles' ? p.sec === 'articles' : tab !== 'videos' && p.g === GROUP[tab]));
 const rk = (i: number) => `r:${PAGES[i].t}`;
 /** First real sentence of a page, for the list. */
@@ -30,6 +31,7 @@ function ReadingList({ tab, nav }: { tab: ReadTab; nav: LibNav }) {
   const tabs: [ReadTab, string, number][] = [
     ['profiles', t('Firm profiles', 'Firma profilleri'), pagesOf('profiles').length], ['guides', t('Interview process guides', 'Mülakat süreci rehberleri'), pagesOf('guides').length],
     ['lists', t('Prop firm lists', 'Prop firma listeleri'), pagesOf('lists').length], ['overviews', t('Industry overviews', 'Sektör özetleri'), pagesOf('overviews').length],
+    ['examples', t('Example questions by topic and firm', 'Konu ve firmaya göre örnek sorular'), pagesOf('examples').length], ['site', t('Site guides', 'Site rehberleri'), pagesOf('site').length],
     ['articles', t('Articles', 'Makaleler'), pagesOf('articles').length], ['videos', t('Videos', 'Videolar'), VIDEOS.length],
   ];
   const rows = pagesOf(tab).filter(([p]) => !q || p.t.toLowerCase().includes(q.toLowerCase()) || p.b.toLowerCase().includes(q.toLowerCase()));
