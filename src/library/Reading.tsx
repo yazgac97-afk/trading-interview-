@@ -17,7 +17,7 @@ const GROUP: Record<Exclude<ReadTab, 'articles' | 'videos'>, string> = { profile
 const pagesOf = (tab: ReadTab) => PAGES.map((p, i) => [p, i] as const).filter(([p]) => (tab === 'articles' ? p.sec === 'articles' : tab !== 'videos' && p.g === GROUP[tab]));
 const rk = (i: number) => `r:${PAGES[i].t}`;
 /** First real sentence of a page, for the list. */
-const blurb = (b: string) => (b.split('\n').find((l) => l.length > 60 && !l.startsWith('#') && !l.startsWith('[') && !l.startsWith('@')) || '').replace(/[*_#>]/g, '').slice(0, 150);
+const blurb = (b: string) => (b.split('\n').find((l) => l.length > 60 && !l.startsWith('#') && !l.startsWith('[') && !l.startsWith('@') && !l.startsWith('![')) || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_#>]/g, '').trim().slice(0, 150);
 
 export default function Reading({ view, nav }: { view: LibView; nav: LibNav }) {
   if (view.page === 'article') return <Article key={view.i} i={view.i} nav={nav} />;
@@ -31,8 +31,8 @@ function ReadingList({ tab, nav }: { tab: ReadTab; nav: LibNav }) {
   const tabs: [ReadTab, string, number][] = [
     ['profiles', t('Firm profiles', 'Firma profilleri'), pagesOf('profiles').length], ['guides', t('Interview process guides', 'Mülakat süreci rehberleri'), pagesOf('guides').length],
     ['lists', t('Prop firm lists', 'Prop firma listeleri'), pagesOf('lists').length], ['overviews', t('Industry overviews', 'Sektör özetleri'), pagesOf('overviews').length],
-    ['examples', t('Example questions by topic and firm', 'Konu ve firmaya göre örnek sorular'), pagesOf('examples').length], ['site', t('Site guides', 'Site rehberleri'), pagesOf('site').length],
-    ['articles', t('Articles', 'Makaleler'), pagesOf('articles').length], ['videos', t('Videos', 'Videolar'), VIDEOS.length],
+    ['examples', t('Example questions by topic and firm', 'Konu ve firmaya göre örnek sorular'), pagesOf('examples').length],
+    ['articles', t('Articles', 'Makaleler'), pagesOf('articles').length], ['videos', t('Videos', 'Videolar'), VIDEOS.length], ['site', t('Site guides', 'Site rehberleri'), pagesOf('site').length],
   ];
   // the top menu has Firms and Blog as two sections, as on the site: each shows its own tabs
   const blog = ['articles', 'videos', 'site'].includes(tab);
