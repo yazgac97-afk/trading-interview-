@@ -33,28 +33,63 @@ export default function Courses({ view, nav }: { view: LibView; nav: LibNav }) {
   return <CourseList nav={nav} />;
 }
 
+/** Course cards in the site's order, with its one-line description and a tinted icon. */
+const COURSE_CARD: [string, string, string, string, string][] = [
+  // name in courses.json, icon glyph, colour class, EN description, TR description
+  ['Mental Arithmetic', '×', 'c-violet', 'Practice rapid mental math calculations', 'Hızlı zihinden işlem pratiği'],
+  ['Sequences', '⋰', 'c-green', 'Learn pattern recognition and sequence analysis', 'Örüntü tanıma ve dizi analizi'],
+  ['Market Making', '⇅', 'c-blue', 'The most complete preparation course to prepare for market making games', 'Piyasa yapıcılık oyunlarına en kapsamlı hazırlık kursu'],
+  ['Probability and Statistics Theory', '%', 'c-green', 'Recap the probability and statistics theory and practice with interview questions', 'Olasılık ve istatistik teorisini tekrar et, mülakat sorularıyla çalış'],
+  ['Brain Teasers', '?', 'c-gold', 'Practice problem-solving and logical thinking', 'Problem çözme ve mantıksal düşünme pratiği'],
+  ['Derivatives Theory', '$', 'c-green', 'Learn about options, futures, ETFs and fixed-income concepts', 'Opsiyon, vadeli, ETF ve sabit getiri kavramları'],
+  ['Digital Assets - Crypto', '₿', 'c-gold', 'Understand the digital asset markets and the technologies involved', 'Dijital varlık piyasaları ve arkasındaki teknolojiler'],
+  ['Energy Trading', 'ϟ', 'c-red', 'Learn about the techniques and trading dynamics in energy markets', 'Enerji piyasalarında teknikler ve trading dinamikleri'],
+  ['Linear Algebra', '#', 'c-violet', 'Recap the theory and prepare for quant role interviews', 'Teoriyi tekrar et, quant rol mülakatlarına hazırlan'],
+  ['Asset Pricing', '∑', 'c-blue', 'Recap the asset pricing topics and practice with interview questions', 'Varlık fiyatlama konularını tekrar et, mülakat sorularıyla çalış'],
+  ['Programming', '</>', 'c-blue', 'Practice coding problems for trading roles and read about the dos and don\'ts', 'Trading rolleri için kodlama soruları ve yapılması/yapılmaması gerekenler'],
+  ['Machine Learning', '◈', 'c-violet', 'Learn the key concepts, algorithms, and applications relevant to trading', 'Trading için temel kavramlar, algoritmalar ve uygulamalar'],
+];
+const FIRM_CODE: Record<string, string> = { 'Jane Street': 'JS', SIG: 'SIG', 'Citadel Securities': 'CS', DRW: 'DRW', 'Five Rings': 'FR', 'Jump Trading': 'JT', IMC: 'IMC', 'Flow Traders': 'FT', 'Maven Securities': 'MS', 'All Options': 'AO', Mako: 'MT', 'Akuna Capital': 'AC', 'Da Vinci': 'DV', 'Virtu Financial': 'VF', 'Mako Trading': 'MT', 'IMC Trading': 'IMC' };
+
 function CourseList({ nav }: { nav: LibNav }) {
   const t = useT(); const tr = useLang() === 'tr';
   const [m] = useReadMarks();
+  const prog = (ci: number) => { const c = COURSES[ci]; const rd = c.items.filter(readable); const done = rd.filter((x) => m[key(ci, c.items.indexOf(x))]).length; return [done, rd.length] as const; };
+  const company = COURSES.findIndex((c) => c.name === 'Company Preparation Courses');
+  const firms = company < 0 ? [] : COURSES[company].items.map((it, i) => [it, i] as const).filter(([it]) => it.k === 'L');
   return (
-    <div className="col" style={{ gap: 14 }}>
-      <div><h1>{t('Courses', 'Kurslar')}</h1>
-        <p className="muted" style={{ maxWidth: 760 }}>{t('Every lesson and topic of the site\'s 13 courses, readable offline. The games inside a course open in Trading Interview.', 'Sitedeki 13 kursun bütün ders ve konuları, çevrimdışı okunabilir. Kursların içindeki oyunlar Trading Interview\'te açılır.')}</p></div>
-      <section className="wl">
-        <div className="lib-cols course"><span>{t('Course', 'Kurs')}</span><span className="r">{t('Lessons', 'Ders')}</span><span className="r">{t('Topics', 'Konu')}</span><span className="r">{t('Games', 'Oyun')}</span><span>{t('Read', 'Okunan')}</span><span /></div>
-        {COURSES.map((c, ci) => {
-          const rd = c.items.filter(readable); const done = rd.filter((_, j) => m[key(ci, c.items.indexOf(rd[j]))]).length;
-          return (
-            <button key={c.name} className="lib-row course" onClick={() => nav.go({ page: 'course', c: ci })}>
-              <span className="nm">{courseName(c.name, tr)}{tr && <small className="faint"> {c.name}</small>}</span>
-              <span className="r mono">{c.items.filter((x) => x.k === 'L').length}</span><span className="r mono">{c.items.filter((x) => x.k === 'T').length || '–'}</span>
-              <span className="r mono">{c.items.filter((x) => x.k === 'Q').length || '–'}</span>
-              <span className="pg"><span className="lib-prog"><i style={{ width: `${rd.length ? (done / rd.length) * 100 : 0}%` }} /></span><span className="mono faint">{done} / {rd.length}</span></span>
-              <span className="go">›</span>
-            </button>
-          );
-        })}
+    <div className="hub">
+      <header className="hub-head"><h1 className="hub-title">{t('The Trading Interview Platform', 'Trading Interview Platformu')}</h1><p className="hub-lead">{t('Everything you need to land your dream trading role. Every lesson and topic of the 13 courses, readable offline.', 'Hayalindeki trading rolü için gereken her şey. 13 kursun bütün ders ve konuları, çevrimdışı.')}</p></header>
+      <section className="hub-sec">
+        <div className="hub-kicker">{t('Learn', 'Öğren')}</div>
+        <h2 className="hub-h2">{t('Courses', 'Kurslar')}</h2>
+        <p className="hub-sublead">{t('Structured courses covering every topic trading firms test, from mental math to derivatives.', 'Zihinden matematikten türevlere, trading firmalarının test ettiği her konuyu kapsayan kurslar.')}</p>
+        <div className="hub-grid3">
+          {COURSE_CARD.map(([name, glyph, col, en, trd]) => {
+            const ci = COURSES.findIndex((c) => c.name === name); if (ci < 0) return null;
+            const [done, all] = prog(ci);
+            return (
+              <button key={name} className="hub-card hub-feature hub-course" onClick={() => nav.go({ page: 'course', c: ci })}>
+                <span className={`hub-ico sm ${col}`}><b className="glyph">{glyph}</b></span>
+                <span><b>{courseName(name, tr)}</b><span>{t(en, trd)}</span>
+                  <span className="hub-cprog"><span className="lib-prog"><i style={{ width: `${all ? (done / all) * 100 : 0}%` }} /></span><span className="faint">{done} / {all}</span></span></span>
+              </button>
+            );
+          })}
+        </div>
       </section>
+      {company >= 0 && <section className="hub-sec">
+        <div className="hub-kicker">{t('Firms', 'Firmalar')}</div>
+        <h2 className="hub-h2"><button className="linkish" onClick={() => nav.go({ page: 'course', c: company })}>{t('Company Preparation Courses', 'Firma hazırlık kursları')}</button></h2>
+        <p className="hub-sublead">{t('Every round of each firm\'s interview process, with the practice tests that match it.', 'Her firmanın mülakat sürecinin her turu, ona uyan pratik testlerle.')}</p>
+        <div className="hub-grid3">
+          {firms.map(([it, i]) => (
+            <button key={it.t} className="hub-card hub-firm" onClick={() => nav.go({ page: 'lesson', c: company, i })}>
+              <span className="hub-code" style={{ ['--h' as string]: 215 }}>{FIRM_CODE[it.t] ?? it.t.slice(0, 2).toUpperCase()}</span><span>{it.t}</span><span className="hub-arrow" aria-hidden="true">›</span>
+            </button>
+          ))}
+        </div>
+      </section>}
     </div>
   );
 }

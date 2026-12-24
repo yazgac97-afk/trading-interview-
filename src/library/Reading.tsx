@@ -34,12 +34,15 @@ function ReadingList({ tab, nav }: { tab: ReadTab; nav: LibNav }) {
     ['examples', t('Example questions by topic and firm', 'Konu ve firmaya göre örnek sorular'), pagesOf('examples').length], ['site', t('Site guides', 'Site rehberleri'), pagesOf('site').length],
     ['articles', t('Articles', 'Makaleler'), pagesOf('articles').length], ['videos', t('Videos', 'Videolar'), VIDEOS.length],
   ];
+  // the top menu has Firms and Blog as two sections, as on the site: each shows its own tabs
+  const blog = ['articles', 'videos', 'site'].includes(tab);
+  const shownTabs = tabs.filter(([k]) => ['articles', 'videos', 'site'].includes(k) === blog);
   const rows = pagesOf(tab).filter(([p]) => !q || p.t.toLowerCase().includes(q.toLowerCase()) || p.b.toLowerCase().includes(q.toLowerCase()));
   return (
     <div className="col" style={{ gap: 14 }}>
-      <div><h1>{t('Firms and articles', 'Firmalar ve makaleler')}</h1>
-        <p className="muted" style={{ maxWidth: 760 }}>{t('What each firm does and how it hires, lists of prop firms by city, and the site\'s articles, all offline.', 'Her firmanın ne yaptığı ve nasıl işe aldığı, şehirlere göre prop firma listeleri ve sitenin makaleleri; hepsi çevrimdışı.')}</p></div>
-      <div className="tabs" style={{ margin: 0 }}>{tabs.map(([k, label, n]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => (nav.tab ?? nav.replace)({ page: 'read', tab: k })}>{label} ({n})</button>)}</div>
+      <div><h1>{blog ? t('Blog', 'Blog') : t('Firms library', 'Firma kütüphanesi')}</h1>
+        <p className="muted" style={{ maxWidth: 760 }}>{blog ? t('The site\'s articles, videos and guide pages, all offline.', 'Sitenin makaleleri, videoları ve rehber sayfaları; hepsi çevrimdışı.') : t('What each firm does and how it hires, interview guides, lists of prop firms by city and example questions, all offline.', 'Her firmanın ne yaptığı ve nasıl işe aldığı, mülakat rehberleri, şehirlere göre prop firma listeleri ve örnek sorular; hepsi çevrimdışı.')}</p></div>
+      <div className="tabs" style={{ margin: 0 }}>{shownTabs.map(([k, label, n]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => (nav.tab ?? nav.replace)({ page: 'read', tab: k })}>{label} ({n})</button>)}</div>
       {tab === 'videos' ? (
         <section className="wl">
           {VIDEOS.map((v) => (

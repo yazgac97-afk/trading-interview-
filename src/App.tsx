@@ -18,6 +18,7 @@ import { loadPrefs, savePrefs } from './lib/store';
 import { ContextMenu, Palette, type Cmd, type MenuItem } from './ui/Palette';
 import { DiceDefs, TableDefs } from './ui/table';
 import { loadNotes } from './library/Notes';
+import { HubHead, PracticeHub, MmGamesHub } from './ui/Hubs';
 import { WatchLearn } from './ui/WatchLearn';
 import { dueCards } from './lib/flashcards';
 import { loadGameplay, saveGameplay, useGameplay } from './lib/gameplay';
@@ -53,14 +54,18 @@ const MShort = lazy(() => import('./library/Extras').then((m) => ({ default: m.M
 const IQ = lazy(() => import('./library/IQ'));
 const Courses = lazy(() => import('./library/Courses'));
 const Reading = lazy(() => import('./library/Reading'));
+const FirmsHub = lazy(() => import('./ui/FirmsHub'));
 const LIB_PAGES = { iq: 'iq', q: 'iq', plans: 'plans', plan: 'plans', courses: 'courses', course: 'courses', lesson: 'courses', read: 'read', article: 'read' } as const;
 type LibSection = 'iq' | 'plans' | 'courses' | 'read';
 const libSection = (v: View): LibSection | undefined => (LIB_PAGES as Record<string, LibSection>)[v.page];
 
 type Tab = 'play' | 'rules' | 'history';
+/** index of "Company Preparation Courses" in courses.json (the Practice page links to it) */
+const COMPANY_COURSE = 0;
 const SYS_PAGES = ['settings', 'appearance', 'keys', 'workspaces', 'aiprov', 'backup'];
-type Simple = 'fix' | 'flash' | 'labs' | 'btlab' | 'aiprov' | 'home' | 'progress' | 'settings' | 'bookmarks' | 'daily' | 'favorites' | 'recent' | 'formulas' | 'mshort' | 'mistakes' | 'index' | 'calendar' | 'records' | 'reports' | 'appearance' | 'workspaces' | 'backup' | 'keys';
+type Simple = 'dash' | 'mmgames' | 'firms' | 'fix' | 'flash' | 'labs' | 'btlab' | 'aiprov' | 'home' | 'progress' | 'settings' | 'bookmarks' | 'daily' | 'favorites' | 'recent' | 'formulas' | 'mshort' | 'mistakes' | 'index' | 'calendar' | 'records' | 'reports' | 'appearance' | 'workspaces' | 'backup' | 'keys';
 type AiView = { page: 'ai'; mode?: 'copilot' | 'tutor' | 'interview' | 'generator' | 'reports' | 'curriculum' | 'mistakes' };
+type TopSec = 'questions' | 'firms' | 'practice' | 'mm' | 'courses' | 'blog' | 'account';
 type View = { page: Simple } | AiView | { page: 'cat'; cat: string } | { page: 'game'; id: string; tab: Tab; mode?: Mode } | { page: 'analytics'; tab?: string } | LibView;
 
 // ---- small drawn glyphs for the categories ----
@@ -377,7 +382,7 @@ export default function App() {
         lang: () => setSettings((s) => ({ ...s, lang: s.lang === 'tr' ? 'en' : 'tr' })),
         tab1: () => g && switchTab({ ...g, tab: 'play' }), tab2: () => g && switchTab({ ...g, tab: 'rules' }), tab3: () => g && switchTab({ ...g, tab: 'history' }), dock: () => g && setUi((u) => ({ rulesDock: !u.rulesDock })),
         forward, settings: () => root({ page: 'settings' }), flash: () => root({ page: 'flash' }),
-        search: () => { const el = document.querySelector('.topbar .search input') as HTMLInputElement | null; el?.focus(); el?.select(); },
+        search: () => setPalette(true),
         nextTab: () => cycleTab(1), prevTab: () => cycleTab(-1),
         restart: () => { if (!g || g.tab !== 'play') return; const btn = [...document.querySelectorAll('.tabs button')].find((b) => /Restart|Yeniden/.test(b.textContent || '')) as HTMLButtonElement | undefined;
           let active = false; try { const a = JSON.parse(localStorage.getItem('spreaddesk.v1.active') || 'null'); active = !!a && a.g === g.id && a.m === 'reference'; } catch { /* none */ }
@@ -427,104 +432,132 @@ export default function App() {
     <button className={`navitem ${active ? 'active' : ''}`} onClick={() => { setMnav(false); onClick(); }} title={ui.sidebarCollapsed ? label : undefined}><span className="ico">{ico}</span><span className="lbl">{label}</span><span className="count">{count}</span>{extra}</button>
   );
 
+  // ---- navigation laid out like tradinginterview.com: six sections across the top, everything personal under "My account" ----
+  const topOf = (v: View): TopSec | undefined => {
+    if (v.page === 'home') return 'practice';
+    if (v.page === 'cat') return v.cat === 'mm' ? 'mm' : 'practice';
+    if (v.page === 'game') return gameById(v.id)?.cat === 'mm' ? 'mm' : 'practice';
+    if (v.page === 'mmgames') return 'mm';
+    if (v.page === 'firms') return 'firms';
+    if (v.page === 'iq' || v.page === 'plans' || v.page === 'plan' || v.page === 'q' || v.page === 'btlab') return 'questions';
+    if (v.page === 'courses' || v.page === 'course' || v.page === 'lesson') return 'courses';
+    if (v.page === 'read') return ['articles', 'videos', 'site'].includes(v.tab) ? 'blog' : 'firms';
+    if (v.page === 'article') return undefined; // an article belongs to the section it was opened from
+    return 'account';
+  };
+  const topRef = useRef<TopSec>('practice');
+  const tsec: TopSec = topOf(view) ?? topRef.current;
+  topRef.current = tsec;
+  const TOP: [TopSec, string, () => void][] = [
+    ['questions', t('Questions', 'Sorular'), () => libRoot({ page: 'iq', tab: 'cats' })],
+    ['firms', t('Firms', 'Firmalar'), () => root({ page: 'firms' })],
+    ['practice', t('Practice', 'Pratik'), home],
+    ['mm', t('MM Games', 'MM oyunları'), () => root({ page: 'mmgames' })],
+    ['courses', t('Courses', 'Kurslar'), () => libRoot({ page: 'courses' })],
+    ['blog', t('Blog', 'Blog'), () => libRoot({ page: 'read', tab: 'articles' })],
+  ];
+  const vt = (view as { tab?: string }).tab;
+  const ACCOUNT: [string, [boolean, string, () => void, ReactNode?][]][] = [
+    [t('Today', 'Bugün'), [
+      [view.page === 'dash', t('Dashboard', 'Kontrol paneli'), () => root({ page: 'dash' })],
+      [false, t('Continue', 'Devam et'), continueTraining],
+      [view.page === 'daily', t('Daily plan', 'Günlük plan'), () => root({ page: 'daily' })],
+      [view.page === 'favorites', t('Favorites', 'Favoriler'), () => root({ page: 'favorites' }), ui.pinned.length || ''],
+      [view.page === 'recent', t('Recently played', 'Son oynananlar'), () => root({ page: 'recent' })],
+    ]],
+    [t('Study tools', 'Çalışma araçları'), [
+      [view.page === 'btlab', t('Brainteaser lab', 'Bulmaca laboratuvarı'), () => root({ page: 'btlab' })],
+      [view.page === 'flash', t('Flashcards and review queue', 'Kartlar ve tekrar sırası'), () => root({ page: 'flash' }), dueN || ''],
+      [view.page === 'formulas', t('Formula library', 'Formül kütüphanesi'), () => root({ page: 'formulas' })],
+      [view.page === 'mshort', t('Mental shortcuts', 'Zihinsel kısayollar'), () => root({ page: 'mshort' })],
+      [view.page === 'labs', t('Interactive labs', 'Etkileşimli laboratuvarlar'), () => root({ page: 'labs' })],
+      [view.page === 'bookmarks', t('Notes and bookmarks', 'Notlar ve yer imleri'), () => root({ page: 'bookmarks' }), nb || ''],
+    ]],
+    [t('Progress', 'İlerleme'), [
+      [view.page === 'analytics' && !vt, t('Analytics', 'Analitik'), () => root({ page: 'analytics' })],
+      [view.page === 'mistakes', t('Mistake review', 'Hata tekrarı'), () => root({ page: 'mistakes' })],
+      [view.page === 'index', t('Skill map', 'Beceri haritası'), () => root({ page: 'index' })],
+      [view.page === 'records', t('Records', 'Rekorlar'), () => root({ page: 'records' })],
+      [view.page === 'calendar', t('Calendar', 'Takvim'), () => root({ page: 'calendar' })],
+      [view.page === 'analytics' && vt === 'sessions', t('Sessions', 'Oturumlar'), () => root({ page: 'analytics', tab: 'sessions' })],
+      [view.page === 'analytics' && vt === 'replay', t('Session replay', 'Oturum tekrarı'), () => root({ page: 'analytics', tab: 'replay' })],
+      [view.page === 'reports' || view.page === 'progress', t('Reports', 'Raporlar'), () => root({ page: 'reports' })],
+    ]],
+    [t('AI coach', 'AI koç'), [
+      [view.page === 'ai' && (view.mode ?? 'copilot') === 'copilot', t('Copilot', 'Copilot'), () => root({ page: 'ai', mode: 'copilot' })],
+      [view.page === 'ai' && view.mode === 'tutor', t('Tutor', 'Öğretmen'), () => root({ page: 'ai', mode: 'tutor' })],
+      [view.page === 'ai' && view.mode === 'interview', t('Interviewer', 'Mülakatçı'), () => root({ page: 'ai', mode: 'interview' })],
+      [view.page === 'ai' && view.mode === 'curriculum', t('Personalized curriculum', 'Kişisel müfredat'), () => root({ page: 'ai', mode: 'curriculum' })],
+      [view.page === 'ai' && view.mode === 'mistakes', t('AI mistake analysis', 'AI hata analizi'), () => root({ page: 'ai', mode: 'mistakes' })],
+      [view.page === 'ai' && view.mode === 'generator', t('AI question generator', 'AI soru üretici'), () => root({ page: 'ai', mode: 'generator' })],
+      [view.page === 'ai' && view.mode === 'reports', t('AI study reports', 'AI çalışma raporları'), () => root({ page: 'ai', mode: 'reports' })],
+    ]],
+    [t('Settings', 'Ayarlar'), [
+      [view.page === 'settings', t('General', 'Genel'), () => root({ page: 'settings' })],
+      [view.page === 'appearance', t('Themes', 'Temalar'), () => root({ page: 'appearance' })],
+      [view.page === 'keys', t('Keyboard shortcuts', 'Klavye kısayolları'), () => root({ page: 'keys' })],
+      [view.page === 'workspaces', t('Workspaces', 'Çalışma alanları'), () => root({ page: 'workspaces' })],
+      [view.page === 'aiprov', t('AI providers', 'AI sağlayıcıları'), () => root({ page: 'aiprov' })],
+      [view.page === 'backup', t('Backup and privacy', 'Yedek ve gizlilik'), () => root({ page: 'backup' })],
+      [false, t('Display density', 'Görünüm yoğunluğu'), cycleDensity, ui.density === 'compact' ? t('Compact', 'Sıkı') : ui.density === 'normal' ? t('Balanced', 'Dengeli') : t('Comfortable', 'Rahat')],
+      [false, t('Full screen', 'Tam ekran'), toggleFull, 'F11'],
+    ]],
+  ];
+  const LIGHT_THEMES = ['ti', 'tt-light', 'pro-light', 'tt-mono'];
+  const dark = !LIGHT_THEMES.includes(settings.theme);
+  /** the moon / sun of the site: Trading Interview light ↔ Trading Interview dark (the other themes stay in Settings) */
+  const toggleDark = () => setSettings({ ...settings, theme: dark ? 'ti' : 'ti-dark' });
+
   return (
     <LangCtx.Provider value={lang}>
       <div className={`app ${ui.focus ? 'focus' : ''} ${aiOpen ? 'ai-on' : ''} ${view.page === 'game' ? 'in-game' : ''}`} data-glayout={gp.layout} style={{ ['--side-w' as string]: `${sideW}px` }}>
-        <header className="topbar">
-          <div className="brand" onClick={home} role="button" tabIndex={0}>
-            <img src={iconUrl} alt="" />
-            <div className="brand-name">TRADING INTERVIEW<small>{t('Quantitative trading training', 'Kantitatif trading eğitimi')}</small></div>
+        <header className="topbar tnav">
+          <div className="tn-brand" onClick={home} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') home(); }} title={t('Practice', 'Pratik')}>
+            <span className="tn-logo">TRADING INTERVIEW</span>
+            <span className="tn-sub">{t('The interview guide for quants and traders', 'Quant ve trader’lar için mülakat rehberi')}</span>
           </div>
-          <div className="lead">
-            <button className="iconbtn menu-btn" onClick={() => { setMq(''); setMnav((o) => !o); }} aria-label={t('Menu', 'Menü')} aria-expanded={mnav} title={t('Menu', 'Menü')}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" /></svg></button>
-            {stack.length > 1 && <button className="iconbtn" onClick={back} aria-label={t('Back', 'Geri')} title={`${t('Back', 'Geri')} (Alt+←)`}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M10 3L5 8l5 5" /></svg></button>}
-            <label className="search">
-              <SearchIcon />
-              <input value={query} placeholder={t('Find a game (name, firm, skill)…', 'Oyun bul (ad, firma, beceri)…')} onChange={(e) => { setQuery(e.target.value); if (view.page !== 'home') setStack([{ page: 'home' }]); }} />
-            </label>
-            <button className="btn sm cmdk" onClick={() => setPalette(true)} title={t('Search everything and run commands', 'Her şeyde ara ve komut çalıştır')} aria-label={t('Search everything', 'Her şeyde ara')}><span className="cmdk-i"><SearchIcon /></span><span className="cmdk-t">{t('Search everything', 'Her yerde ara')}</span> <kbd>Ctrl K</kbd></button>
-          </div>
-          <div className="tools">
-            <Seg value={lang} options={[{ v: 'en', label: 'EN' }, { v: 'tr', label: 'TR' }]} onChange={(v) => setSettings({ ...settings, lang: v })} />
-            <details className="view-menu top-view">
-              <summary className="iconbtn" title={t('Display: theme, density, full screen, focus', 'Görünüm: tema, yoğunluk, tam ekran, odak')} aria-label={t('Display settings', 'Görünüm ayarları')}><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="8" cy="8" r="2.2" /><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" /></svg></summary>
-              <div className="view-menu-pop">
-                <label className="col" style={{ alignItems: 'stretch', gap: 4 }}><span className="faint" style={{ fontSize: 12 }}>{t('Theme', 'Tema')}</span>
-                  <select className="field" value={settings.theme} onChange={(e) => setSettings({ ...settings, theme: e.target.value as Settings['theme'] })}>
-                    {THEMES.map((th) => <option key={th.id} value={th.id}>{t(th.en, th.tr)}</option>)}
-                  </select></label>
-                <button className="menu-row" onClick={cycleDensity}>{t('Density', 'Yoğunluk')}: <b>{ui.density === 'compact' ? t('Compact', 'Sıkı') : ui.density === 'normal' ? t('Balanced', 'Dengeli') : t('Comfortable', 'Rahat')}</b><span className="faint">Alt+D</span></button>
-                <button className="menu-row" onClick={toggleFull}>{t('Full screen', 'Tam ekran')}<span className="faint">F11</span></button>
-                <button className="menu-row" onClick={() => setUi((u) => ({ focus: !u.focus }))}>{t('Focus mode', 'Odak modu')}: <b>{ui.focus ? t('on', 'açık') : t('off', 'kapalı')}</b><span className="faint">Alt+F</span></button>
-                <button className="menu-row" onClick={() => setHelp(true)}>{t('Keyboard shortcuts', 'Klavye kısayolları')}<span className="faint">?</span></button>
-              </div>
+          <nav className="tn-menu" aria-label={t('Main menu', 'Ana menü')}>
+            {TOP.map(([k, label, go_]) => <button key={k} className={tsec === k ? 'on' : ''} aria-current={tsec === k ? 'page' : undefined} onClick={go_}>{label}</button>)}
+          </nav>
+          <div className="tn-tools">
+            <button className="tn-icon" onClick={() => setPalette(true)} title={`${t('Search everything', 'Her yerde ara')} (Ctrl+K)`} aria-label={t('Search everything', 'Her yerde ara')}><SearchIcon /></button>
+            <button className="tn-lang" onClick={() => setSettings({ ...settings, lang: lang === 'tr' ? 'en' : 'tr' })} title={t('Language', 'Dil')} aria-label={t('Switch language', 'Dili değiştir')}>{lang === 'tr' ? 'TR' : 'EN'}</button>
+            <button className={`tn-ai ${aiOpen ? 'on' : ''}`} onClick={() => setAiOpen((o) => !o)} title={`${t('AI coach on this page', 'Bu sayfada AI koç')} (Ctrl+J)`} aria-pressed={aiOpen}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M8 1.5l1.6 3.9 3.9 1.6-3.9 1.6L8 12.5 6.4 8.6 2.5 7l3.9-1.6z" /></svg>AI{!ai.enabled && <span className="ai-dot" title={t('switched off', 'kapalı')} />}</button>
+            <details className="view-menu tn-acct">
+              <summary className={`tn-user ${tsec === 'account' ? 'on' : ''}`} title={t('My account: dashboard, progress, tools, AI and settings', 'Hesabım: kontrol paneli, ilerleme, araçlar, AI ve ayarlar')}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="8" cy="5.5" r="3" /><path d="M2.5 14.5c.8-2.8 3-4.2 5.5-4.2s4.7 1.4 5.5 4.2" /></svg>
+                <span>{settings.name?.trim() || t('My account', 'Hesabım')}</span>
+              </summary>
+              <div className="view-menu-pop tn-acct-pop">{ACCOUNT.map(([gt, items]) => <div key={gt} className="tn-acct-col"><h6>{gt}</h6>{items.map(([on, lb, fn, cnt]) => <button key={lb} className={`menu-row ${on ? 'on' : ''}`} onClick={fn}>{lb}{cnt ? <span className="faint">{cnt}</span> : null}</button>)}</div>)}</div>
             </details>
-            <button className={`btn sm ai-btn ${aiOpen ? 'on' : ''}`} onClick={() => setAiOpen((o) => !o)} title={`${t('AI coach on this page', 'Bu sayfada AI koç')} (Ctrl+J)`} aria-pressed={aiOpen}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M8 1.5l1.6 3.9 3.9 1.6-3.9 1.6L8 12.5 6.4 8.6 2.5 7l3.9-1.6z" /><path d="M13 11l.6 1.4 1.4.6-1.4.6L13 15l-.6-1.4-1.4-.6 1.4-.6z" /></svg>AI{!ai.enabled && <span className="ai-dot" title={t('switched off', 'kapalı')} />}</button>
+            {view.page === 'game' && <button className={`tn-icon ${ui.focus ? 'on' : ''}`} onClick={() => setUi((u) => ({ focus: !u.focus }))} title={`${ui.focus ? t('Exit focus mode', 'Odak modundan çık') : t('Enter focus mode', 'Odak moduna gir')} (Alt+F)`} aria-pressed={ui.focus}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5" /><path d="M6 2.5v11" /></svg></button>}
+            <button className="tn-icon" onClick={toggleDark} title={dark ? t('Light mode', 'Açık mod') : t('Dark mode', 'Koyu mod')} aria-label={dark ? t('Light mode', 'Açık mod') : t('Dark mode', 'Koyu mod')}>{dark
+              ? <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="8" cy="8" r="3" /><path d="M8 1v1.8M8 13.2V15M1 8h1.8M13.2 8H15M3 3l1.3 1.3M11.7 11.7L13 13M3 13l1.3-1.3M11.7 4.3L13 3" /></svg>
+              : <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M13.5 9.6A5.8 5.8 0 016.4 2.5a5.8 5.8 0 107.1 7.1z" /></svg>}</button>
+            <button className="tn-icon tn-burger" onClick={() => setMnav((o) => !o)} aria-label={t('Menu', 'Menü')} aria-expanded={mnav}><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" /></svg></button>
           </div>
+          {mnav && <div className="tn-drop" role="dialog" aria-label={t('Menu', 'Menü')}>
+            {TOP.map(([k, label, go_]) => <button key={k} className={`tn-drop-item ${tsec === k ? 'on' : ''}`} onClick={() => { setMnav(false); go_(); }}>{label}</button>)}
+            <div className="tn-drop-sep" />
+            {ACCOUNT.map(([gt, items]) => <details key={gt} className="tn-drop-group"><summary>{gt}</summary>{items.map(([on, lb, fn, cnt]) => <button key={lb} className={`tn-drop-sub ${on ? 'on' : ''}`} onClick={() => { setMnav(false); fn(); }}>{lb}{cnt ? <span>{cnt}</span> : null}</button>)}</details>)}
+            <div className="tn-drop-sep" />
+            <div className="tn-drop-row">
+              <button className="tn-drop-item" onClick={() => { setMnav(false); setPalette(true); }}>{t('Search', 'Ara')}</button>
+              <button className="tn-drop-item" onClick={toggleDark}>{dark ? t('Light mode', 'Açık mod') : t('Dark mode', 'Koyu mod')}</button>
+              <button className="tn-drop-item" onClick={() => setSettings({ ...settings, lang: lang === 'tr' ? 'en' : 'tr' })}>{lang === 'tr' ? 'English' : 'Türkçe'}</button>
+            </div>
+          </div>}
         </header>
         <div className="body">
           {mnav && <div className="mnav-scrim" onClick={() => setMnav(false)} />}
-          <nav className={`sidebar ${ui.sidebarCollapsed ? 'collapsed' : ''} ${mnav ? 'mopen' : ''}`}>
-            {mnav && <div className="mnav-top">
-              <input className="field" type="search" value={mq} onChange={(e) => setMq(e.target.value)} placeholder={t('Search the menu', 'Menüde ara')} aria-label={t('Search the menu', 'Menüde ara')} />
-              <button className="btn sm" onClick={() => { setMnav(false); root({ page: 'settings' }); }}>{t('Settings', 'Ayarlar')}</button>
-              <button className="iconbtn" onClick={() => setMnav(false)} aria-label={t('Close the menu', 'Menüyü kapat')} title={t('Close the menu', 'Menüyü kapat')}>✕</button>
-            </div>}
-            {/* Five sections instead of six long lists: Today, Games, Learn, Progress, AI. Only one section is open at a
-                time (the one you are in opens by itself), Settings sits at the bottom. Every page is still one click away. */}
-            {sideGroup('today', IC.dash, t('Today', 'Bugün'), view.page === 'home' || ['daily', 'favorites', 'recent', 'fix'].includes(view.page), <>
-              {nav(view.page === 'home', IC.dash, t('Dashboard', 'Kontrol paneli'), '', home)}
-              {nav(false, IC.play, t('Continue', 'Devam et'), '', continueTraining)}
-              {nav(view.page === 'daily', IC.plan, t('Daily plan', 'Günlük plan'), '', () => root({ page: 'daily' }))}
-              {nav(view.page === 'favorites', IC.star, t('Favorites', 'Favoriler'), ui.pinned.length || '', () => root({ page: 'favorites' }))}
-              {nav(view.page === 'recent', IC.clock, t('Recently played', 'Son oynananlar'), '', () => root({ page: 'recent' }))}
-            </>)}
-            {sideGroup('train', IC.play, t('Games', 'Oyunlar'), view.page === 'cat' || view.page === 'game', CATEGORIES.map((c) => {
-              const gs = GAMES.filter((g) => g.cat === c.id);
-              const played = gs.filter((g) => history[g.id]?.length).length;
-              return <span key={c.id}>{nav(activeCat === c.id, CAT_ICON[c.id], t(TRAIN_NAME[c.id][0], TRAIN_NAME[c.id][1]), played ? `${played}/${gs.length}` : gs.length, () => root({ page: 'cat', cat: c.id }), <span className={`prog ${played ? '' : 'empty'}`}><i style={{ width: `${(played / gs.length) * 100}%` }} /></span>)}</span>;
-            }))}
-            {sideGroup('lib', LIB_ICON.courses, t('Learn', 'Öğren'), !!sec || ['btlab', 'mshort', 'formulas', 'labs', 'flash', 'bookmarks'].includes(view.page), <>
-              {nav(sec === 'iq', LIB_ICON.iq, t('Interview questions', 'Mülakat soruları'), t('1,071', '1.071'), () => libRoot({ page: 'iq', tab: 'cats' }))}
-              {nav(view.page === 'btlab', IC.puzzle, t('Brainteaser lab', 'Bulmaca laboratuvarı'), '110', () => root({ page: 'btlab' }))}
-              {nav(sec === 'courses', LIB_ICON.courses, t('Courses', 'Kurslar'), '13', () => libRoot({ page: 'courses' }))}
-              {nav(sec === 'plans', LIB_ICON.plans, t('Study plans', 'Çalışma planları'), '4', () => libRoot({ page: 'plans' }))}
-              {nav(view.page === 'flash', IC.cards, t('Flashcards and review queue', 'Kartlar ve tekrar sırası'), dueN || '', () => root({ page: 'flash' }))}
-              {nav(view.page === 'formulas', IC.sigma, t('Formula library', 'Formül kütüphanesi'), '', () => root({ page: 'formulas' }))}
-              {nav(view.page === 'mshort', IC.bolt, t('Mental shortcuts', 'Zihinsel kısayollar'), '', () => root({ page: 'mshort' }))}
-              {nav(view.page === 'labs', IC.flask, t('Interactive labs', 'Etkileşimli laboratuvarlar'), '7', () => root({ page: 'labs' }))}
-              {nav(sec === 'read' && (view as { tab?: string }).tab !== 'profiles', LIB_ICON.read, t('Articles', 'Makaleler'), '', () => libRoot({ page: 'read', tab: 'articles' }))}
-              {nav(sec === 'read' && (view as { tab?: string }).tab === 'profiles', IC.firm, t('Companies', 'Firmalar'), '', () => libRoot({ page: 'read', tab: 'profiles' }))}
-              {nav(view.page === 'bookmarks', IC.bookmark, t('Notes and bookmarks', 'Notlar ve yer imleri'), nb || '', () => root({ page: 'bookmarks' }))}
-            </>)}
-            {sideGroup('perf', IC.chart, t('Progress', 'İlerleme'), ['analytics', 'index', 'records', 'mistakes', 'calendar', 'reports', 'progress'].includes(view.page), <>
-              {nav(view.page === 'analytics' && !(view as { tab?: string }).tab, IC.chart, t('Analytics', 'Analitik'), '', () => root({ page: 'analytics' }))}
-              {nav(view.page === 'mistakes', IC.x, t('Mistake review', 'Hata tekrarı'), '', () => root({ page: 'mistakes' }))}
-              {nav(view.page === 'index', IC.skill, t('Skill map', 'Beceri haritası'), '', () => root({ page: 'index' }))}
-              {nav(view.page === 'records', IC.trophy, t('Records', 'Rekorlar'), '', () => root({ page: 'records' }))}
-              {nav(view.page === 'calendar', IC.cal, t('Calendar', 'Takvim'), '', () => root({ page: 'calendar' }))}
-              {nav(view.page === 'analytics' && (view as { tab?: string }).tab === 'sessions', IC.list, t('Sessions', 'Oturumlar'), '', () => root({ page: 'analytics', tab: 'sessions' }))}
-              {nav(view.page === 'analytics' && (view as { tab?: string }).tab === 'replay', IC.replay, t('Session replay', 'Oturum tekrarı'), '', () => root({ page: 'analytics', tab: 'replay' }))}
-              {nav(view.page === 'reports' || view.page === 'progress', IC.doc, t('Reports', 'Raporlar'), '', () => root({ page: 'reports' }))}
-            </>)}
-            {sideGroup('ai', IC.spark, t('AI coach', 'AI koç'), view.page === 'ai', <>
-              {nav(view.page === 'ai' && (view.mode ?? 'copilot') === 'copilot', IC.spark, t('Copilot', 'Copilot'), '', () => root({ page: 'ai', mode: 'copilot' }))}
-              {nav(view.page === 'ai' && view.mode === 'tutor', IC.tutor, t('Tutor', 'Öğretmen'), '', () => root({ page: 'ai', mode: 'tutor' }))}
-              {nav(view.page === 'ai' && view.mode === 'interview', IC.mic, t('Interviewer', 'Mülakatçı'), '', () => root({ page: 'ai', mode: 'interview' }))}
-              {nav(view.page === 'ai' && view.mode === 'curriculum', IC.route, t('Personalized curriculum', 'Kişisel müfredat'), '', () => root({ page: 'ai', mode: 'curriculum' }))}
-              {nav(view.page === 'ai' && view.mode === 'mistakes', IC.x, t('AI mistake analysis', 'AI hata analizi'), '', () => root({ page: 'ai', mode: 'mistakes' }))}
-              {nav(view.page === 'ai' && view.mode === 'generator', IC.wand, t('AI question generator', 'AI soru üretici'), '', () => root({ page: 'ai', mode: 'generator' }))}
-              {nav(view.page === 'ai' && view.mode === 'reports', IC.doc, t('AI study reports', 'AI çalışma raporları'), '', () => root({ page: 'ai', mode: 'reports' }))}
-            </>)}
-            <div className="side-bottom">
-              {nav(SYS_PAGES.includes(view.page), IC.gear, t('Settings', 'Ayarlar'), ai.enabled ? <span title={t('AI on', 'AI açık')}>●</span> : '', () => root({ page: 'settings' }))}
-            </div>
-            <button className="side-collapse" onClick={() => setUi((u) => ({ sidebarCollapsed: !u.sidebarCollapsed }))} title={`${ui.sidebarCollapsed ? t('Expand', 'Genişlet') : t('Collapse', 'Daralt')} (Alt+B)`}>{ui.sidebarCollapsed ? '»' : '«'}</button>
-          </nav>
-          {!ui.sidebarCollapsed && <div className="side-resizer" onPointerDown={(e) => { dragging.current = true; document.body.classList.add('resizing'); e.preventDefault(); }} onDoubleClick={() => setUi({ sidebarW: 248 })} title={t('Drag to resize, double-click to reset', 'Boyutlandırmak için sürükleyin, sıfırlamak için çift tıklayın')} />}
           <main className="main">
+            {stack.length > 1 && <button className="page-back" onClick={back} aria-label={t('Back', 'Geri')} title={`${t('Back', 'Geri')} (Alt+←)`}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M13 8H3M7 4L3 8l4 4" /></svg></button>}
             {notice && <div className="banner warn" style={{ marginBottom: 12 }}>{t('The app was closed during a session. It is kept as an interrupted session; no extra time was added to the test.', 'Uygulama bir oturum sırasında kapandı. Oturum yarıda kalmış olarak saklandı; teste ek süre verilmedi.')} <span className="muted">{notice}</span> <button className="btn sm ghost" onClick={() => setNotice(null)}>×</button></div>}
-            {view.page === 'home' && <Home history={history} query={query} open={openGame} openLib={libRoot} openAnalytics={() => root({ page: 'analytics' })} openPage={(p) => p === 'curriculum' ? root({ page: 'ai', mode: 'curriculum' }) : p === 'fix' ? go({ page: 'fix' }) : root({ page: p } as View)} openDue={(ids) => go({ page: 'q', id: ids[0], list: ids, session: true })} />}
+            {view.page === 'home' && <PracticeHub history={history} open={(id) => openGame(id)} openQuestions={() => libRoot({ page: 'iq', tab: 'cats' })} openCompanyCourse={() => { const c = COMPANY_COURSE; if (c >= 0) libRoot({ page: 'course', c }); else libRoot({ page: 'courses' }); }} openDash={() => root({ page: 'dash' })} />}
+            {view.page === 'mmgames' && <MmGamesHub history={history} open={(id) => openGame(id)} />}
+            {view.page === 'firms' && <Suspense fallback={<div className="muted">{t('Loading…', 'Yükleniyor…')}</div>}><FirmsHub openArticle={(i) => go({ page: 'article', i })} openRead={(tab) => libRoot({ page: 'read', tab })} /></Suspense>}
+            {view.page === 'dash' && <HubHead eyebrow={t('My account', 'Hesabım')} title={t('Dashboard', 'Kontrol paneli')} lead={t('Your daily plan, review queue and progress in one place', 'Günlük planın, tekrar sıran ve ilerlemen tek yerde')} />}
+            {view.page === 'dash' && <Home history={history} query={query} open={openGame} openLib={libRoot} openAnalytics={() => root({ page: 'analytics' })} openPage={(p) => p === 'curriculum' ? root({ page: 'ai', mode: 'curriculum' }) : p === 'fix' ? go({ page: 'fix' }) : root({ page: p } as View)} openDue={(ids) => go({ page: 'q', id: ids[0], list: ids, session: true })} />}
             {view.page === 'fix' && <FixRoundPage openMistake={(key) => { try { sessionStorage.setItem('ti.openMistake', key); } catch { /* ignore */ } go({ page: 'mistakes' }); }} done={() => root({ page: 'home' })} />}
             {view.page === 'cat' && <CategoryPage key={view.cat} cat={view.cat} history={history} open={openGame} />}
             {view.page === 'game' && (
@@ -534,7 +567,7 @@ export default function App() {
                   meta={gameById(view.id)!} tab={view.tab} setTab={(tab) => switchTab({ ...view, tab })} history={history[view.id] || []} initialMode={view.mode}
                   playKey={playKey} restart={() => setPlayKey((k) => k + 1)} onFinish={(m, r) => onFinish(view.id, m, r)}
                   onClear={() => { clearHistory(view.id); clearAttempts(view.id); setHistory(loadHistory()); }}
-                  openCat={(cat) => root({ page: 'cat', cat })}
+                  openCat={(cat) => root({ page: 'cat', cat })} openBrowse={() => (gameById(view.id)?.cat === 'mm' ? root({ page: 'mmgames' }) : home())}
                   openAi={() => setAiOpen(true)} openAnalytics={() => root({ page: 'analytics' })}
                 />
               </>
@@ -875,12 +908,14 @@ function CategoryPage({ cat, history, open }: { cat: string; history: History; o
  *  Coach docks the rules and strategy next to the game; Custom uses the game's own setup parameters. */
 /** Games with one way to play (the Trainer is configured on its own setup screen): no mode bar. */
 const NO_MODES = new Set(['iq-trainer']);
+/** the one grey pill next to the time on a game page, as on the site ("Online Assessment") */
+const TYPE_PILL: Record<string, [string, string]> = { prep: ['Trainer', 'Antrenör'], mm: ['Market Making', 'Piyasa yapıcılık'], mental: ['Practice', 'Pratik'], mathtest: ['Online Assessment', 'Online test'], seqprac: ['Practice', 'Pratik'], seqtest: ['Online Assessment', 'Online test'], company: ['Online Assessment', 'Online test'], deriv: ['Exercises', 'Egzersiz'], cog: ['Cognitive Test', 'Bilişsel test'] };
 const MODE_DEDICATED = new Set(['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom', 'mt-akuna', 'mt-ao', 'mt-flow', 'mt-flow-hk', 'seq-easy', 'seq-med', 'seq-hard', 'st-akuna', 'st-ao', 'st-flow',
   'co-akuna-tt', 'co-akuna-abc', 'co-citadel', 'co-drw', 'co-davinci', 'co-fiverings', 'co-imc', 'co-mako', 'co-maven', 'co-sig', 'dv-etf', 'dv-fut', 'dv-be', 'dv-omm', 'cards', 'dicecards', 'fermi']);
 
-function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onClear, openCat, initialMode, openAi, openAnalytics }: {
+function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onClear, openCat, openBrowse, initialMode }: {
   meta: GameMeta; tab: Tab; setTab: (t: Tab) => void; history: Result[]; playKey: number; restart: () => void;
-  onFinish: (m: Mode, r: Omit<Result, 'ts'>) => void; onClear: () => void; openCat: (c: string) => void; initialMode?: Mode; openAi: () => void; openAnalytics: () => void;
+  onFinish: (m: Mode, r: Omit<Result, 'ts'>) => void; onClear: () => void; openCat: (c: string) => void; openBrowse: () => void; initialMode?: Mode; openAi?: () => void; openAnalytics?: () => void;
 }) {
   const t = useT(); const lang = useLang(); const ui = useUi(); const bm = useBookmarks();
   const c = catById(meta.cat);
@@ -930,33 +965,30 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
         <button className="btn sm ghost" onClick={restart}>{t('Restart', 'Yeniden başlat')}</button>
         <button className="btn sm" onClick={() => setChrome(true)}>{t('Show menus', 'Menüleri göster')}</button>
       </div>}
-      <div className="ghead">
-        <div>
-          <div className="crumb"><span style={{ color: 'var(--accent)', display: 'grid' }}>{CAT_ICON[meta.cat]}</span><button onClick={() => openCat(meta.cat)}>{lang === 'tr' ? c.tr : c.name}</button></div>
-          <h1>{meta.name} <button className={`star ${bm[bkey] ? 'on' : ''}`} onClick={() => toggleBookmark(bkey, meta.name)} title={t('Bookmark', 'Yer imi')} aria-label={t('Bookmark', 'Yer imi')}>{bm[bkey] ? '★' : '☆'}</button></h1>
-          <div className="chips">{meta.measures.map((x, i) => <span key={i} className="pill">{t(x[0], x[1])}</span>)}<span className="pill" style={{ background: 'transparent' }}>{t(meta.time[0], meta.time[1])}</span></div>
-        </div>
-        <div className="gstats">
-          <div><div className="k">{t('Runs', 'Oyun')}</div><div className="v">{modeHist.length || '–'}</div></div>
-          <div><div className="k">{t('Your best', 'En iyiniz')}</div><div className="v gold">{best !== null ? fmtAuto(best, 1) : '–'}</div></div>
-          <div><div className="k">{t('Last', 'Son')}</div><div className="v">{last ? fmtAuto(last.score, 1) : '–'}</div></div>
-        </div>
+      <div className="g-head">
+        <div className="g-eyebrow"><span aria-hidden="true">{CAT_ICON[meta.cat]}</span>{lang === 'tr' ? c.tr : c.name}</div>
+        <h1 className="g-title">{meta.name} <button className={`star ${bm[bkey] ? 'on' : ''}`} onClick={() => toggleBookmark(bkey, meta.name)} title={t('Bookmark', 'Yer imi')} aria-label={t('Bookmark', 'Yer imi')}>{bm[bkey] ? '★' : '☆'}</button></h1>
       </div>
-      {!NO_MODES.has(meta.id) && (
-      <div className="modebar" role="radiogroup" aria-label={t('Training mode', 'Çalışma modu')}>
-          {MODES.map((x) => <button key={x.id} role="radio" aria-checked={mode === x.id} className={`mode-btn m-${x.id} ${mode === x.id ? 'on' : ''}`} onClick={() => setMode(x.id)} title={t(x.desc[0], x.desc[1])}>{t(x.name[0], x.name[1])}{x.id !== 'reference' && <small>{t('enhancement', 'geliştirme')}</small>}</button>)}
-          <span className="mode-desc">{t(m.desc[0], m.desc[1])}</span>
+      <nav className="g-crumb" aria-label={t('Breadcrumb', 'Konum')}><button onClick={() => openCat(meta.cat)}>{lang === 'tr' ? c.tr : c.name}</button><Chevron /><span>{meta.name}</span></nav>
+      <div className="g-bar">
+        <button className="btn g-browse" onClick={openBrowse}><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1" /><rect x="9" y="2" width="5" height="5" rx="1" /><rect x="2" y="9" width="5" height="5" rx="1" /><rect x="9" y="9" width="5" height="5" rx="1" /></svg>{t('Browse Games', 'Tüm oyunlar')}</button>
+        <span className="grow" />
+        <span className="g-type">{t(TYPE_PILL[meta.cat]?.[0] ?? 'Game', TYPE_PILL[meta.cat]?.[1] ?? 'Oyun')}</span>
+        <span className="g-time"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 4.5V8l2.5 1.5" /></svg>{t(meta.time[0], meta.time[1])}</span>
+        <span className="g-stats" title={t('Your rounds in this mode', 'Bu moddaki turlarınız')}>{t('Runs', 'Oyun')} <b>{modeHist.length || '–'}</b><i />{t('Best', 'En iyi')} <b className="gold">{best !== null ? fmtAuto(best, 1) : '–'}</b><i />{t('Last', 'Son')} <b>{last ? fmtAuto(last.score, 1) : '–'}</b></span>
+      </div>
+      <div className="g-tabsrow">
+        <div className="g-tabs" role="tablist" aria-label={t('Game sections', 'Oyun bölümleri')}>
+          <button role="tab" aria-selected={tab === 'play'} className={tab === 'play' ? 'on' : ''} onClick={() => setTab('play')} title="Alt+1"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg>{t('Play', 'Oyna')}</button>
+          <button role="tab" aria-selected={tab === 'rules'} className={tab === 'rules' ? 'on' : ''} onClick={() => setTab('rules')} title="Alt+2"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M2 3.5c2-1 4-1 6 0v10c-2-1-4-1-6 0zM8 3.5c2-1 4-1 6 0v10c-2-1-4-1-6 0z" /></svg>{t('Rules & scoring', 'Kurallar ve puanlama')}</button>
+          <button role="tab" aria-selected={tab === 'history'} className={tab === 'history' ? 'on' : ''} onClick={() => setTab('history')} title="Alt+3"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M2 14h12M4 11V7M8 11V3M12 11V8" /></svg>{t('History & stats', 'Geçmiş ve istatistik')}{history.length ? ` (${history.length})` : ''}</button>
         </div>
-      )}
-      <div className="tabs">
-        <button className={tab === 'play' ? 'on' : ''} onClick={() => setTab('play')} title="Alt+1">{t('Play', 'Oyna')}</button>
-        <button className={tab === 'rules' ? 'on' : ''} onClick={() => setTab('rules')} title="Alt+2">{t('Learn: rules & tricks', 'Öğren: kurallar ve taktikler')}</button>
-        <button className={tab === 'history' ? 'on' : ''} onClick={() => setTab('history')} title="Alt+3">{t('History', 'Geçmiş')}{history.length ? ` (${history.length})` : ''}</button>
-        <button onClick={openAnalytics} title={t('Analytics for all games', 'Tüm oyunların analizi')}>{t('Analytics', 'Analiz')}</button>
-        <button onClick={openAi} title="Ctrl+J">AI</button>
-        <span style={{ flex: 1 }} />
-        {RULES[meta.id] && <button className="btn sm" style={{ alignSelf: 'center' }} onClick={() => setWatch(true)} title={t('Animated walkthrough of the rules, scoring and strategy — pause, rewind or take control at any time', 'Kuralların, puanlamanın ve stratejinin animasyonlu anlatımı — istediğiniz an durdurun, geri alın veya kontrolü alın')}><svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style={{ marginRight: 6, verticalAlign: -1 }}><path d="M3 1.5v13L14 8z" /></svg>{t('Watch and learn', 'İzle ve öğren')}</button>}
-        {tab === 'play' && <details className="view-menu hide-m" style={{ alignSelf: 'center' }}>
+        <span className="grow" />
+        {!NO_MODES.has(meta.id) && <div className="g-modes" role="radiogroup" aria-label={t('Training mode', 'Çalışma modu')}>
+          {MODES.map((x) => <button key={x.id} role="radio" aria-checked={mode === x.id} className={`mode-btn m-${x.id} ${mode === x.id ? 'on' : ''}`} onClick={() => setMode(x.id)} title={t(x.desc[0], x.desc[1])}>{t(x.name[0], x.name[1])}</button>)}
+        </div>}
+        {RULES[meta.id] && <button className="btn sm ghost" onClick={() => setWatch(true)} title={t('Animated walkthrough of the rules, scoring and strategy — pause, rewind or take control at any time', 'Kuralların, puanlamanın ve stratejinin animasyonlu anlatımı — istediğiniz an durdurun, geri alın veya kontrolü alın')}>{t('Watch and learn', 'İzle ve öğren')}</button>}
+        {tab === 'play' && <details className="view-menu hide-m">
           <summary className="btn ghost sm">{t('View', 'Görünüm')} ▾</summary>
           <div className="view-menu-pop" role="group" aria-label={t('Table layout', 'Masa düzeni')}>
             {RULES[meta.id] && <label><input type="checkbox" checked={ui.rulesDock} onChange={() => setUi((u) => ({ rulesDock: !u.rulesDock }))} />{t('Rules alongside (Alt+R)', 'Kurallar yanda (Alt+R)')}</label>}
@@ -965,7 +997,9 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
             <label><input type="checkbox" checked={ui.boardMax} onChange={() => setUi((u) => ({ boardMax: !u.boardMax }))} />{t('Wide table', 'Geniş masa')}</label>
           </div>
         </details>}
-        {tab === 'play' && <button className="btn ghost sm" style={{ alignSelf: 'center' }} onClick={restart}>{t('Restart', 'Yeniden başlat')}</button>}
+        {tab === 'play'
+          ? <button className="btn sm g-restart" onClick={restart}>{t('Restart', 'Yeniden başlat')}</button>
+          : <button className="btn g-play" onClick={() => setTab('play')}><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>{t('Play Now', 'Şimdi oyna')}</button>}
       </div>
       {generic && tab === 'play' && <div className={`mode-note m-${mode}`} style={{ marginBottom: 10 }}><b>{t(m.name[0], m.name[1])}</b><span>{mode === 'coach'
         ? t('In this game Coach mode keeps the rules, formulas and strategy docked next to the board and adds the decision analysis at the end; the game itself runs with its original rules.', 'Bu oyunda Koç modu kuralları, formülleri ve stratejiyi tahtanın yanında açık tutar ve sonda karar analizini ekler; oyunun kendisi orijinal kurallarıyla çalışır.')
