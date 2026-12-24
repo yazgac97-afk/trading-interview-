@@ -1,7 +1,11 @@
 apply plugin: 'com.android.application'
 
-// CI sets GITHUB_RUN_NUMBER so every APK has a higher versionCode and installs over the previous one.
+// The version comes from package.json (e.g. 3.3.2). versionCode = 3030200 + CI run number, so every APK is higher than
+// the earlier 3.1.x builds (30000 + run) and than the previous run, and installs over them keeping the data.
 def buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+def appVersion = new groovy.json.JsonSlurper().parse(rootProject.file("../package.json")).version
+def vParts = appVersion.tokenize('.').collect { it.toInteger() }
+def versionBase = (vParts[0] * 10000 + vParts[1] * 100 + vParts[2]) * 100
 
 android {
     namespace = "com.kumcap.spreaddesk"
@@ -10,8 +14,8 @@ android {
         applicationId "com.kumcap.spreaddesk"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 30000 + buildNumber
-        versionName "3.1." + buildNumber
+        versionCode versionBase + (buildNumber % 100)
+        versionName appVersion
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
