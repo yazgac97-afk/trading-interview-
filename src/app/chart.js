@@ -1,5 +1,5 @@
 // the live charts: sliders, results, picture, goals
-import { h, T, md, t, DATA, btn, icon, rec, save, mark, fit } from './core.js'
+import { h, T, fx, md, t, DATA, btn, icon, rec, save, mark, fit } from './core.js'
 import { W, SIMS, EXPLAIN, GOALS } from '../w/all.js'
 import { setW } from '../w/plot.js'
 const live = new Set(); let lastW = innerWidth
@@ -11,12 +11,12 @@ export const goalsOf = l => chartsOf(l).reduce((a, c) => a + (c.sim ? (GOALS[DAT
 function panel({ title, foot, ctl, start, run, goals, key, L, tries, expl }) {
   const r = L ? rec(L.id) : {}, p = { ...start }, fields = {}, out = h('div', { class: 'res', 'aria-live': 'polite' }), pic = h('div', { class: 'pic' }), note = h('p', { class: 'cnote' }), box = h('div', { class: 'ctl' }), ex = expl ? h('div', { class: 'expl' }) : null
   const put = (k, v) => { p[k] = v; fields[k]?.(v); draw(); test() }
-  const drawG = []; const glist = goals.length ? h('ul', { class: 'goals' }, goals.map((g, i) => { const id = `${key}:${i}`, tip = h('span', { class: 'hint', hidden: true }, g[2] || ''), li = h('li', {}, h('span', { class: 'gb' }, icon('check')), h('span', { class: 'gt' }, g[0], tip), g[2] ? btn(t('Hint'), () => { tip.hidden = !tip.hidden }, 'text') : null); drawG.push(() => li.classList.toggle('on', !!r.g?.[id])); return li })) : null
+  const drawG = []; const glist = goals.length ? h('ul', { class: 'goals' }, goals.map((g, i) => { const id = `${key}:${i}`, tip = h('span', { class: 'hint', hidden: true, html: fx(g[2] || '') }), li = h('li', {}, h('span', { class: 'gb' }, icon('check')), h('span', { class: 'gt' }, h('span', { html: fx(g[0]) }), tip), g[2] ? btn(t('Hint'), () => { tip.hidden = !tip.hidden }, 'text') : null); drawG.push(() => li.classList.toggle('on', !!r.g?.[id])); return li })) : null
   const test = () => { let ch = false; goals.forEach((g, i) => { const id = `${key}:${i}`; let ok = false; try { ok = g[1](p) } catch { } if (ok && !r.g?.[id]) { (r.g ||= {})[id] = 1; ch = true } }); if (ch) { mark(); drawG.forEach(f => f()); dispatchEvent(new CustomEvent('tm-progress')) } }
   const draw = () => {
     setW((pic.clientWidth || (innerWidth < 820 ? innerWidth - 44 : 640))); let o; try { o = run(p) } catch { return }
-    out.replaceChildren(...o.r.map(([a, v, c]) => h('div', { class: 'tile' + (c ? ' ' + c : '') + (String(v).length > 26 ? ' wide' : '') }, h('span', {}, a), h('b', { html: T(String(v).replace(/</g, '&lt;')) }))))
-    pic.innerHTML = (o.chart || '') + (o.html || ''); pic.hidden = !pic.innerHTML; note.innerHTML = T(o.note || ''); note.hidden = !o.note; if (ex) { ex.replaceChildren(...expl(p)); fit(ex) }
+    out.replaceChildren(...o.r.map(([a, v, c]) => h('div', { class: 'tile' + (c ? ' ' + c : '') + (String(v).length > 26 ? ' wide' : '') }, h('span', { html: fx(a) }), h('b', { html: fx(v) }))))
+    pic.innerHTML = (o.chart || '').replace(/([Sc])_([udT])/g, '$1<tspan dy="4" font-size="75%">$2</tspan><tspan dy="-4">\u200b</tspan>').replace(/\^([−-]?[\d.]+)/g, '<tspan dy="-5" font-size="80%">$1</tspan>') + (o.html || ''); pic.hidden = !pic.innerHTML; note.innerHTML = fx(o.note || ''); note.hidden = !o.note; if (ex) { ex.replaceChildren(...expl(p)); fit(ex) }
   }
   for (const c0 of ctl) {
     const c = norm(c0)
@@ -32,7 +32,7 @@ function panel({ title, foot, ctl, start, run, goals, key, L, tries, expl }) {
     const nm = h('input', { type: 'text', class: 'nv', inputmode: 'decimal', 'aria-label': c.l, onchange: e => { const v = parseFloat(e.target.value.replace(/[^\d.,-]/g, '').replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.')); put(c.k, isNaN(v) ? p[c.k] : snap(v)) }, onfocus: e => e.target.select(), onkeydown: e => { if (e.key === 'Enter') e.target.blur(); const s = e.key === 'ArrowUp' ? 1 : e.key === 'ArrowDown' ? -1 : 0; if (s) { e.preventDefault(); put(c.k, snap(p[c.k] + s * c.s)) } } })
     const step = s => h('button', { type: 'button', class: 'pm', 'aria-label': (s > 0 ? 'More: ' : 'Less: ') + c.l, onclick: () => put(c.k, snap(p[c.k] + s * c.s)) }, s > 0 ? '+' : '−')
     const show = (v, fromRange) => { if (!fromRange) rg.value = v; rg.style.setProperty('--p', (v - c.a) / (c.b - c.a) * 100 + '%'); nm.value = v.toLocaleString('en-US', { maximumFractionDigits: 6 }) }
-    fields[c.k] = show; box.append(h('div', { class: 'cr' }, h('label', { for: id }, c.l), h('div', { class: 'nvw' }, step(-1), h('span', { class: 'nvb' }, nm, c.u ? h('i', {}, c.u) : null), step(1)), rg)); show(p[c.k])
+    fields[c.k] = show; box.append(h('div', { class: 'cr' }, h('label', { for: id, html: fx(c.l) }), h('div', { class: 'nvw' }, step(-1), h('span', { class: 'nvb' }, nm, c.u ? h('i', {}, c.u) : null), step(1)), rg)); show(p[c.k])
   }
   const reset = btn([icon('reset'), t('Reset')], () => { Object.assign(p, start); for (const k in fields) fields[k](p[k]); draw() }, 'text')
   const el = h('section', { class: 'chart' }, h('header', {}, h('h3', {}, title), reset), pic, out, note, box, tries?.length ? h('div', { class: 'tries' }, h('span', { class: 'lab' }, t('Try this')), tries.map(x => btn(x[0], () => { for (const [k, v] of Object.entries(x[1](p))) { p[k] = v; fields[k]?.(v) } draw(); test() }, 'soft'))) : null, glist ? h('div', { class: 'gw' }, h('h4', {}, t('Goals')), glist) : null, ex ? h('details', { class: 'ed' }, h('summary', {}, icon('next'), t('What the numbers say')), ex) : null, foot ? h('p', { class: 'cnote' }, foot) : null)

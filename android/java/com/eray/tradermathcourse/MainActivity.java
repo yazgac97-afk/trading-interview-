@@ -28,7 +28,7 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(getColor(R.color.bg));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setTextZoom(100);
-        s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setSupportZoom(false); s.setBlockNetworkLoads(false);
+        s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setSupportZoom(false);
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new Files());
         web.addJavascriptInterface(new Bars(), "TMAndroid");

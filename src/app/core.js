@@ -1,6 +1,6 @@
 import DATA from '../data/course.json'
-import { T, tex, plain, md } from '../tex.js'
-export { T, tex, plain, md, DATA }
+import { T, tex, plain, md, fx } from '../tex.js'
+export { T, tex, plain, md, fx, DATA }
 export const VERSION = '1.0.0'
 // ───────── content index ─────────
 export const BOOKS = DATA.books, LES = {}, ORDER = []
