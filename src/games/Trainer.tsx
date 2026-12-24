@@ -224,7 +224,10 @@ function Session({ qs, s, onDone, onAgain, onSetup, hist }: { qs: TItem[]; s: Se
       score={s.live ? <span data-plain="1">{correct}</span> : <span data-plain="1">{ans.length}</span>} scoreLabel={s.live ? t('SCORE', 'SKOR') : t('ANSWERED', 'CEVAPLANAN')}
       pause={s.timer ? undefined : { paused: paused !== null, toggle: () => { if (paused === null) setPaused(Date.now()); else { setPausedMs((p) => p + Date.now() - paused); setPaused(null); setShownAt((x) => x + Date.now() - paused); } } }}
       onExit={() => setOver(Date.now())}
-      sub={<span data-plain="1">{`${t('Question', 'Soru')} ${i + 1} / ${qs.length} · ${meta}`}</span>}
+      countdown={!!s.timer}
+      progress={s.timer ? (endAt + pausedMs - now) / (s.timer * 60000) : i / qs.length}
+      qLabel={`${t('Question', 'Soru')} ${i + 1} / ${qs.length}`}
+      sub={<span data-plain="1">{meta}</span>}
     >
       <div className="stage-text trainer-q"><h3 className="trainer-title">{bank.t}</h3><Md text={text} nums /></div>
       {s.kind === 'mc' ? (

@@ -156,8 +156,10 @@ function Drill({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GamePro
       time={Number.isFinite(endAt) ? <StageClock endAt={endAt} now={now} warn={60} /> : undefined}
       score={<span data-plain="1" className={score >= 0 ? '' : 'neg'}>{score}</span>}
       onExit={() => setOver(true)}
+      countdown={Number.isFinite(endAt)}
+      progress={Number.isFinite(endAt) ? (endAt - now) / (conf.minutes * 60_000) : log.length / conf.count}
+      qLabel={`${t('Question', 'Soru')} ${Math.min(log.length + (card ? 0 : 1), conf.count)} / ${conf.count}`}
       sub={<>
-        <span data-plain="1">{`${t('Question', 'Soru')} ${log.length + (card ? 0 : 1)} / ${conf.count}`}</span>
         {conf.adaptive && <span data-plain="1">{t('level', 'seviye')}: {lvl === 'easy' ? t('easy', 'kolay') : lvl === 'medium' ? t('medium', 'orta') : t('hard', 'zor')}</span>}
       </>}
     >
@@ -251,6 +253,9 @@ function Test({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GameProp
       time={Number.isFinite(endAt) ? <StageClock endAt={endAt} now={now} warn={60} /> : undefined}
       score={<span data-plain="1">{answered}<small data-plain="1"> / {conf.count}</small></span>} scoreLabel={t('ANSWERED', 'CEVAPLI')}
       onExit={() => setOver(true)}
+      countdown={Number.isFinite(endAt)}
+      progress={Number.isFinite(endAt) ? (endAt - now) / (conf.minutes * 60_000) : answered / conf.count}
+      qLabel={`${t('Question', 'Soru')} ${cur + 1} / ${conf.count}`}
       sub={<div className="stage-qnav" role="navigation" aria-label={t('Questions', 'Sorular')}>{qs.map((_, i) => <button key={i} data-plain="1" aria-current={i === cur ? 'true' : undefined} className={`${i === cur ? 'cur' : ''} ${ans[i].trim() ? 'ans' : ''}`} onClick={() => setCur(i)}>{i + 1}</button>)}</div>}
     >
       <div className="stage-q seq">{q.terms.join(',  ')},  ?</div>

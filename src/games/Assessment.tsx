@@ -166,6 +166,8 @@ function Runner({ conf, opts, label, onDone, onAgain, onSetup }: { conf: FirmCon
       time={opts.timeMul ? <StageClock endAt={endAt} now={card ? endAt - 1 : now} warn={def.clock.kind === 'per' ? 8 : 30} /> : undefined}
       score={<span data-plain="1">{answered}<small data-plain="1"> / {sec.items.length}</small></span>} scoreLabel={t('ANSWERED', 'CEVAPLI')}
       onExit={() => { if (!def.mc) setAnswer(cur, draft); nextSection(); }}
+      countdown={!!opts.timeMul}
+      progress={opts.timeMul ? (endAt - (card ? endAt - 1 : now)) / (def.clock.secs * 1000) : answered / sec.items.length}
       sub={<div className="col" style={{ alignItems: 'center', gap: 8 }}>
         <span data-plain="1">{t(def.title[0], def.title[1])}{sections.length > 1 ? ` · ${t('section', 'bölüm')} ${si + 1} / ${sections.length}` : ''} · {t('Question', 'Soru')} {cur + 1} / {sec.items.length}</span>
         {def.nav === 'free' && <div className="stage-qnav">{sec.items.map((_, k) => <button key={k} data-plain="1" aria-label={`${t('Question', 'Soru')} ${k + 1}${answers[si][k].given.trim() ? ` · ${t('answered', 'cevaplı')}` : ` · ${t('blank', 'boş')}`}`} aria-current={k === cur ? 'step' : undefined} className={`${k === cur ? 'cur' : ''} ${answers[si][k].given.trim() ? 'ans' : ''}`} onClick={() => goTo(k)}>{k + 1}</button>)}</div>}

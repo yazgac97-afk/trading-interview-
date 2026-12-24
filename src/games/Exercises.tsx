@@ -92,7 +92,9 @@ function Run({ gen, conf, label, setId, onDone, onAgain, onSetup }: { gen: () =>
       time={conf.perQ ? <StageClock endAt={endAt} now={shown ? endAt : now} warn={5} /> : undefined}
       score={<span data-plain="1">{res.filter((r) => r.ok).length + (shown?.ok ? 1 : 0)}</span>} scoreLabel={t('CORRECT', 'DOĞRU')}
       onExit={() => { const n = res.length + (shown ? 1 : 0); if (shown) setRes((r) => [...r, shown]); setShown(null); setQs((x) => x.slice(0, n)); }}
-      sub={<span data-plain="1">{`${t('Question', 'Soru')} ${i + 1} / ${qs.length}${i >= first ? ` · ${t('retry', 'tekrar')}` : ''}`}</span>}
+      countdown={!!conf.perQ}
+      progress={conf.perQ ? (endAt - (shown ? endAt : now)) / (conf.perQ * 1000) : i / qs.length}
+      qLabel={`${t('Question', 'Soru')} ${i + 1} / ${qs.length}${i >= first ? ` · ${t('retry', 'tekrar')}` : ''}`}
     >
       <div className="stage-text"><MathText dfrac text={t(q.q[0], q.q[1])} /></div>
       {shown ? (

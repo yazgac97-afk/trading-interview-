@@ -16,7 +16,7 @@ import { draftNote, parseExact } from '../lib/rational';
 import { sfx } from '../lib/sound';
 import { fmt, mean, mmss, parseNum } from '../lib/util';
 import { Check, Countdown, Field, M, NumBox, ResultScreen, Seg, useNow, MathText } from '../ui/kit';
-import { AnswerLine, BigPad, PlayStage, StageClock } from '../ui/PlayStage';
+import { AnswerLine, BigPad, PlayStage, StageClock, useDeskStage } from '../ui/PlayStage';
 import { CoachCard, ModeNote, SavedConfigs } from '../ui/train';
 
 type Fmt = 'open' | 'mc';
@@ -31,6 +31,7 @@ interface Conf {
   autoNext?: number;          // coach card: continue automatically after n seconds (0 = wait for Enter)
   review?: MathQ[];           // replay these questions (mistake review)
   pausable?: boolean;         // practice and coach rounds may pause; reference tests may not
+  hideScore?: boolean;        // "Show live score" switched off: the score stays hidden until the end, as on the site
 }
 
 const TARGETS: Record<string, Record<number, number>> = {
@@ -74,8 +75,9 @@ export default function MentalMath({ gameId, onFinish }: GameProps) {
   const [prefs, setPrefs] = useState(() => loadPrefs(gameId, {
     minutes: isCustomGame ? 3 : 2, format: 'open' as Fmt,
     custom: isCustomGame ? baseCustom : { ...(PRESET[PRESET_OF[gameId] ?? 'firm']) },
-    count: 0, perQ: 0, penalty: 1, feedback: 'end' as Feedback, adaptive: true, autoNext: 0,
+    count: 0, perQ: 0, penalty: 1, feedback: 'end' as Feedback, adaptive: true, autoNext: 0, live: true,
   }));
+  const desk = useDeskStage();
   const [phase, setPhase] = useState<'setup' | 'play'>('setup');
   const [conf, setConf] = useState<Conf | null>(null);
   const [runKey, setRunKey] = useState(0);
@@ -99,6 +101,7 @@ export default function MentalMath({ gameId, onFinish }: GameProps) {
     if (mode === 'coach') { c.feedback = 'coach'; c.adaptive = prefs.adaptive; c.autoNext = prefs.autoNext; c.target = undefined; }
     if (review) { c = { minutes: 0, format: 'open', review, count: review.length, feedback: mode === 'reference' ? 'each' : c.feedback === 'end' ? 'each' : c.feedback, penalty: 1 }; }
     c.pausable = mode !== 'reference';
+    if (prefs.live === false) c.hideScore = true;
     setConf(c);
     setPhase('play');
   };
@@ -108,6 +111,39 @@ export default function MentalMath({ gameId, onFinish }: GameProps) {
     const setC = (p: Partial<GenOpts>) => setPrefs({ ...prefs, custom: { ...c, ...p } });
     const toggleOp = (op: Op) => setC({ ops: c.ops.includes(op) ? (c.ops.length > 1 ? c.ops.filter((x) => x !== op) : c.ops) : [...c.ops, op] });
     const builder = mode === 'custom' || isCustomGame;
+    // wide screen, Reference mode: the setup screen of the site's math tests (duration cards, question type, live score, Start Test)
+    if (desk && mode === 'reference' && !builder) {
+      const durs = firm ? [{ m: firm.minutes, name: t('Full Practice', 'Tam deneme'), foot: `${firm.count} ${t('questions', 'soru')}`, icon: 'q' }]
+        : [2, 6, 8].map((m, i) => ({ m, name: [t('Quick Practice', 'Hızlı pratik'), t('Standard Practice', 'Standart pratik'), t('Extended Practice', 'Uzun pratik')][i], foot: TARGETS[gameId]?.[m] !== undefined ? `${t('Target', 'Hedef')}: ${TARGETS[gameId][m]}` : '', icon: 't' }));
+      const sel = firm ? firm.minutes : prefs.minutes;
+      return (
+        <div className="sd-setup">
+          <h3 className="sd-h">{t('Select Duration', 'Süre seç')}</h3>
+          <div className="sd-durs" role="radiogroup" aria-label={t('Duration', 'Süre')}>{durs.map((d) => (
+            <button key={d.m} role="radio" aria-checked={sel === d.m} className={`sd-dur ${sel === d.m ? 'on' : ''}`} onClick={() => { if (!firm) setPrefs({ ...prefs, minutes: d.m }); }}>
+              <b data-plain="1">{d.m} {t('min', 'dk')}</b><span>{d.name}</span>
+              {d.foot && <small data-plain="1">{d.icon === 'q'
+                ? <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" /><path d="M5 8l2 2 4-4" /></svg>
+                : <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5 2h6v4a3 3 0 01-6 0V2zM5 3.5H2.5a2.5 2.5 0 002.7 2.5M11 3.5h2.5a2.5 2.5 0 01-2.7 2.5M8 9v3M5.5 14h5" /></svg>}{d.foot}</small>}
+            </button>))}</div>
+          {!firm && <>
+            <h3 className="sd-h">{t('Question Type', 'Soru tipi')}</h3>
+            <select className="sd-select" value={prefs.format} onChange={(e) => setPrefs({ ...prefs, format: e.target.value as Fmt })} aria-label={t('Question type', 'Soru tipi')}>
+              <option value="open">{t('Open Ended', 'Açık uçlu (yaz)')}</option>
+              <option value="mc">{t('Multiple choice', 'Çoktan seçmeli')}</option>
+            </select>
+          </>}
+          <div className="sd-startbar">
+            <label className="sd-live"><span>{t('Show live score', 'Canlı skoru göster')}</span><input type="checkbox" role="switch" checked={prefs.live !== false} onChange={(e) => setPrefs({ ...prefs, live: e.target.checked })} /><i aria-hidden="true" /></label>
+            <button className="sd-start" data-go="1" onClick={() => start()}><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>{t('Start Test', 'Testi başlat')}</button>
+          </div>
+          <div className="sd-foot">
+            <span data-plain="1">{firm ? t(`${firm.count} questions in ${firm.minutes} minutes, one at a time, no going back · +1 right, −1 wrong`, `${firm.minutes} dakikada ${firm.count} soru, tek tek, geri dönüş yok · doğru +1, yanlış −1`) : t('Endless stream, no skipping · +1 right, −1 wrong', 'Sınırsız akış, atlama yok · doğru +1, yanlış −1')} · {t('fractions as 3/4 or 5 1/2, Enter submits, keys 1–4 pick a choice', 'kesirler 3/4 veya 5 1/2, Enter gönderir, 1–4 tuşları şık seçer')}</span>
+            <button className="sd-link" disabled={!mistakes.length} onClick={() => start(mistakes)}>{t('Review my mistakes', 'Hatalarımı tekrar et')} ({mistakes.length})</button>
+          </div>
+        </div>
+      );
+    }
     return (
       <div className="col" style={{ maxWidth: 820 }}>
         <ModeNote />
@@ -187,6 +223,7 @@ export default function MentalMath({ gameId, onFinish }: GameProps) {
           <div className="muted" style={{ fontSize: 12.5 }}>{t('Fractions can be typed as 3/4 or 5 1/2. Enter submits. With multiple choice, keys 1–4 pick an answer. No calculator; pen and paper are fine.', 'Kesirleri 3/4 veya 5 1/2 olarak yazabilirsiniz. Enter gönderir. Çoktan seçmelide 1–4 tuşları şık seçer. Hesap makinesi yok; kâğıt kalem serbest.')}</div>
           <div className="row">
             <button className="btn primary lg" data-go="1" disabled={mode === 'custom' && prefs.minutes === 0 && !prefs.count} onClick={() => start()}>{t('Start', 'Başla')}</button>
+            <Check checked={prefs.live !== false} onChange={(b) => setPrefs({ ...prefs, live: b })}>{t('Show live score', 'Canlı skoru göster')}</Check>
             <button className="btn" disabled={!mistakes.length} onClick={() => start(mistakes)} title={t('Replays questions you got wrong in any mental math game and have not yet answered correctly.', 'Herhangi bir zihinden matematik oyununda yanlış yapıp henüz doğru cevaplamadığınız soruları tekrar sorar.')}>{t('Review my mistakes', 'Hatalarımı tekrar et')} ({mistakes.length})</button>
           </div>
         </div>
@@ -215,6 +252,8 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
   const [log, setLog] = useState<Answered[]>([]);
   const [shownAt, setShownAt] = useState(Date.now());
   const [flash, setFlash] = useState<'' | 'flash-up' | 'flash-down'>('');
+  const pickIdx = useRef(-1); // the answer card that was clicked: the wide layout rings it green or red for a moment, as the site does
+  const desk = useDeskStage();
   const [over, setOver] = useState(false);
   const [card, setCard] = useState<{ a: Answered; at: number } | null>(null);
   const [hint, setHint] = useState(false);
@@ -281,6 +320,7 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
         else if (acc <= 3) setLvl((v) => Math.max(0.4, v / 1.25));
       }
     }
+    pickIdx.current = conf.format === 'mc' ? opts.indexOf(given) : -1;
     setFlash(ok ? 'flash-up' : 'flash-down');
     setTimeout(() => setFlash(''), 400);
     if (coach) { setCard({ a, at: Date.now() }); return; }
@@ -331,20 +371,22 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
   return (
     <PlayStage
       time={Number.isFinite(endAt) ? <StageClock endAt={endAt} now={card ? card.at : now} /> : <StageClock now={now} elapsed={elapsed} />}
-      score={<span data-plain="1" className={score >= 0 ? '' : 'neg'}>{score}{conf.target ? <small data-plain="1"> / {conf.target}</small> : null}</span>}
+      score={conf.hideScore ? undefined : <span data-plain="1" className={score >= 0 ? '' : 'neg'}>{score}{conf.target ? <small data-plain="1"> / {conf.target}</small> : null}</span>}
+      countdown={Number.isFinite(endAt)}
+      progress={Number.isFinite(endAt) ? (endAt - (card ? card.at : now)) / (conf.minutes * 60_000) : conf.count ? log.length / conf.count : undefined}
       onExit={() => { setCard(null); setOver(true); }}
       pause={conf.pausable && !card ? { paused, toggle: togglePause } : undefined}
-      sub={<>
-        <span data-plain="1">{conf.count ? `${t('Question', 'Soru')} ${log.length + 1} / ${conf.count}` : `${t('Question', 'Soru')} ${log.length + 1}`}</span>
+      qLabel={conf.count ? `${t('Question', 'Soru')} ${Math.min(log.length + 1, conf.count)} / ${conf.count}` : desk ? undefined : `${t('Question', 'Soru')} ${log.length + 1}`}
+      sub={(conf.perQ || conf.adaptive) ? <>
         {conf.perQ ? <span data-plain="1">{Math.max(0, conf.perQ - (now - shownAt) / 1000).toFixed(1)} s</span> : null}
         {conf.adaptive && <span data-plain="1">{t('level', 'seviye')} ×{fmt(lvl, 2)}</span>}
-      </>}
+      </> : undefined}
     >
       <div className={`stage-q ${flash}`}><M big v={shownQ.text} /></div>
       {card ? (
         <div className="stage-card"><CoachCard ok={card.a.ok} given={card.a.timedOut ? '' : card.a.given} answer={card.a.q.display} fast={ex?.fast} std={ex?.std} rule={ex?.rule} onNext={next} autoNext={conf.autoNext} /></div>
       ) : conf.format === 'open' ? (<>
-        <AnswerLine value={val}><NumBox value={val} onChange={(v) => { setVal(v); setTried(false); }} onEnter={() => submit(val)} big autoFocus padOnly placeholder="?" /></AnswerLine>
+        <div className={`sd-answer-wrap ${desk ? flash : ''}`}><AnswerLine value={val}><NumBox value={val} onChange={(v) => { setVal(v); setTried(false); }} onEnter={() => submit(val)} big autoFocus padOnly placeholder={desk ? t('Submit your answer', 'Cevabını yaz') : '?'} /></AnswerLine></div>
         {(() => { const p = parseExact(val); const note = val.trim() && (tried || p.kind === 'zero' || p.kind === 'ambiguous' || p.kind === 'invalid') ? draftNote(p, lang) : ''; return <div className="stage-note" role="status" data-plain="1">{note}</div>; })()}
         {coach && (hint && ex ? <div className="stage-hint"><MathText dfrac text={t(ex.fast[0].split(':')[0], ex.fast[1].split(':')[0])} />…</div>
           : <button className="stage-link" onClick={() => setHint(true)}>{t('Hint', 'İpucu')}</button>)}
@@ -352,7 +394,7 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
         <BigPad value={val} onChange={(v) => { setVal(v); setTried(false); }} onEnter={() => submit(val)} allowFrac={!!q.frac || q.kind === 'frac' || conf.preset === 'full' || !!conf.custom?.fractions} allowSpace={!!q.frac || q.kind === 'frac' || conf.preset === 'full' || !!conf.custom?.fractions} />
       </>) : (<>
         {conf.feedback === 'each' && last && <div className={`stage-last ${last.ok ? 'up' : 'down'}`}>{last.ok ? '✓' : '✗'} <M v={`${last.q.text} = ${last.q.display}`} /></div>}
-        <div className="stage-choices">{opts.map((o, i) => <button key={o + i} className="stage-key" onClick={() => submit(o)}><span className="stage-kn">{i + 1}</span><M v={o} big /></button>)}</div>
+        <div className="stage-choices">{opts.map((o, i) => <button key={o + i} className={`stage-key ${desk && flash && pickIdx.current === i ? flash : ''}`} onClick={() => submit(o)}><span className="stage-kn">{i + 1}</span><M v={o} big /></button>)}</div>
       </>)}
     </PlayStage>
   );

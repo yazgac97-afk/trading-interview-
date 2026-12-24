@@ -1,13 +1,34 @@
 /** @jsxImportSource ../mathjsx */
 // Full-screen play stage, laid out like the original TradingInterview mobile trainer: while a game runs, nothing but
 // the question, the answer line and a large keypad. ✕ and pause at the top left, TIME and SCORE at the top right.
-// The menus, tabs and side panels come back when the round ends. Same layout on the phone, the unfolded Fold and Windows.
+// The menus, tabs and side panels come back when the round ends.
+// 3.3.2: that full-screen layout is for phones and the Fold. On a wide screen (Windows, a large window) the same games
+// run inside the page as on tradinginterview.com: the top menu stays, a thin status row (time remaining, question,
+// score) with a 3 px progress line, the question centred, answer cards in one row or an answer box with Submit.
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useT } from '../lib/store';
 
-export function PlayStage({ time, score, scoreLabel, onExit, pause, children, sub }: {
+const DESK_Q = '(min-width: 1000px) and (min-height: 560px)';
+/** true on a wide screen, where the games use the site's in-page test layout instead of the full-screen phone stage */
+export function useDeskStage() {
+  const [d, setD] = useState(() => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(DESK_Q).matches);
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const m = window.matchMedia(DESK_Q); const f = () => setD(m.matches);
+    m.addEventListener?.('change', f); return () => m.removeEventListener?.('change', f);
+  }, []);
+  return d;
+}
+
+export function PlayStage({ time, score, scoreLabel, onExit, pause, children, sub, countdown, progress, qLabel }: {
   time?: ReactNode; score?: ReactNode; scoreLabel?: string;
+  /** the clock counts down (labelled "Time remaining" on the wide layout) */
+  countdown?: boolean;
+  /** "Question 3 / 80": in the status row of the wide layout, in the line under the bar on the phone */
+  qLabel?: ReactNode;
+  /** 0…1 for the thin progress line of the wide layout: time left on a clock, otherwise questions done */
+  progress?: number;
   /** ✕: ends the round (results are shown as with "Finish now"); asks once so a stray tap never ends a test */
   onExit: () => void;
   /** pause/resume; left out where pausing would bend the rules (reference tests) */
@@ -17,8 +38,11 @@ export function PlayStage({ time, score, scoreLabel, onExit, pause, children, su
   children: ReactNode;
 }) {
   const t = useT();
+  const desk = useDeskStage();
   const [ask, setAsk] = useState(false);
-  useEffect(() => { document.body.classList.add('playing'); return () => document.body.classList.remove('playing'); }, []);
+  useEffect(() => { const c = desk ? 'playing-desk' : 'playing'; document.body.classList.add(c); return () => document.body.classList.remove(c); }, [desk]);
+  // the wide layout starts at the top of the page, under the menu, like the site after Start Test
+  useEffect(() => { if (desk) document.querySelector('.main')?.scrollTo({ top: 0 }); }, [desk]);
   // the question strip keeps the current question in view
   useEffect(() => { document.querySelector('.stage-qnav .cur')?.scrollIntoView({ block: 'nearest', inline: 'center' }); });
   useEffect(() => {
@@ -30,6 +54,39 @@ export function PlayStage({ time, score, scoreLabel, onExit, pause, children, su
     window.addEventListener('keydown', k, true);
     return () => window.removeEventListener('keydown', k, true);
   }, [ask, pause]);
+  const covers = <>
+      {pause?.paused && <div className="stage-cover"><div className="stage-cover-t">{t('Paused', 'Duraklatıldı')}</div><button className="stage-ok" onClick={pause.toggle} autoFocus>{t('Resume', 'Devam et')}</button></div>}
+      {ask && <div className="stage-cover" role="alertdialog" aria-label={t('End the round?', 'Tur bitsin mi?')}>
+        <div className="stage-cover-t">{t('End the round now?', 'Tur şimdi bitsin mi?')}</div>
+        <div className="stage-cover-s">{t('Your answers so far are scored; unanswered questions count as blank.', 'Şu ana kadarki cevaplar puanlanır; cevaplanmayanlar boş sayılır.')}</div>
+        <div className="row" style={{ gap: 12, justifyContent: 'center' }}>
+          <button className="stage-key" onClick={() => setAsk(false)} autoFocus>{t('Keep playing', 'Devam et')}</button>
+          <button className="stage-ok" onClick={() => { setAsk(false); onExit(); }}>{t('End', 'Bitir')}</button>
+        </div>
+      </div>}
+  </>;
+  if (desk) {
+    const pct = progress === undefined || !Number.isFinite(progress) ? undefined : Math.max(0, Math.min(1, progress)) * 100;
+    return (
+      <div className="stage desk" role="region" aria-label={t('Game in progress', 'Oyun sürüyor')}>
+        <div className="sd-status" data-plain="1">
+          <div className="sd-timer" data-plain="1">{time !== undefined && <><span data-plain="1">{countdown ? t('Time remaining', 'Kalan süre') : t('Time', 'Süre')}</span><b>{time}</b></>}</div>
+          <div className="sd-stats">
+            {qLabel && <span className="sd-stat sd-q" data-plain="1">{qLabel}</span>}
+            {score !== undefined && <span className="sd-stat" data-plain="1">{scoreLabel ?? t('Score', 'Skor')} <b data-plain="1">{score}</b></span>}
+          </div>
+          {pause ? <button className="sd-icon" onClick={pause.toggle} aria-label={pause.paused ? t('Resume', 'Devam') : t('Pause', 'Duraklat')} aria-pressed={pause.paused} title={pause.paused ? t('Resume', 'Devam') : t('Pause', 'Duraklat')}>
+            {pause.paused ? <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg> : <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1" /><rect x="14" y="4" width="5" height="16" rx="1" /></svg>}
+          </button> : <span />}
+          <button className="sd-stop" onClick={() => setAsk(true)} title={t('End the test (Esc)', 'Testi bitir (Esc)')}><svg viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="1.5" fill="currentColor" /></svg>{t('End', 'Bitir')}</button>
+          <div className="sd-track"><div className="sd-bar" style={{ width: pct === undefined ? '100%' : `${pct}%`, opacity: pct === undefined ? 0 : 1 }} /></div>
+        </div>
+        {sub && <div className="sd-subrow" data-plain="1">{sub}</div>}
+        <div className={`stage-body ${pause?.paused ? 'paused' : ''}`}>{children}</div>
+        {covers}
+      </div>
+    );
+  }
   return createPortal(
     <div className="stage" role="dialog" aria-modal="true" aria-label={t('Game in progress', 'Oyun sürüyor')}>
       <div className="stage-bar">
@@ -48,17 +105,9 @@ export function PlayStage({ time, score, scoreLabel, onExit, pause, children, su
           {score !== undefined && <div className="stage-stat score"><span data-plain="1">{scoreLabel ?? t('SCORE', 'SKOR')}</span><b data-plain="1">{score}</b></div>}
         </div>
       </div>
-      {sub && <div className="stage-sub" data-plain="1">{sub}</div>}
+      {(sub || qLabel) && <div className="stage-sub" data-plain="1">{qLabel && <span data-plain="1">{qLabel}</span>}{sub}</div>}
       <div className={`stage-body ${pause?.paused ? 'paused' : ''}`}>{children}</div>
-      {pause?.paused && <div className="stage-cover"><div className="stage-cover-t">{t('Paused', 'Duraklatıldı')}</div><button className="stage-ok" onClick={pause.toggle} autoFocus>{t('Resume', 'Devam et')}</button></div>}
-      {ask && <div className="stage-cover" role="alertdialog" aria-label={t('End the round?', 'Tur bitsin mi?')}>
-        <div className="stage-cover-t">{t('End the round now?', 'Tur şimdi bitsin mi?')}</div>
-        <div className="stage-cover-s">{t('Your answers so far are scored; unanswered questions count as blank.', 'Şu ana kadarki cevaplar puanlanır; cevaplanmayanlar boş sayılır.')}</div>
-        <div className="row" style={{ gap: 12, justifyContent: 'center' }}>
-          <button className="stage-key" onClick={() => setAsk(false)} autoFocus>{t('Keep playing', 'Devam et')}</button>
-          <button className="stage-ok" onClick={() => { setAsk(false); onExit(); }}>{t('End', 'Bitir')}</button>
-        </div>
-      </div>}
+      {covers}
     </div>,
     document.body,
   );
@@ -68,7 +117,9 @@ export function PlayStage({ time, score, scoreLabel, onExit, pause, children, su
 export function StageClock({ endAt, now, warn = 15, elapsed }: { endAt?: number; now: number; warn?: number; elapsed?: number }) {
   const secs = endAt !== undefined && Number.isFinite(endAt) ? Math.max(0, (endAt - now) / 1000) : (elapsed ?? 0);
   const s = Math.floor(secs);
-  const txt = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const desk = useDeskStage();
+  const mm = Math.floor(s / 60);
+  const txt = `${desk ? String(mm).padStart(2, '0') : mm}:${String(s % 60).padStart(2, '0')}`;
   return <span data-plain="1" className={endAt !== undefined && Number.isFinite(endAt) && secs <= warn ? 'low' : ''}>{txt}</span>;
 }
 
@@ -82,6 +133,8 @@ export function BigPad({ value, onChange, onEnter, allowFrac = true, allowNeg = 
   value: string; onChange: (s: string) => void; onEnter: () => void; allowFrac?: boolean; allowNeg?: boolean; allowDot?: boolean; allowSpace?: boolean;
 }) {
   const t = useT();
+  const desk = useDeskStage();
+  if (desk) return <button type="button" className="sd-submit" onPointerDown={(e) => e.preventDefault()} onClick={onEnter}>{t('Submit', 'Gönder')}<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M13 3v5.5H3.5M6.5 5.5l-3 3 3 3" /></svg></button>;
   const press = (k: string) => {
     if (k === 'DEL') onChange(value.slice(0, -1));
     else if (k === 'OK') onEnter();
