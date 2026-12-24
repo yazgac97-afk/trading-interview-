@@ -1,0 +1,23 @@
+#!/bin/bash
+# installs the APK on the emulator and uses it: start, open a lesson, rotate, back, restart
+set -u; mkdir -p shots; P=com.eray.tradermathcourse; F=0
+see() { for i in $(seq 1 20); do adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull -q /sdcard/u.xml shots/u.xml >/dev/null 2>&1; grep -q "$1" shots/u.xml && { echo "ok   $2"; return 0; }; sleep 2; done; echo "FAIL $2"; F=1; return 1; }
+tap() { python3 - "$1" <<'P'
+import re, subprocess, sys
+s = open('shots/u.xml', encoding='utf8').read(); m = [x for x in re.findall(r'<node [^>]*>', s) if sys.argv[1] in x]
+if not m: sys.exit('nothing to tap: ' + sys.argv[1])
+a = list(map(int, re.findall(r'\d+', re.search(r'bounds="([^"]+)"', m[-1]).group(1)))); subprocess.run(['adb', 'shell', 'input', 'tap', str((a[0]+a[2])//2), str((a[1]+a[3])//2)])
+P
+}
+shot() { adb exec-out screencap -p > shots/$1.png; }
+adb logcat -c; adb install -r apk/*.apk || exit 1
+adb shell am start -W -n $P/.MainActivity; see "Learn it by moving it" "the app starts"; shot 1-home
+tap "Start the course"; see "What is Probability" "a lesson opens"; shot 2-lesson
+tap "Show the whole lesson"; sleep 2; adb shell input swipe 500 1900 500 500 300; sleep 1; shot 3-lesson-down
+adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 4; see "Probability" "still there after turning the phone"; shot 4-turned
+adb shell settings put system user_rotation 0; sleep 3; adb shell wm size 1812x2176; adb shell wm density 420; sleep 5; see "Course outline\|Fundamentals of Probability" "opens up on a foldable screen"; shot 5-unfolded; adb shell wm size reset; adb shell wm density reset; sleep 4
+adb shell input keyevent 4; see "Trainers\|Courses" "back leaves the lesson"; shot 6-back
+adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity; see "1.1" "remembers the lesson after a restart"; shot 7-restart
+adb shell cmd uimode night yes; sleep 4; see "Trainers\|Courses" "still there in dark mode"; shot 8-dark
+adb logcat -d > shots/log.txt; grep -E "FATAL EXCEPTION|AndroidRuntime: Process: $P|chromium.*(Uncaught|ERR_)" shots/log.txt && F=1; adb shell dumpsys webviewupdate | grep -m1 "Current WebView"
+exit $F

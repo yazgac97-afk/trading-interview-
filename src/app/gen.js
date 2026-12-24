@@ -1,0 +1,85 @@
+// fresh numbers for the twelve drills: every question is computed when it is asked
+import { shuffle } from './core.js'
+const R = (a, b, s = 1) => +(a + s * Math.floor(Math.random() * (Math.round((b - a) / s) + 1))).toFixed(6), P = a => a[Math.floor(Math.random() * a.length)], x = s => `⟦${s}⟧`, n = v => (+v.toFixed(4)).toLocaleString('en-US', { maximumFractionDigits: 4 }), tx = v => n(v).replace(/,/g, '{,}')
+const mc = (q, right, others, w) => { const o = shuffle([right, ...others]); return { q, o, a: o.indexOf(right), w } }
+const num = (q, v, w) => ({ q, v: +v.toFixed(6), w })
+const TT = [['3 months', 0.25, '0.5'], ['1 year', 1, '1']]
+export const GEN = {
+  'omm-D1': [
+    () => { const S = R(50, 200, 10), K = S + P([-30, -20, -10, 10, 20]), c = P(['call', 'put']); const v = Math.max(c === 'call' ? S - K : K - S, 0); return num(`Spot is ${S}. What is the intrinsic value of the ${K} ${c}?`, v, x(`\\max(${c === 'call' ? `${S}-${K}` : `${K}-${S}`},0)=${v}`)) },
+    () => { const S = R(60, 200, 10), K = S + P([-20, -10, 0, 10]), tv = R(1, 8), iv = Math.max(S - K, 0); return num(`Spot is ${S}. The ${K} call trades at ${iv + tv}. What is its time value?`, tv, `Premium minus intrinsic value: ${x(`${iv + tv}-${iv}=${tv}`)}.`) },
+    () => { const S = R(50, 200, 10), s = R(10, 50, 5), [l, , q] = P(TT), v = 0.8 * S * s / 100 * +q; return num(`Spot is ${S}, implied vol is ${s}% and expiry is ${l}. Estimate the ATM straddle.`, v, x(`0.8\\times${S}\\times${s / 100}\\times${q}=${tx(v)}`)) },
+    () => { const S = R(50, 200, 10), s = R(10, 50, 5), [l, , q] = P(TT), v = 0.4 * S * s / 100 * +q; return num(`Spot is ${S}, implied vol is ${s}% and expiry is ${l}. Estimate the ATM call.`, v, `Half the straddle: ${x(`(0.8\\times${S}\\times${s / 100}\\times${q})\\div2=${tx(v)}`)}.`) },
+  ],
+  'omm-D2': [
+    () => { const S = R(50, 200, 10), K = S + P([-10, -5, 0, 5, 10]), p = R(3, 12) + Math.max(K - S, 0), v = p + S - K; return num(`${x('r=0')}. Spot is ${S}, the ${K} put trades at ${p}. By parity, what is the fair ${K} call?`, v, x(`C=P+S-K=${p}+${S}-${K}=${v}`)) },
+    () => { const S = R(50, 200, 10), K = S + P([-10, -5, 0, 5, 10]), c = R(3, 12) + Math.max(S - K, 0), v = c - S + K; return num(`${x('r=0')}. Spot is ${S}, the ${K} call trades at ${c}. By parity, what is the fair ${K} put?`, v, x(`P=C-S+K=${c}-${S}+${K}=${v}`)) },
+    () => { const S = R(60, 200, 10), K = S + P([-10, 0, 10]), g = P([-3, -2, 0, 2, 3]), p = R(4, 9) + Math.max(K - S, 0), c = p + S - K + g, a = 'Sell the call, buy the put, buy the stock', b = 'Buy the call, sell the put, short the stock', z = 'No arbitrage, parity holds', r = g > 0 ? a : g < 0 ? b : z; return mc(`${x('r=0')}. Spot is ${S}. The ${K} call is ${c} and the ${K} put is ${p}. What is the arbitrage?`, r, [a, b, z].filter(y => y !== r), `Call minus put is ${x(c - p)}, fair is ${x(`S-K=${S - K}`)}. ${g ? `The combo is ${g > 0 ? 'rich' : 'cheap'} by ${Math.abs(g)}.` : 'They agree.'}`) },
+  ],
+  'omm-D3': [
+    () => { const d = R(0.2, 0.7, 0.05), g = R(0.01, 0.05, 0.01), m = P([-3, -2, 2, 3]), v = d + g * m; return num(`A call has delta ${d} and gamma ${g}. Spot ${m > 0 ? 'rises' : 'falls'} ${Math.abs(m)} points. Roughly what is the new delta?`, v, x(`${d}+${g}\\times(${m})=${tx(v)}`)) },
+    () => { const k = R(5, 40, 5), th = -R(0.02, 0.1, 0.01), D = R(1, 3), s = P([1, -1]), v = s * k * th * 100 * D; return num(`You are ${s > 0 ? 'long' : 'short'} ${k} options, each with theta ${x(th)} per day. Nothing else moves. What is the P&amp;L after ${D} day${D > 1 ? 's' : ''}?`, v, `${x(`${s * k}\\times(${th})\\times100\\times${D}=${tx(v)}`)}. ${s > 0 ? 'The long side pays the decay.' : 'The short side collects it.'}`) },
+    () => { const V = R(3, 12), ve = R(0.1, 0.4, 0.05), m = P([-3, -2, 2, 3]), v = V + ve * m; return num(`An option is worth ${V} and has vega ${ve}. Implied vol ${m > 0 ? 'rises' : 'falls'} ${Math.abs(m)} points. Roughly what is it worth now?`, v, x(`${V}+${ve}\\times(${m})=${tx(v)}`)) },
+    () => { const k = R(5, 30, 5), g = R(0.02, 0.06, 0.01), m = R(2, 5), s = P([1, -1]), v = s * 0.5 * g * m * m * k * 100; return num(`You are ${s > 0 ? 'long' : 'short'} ${k} delta-hedged options, each with gamma ${g}. Spot moves ${m} points. Roughly what is the P&amp;L from gamma?`, v, x(`\\tfrac12\\times${g}\\times${m}^2\\times(${s * k})\\times100=${tx(v)}`)) },
+    () => { const k = R(5, 40, 5), d = R(0.2, 0.8, 0.1), c = P(['calls', 'puts']), s = P([1, -1]), v = s * (c === 'calls' ? 1 : -1) * k * d * 100; return num(`You are ${s > 0 ? 'long' : 'short'} ${k} ${c} with delta ${x(c === 'calls' ? d : -d)}. What is the net delta in shares?`, v, x(`${s * k}\\times(${c === 'calls' ? d : -d})\\times100=${tx(v)}`)) },
+    () => mc('You are ' + 'short an option. What is the sign of your theta?', 'Positive: you gain time value each day', ['Negative: you lose time value each day', 'Zero: theta does not apply to short options'], 'The seller is paid for waiting.'),
+    () => mc('Roughly what is the delta of a deep in-the-money call?', 'About 1.0', ['About 0.5', 'About 0.0', `About ${x('-1.0')}`], 'It will almost surely be exercised, so it moves like the stock.'),
+    () => mc('Which option has the most gamma?', 'The at-the-money option', ['A deep in-the-money option', 'A deep out-of-the-money option', 'They are all equal'], 'Near the strike, a small move changes the most.'),
+  ],
+  'etf-D1': [
+    () => { const r = P([2, 5, 9, 10]), v = R(40, 500, 10); return num(`A basket is worth ${n(v * r)}, backed by an index ratio of ${r}. What is the ETF’s fair value?`, v, x(`${v * r}/${r}=${v}`)) },
+    () => { const p = R(10, 90), k = R(3, 25); return num(`A stock trades at ${p} with ${k} shares. What is its market cap?`, p * k, x(`${p}\\times${k}=${p * k}`)) },
+    () => { const r = P([2, 5, 9, 10]), v = R(3, 25), s = P([1, -1]); return num(`A stock’s market cap ${s > 0 ? 'rises' : 'falls'} by ${v * r}. Its ETF has index ratio ${r}. By how much does the ETF price change?`, s * v, x(`${s * v * r}/${r}=${s * v}`)) },
+    () => { const r = P([2, 5, 9, 10]), k = R(20, 80), c = k * r; return num(`A stock with market cap ${c} is in an ETF with index ratio ${r}. How much of it is in one unit?`, k, x(`${c}/${r}=${k}`)) },
+  ],
+  'etf-D2': [
+    () => { const [a, r] = P([['LC', 9], ['MC', 5], ['SC', 2]]), k = R(3, 30); return num(`You are long ${k * r} units of ${a} (ratio ${r}). For the perfect hedge, how many total-ETF units do you short? (TW ratio 10)`, k * 10, `${x(`k=${k * r}/${r}=${k}`)}, then ${x(`${k}\\times10=${k * 10}`)}.`) },
+    () => { const A = shuffle([['LC', 9], ['MC', 5], ['SC', 2]]), [a, r] = A[0], [b, q] = A[1], k = R(3, 30); return num(`You are long ${k * r} units of ${a} (ratio ${r}). For the perfect hedge, how many ${b} units do you buy? (${b} ratio ${q})`, k * q, `${x(`k=${k * r}/${r}=${k}`)}, then ${x(`${k}\\times${q}=${k * q}`)}.`) },
+    () => { const s = P([1, -1]), a = P(['LC', 'MC', 'SC']); return mc(`You are ${s > 0 ? 'long' : 'short'} ${R(10, 200, 5)} units of ${a}. To hedge the market, do you buy or sell the total ETF?`, s > 0 ? 'Sell the total ETF' : 'Buy the total ETF', [s > 0 ? 'Buy the total ETF' : 'Sell the total ETF'], s > 0 ? 'A long sub-ETF is long the market.' : 'A short sub-ETF is short the market.') },
+    () => { const z = R(20, 60), m = z + R(0, 30), t = z + R(0, 30), l = z + R(0, 30), k = Math.min(m, t, l); return num(`Available: ${t * 10} TW, ${l * 9} LC, ${m * 5} MC (ratios 10, 9, 5). What is the largest SC size you can hedge? (SC ratio 2)`, k * 2, `The smallest available ÷ ratio is ${k}, so ${x(`${k}\\times2=${k * 2}`)}.`) },
+  ],
+  'etf-D3': [
+    () => { const f = R(100, 300, 10), g = R(1, 6), s = P(['offers', 'bids']); return num(`An ETF’s fair value is ${f}. The market ${s === 'offers' ? `offers it at ${f - g} (you can buy)` : `bids ${f + g} (you can sell)`}. What is the edge per unit?`, g, x(`\\lvert${f}-${s === 'offers' ? f - g : f + g}\\rvert=${g}`)) },
+    () => { const f = R(100, 300, 10), g = P([-4, -2, 0, 2, 4]), s = P(['offers', 'bids']), px = f + g, r = s === 'offers' ? (px < f ? 'Buy it' : 'No arbitrage') : px > f ? 'Sell it' : 'No arbitrage'; return mc(`An ETF’s fair value is ${f}. The market ${s === 'offers' ? `offers it at ${px} (you can buy)` : `bids ${px} (you can sell)`}. What do you do?`, r, ['Buy it', 'Sell it', 'No arbitrage'].filter(y => y !== r), s === 'offers' ? 'An offer is only useful below fair value.' : 'A bid is only useful above fair value.') },
+    () => { const m = R(5, 40, 5), r = P([2, 5, 9, 10]), f = R(100, 250, 10), v = f + m / r; return num(`One stock in an ETF gains ${m} of market cap; nothing else moves. Fair value was ${f} and the ratio is ${r}. New fair value?`, v, x(`${f}+${m}/${r}=${tx(v)}`)) },
+    () => mc('One stock jumps on its own news. You bought the mispriced sub-ETF. What hedges the market part?', 'The total ETF', ['A different sub-ETF', 'The stock that moved', 'Nothing, stay exposed'], 'The other stocks are common to both, so one leg in the total ETF removes them.'),
+    () => mc('Every stock in the basket rises by the same proportion. Is the ETF now mispriced against its fair value?', 'No, it reprices along with its basket', ['Yes, you can buy it cheap', 'Yes, you can sell it dear'], 'Only a move of its own separates a stock from the basket.'),
+  ],
+  'fut-D1': [
+    () => { const S = R(1000, 6000, 200), q = R(1, 3), r = q + R(1, 5), [l, T] = P([['3 months', 0.25], ['6 months', 0.5], ['1 year', 1]]), b = S * (r - q) / 100 * T; return num(`The index is at ${n(S)}, financing ${x(`r=${r}\\%`)}, dividend yield ${x(`q=${q}\\%`)}. What is the fair value of the future with ${l} to delivery?`, S + b, x(`${S}(1+${(r - q) / 100}\\times${T})=${tx(S + b)}`)) },
+    () => { const S = R(1000, 6000, 200), q = R(1, 5), r = R(1, 7), [l, T] = P([['3 months', 0.25], ['6 months', 0.5], ['1 year', 1]]), b = S * (r - q) / 100 * T; return num(`The index is at ${n(S)}, ${x(`r=${r}\\%`)}, ${x(`q=${q}\\%`)}. What is the basis (future minus spot) with ${l} to delivery?`, b, x(`${S}\\times${tx((r - q) / 100)}\\times${T}=${tx(b)}`)) },
+    () => { const b = R(8, 80, 4), l = P(['3 months', '6 months', '1 year']); return num(`With ${l} to delivery the basis is ${b}. Spot is unchanged. What is it with half that time left?`, b / 2, `Carry is proportional to time: ${x(`${b}\\div2=${b / 2}`)}.`) },
+  ],
+  'fut-D2': [
+    () => { const r = R(1, 8), q = R(1, 8); return num(`Financing is ${r}% and the dividend yield is ${q}%. What is the net carry rate, in percent?`, r - q, x(`${r}\\%-${q}\\%=${r - q}\\%`)) },
+    () => { const r = R(1, 8), q = R(1, 8), a = 'Contango: later futures are dearer', b = 'Backwardation: later futures are cheaper', c = 'Flat: the curve does not slope', z = r > q ? a : r < q ? b : c; return mc(`An index has financing ${r}% and dividend yield ${q}%. What is the shape of the futures curve?`, z, [a, b, c].filter(y => y !== z), `Net carry is ${x(`${r - q}\\%`)}.`) },
+    () => { const r = R(1, 8), q = R(1, 8), z = r > q ? 'Above spot' : r < q ? 'Below spot' : 'Exactly at spot'; return mc(`Financing is ${r}%, dividend yield ${q}%. Where does the future trade?`, z, ['Above spot', 'Below spot', 'Exactly at spot'].filter(y => y !== z), `The basis has the sign of ${x(`r-q=${r - q}\\%`)}.`) },
+    () => { const s = P([1, -1]); return mc(`A commodity has a convenience yield well ${s > 0 ? 'above' : 'below'} its storage and financing cost. What is the curve?`, s > 0 ? 'Backwardation: later deliveries cheaper' : 'Contango: later deliveries dearer', [s > 0 ? 'Contango: later deliveries dearer' : 'Backwardation: later deliveries cheaper', 'Always flat for commodities'], 'Convenience works like a dividend: it lowers the carry.') },
+    () => { const c = R(1, 6), S = R(1000, 5000, 500), v = S * c / 100 * 0.25; return num(`Net carry is ${c}% and spot is ${n(S)}. What does rolling a long from the 3-month to the 6-month future cost, in points?`, v, x(`${S}\\times${c / 100}\\times0.25=${tx(v)}`)) },
+  ],
+  'fut-D3': [
+    () => { const f = R(2000, 6000, 10), g = P([-6, -4, -3, 0, 3, 4, 6]), a = 'Sell the future, buy the basket, carry to delivery', b = 'Buy the future, short the basket, invest the proceeds', c = 'No trade, the future is fair', z = g > 0 ? a : g < 0 ? b : c; return mc(`Fair value is ${n(f)} and the future trades at ${n(f + g)}. What is the trade?`, z, [a, b, c].filter(y => y !== z), g ? `The future is ${g > 0 ? 'rich' : 'cheap'} by ${Math.abs(g)}, and that is what you lock.` : 'Nothing to lock.') },
+    () => { const g = R(1, 8), m = P([10, 20, 50, 100]); return num(`The future is mispriced by ${g} points and one contract is on ${m} units. What is the locked profit per contract?`, g * m, x(`${g}\\times${m}=${g * m}`)) },
+    () => { const f = R(2000, 6000, 10), g = P([-7, -5, -2, 2, 3, 6]); return num(`Fair value is ${n(f)}, the future trades at ${n(f + g)}. What profit per unit can you lock?`, Math.abs(g), x(`\\lvert${f + g}-${f}\\rvert=${Math.abs(g)}`)) },
+    () => { const V = R(1, 10) * 1e6, b = R(0.8, 1.6, 0.1), F = P([2000, 2500, 4000, 5000]), v = b * V / (F * 50); return num(`A $${V / 1e6}m book has beta ${b}. The index future is at ${n(F)} with multiplier 50. How many contracts hedge it exactly?`, v, x(`\\frac{${b}\\times${tx(V)}}{${F}\\times50}=${tx(v)}`)) },
+  ],
+  'pmt-D1': [
+    () => { const b = R(10, 85), s = P([2, 4, 6]); return num(`A market shows Yes ${b} bid, ${b + s} ask. What is the mid, in cents?`, b + s / 2, x(`(${b}+${b + s})/2=${b + s / 2}`)) },
+    () => { const b = R(10, 85), s = P([2, 3, 4]); return num(`Yes trades ${b} bid, ${b + s} ask. What is the ask of the No side, in cents?`, 100 - b, `You trade against the Yes bid: ${x(`100-${b}=${100 - b}`)}.`) },
+    () => { const c = R(10, 85), e = P([-4, -2, 2, 3, 4, 5]); return num(`Your fair value is ${c + e}%. The contract is offered at ${c} cents. What is your edge buying one contract, in cents?`, e, x(`${c + e}-${c}=${e}`)) },
+    () => { const c = R(10, 85), e = R(2, 6), k = R(100, 900, 100); return num(`Fair value ${c + e}%, offered at ${c} cents. What is the expected value, in dollars, of buying ${k} contracts?`, e * k / 100, `${e} cents each: ${x(`${k}\\times${e}/100=${tx(e * k / 100)}`)}.`) },
+  ],
+  'pmt-D2': [
+    () => { const e = R(2, 7), a = R(30, 50), b = R(15, 30), c = 100 - e - a - b; return num(`An exhaustive three-outcome field is offered at ${a}, ${b} and ${c} cents. What profit per set, in cents, does buying the whole field lock in?`, e, x(`100-(${a}+${b}+${c})=${e}`)) },
+    () => { const e = R(2, 6), a = R(30, 50), b = R(15, 30), c = 100 - e - a - b, d = [R(100, 400, 50), R(100, 400, 50), R(100, 400, 50)], k = Math.min(...d); return num(`A field at ${a} / ${b} / ${c} cents has depths of ${d.join(', ')} contracts. What is the total locked profit, in dollars, of buying as many full sets as possible?`, e * k / 100, `${e} cents a set, at most ${k} sets: ${x(`${k}\\times${e}/100=${tx(e * k / 100)}`)}.`) },
+    () => { const a = R(30, 60), g = R(2, 7); return num(`The same event: Yes ask ${a} on venue A, Yes bid ${a + g} on venue B. Buying Yes on A and No on B, what is the gross lock per set, in cents?`, g, `The set costs ${x(`${a}+${100 - a - g}=${100 - g}`)} and pays 100.`) },
+    () => mc('A cross-venue lock has both legs filled and fees covered. What can still turn it into a loss?', 'The two venues resolving the question differently under different rules', ['The market price moving sharply against the larger leg', 'Volatility rising before the market resolves', 'Another arbitrageur entering the same lock at a better price'], 'One leg pays whatever happens, but only if both contracts answer the same question.'),
+  ],
+  'pmt-D3': [
+    () => { const f = R(20, 80), w = P([2, 4, 6, 8]), s = P(['bid', 'ask']), v = s === 'bid' ? f - w / 2 : f + w / 2; return num(`Your fair value is ${f} and you quote a symmetric width of ${w}. What is your ${s}, in cents?`, v, x(`${f}${s === 'bid' ? '-' : '+'}${w / 2}=${v}`)) },
+    () => { const c = R(20, 80), l = P([1, 2]), q = P([-300, -200, 200, 300]), v = c - l * q / 100; return num(`Your centre is ${c} and you lean ${l} point${l > 1 ? 's' : ''} per 100 contracts. You are ${q > 0 ? 'long' : 'short'} ${Math.abs(q)}. What is your new centre, in cents?`, v, `Against the inventory: ${x(`${c}-${l}\\times(${q})/100=${v}`)}.`) },
+    () => { const c = R(3, 15); return num(`You are asked to sell a longshot at ${c} cents. What win rate, in percent, do you need just to break even, before fees?`, 100 - c, `You win ${c} or lose ${100 - c}: ${x(`100-${c}=${100 - c}`)}.`) },
+    () => { const c = R(20, 80, 5), k = R(100, 500, 100), s = P(['buy', 'sell']), v = k * (s === 'buy' ? c : 100 - c) / 100; return num(`On a fully collateralised venue you ${s} ${k} contracts at ${c} cents. How many dollars are locked?`, v, `The worst case: ${x(`${k}\\times${s === 'buy' ? c : `(100-${c})`}/100=${tx(v)}`)}.`) },
+  ],
+}
+export const fresh = id => { let last = ''; return () => { let q; do { q = P(GEN[id])() } while (q.q === last); last = q.q; return q } }

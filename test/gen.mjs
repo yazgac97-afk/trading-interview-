@@ -1,0 +1,10 @@
+globalThis.localStorage = { getItem() { }, setItem() { } }; globalThis.addEventListener = () => { }; globalThis.document = { addEventListener() { } }
+const { build } = await import('esbuild'); await build({ entryPoints: ['src/app/gen.js'], bundle: true, format: 'esm', outfile: '/tmp/gen.mjs', logLevel: 'error' })
+const { GEN } = await import('/tmp/gen.mjs'); let n = 0, ev = 0; const bad = new Set()
+const js = s => s.replace(/\\tfrac12/g, '0.5').replace(/\\frac\{([^{}]*(?:\{,\}[^{}]*)*)\}\{([^{}]*(?:\{,\}[^{}]*)*)\}/g, '(($1)/($2))').replace(/\{,\}|,(?=\d{3})/g, '').replace(/\\times/g, '*').replace(/\\div/g, '/').replace(/\\max\(([^()]*),0\)/g, 'Math.max($1,0)').replace(/\\lvert(.*?)\\rvert/g, 'Math.abs($1)').replace(/\^2/g, '**2').replace(/\\%/g, '').replace(/(\d)\(/g, '$1*(').replace(/\)\(/g, ')*(').replace(/--/g, '- -')
+for (const [id, G] of Object.entries(GEN)) G.forEach((g, k) => { for (let i = 0; i < 4000; i++) {
+  const q = g(), t = JSON.stringify(q); n++; if (/NaN|undefined|Infinity|null/.test(t)) bad.add(`${id}/${k} ${t}`)
+  if (q.o) { if (new Set(q.o).size !== q.o.length || !(q.a >= 0 && q.a < q.o.length)) bad.add(`${id}/${k} options ${t}`) } else if (!isFinite(q.v)) bad.add(`${id}/${k} ${t}`)
+  for (const m of (q.w || '').matchAll(/⟦([^⟧]*=[^⟧]*)⟧/g)) { const p = m[1].split('='); const rhs = p.at(-1), lhs = p.at(-2); let a, b; try { a = eval(js(lhs)); b = eval(js(rhs)) } catch { if (!/^(S-K|r-q)$/.test(lhs)) bad.add(`${id}/${k} cannot read ${m[1]}`); continue } ev++; if (/[A-Za-z]/.test(lhs.replace(/\\[a-z]+/g, ''))) continue; if (Math.abs(a - b) > 1e-3 * Math.max(1, Math.abs(b))) bad.add(`${id}/${k} ${m[1]} -> ${a} vs ${b}`) ; if (q.v !== undefined && m === [...(q.w || '').matchAll(/⟦([^⟧]*=[^⟧]*)⟧/g)].at(-1) && Math.abs(b - q.v) > 1e-3 * Math.max(1, Math.abs(b)) && Math.abs(100 - b - q.v) > 1e-6) bad.add(`${id}/${k} answer ${q.v} but shown ${m[1]}`) }
+} })
+console.log(n, 'questions,', ev, 'calculations read back,', bad.size, 'problems'); console.log([...bad].slice(0, 20).join('\n')); process.exit(bad.size ? 1 : 0)
