@@ -1418,3 +1418,37 @@ body.playing-generic .gamepage .g-head::before { display: none; }
 .tag-make { --tint: #3a63c4; } .tag-take { --tint: #c26a12; } .tag-both { --tint: #7a4bd0; }
 .hub-ico[class*=c-], .hub-game .hub-ico { color: color-mix(in srgb, var(--tint, var(--link)) 80%, var(--text)) !important; background: color-mix(in srgb, var(--tint, var(--link)) 12%, var(--panel)) !important; border-color: color-mix(in srgb, var(--tint, var(--link)) 25%, var(--panel)) !important; }
 .hub-game .hub-tag { color: color-mix(in srgb, var(--tint) 85%, var(--text)) !important; background: color-mix(in srgb, var(--tint) 12%, var(--panel)) !important; }
+
+/* 3.3.1: theme picker in the top bar */
+.tnav .tn-theme { position: relative; }
+.tnav .tn-theme > summary { list-style: none; }
+.tnav .tn-theme > summary::-webkit-details-marker { display: none; }
+.tnav .tn-theme[open] > summary { background: color-mix(in srgb, var(--nav-ink) 22%, transparent); }
+.tnav .tn-theme-pop { position: absolute; right: 0; top: calc(100% + 10px); width: min(560px, calc(100vw - 40px)); padding: 14px 16px 10px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 50px rgba(6,25,55,.22); z-index: 60; display: grid; gap: 12px; }
+.tn-theme-grp h6 { margin: 0 0 8px; font: 700 10.5px Roboto, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--nav-red, #d81313); }
+.tn-theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.tn-theme-it { display: grid; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--text); cursor: pointer; text-align: left; font: 500 12px Roboto, sans-serif; }
+.tn-theme-it:hover { border-color: var(--line2); background: var(--panel2, var(--panel)); }
+.tn-theme-it.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.tn-theme-sw { height: 34px; border-radius: 6px; display: flex; align-items: flex-end; gap: 4px; padding: 6px; border: 1px solid rgba(127,127,127,.25); }
+.tn-theme-sw i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.tn-theme-nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tnav .tn-theme-more { justify-self: start; font-size: 12.5px; color: var(--accent); }
+.tnav .tn-drop-themes { padding: 8px 0 4px; display: grid; gap: 10px; }
+.tnav .tn-drop-themes .tn-theme-grp h6 { color: rgba(255,255,255,.6); }
+.tnav .tn-drop-themes .tn-theme-it { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); color: #fff; }
+.tnav .tn-drop-themes .tn-theme-it.on { border-color: #fff; box-shadow: 0 0 0 1px #fff; }
+@media (max-width: 1000px) { .tnav .tn-theme { display: none; } }
+/* 3.3.1: a hint written after a segmented control keeps a gap from it */
+.ticket-row .seg + span, .ticket-row .seg + .faint, .ticket-row .seg + .muted { margin-left: 12px; }
+.g-stats-empty { font-style: normal; }
+.tnav .tn-menu button { white-space: nowrap; }
+@media (max-width: 1100px) { .tnav .tn-menu button { padding: 0 6px; letter-spacing: .04em; } .tnav .tn-menu button.on::after { left: 6px; right: 6px; } .tnav .tn-tools { gap: 6px; } }
+/* 3.3.1: pick up where you left off */
+.hub-recent { margin-top: 22px; }
+.hub-recent h3 { margin: 0 0 10px; font: 700 15px Roboto, sans-serif; color: var(--text); }
+.hub-recent-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.hub-recent-it { display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; cursor: pointer; }
+.hub-recent-tx { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.hub-recent-tx b { font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hub-recent-tx small { font-size: 12px; color: var(--muted); }

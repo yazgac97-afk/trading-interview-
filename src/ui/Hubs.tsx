@@ -76,6 +76,28 @@ function ListCard({ title, ids, open, history, subs }: { title: string; ids: str
   );
 }
 
+/** "Pick up where you left off": the last games played, newest first, each one click away. */
+function Recent({ history, open }: { history: History; open: Open }) {
+  const t = useT();
+  const items = useMemo(() => Object.entries(history)
+    .filter(([id, r]) => r.length && gameById(id))
+    .map(([id, r]) => ({ id, last: r.reduce((a, b) => (b.ts > a.ts ? b : a)), n: r.length }))
+    .sort((a, b) => b.last.ts - a.last.ts).slice(0, 4), [history]);
+  if (!items.length) return null;
+  const ago = (ts: number) => { const d = Math.floor((Date.now() - ts) / 86400000); return d <= 0 ? t('today', 'bugün') : d === 1 ? t('yesterday', 'dün') : t(`${d} days ago`, `${d} gün önce`); };
+  return (
+    <div className="hub-recent">
+      <h3>{t('Pick up where you left off', 'Kaldığın yerden devam et')}</h3>
+      <div className="hub-recent-row">{items.map(({ id, last, n }) => { const g = gameById(id)!; const code = CODE[id]; return (
+        <button key={id} className="hub-card hub-recent-it" onClick={() => open(id)}>
+          {code ? <Code c={code} /> : <span className="hub-dot" />}
+          <span className="hub-recent-tx"><b>{g.name}</b><small>{t('Last', 'Son')}: {Number.isFinite(last.score) ? Math.round(last.score * 10) / 10 : '–'} · {ago(last.ts)} · {n} {t('rounds', 'tur')}</small></span>
+          <Arrow />
+        </button>); })}</div>
+    </div>
+  );
+}
+
 const SEC = ['all', 'oa', 'mm', 'ms', 'other'] as const;
 type Sec = (typeof SEC)[number];
 
@@ -95,6 +117,7 @@ export function PracticeHub({ history, open, openQuestions, openCompanyCourse, o
           <button className="hub-card hub-feature" onClick={() => open('iq-trainer')}><span className="hub-ico c-gold">{ICO.clock}</span><span><b>{t('Interview Questions Trainer', 'Mülakat soruları antrenörü')}</b><span>{t('Create your own assessment: timed practice sessions drawn from the question bank, by topic, difficulty and length.', 'Kendi testini kur: soru bankasından konu, zorluk ve uzunluğa göre süreli oturumlar.')}</span></span></button>
           <button className="hub-card hub-feature" onClick={openCompanyCourse}><span className="hub-ico c-red">{ICO.cap}</span><span><b>{t('Company Preparation Courses', 'Firma hazırlık kursları')}</b><span>{t('Firm-specific interview prep for top trading firms like Jane Street, Citadel, SIG and more.', 'Jane Street, Citadel, SIG ve diğer büyük firmalar için firmaya özel hazırlık.')}</span></span></button>
         </div>
+        <Recent history={history} open={open} />
         {played > 0 && <button className="hub-resume" onClick={openDash}>{t('Your dashboard: daily plan, review queue and progress', 'Kontrol panelin: günlük plan, tekrar sırası ve ilerleme')}<Arrow /></button>}
       </HubSection>
       <div className="hub-pills" role="tablist" aria-label={t('Exercise groups', 'Egzersiz grupları')}>

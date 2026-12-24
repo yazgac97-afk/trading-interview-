@@ -504,9 +504,21 @@ export default function App() {
     ]],
   ];
   const LIGHT_THEMES = ['ti', 'tt-light', 'pro-light', 'tt-mono'];
-  const dark = !LIGHT_THEMES.includes(settings.theme);
-  /** the moon / sun of the site: Trading Interview light ↔ Trading Interview dark (the other themes stay in Settings) */
-  const toggleDark = () => setSettings({ ...settings, theme: dark ? 'ti' : 'ti-dark' });
+  const baseTheme = settings.theme === 'custom' ? ui.customBase : settings.theme;
+  const dark = !LIGHT_THEMES.includes(baseTheme);
+  /** the moon / sun of the site: each theme switches to its own light or dark partner; themes without one use Trading Interview light / dark */
+  const PAIR: Record<string, Settings['theme']> = { ti: 'ti-dark', 'ti-dark': 'ti', 'tt-light': 'tt-dark', 'tt-dark': 'tt-light', 'tt-mono': 'tt-black', 'tt-black': 'tt-mono', 'pro-light': 'navy', navy: 'pro-light' };
+  const toggleDark = () => setSettings({ ...settings, theme: PAIR[settings.theme] ?? (dark ? 'ti' : 'ti-dark') });
+  const pickTheme = (id: Settings['theme']) => setSettings({ ...settings, theme: id });
+  const themeList = (onPick: (id: Settings['theme']) => void) => (['light', 'dark'] as const).map((grp) => (
+    <div key={grp} className="tn-theme-grp">
+      <h6>{grp === 'light' ? t('Light themes', 'Açık temalar') : t('Dark themes', 'Koyu temalar')}</h6>
+      <div className="tn-theme-grid">{THEMES.filter((th) => th.id !== 'custom' && LIGHT_THEMES.includes(th.id) === (grp === 'light')).map((th) => (
+        <button key={th.id} className={`tn-theme-it ${settings.theme === th.id ? 'on' : ''}`} onClick={() => onPick(th.id)} aria-pressed={settings.theme === th.id} title={t(th.en, th.tr)}>
+          <span className="tn-theme-sw" style={{ background: th.sw[0] }}><i style={{ background: th.sw[1] }} /><i style={{ background: th.sw[2] }} /><i style={{ background: th.sw[3] }} /></span>
+          <span className="tn-theme-nm">{t(th.en, th.tr)}</span>
+        </button>))}</div>
+    </div>));
 
   return (
     <LangCtx.Provider value={lang}>
@@ -531,6 +543,13 @@ export default function App() {
               <div className="view-menu-pop tn-acct-pop">{ACCOUNT.map(([gt, items]) => <div key={gt} className="tn-acct-col"><h6>{gt}</h6>{items.map(([on, lb, fn, cnt]) => <button key={lb} className={`menu-row ${on ? 'on' : ''}`} onClick={fn}>{lb}{cnt ? <span className="faint">{cnt}</span> : null}</button>)}</div>)}</div>
             </details>
             {view.page === 'game' && <button className={`tn-icon ${ui.focus ? 'on' : ''}`} onClick={() => setUi((u) => ({ focus: !u.focus }))} title={`${ui.focus ? t('Exit focus mode', 'Odak modundan çık') : t('Enter focus mode', 'Odak moduna gir')} (Alt+F)`} aria-pressed={ui.focus}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5" /><path d="M6 2.5v11" /></svg></button>}
+            <details className="view-menu tn-theme" onToggle={(e) => { const d = e.currentTarget; if (d.open) { const close = (ev: MouseEvent) => { if (!d.contains(ev.target as Node)) { d.open = false; document.removeEventListener('mousedown', close); } }; document.addEventListener('mousedown', close); } }}>
+              <summary className="tn-icon" title={t('Choose a theme', 'Tema seç')} aria-label={t('Choose a theme', 'Tema seç')}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M8 1.8a6.2 6.2 0 100 12.4c.9 0 1.3-.6 1.3-1.2 0-.8-.7-1-.7-1.8 0-.7.6-1.2 1.3-1.2h1.5a2.8 2.8 0 002.8-2.8C14.2 4.3 11.4 1.8 8 1.8z" /><circle cx="4.8" cy="7.2" r=".9" fill="currentColor" /><circle cx="7" cy="4.6" r=".9" fill="currentColor" /><circle cx="10.2" cy="4.8" r=".9" fill="currentColor" /></svg></summary>
+              <div className="view-menu-pop tn-theme-pop">
+                {themeList((id) => pickTheme(id))}
+                <button className="menu-row tn-theme-more" onClick={(e) => { (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; root({ page: 'appearance' }); }}>{t('Custom theme, fonts and colours…', 'Özel tema, yazı tipi ve renkler…')}</button>
+              </div>
+            </details>
             <button className="tn-icon" onClick={toggleDark} title={dark ? t('Light mode', 'Açık mod') : t('Dark mode', 'Koyu mod')} aria-label={dark ? t('Light mode', 'Açık mod') : t('Dark mode', 'Koyu mod')}>{dark
               ? <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="8" cy="8" r="3" /><path d="M8 1v1.8M8 13.2V15M1 8h1.8M13.2 8H15M3 3l1.3 1.3M11.7 11.7L13 13M3 13l1.3-1.3M11.7 4.3L13 3" /></svg>
               : <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M13.5 9.6A5.8 5.8 0 016.4 2.5a5.8 5.8 0 107.1 7.1z" /></svg>}</button>
@@ -540,6 +559,7 @@ export default function App() {
             {TOP.map(([k, label, go_]) => <button key={k} className={`tn-drop-item ${tsec === k ? 'on' : ''}`} onClick={() => { setMnav(false); go_(); }}>{label}</button>)}
             <div className="tn-drop-sep" />
             {ACCOUNT.map(([gt, items]) => <details key={gt} className="tn-drop-group"><summary>{gt}</summary>{items.map(([on, lb, fn, cnt]) => <button key={lb} className={`tn-drop-sub ${on ? 'on' : ''}`} onClick={() => { setMnav(false); fn(); }}>{lb}{cnt ? <span>{cnt}</span> : null}</button>)}</details>)}
+            <details className="tn-drop-group tn-drop-theme"><summary>{t('Theme', 'Tema')}</summary><div className="tn-drop-themes">{themeList((id) => pickTheme(id))}</div></details>
             <div className="tn-drop-sep" />
             <div className="tn-drop-row">
               <button className="tn-drop-item" onClick={() => { setMnav(false); setPalette(true); }}>{t('Search', 'Ara')}</button>
@@ -692,7 +712,7 @@ function StatusBar({ history, view }: { history: History; view: View }) {
       <span><i className="dot" />{t('Offline · data on this device', 'Çevrimdışı · veriler bu cihazda')}{aiOn ? t(' · AI coach on request', ' · AI koç istek üzerine') : ''}</span>
       <span className="hide-m">{where}</span>
       <span className="sp" />
-      <span className="hide-m faint">{ui.density} · {t('Ctrl K search · ? shortcuts', 'Ctrl K arama · ? kısayollar')}</span>
+      <span className="hide-m faint">{t('Density', 'Yoğunluk')}: {ui.density === 'compact' ? t('compact', 'sıkı') : ui.density === 'normal' ? t('balanced', 'dengeli') : t('comfortable', 'rahat')} · {t('Ctrl K search · ? shortcuts', 'Ctrl K arama · ? kısayollar')}</span>
       <span className="hide-m">{t('Runs today', 'Bugünkü oyun')}: {today}</span>
       <span className="mono">{now.toLocaleTimeString('en-GB')}</span>
     </footer>
@@ -969,13 +989,13 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
         <div className="g-eyebrow"><span aria-hidden="true">{CAT_ICON[meta.cat]}</span>{lang === 'tr' ? c.tr : c.name}</div>
         <h1 className="g-title">{meta.name} <button className={`star ${bm[bkey] ? 'on' : ''}`} onClick={() => toggleBookmark(bkey, meta.name)} title={t('Bookmark', 'Yer imi')} aria-label={t('Bookmark', 'Yer imi')}>{bm[bkey] ? '★' : '☆'}</button></h1>
       </div>
-      <nav className="g-crumb" aria-label={t('Breadcrumb', 'Konum')}><button onClick={() => openCat(meta.cat)}>{lang === 'tr' ? c.tr : c.name}</button><Chevron /><span>{meta.name}</span></nav>
+      <nav className="g-crumb" aria-label={t('Breadcrumb', 'Konum')}><button onClick={() => openCat(meta.cat)}>{lang === 'tr' ? c.tr : c.name}</button><Chevron /><span lang="en">{meta.name}</span></nav>
       <div className="g-bar">
         <button className="btn g-browse" onClick={openBrowse}><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1" /><rect x="9" y="2" width="5" height="5" rx="1" /><rect x="2" y="9" width="5" height="5" rx="1" /><rect x="9" y="9" width="5" height="5" rx="1" /></svg>{t('Browse Games', 'Tüm oyunlar')}</button>
         <span className="grow" />
         <span className="g-type">{t(TYPE_PILL[meta.cat]?.[0] ?? 'Game', TYPE_PILL[meta.cat]?.[1] ?? 'Oyun')}</span>
         <span className="g-time"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 4.5V8l2.5 1.5" /></svg>{t(meta.time[0], meta.time[1])}</span>
-        <span className="g-stats" title={t('Your rounds in this mode', 'Bu moddaki turlarınız')}>{t('Runs', 'Oyun')} <b>{modeHist.length || '–'}</b><i />{t('Best', 'En iyi')} <b className="gold">{best !== null ? fmtAuto(best, 1) : '–'}</b><i />{t('Last', 'Son')} <b>{last ? fmtAuto(last.score, 1) : '–'}</b></span>
+        {modeHist.length === 0 ? <span className="g-stats g-stats-empty">{t('Not played yet in this mode', 'Bu modda henüz oynanmadı')}</span> : <span className="g-stats" title={t('Your rounds in this mode', 'Bu moddaki turlarınız')}>{t('Runs', 'Oyun')} <b>{modeHist.length || '–'}</b><i />{t('Best', 'En iyi')} <b className="gold">{best !== null ? fmtAuto(best, 1) : '–'}</b><i />{t('Last', 'Son')} <b>{last ? fmtAuto(last.score, 1) : '–'}</b></span>}
       </div>
       <div className="g-tabsrow">
         <div className="g-tabs" role="tablist" aria-label={t('Game sections', 'Oyun bölümleri')}>
