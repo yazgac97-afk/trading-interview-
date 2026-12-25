@@ -14,7 +14,7 @@ a = list(map(int, re.findall(r'\d+', re.search(r'bounds="([^"]+)"', m[0]).group(
 P
 }
 shot() { adb exec-out screencap -p > shots/$1.png; }
-adb logcat -c; adb install -r apk/*.apk || exit 1
+sleep 20; adb logcat -c; adb install -r apk/*.apk || exit 1
 adb shell am start -W -n $P/.MainActivity; see "Learn it by moving it" "the app starts" || { shot 1-home; adb logcat -d | grep -A25 "FATAL EXCEPTION" | head -60; adb logcat -d | grep -i "chromium\|tradermath" | tail -30; exit 1; }; shot 1-home
 tap "Start with probability"; see "What is Probability" "a lesson opens"; shot 2-lesson
 adb shell input swipe 500 1500 500 900 400; sleep 1; rm -f shots/u.xml; see "Show the whole lesson" "the rest of the lesson is offered"; tap "Show the whole lesson"; sleep 2; adb shell input swipe 500 1900 500 500 300; sleep 1; shot 3-lesson-down
