@@ -1,6 +1,7 @@
 // Lessons as Markdown with LaTeX: this is what the AI reads. Taken from the lesson itself, not from the screen, so formulas stay formulas.
 import { W } from '../w/all.js'
 import { DATA } from '../app/core.js'
+import { liveCharts } from '../app/chart.js'
 const MAC = { E: '\\mathbb{E}', P: '\\mathbb{P}', Var: '\\operatorname{Var}', Cov: '\\operatorname{Cov}', Corr: '\\operatorname{Corr}' }
 /** the course's own short commands written out; \ans{x} is just x */
 export function latex(x) {
@@ -51,4 +52,25 @@ export function selected(sel) {
   box.querySelectorAll('.katex[data-x]').forEach(k => k.replaceWith(`$${latex(k.dataset.x)}$`))
   box.querySelectorAll('button,input,select,svg,.ic,.aim').forEach(x => x.remove()); box.querySelectorAll('p,li,h1,h2,h3,h4,tr,dt,dd,section,div').forEach(x => x.append('\n')); box.querySelectorAll('td,th').forEach(x => x.append(' '))
   return box.textContent.replace(/\u200b/g, '').replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
+}
+/** Everything inside a rectangle of the screen, in reading order: words whose middle is inside, formulas whole and as LaTeX, charts with their settings. */
+export function inside(R, root) {
+  let out = ''; const rg = document.createRange(), charts = liveCharts()
+  const w = r => Math.max(0, Math.min(r.right, R.right) - Math.max(r.left, R.left)), v = r => Math.max(0, Math.min(r.bottom, R.bottom) - Math.max(r.top, R.top)), share = r => w(r) * v(r) / (r.width * r.height || 1)
+  const all = r => r.left >= R.left && r.right <= R.right && r.top >= R.top && r.bottom <= R.bottom, mid = r => { const x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2; return r.width > 0 && x >= R.left && x <= R.right && y >= R.top && y <= R.bottom }
+  const drawn = k => { const b = [...k.querySelectorAll('.katex-html .base')].map(e => e.getBoundingClientRect()); if (!b.length) return k.getBoundingClientRect(); const l = Math.min(...b.map(r => r.left)), t = Math.min(...b.map(r => r.top)), r = Math.max(...b.map(r => r.right)), m = Math.max(...b.map(r => r.bottom)); return { left: l, top: t, right: r, bottom: m, width: r - l, height: m - t } }
+  const walk = n => {
+    if (n.nodeType === 3) {
+      const s = n.nodeValue; if (!s.trim()) { if (out && !/\s$/.test(out)) out += ' '; return } rg.selectNodeContents(n); const r = rg.getBoundingClientRect(); if (all(r)) { out += s; return } if (!w(r) || !v(r)) return
+      for (const m of s.matchAll(/\S+/g)) { rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); if (mid(rg.getBoundingClientRect())) out += (/\S$/.test(out) && /\s/.test(s[m.index - 1] || '') ? ' ' : '') + m[0] + (/\s/.test(s[m.index + m[0].length] || '') ? ' ' : '') } return
+    }
+    if (n.nodeType !== 1 || n.matches('script,style,select,input,textarea,button:not(.op,.shot),.aim,.ic,.msg-foot,.snip-card-foot,.chat-tools,[hidden]')) return
+    if (n.matches('.katex')) { const x = n.dataset.x ? latex(n.dataset.x) : n.querySelector('annotation')?.textContent, big = n.closest('.katex-display'); if (x && share(drawn(n)) >= .3) out += big ? `\n$$${x}$$\n` : `$${x}$`; return }
+    const r = n.getBoundingClientRect(), c = getComputedStyle(n); if (c.display === 'none' || c.visibility === 'hidden') return
+    if (r.width && r.height && c.display !== 'contents' && c.overflow !== 'visible' ? !w(r) || !v(r) : r.height && (r.bottom < R.top - 60 || r.top > R.bottom + 60)) return
+    const chart = charts.find(c => c.el === n); if (chart) { const p = n.querySelector('.pic')?.getBoundingClientRect(); if (p && share(p) > .15) { out += '\n' + chartNow(chart.state()) + '\n'; return } }
+    const cell = /table-cell/.test(c.display), line = !cell && !/^inline|contents/.test(c.display); if (line) out += '\n'; if (c.display === 'list-item' && n.parentElement?.tagName === 'UL') out += '- '
+    n.childNodes.forEach(walk); if (cell) out += ' | '; else if (line) out += '\n'
+  }
+  walk(root); return out.replace(/\u200b/g, '').replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/^(-|\d+\.)? ?\n/gm, '\n').replace(/^( ?\| ?)+$/gm, '').replace(/\n{3,}/g, '\n\n').trim()
 }

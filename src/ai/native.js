@@ -9,6 +9,8 @@ if (A?.secret) {
   globalThis.marginaliaDesktop = {
     secrets: { get: async k => A.secret(k) || '', set: async (k, v) => A.setSecret(k, v || '') },
     copyText: async t => A.copy(String(t), ''), copyRich: async (html, t) => A.copy(String(t), String(html)), readText: async () => A.paste() || '',
+    // pictures on the clipboard, and a picture of an area of the screen (the page asks in its own units, the phone counts pixels)
+    ...(A.pictures ? { readPictures: () => call('pictures'), capture: r => { const k = devicePixelRatio, n = v => Math.round(v * k); return call('capture', n(r.x), n(r.y), n(r.width), n(r.height)) } } : {}),
   }
   globalThis.TMPlugins = {
     TextToSpeech: { speak: o => call('speak', o.text, o.lang, +o.rate || 1), stop: async () => A.hush() },

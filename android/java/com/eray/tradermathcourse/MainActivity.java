@@ -6,16 +6,26 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.speech.RecognizerIntent;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.util.Base64;
+import android.view.PixelCopy;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.view.inputmethod.InputContentInfo;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -25,9 +35,11 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.security.KeyStore;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -37,6 +49,7 @@ import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 /** One full-screen page. The lessons lie inside the app; only the AI talks to the internet. */
@@ -50,7 +63,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        web = new WebView(this);
+        web = new Page(this);
         web.setBackgroundColor(getColor(R.color.bg));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setTextZoom(100);
@@ -88,6 +101,40 @@ public class MainActivity extends Activity {
 
     private void answer(final String id, final boolean ok, final String v) {
         runOnUiThread(new Runnable() { @Override public void run() { web.evaluateJavascript("window.tmNative && tmNative(" + JSONObject.quote(id) + "," + ok + "," + JSONObject.quote(v == null ? "" : v) + ")", null); } });
+    }
+
+    /** pictures for the AI */
+    private static String url(Bitmap b) {
+        ByteArrayOutputStream o = new ByteArrayOutputStream(); b.compress(Bitmap.CompressFormat.PNG, 100, o); String type = "png";
+        if (o.size() > 3000000) { o.reset(); b.compress(Bitmap.CompressFormat.JPEG, 90, o); type = "jpeg"; }
+        return "data:image/" + type + ";base64," + Base64.encodeToString(o.toByteArray(), Base64.NO_WRAP);
+    }
+    /** a picture another app offers, at most about 2000 pixels long; null when it is none */
+    private String load(Uri u) {
+        try {
+            BitmapFactory.Options o = new BitmapFactory.Options(); o.inJustDecodeBounds = true; InputStream i = getContentResolver().openInputStream(u); BitmapFactory.decodeStream(i, null, o); i.close();
+            if (o.outWidth <= 0) return null;
+            int n = 1; while (Math.max(o.outWidth, o.outHeight) / (n * 2) >= 1568) n *= 2;
+            o = new BitmapFactory.Options(); o.inSampleSize = n; i = getContentResolver().openInputStream(u); Bitmap b = BitmapFactory.decodeStream(i, null, o); i.close(); return b == null ? null : url(b);
+        } catch (Exception e) { return null; }
+    }
+
+    /** The page, which also takes pictures straight from the keyboard (its clipboard shows the latest screenshots). */
+    private class Page extends WebView {
+        Page(Context c) { super(c); }
+        @Override public InputConnection onCreateInputConnection(EditorInfo info) {
+            InputConnection in = super.onCreateInputConnection(info); if (in == null) return null;
+            try { EditorInfo.class.getField("contentMimeTypes").set(info, new String[] { "image/*" }); } catch (Exception e) { return in; }
+            return new InputConnectionWrapper(in, true) {
+                public boolean commitContent(final InputContentInfo c, final int flags, Bundle o) {
+                    new Thread(new Runnable() { @Override public void run() {
+                        String u = null; try { if ((flags & 1) != 0) c.requestPermission(); u = load(c.getContentUri()); c.releasePermission(); } catch (Exception e) { /* the keyboard took it back */ }
+                        final String v = u; if (v != null) runOnUiThread(new Runnable() { @Override public void run() { web.evaluateJavascript("window.tmPicture && tmPicture(" + JSONObject.quote(v) + ")", null); } });
+                    } }).start();
+                    return true;
+                }
+            };
+        }
     }
 
     private class Chooser extends WebChromeClient {
@@ -161,6 +208,24 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public String paste() {
             try { ClipData d = clip().getPrimaryClip(); return d == null || d.getItemCount() == 0 ? "" : String.valueOf(d.getItemAt(0).coerceToText(MainActivity.this)); } catch (Exception e) { return ""; }
+        }
+
+        /** every picture on the clipboard, as a list */
+        @JavascriptInterface public void pictures(String id) {
+            JSONArray l = new JSONArray();
+            try { ClipData d = clip().getPrimaryClip(); for (int i = 0; d != null && i < d.getItemCount(); i++) { Uri u = d.getItemAt(i).getUri(); String v = u == null ? null : load(u); if (v != null) l.put(v); } } catch (Exception e) { /* nothing to paste */ }
+            answer(id, true, l.toString());
+        }
+        /** the screen inside a rectangle (in screen pixels), exactly as it is shown */
+        @JavascriptInterface public void capture(final String id, final int x, final int y, final int w, final int h) {
+            runOnUiThread(new Runnable() { @Override public void run() {
+                try {
+                    int[] at = new int[2]; web.getLocationInWindow(at); final Bitmap b = Bitmap.createBitmap(Math.max(1, w), Math.max(1, h), Bitmap.Config.ARGB_8888);
+                    PixelCopy.request(getWindow(), new Rect(at[0] + x, at[1] + y, at[0] + x + b.getWidth(), at[1] + y + b.getHeight()), b, new PixelCopy.OnPixelCopyFinishedListener() {
+                        @Override public void onPixelCopyFinished(final int result) { new Thread(new Runnable() { @Override public void run() { answer(id, result == 0, result == 0 ? url(b) : "The screen could not be read"); } }).start(); }
+                    }, new Handler(Looper.getMainLooper()));
+                } catch (Exception e) { answer(id, false, "The screen could not be read"); }
+            } });
         }
 
         @JavascriptInterface public void share(String id, String text, String title, String base64, String mime) {

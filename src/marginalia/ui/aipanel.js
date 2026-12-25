@@ -26,6 +26,7 @@ const FLOWS = ['mechanics', 'flowcash', 'flowcashm', 'dissect', 'dissectex', 'di
 import { figurePreview, insertFigures, hasFigures, stripImages as stripPictures } from './figures.js'
 import { saveTextFile } from '../../ai/platform.js'
 import { translateToggle, lengthChip } from './aitr.js'
+import { row } from '../../ai/shots.js'
 import { db } from '../../ai/db.js'
 import { canvasToDataURL } from '../reader/emitter.js'
 
@@ -253,7 +254,7 @@ export class AIPanel {
     this.#renderChat()
   }
   #persist() {
-    const plain = this.messages.slice(-40).map(m => ({ role: m.role, display: m.orig ?? m.display, label: m.label, source: m.source, excerpt: m.excerpt, anchor: m.anchor ? JSON.parse(JSON.stringify(m.anchor)) : undefined, error: m.error, image: m.image && m.image.length < 400_000 ? m.image : undefined }))
+    const plain = this.messages.slice(-40).map(m => ({ role: m.role, display: m.orig ?? m.display, label: m.label, source: m.source, excerpt: m.excerpt, anchor: m.anchor ? JSON.parse(JSON.stringify(m.anchor)) : undefined, error: m.error, image: m.image && m.image.length < 400_000 ? m.image : undefined, images: m.images?.length ? m.images : undefined }))
     db.cacheSet('tm:chat', { messages: plain }).catch(e => console.warn('chat persist', e))
   }
 
@@ -272,13 +273,13 @@ export class AIPanel {
       onclick: () => this.#pickScope(k),
     }, k === 'lasso' && this.context?.kind === 'lasso' ? 'Lasso' : k === 'pages' && pick ? 'Lessons ✓' : label)))
     // narrow panels: the same five choices as one menu with full names; the reason is written out when Selection is off
-    const FULL = { lasso: this.context ? (this.context.kind === 'selection' ? 'Selection — your selected text' : 'Selection — the picture you added') : 'Selection — select text first', page: 'This lesson', pages: pick ? `Lessons — ${pickLabel(pick)}` : 'Lessons — pick them…', section: 'This section', document: 'Whole course' }
+    const FULL = { lasso: this.context ? this.context.what ? `Selection — ${this.context.what}` : (this.context.kind === 'selection' ? 'Selection — your selected text' : 'Selection — the picture you added') : 'Selection — select text first', page: 'This lesson', pages: pick ? `Lessons — ${pickLabel(pick)}` : 'Lessons — pick them…', section: 'This section', document: 'Whole course' }
     this.scopeSel?.replaceChildren(...SCOPES.map(([k]) => h('option', { value: k, disabled: k === 'lasso' && !this.context }, FULL[k])), ...(SCOPES.some(([k]) => k === this.scope) ? [] : [h('option', { value: this.scope }, this.scopeName(this.scope))]))
     if (this.scopeSel) this.scopeSel.value = this.scope
-    this.scopeWhy?.replaceChildren(...(this.context ? [] : [h('span', {}, 'Nothing is selected. Select text in the lesson, or press the AI mark on a chart, an example or a question.')]))
+    this.scopeWhy?.replaceChildren(...(this.context ? [] : [h('span', {}, 'Nothing is selected. Select text in the lesson, or press the AI mark on a chart, an example or a question.'), ' ', h('button', { class: 'link small area-btn', onclick: () => this.app.area() }, matchMedia('(pointer:coarse)').matches ? 'Select an area' : 'Select an area (S)')]))
     const v = this.app.viewer
     const where = {
-      lasso: () => this.context ? (this.context.kind === 'selection' ? 'your selected text' : 'the picture you added') : 'select text first',
+      lasso: () => this.context ? this.context.what || (this.context.kind === 'selection' ? 'your selected text' : 'the picture you added') : 'select text first',
       page: () => this.app.locationLabel?.() || 'this lesson',
       pages: () => pick ? pickLabel(pick) : 'lessons you pick',
       section: () => (this.app.lastInfo?.section || 'this section'),
@@ -301,7 +302,7 @@ export class AIPanel {
       const k = this.context?.kind
       const cpage = this.context?.anchor?.page
       const where = cpage != null ? name(cpage) : loc
-      return [k === 'selection' ? 'Selected passage' : k === 'image' ? 'Your picture' : 'Selected passage', where].filter(Boolean).join(' · ')
+      return [k === 'selection' ? 'Selected passage' : k === 'image' ? (this.context.what === 'the area you selected' ? 'Selected area' : this.context.images?.length > 1 ? 'Your pictures' : 'Your picture') : 'Selected passage', k === 'image' && this.context.what !== 'the area you selected' ? '' : where].filter(Boolean).join(' · ')
     }
     if (scope === 'page') return ['This lesson', pg].filter(Boolean).join(' · ')
     if (scope === 'section') return ['This section', this.app.lastInfo?.section || ''].filter(Boolean).join(' · ')
@@ -324,12 +325,11 @@ export class AIPanel {
 
   #renderContext() {
     const c = this.context
-    if (!c) { this.ctxEl.replaceChildren(); this.ctxEl.hidden = true; return }
+    if (!c?.card) { this.ctxEl.replaceChildren(); this.ctxEl.hidden = true; return }
     this.ctxEl.hidden = false
     this.ctxEl.replaceChildren(
-      c.image ? h('img', { class: 'ctx-thumb', src: c.image }) : null,
       h('div', { class: 'ctx-text' }, c.text ? (x => x.slice(0, 220) + (x.length > 220 ? '…' : ''))(c.label || c.text) : h('i', { class: 'muted' }, c.image ? 'Image / graph captured' : '')),
-      iconBtn('x', 'Clear context', () => { this.setContext(null); this.app.lasso?.clear() }))
+      iconBtn('x', 'Clear context', () => this.app.clearText()))
   }
 
   #renderChat() {
@@ -339,6 +339,7 @@ export class AIPanel {
         h('div', { class: 'ai-empty-icon' }, icon('sparkles', 28)),
         h('p', {}, 'Pick a scope and an action, or ask a question.'),
         h('p', { class: 'muted small' }, 'Select any text in the lesson, or press the AI mark on a chart, an example or a question, then choose what to do with it.'),
+        h('p', { class: 'muted small' }, matchMedia('(pointer:coarse)').matches ? 'The + button adds screenshots and marks an area of the page.' : 'Press S and drag to mark any area of the page. Paste screenshots with Ctrl+V, several if you like.'),
         hasKey() ? null : keyCard({ onDone: () => this.#renderChat() })))
       return
     }
@@ -359,7 +360,7 @@ export class AIPanel {
   }
 
   #msgEl(m) {
-    if (m.role === 'user') return m.el = h('div', { class: 'msg user' }, m.image ? h('img', { class: 'msg-img', src: m.image }) : null, h('div', {}, m.display))
+    if (m.role === 'user') return m.el = h('div', { class: 'msg user' }, row(m.images || (m.image ? [m.image] : [])), h('div', {}, m.display))
     const body = h('div', { class: 'md', html: m.display ? renderMarkdown(m.display) : '' })
     const status = h('div', { class: 'msg-status' }, m.status || '')
     const fold = h('button', { class: 'icon-btn fold-btn msg-fold', title: 'Collapse / expand this answer', onclick: () => { const c = m.el.classList.toggle('closed'); fold.replaceChildren(icon(c ? 'chevR' : 'chevD', 15)) } }, icon('chevD', 15))
@@ -498,7 +499,7 @@ export class AIPanel {
     const v = this.app.viewer
     if (scope === 'lasso') {
       if (!pin.ctx) throw new AIError('Select something first.')
-      return { title: 'Selection', text: pin.ctx.text || '' }
+      return { title: 'Selection', text: pin.ctx.read || pin.ctx.text || '' }
     }
     if (scope === 'page') return v.getPageText(pin.page)
     if (scope === 'pages') {
@@ -573,7 +574,7 @@ export class AIPanel {
     const pin = this.#pin(scope), where = ['teach', 'memorize', 'keyformulas', 'essence', 'reasoning', ...FLOWS].includes(action) ? this.#whereInBook() : null
     await this.#exchange({
       display: label + (action === 'translate' ? ` · ${pairLabel(tpair)}` : ''),
-      label, pin,
+      label, pin, images: scope === 'lasso' ? pin.ctx?.thumbs : null,
       len, relen: len ? (L, md) => this.run(action, { scope, extra, force: true, length: L, prev: md, pair }) : null,
       cacheKey: force || prev ? null : this.#cacheKey(akey, scope),
       storeKey: this.#cacheKey(akey, scope),
@@ -583,7 +584,7 @@ export class AIPanel {
         if (!text?.replace(/\[(p\.|§)\s?\d+\]/g, '').trim()) throw new AIError('Nothing to read here.')
         const ex = action === 'translate' ? translateExtra(tpair) : action === 'define' ? (pin.ctx?.context || '') : where ? await where : extra
         const content = [{ type: 'text', text: actionPrompt(action, scope, clip(text), ex) + (action === 'teach' ? teachLength(len) : action === 'reasoning' ? chainLength(len) : len ? lengthRule(len, prev, action) : '') }]
-        if (scope === 'lasso' && pin.ctx?.image && !['translate', 'define'].includes(action)) content.unshift({ type: 'image', dataURL: pin.ctx.image })
+        if (scope === 'lasso' && pin.ctx?.images?.length) content.unshift(...pin.ctx.images.map(dataURL => ({ type: 'image', dataURL })))
         // 8.8.2: Teach me sees the page itself, so the book's figures can be redrawn and explained
         else if ((['teach', 'memorize', 'keyformulas', 'reasoning', ...FLOWS].includes(action) || (action === 'diagram' && extra === 'cashflow')) && ['page', 'section'].includes(scope) && this.app.viewer?.capturePage) { try { const img = await this.app.viewer.capturePage(pin.page); if (img) content.unshift({ type: 'image', dataURL: img }) } catch {} }
         return { content, excerpt: scope === 'lasso' ? pin.ctx?.text : '', anchor: pin.anchor, sublabel: scope === 'pages' ? undefined : title,
@@ -605,9 +606,10 @@ export class AIPanel {
     const names = { ocr: ['Transcribe this page', 'Transcription (OCR)'], latex: ['Convert to LaTeX', '→ LaTeX'], mathexplain: ['Explain math', 'Explain math'], graph: ['Analyze graph', 'Graph analysis'] }
     const [display, label] = names[action] || [action, action]
     const where = scope === 'lasso' ? 'Selection' : this.app.locationLabel(), pin = this.#pin(scope)
+    const pics = scope === 'lasso' && this.context?.images?.length ? this.context.images : image ? [image] : []
     await this.#exchange({ pin,
-      display: `${display} · ${where}`, image, label: `${label} · ${where}`,
-      build: async () => ({ figures: image && ['latex', 'ocr'].includes(action) ? [image] : null, content: [...(image ? [{ type: 'image', dataURL: image }] : []), { type: 'text', text: actionPrompt(action, scope, clip(text, 6000), extra) }], excerpt: text.slice(0, 300), anchor: pin.anchor || this.app.viewer.currentAnchor(),
+      display: `${display} · ${where}`, image: scope === 'lasso' ? null : image, images: scope === 'lasso' ? this.context?.thumbs : null, label: `${label} · ${where}`,
+      build: async () => ({ figures: image && ['latex', 'ocr'].includes(action) ? pics : null, content: [...pics.map(dataURL => ({ type: 'image', dataURL })), { type: 'text', text: actionPrompt(action, scope, clip(text, 6000), extra) }], excerpt: text.slice(0, 300), anchor: pin.anchor || this.app.viewer.currentAnchor(),
         model: ['ocr', 'latex', 'mathexplain'].includes(action) ? settings.model : undefined, maxTokens: ['ocr', 'latex'].includes(action) ? 8000 : action === 'mathexplain' ? 5000 : undefined }),
     })
   }
@@ -675,18 +677,20 @@ export class AIPanel {
 
   /** Free-form question with the current scope as context. */
   async ask(q = this.input.value.trim(), { length = null, prev = null } = {}) {
+    const pics = this.context?.images || []
+    if (!q && pics.length) q = t(pics.length > 1 ? 'Explain these pictures, step by step.' : 'Explain this picture, step by step.')
     if (!q) return
     this.input.value = ''; this.input.style.height = 'auto'
-    if (WANTS_IMAGE.test(q)) this.showImages(q)
+    if (!pics.length && WANTS_IMAGE.test(q)) this.showImages(q)
     const scope = this.scope
     const len = length || settings.answerLength || 'medium'
     const pin = this.#pin(scope)
     await this.#exchange({
-      display: q, label: `Q&A · ${this.scopeName(scope)}`, pin, len, relen: (L, md) => this.ask(q, { length: L, prev: md }),
+      display: q, label: `Q&A · ${this.scopeName(scope)}`, pin, images: pin.ctx?.thumbs, len, relen: (L, md) => this.ask(q, { length: L, prev: md }),
       build: async (io = {}) => {
         const { title, text } = await this.#scopeText(scope, q, io.status, io.signal, pin)
-        const content = [{ type: 'text', text: `<text source="${escapeHTML(title || scope)}">\n${clip(text)}\n</text>\n\nQuestion: ${q}${lengthRule(len, prev)}` }]
-        if (scope === 'lasso' && pin.ctx?.image) content.unshift({ type: 'image', dataURL: pin.ctx.image })
+        const content = [{ type: 'text', text: `<text source="${escapeHTML(title || scope)}">\n${clip(text)}\n</text>\n\n${scope !== 'lasso' && pics.length ? `<my-pictures>\n${clip(pin.ctx.read)}\n</my-pictures>\n\n` : ''}Question: ${q}${lengthRule(len, prev)}` }]
+        if (pics.length) content.unshift(...pics.map(dataURL => ({ type: 'image', dataURL })))
         return { content, maxTokens: len === 'xl' ? 12000 : len === 'long' ? 8000 : undefined, anchor: pin.anchor, excerpt: scope === 'lasso' ? pin.ctx?.text?.slice(0, 600) : '', followUp: true, webSearch: settings.webSearch && settings.provider === 'anthropic' && /\b(search|look up|latest|current|today|news|web)\b/i.test(q) }
       },
     })
@@ -712,10 +716,10 @@ export class AIPanel {
   }
   #replacing = null
 
-  async #exchange({ display, image, label, build, cacheKey, storeKey, redo, len, relen, pin = this.#pin(this.scope) }) {
+  async #exchange({ display, image, images, label, build, cacheKey, storeKey, redo, len, relen, pin = this.#pin(this.scope) }) {
     const replace = this.#replacing && this.messages.includes(this.#replacing) ? this.#replacing : null
     this.#replacing = null
-    let user = { role: 'user', display, image }
+    let user = { role: 'user', display, image, images }
     const ai = { role: 'assistant', display: '', label: len ? `${label} · ${len === 'xl' ? 'Extra long' : len[0].toUpperCase() + len.slice(1)}` : label, status: 'Thinking…', id: Math.random().toString(36).slice(2), redo, len, relen,
       // 8.4: the answer remembers where it came from, even if you turn pages while it is written
       source: replace?.source || pin.source, anchor: replace?.anchor || pin.anchor, excerpt: replace?.excerpt || pin.ctx?.text?.slice(0, 600) || '' }

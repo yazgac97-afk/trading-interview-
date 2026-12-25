@@ -5,7 +5,8 @@ VN=$1; VC=$2; OUT=$(realpath -m "$3"); cd "$(dirname "$0")"; JAR=/usr/lib/androi
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
 sed "s/@VC@/$VC/;s/@VN@/$VN/" AndroidManifest.xml > "$B/AndroidManifest.xml"; mkdir -p "$B/assets/www" "$B/gen" "$B/cls"; cp -r ../dist/. "$B/assets/www/"
 aapt package -f -m -J "$B/gen" -M "$B/AndroidManifest.xml" -S res -I "$JAR" --min-sdk-version 26 --target-sdk-version 34
-javac -nowarn -source 8 -target 8 -bootclasspath "$JAR" -d "$B/cls" "$B"/gen/com/eray/tradermathcourse/R.java java/com/eray/tradermathcourse/*.java 2>&1 | grep -v "warning\|^Note" || true
+mkdir -p "$B/stubs"; javac -nowarn -source 8 -target 8 -bootclasspath "$JAR" -d "$B/stubs" $(find stubs -name "*.java") 2>&1 | grep -v "warning\|^Note" || true
+javac -nowarn -source 8 -target 8 -bootclasspath "$JAR:$B/stubs" -d "$B/cls" "$B"/gen/com/eray/tradermathcourse/R.java java/com/eray/tradermathcourse/*.java 2>&1 | grep -v "warning\|^Note" || true
 test -f "$B/cls/com/eray/tradermathcourse/MainActivity.class"
 dalvik-exchange --dex --min-sdk-version=26 --output="$B/classes.dex" "$B/cls"
 aapt package -f -M "$B/AndroidManifest.xml" -S res -A "$B/assets" -I "$JAR" --min-sdk-version 26 --target-sdk-version 34 -0 woff2 -F "$B/app.apk"

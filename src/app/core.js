@@ -2,7 +2,7 @@ import DATA from '../data/course.json'
 import { T, tex, plain, md, fx } from '../tex.js'
 import TR from './tr.js'
 export { T, tex, plain, md, fx, DATA }
-export const VERSION = '2.0.0'
+export const VERSION = '2.1.0'
 // ───────── content index ─────────
 export const BOOKS = DATA.books, LES = {}, ORDER = []
 for (const b of BOOKS) { b.all = []; b.sections.forEach((s, i) => { s.i = i; s.book = b; s.lessons.forEach(l => { l.book = b; l.sec = s; l.bi = b.all.length; b.all.push(l); LES[l.id] = l; ORDER.push(l) }) }); b.nq = b.all.reduce((a, l) => a + (l.quiz?.length || 0), 0); b.nx = b.all.reduce((a, l) => a + (l.ex?.length || 0), 0); b.nd = b.all.reduce((a, l) => a + (l.drill?.length || 0), 0) }

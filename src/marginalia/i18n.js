@@ -56,7 +56,7 @@ const PATTERNS = {
     // 8.14: one name for a page — “Book p. 4 · PDF 9/96” → “Kitap s. 4 · PDF 9/96”, alone or inside a longer line
     [/^([\s\S]*?)Book p\. (\S+) · PDF (\d+\/\d+)([\s\S]*)$/, m => `${m[1] ? tail(m[1]) : ''}Kitap s. ${m[2]} · PDF ${m[3]}${m[4] ? tail(m[4]) : ''}`],
     [/^(Back to |→ |Go to )(PDF \d+\/\d+)$/, m => ({ 'Back to ': 'Geri dön: ', '→ ': '→ ', 'Go to ': 'Git: ' }[m[1]] + m[2])],
-    [/^(This lesson|This section|Selected passage|Your picture|Whole course|Lessons) · (.+)$/, m => `${t(m[1])} · ${m[2]}`],
+    [/^(This lesson|This section|Selected passage|Selected area|Your picture|Whole course|Lessons) · (.+)$/, m => `${t(m[1])} · ${m[2]}`],
     [/^(→ )?p\. (\S+) · PDF (\d+)$/, m => `${m[1] || ''}s. ${m[2]} · PDF ${m[3]}`],
     [/^p\. (\d+)$/, m => `s. ${m[1]}`],
     [/^· (?:(.+?) left · )?(\d+)%$/, m => `· ${m[1] ? dur(m[1]) + ' kaldı · ' : ''}%${m[2]}`],

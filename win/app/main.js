@@ -23,6 +23,8 @@ async function put({ text, html, png, raw }) {
 ipcMain.handle('copy-text', (_e, t) => put({ text: t ?? '' })); ipcMain.handle('read-text', async () => await clipboard.readText()); ipcMain.handle('copy-rich', (_e, html, text) => put({ html, text }))
 ipcMain.handle('copy-image', (_e, url) => { const { nativeImage } = require('electron'); return put({ png: /^data:image\/png/.test(url) ? Buffer.from(String(url).split(',')[1] || '', 'base64') : nativeImage.createFromDataURL(url).toPNG() }) })
 ipcMain.handle('copy-mathml', (_e, m, tex) => put({ html: `<p>${m}</p>`, text: tex ? `$$${tex}$$` : m, raw: process.platform === 'win32' ? { 'MathML Presentation': Buffer.concat([Buffer.from('<?xml version="1.0" encoding="UTF-8"?>' + m, 'utf8'), Buffer.from([0])]) } : null }))
+// a picture of an area of this window, exactly as it is on the screen (for the AI)
+ipcMain.handle('capture', async (_e, r) => { const z = win.webContents.getZoomFactor(), n = v => Math.round(v * z); return (await win.webContents.capturePage({ x: n(r.x), y: n(r.y), width: Math.max(1, n(r.width)), height: Math.max(1, n(r.height)) })).toDataURL() })
 ipcMain.handle('voice-typing', () => { // Windows' own voice typing, the same as pressing Win+H
   if (process.platform !== 'win32') return false; win?.focus()
   const ps = 'Add-Type -Namespace W -Name K -MemberDefinition \'[DllImport("user32.dll")] public static extern void keybd_event(byte b, byte s, uint f, System.UIntPtr e);\'; [W.K]::keybd_event(0x5B,0,0,[UIntPtr]::Zero); [W.K]::keybd_event(0x48,0,0,[UIntPtr]::Zero); [W.K]::keybd_event(0x48,0,2,[UIntPtr]::Zero); [W.K]::keybd_event(0x5B,0,2,[UIntPtr]::Zero)'

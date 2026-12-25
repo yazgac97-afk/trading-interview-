@@ -12,6 +12,8 @@ import { stripImages } from './figures.js'
 import { makeEditable } from './answeredit.js'
 import { openImageFinder, WANTS_IMAGE } from './images.js'
 import { cardsButton, makeCards } from './cards.js'
+import { shotBox, row, withPictures } from '../../ai/shots.js'
+import { t as tr } from '../i18n.js'
 import { micButton, speakButton, speak, voiceReplyToggle } from './voice.js'
 
 // 8.12.0: replies in Chat mode stay short, like a chat
@@ -62,8 +64,9 @@ export class ChatWindow {
     this.input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.ask() } })
     this.input.addEventListener('input', () => { this.input.style.height = 'auto'; this.input.style.height = Math.min(150, this.input.scrollHeight) + 'px' })
     this.sendBtn = h('button', { class: 'icon-btn send', title: 'Send', onclick: () => this.busy ? this.busy.abort() : this.ask() }, icon('send'))
+    this.shots = shotBox({ area: opts.area, focus: () => this.input.focus() })
     const words = this.text.split(/\s+/).length
-    const quote = h('blockquote', { class: 'cw-quote' + (this.text.length > 360 ? ' long' : '') }, this.text.length > 6000 ? this.text.slice(0, 3000) + ` … (+${Math.round((this.text.length - 3000) / 1000)}k characters)` : this.text || (opts.image ? '(image)' : ''))
+    const quote = h('blockquote', { class: 'cw-quote' + (this.text.length > 360 ? ' long' : '') }, this.text.length > 6000 ? this.text.slice(0, 3000) + ` … (+${Math.round((this.text.length - 3000) / 1000)}k characters)` : this.text )
     const more = this.text.length > 360 ? h('button', { class: 'link small', onclick: e => { const x = quote.classList.toggle('open'); e.target.textContent = x ? 'Show less' : 'Show all' } }, 'Show all') : null
     this.chips = h('div', { class: 'cw-chips' }, QUICK.filter(([id]) => (id !== 'define' || words <= 6) && (id !== 'summarize' || words >= 40)).map(([id, label, ic]) =>
       h('button', { class: 'chip', title: `${label} the selected text`, onclick: () => this.run(id) }, icon(ic, 14), label)))
@@ -73,23 +76,23 @@ export class ChatWindow {
     if (this.gpt && !opts.seed) { // 8.12.2: a chat started before any AI answer — about a selection, or about the book
       this.pageCtx = ''
       opts.pageText?.().then(t => { this.pageCtx = String((t && typeof t === 'object' ? t.text : t) || '') }).catch(() => {})
-      const head = this.text
+      const head = opts.thumbs ? h('div', { class: 'cw-from sel pics' }, row(opts.thumbs, 'big'), h('span', {}, 'Ask anything about this area of the page.')) : this.text
         ? h('div', { class: 'cw-from sel' }, icon('quote', 13), h('span', {}, `“${snip(this.text, 220)}”`), srcBtn())
         : h('div', { class: 'cw-from' }, icon('book', 13), h('span', {}, `Chat about ${opts.source || 'this course'} — ask anything. To ask about a passage, select it and choose “Chat”.`))
       this.thread.append(h('div', { class: 'cw-turn' }, head))
     }
     this.root = this.gpt ? h('div', { class: 'cw gpt' },
       this.thread,
-      h('div', { class: 'cw-ask' }, h('div', { class: 'ai-compose' }, micButton(this.input, { onSend: () => this.ask() }), this.input, this.sendBtn)))
+      h('div', { class: 'cw-ask' }, this.shots.el, h('div', { class: 'ai-compose' }, this.shots.button, micButton(this.input, { onSend: () => this.ask() }), this.input, this.sendBtn)))
     : h('div', { class: 'cw' },
       h('div', { class: 'cw-ctx' },
         h('div', { class: 'cw-ctx-head' }, icon('quote', 14), h('span', { class: 'muted small' }, opts.source ? `Selected in ${opts.source}` : 'Selected text'), srcBtn(), h('div', { class: 'spacer' }), more),
-        opts.image ? h('img', { class: 'cw-img', src: opts.image, alt: '' }) : null, this.text ? quote : null),
+        row(opts.thumbs, 'big'), this.text ? quote : null),
       this.tutorBar = opts.tutor ? this.#tutorBar() : null,
       h('div', { class: 'cw-tools' }, this.chips, h('div', { class: 'spacer' }), voiceReplyToggle(), this.langSel,
         lengthSeg(this.len, k => { this.len = k; settings.answerLength = k }, { small: true, title: 'Answer length' })),
       this.thread,
-      h('div', { class: 'cw-ask' }, h('div', { class: 'ai-compose' }, micButton(this.input, { onSend: () => this.ask() }), this.input, this.sendBtn)))
+      h('div', { class: 'cw-ask' }, this.shots.el, h('div', { class: 'ai-compose' }, this.shots.button, micButton(this.input, { onSend: () => this.ask() }), this.input, this.sendBtn)))
     this.root._chat = this
     this.win = floatWin({ title: this.gpt ? `Chat · ${opts.seed ? snip(opts.seed.title || 'AI answer', 46) : this.text ? '“' + snip(this.text, 40) + '”' : snip(opts.source || 'this course', 46)}` : opts.tutor ? `Tutor — ${snip(opts.tutor.title || this.text, 44)}` : opts.seed ? snip(opts.seed.title || 'AI answer', 50) : `Ask AI — “${snip(this.text || 'image', 40)}”`, iconName: 'message', body: this.root, cls: 'chat-win', key: 'chat', width: 640, height: 680, at: opts.at || null,
       tools: [iconBtn('copy', 'Copy the whole conversation', () => copyText(this.transcript(), 'Conversation copied')),
@@ -139,7 +142,7 @@ export class ChatWindow {
   }
   #firstContent(task) {
     const parts = []
-    if (this.opts.image) parts.push({ type: 'image', dataURL: this.opts.image })
+    for (const dataURL of this.opts.images || []) parts.push({ type: 'image', dataURL })
     parts.push({ type: 'text', text: task })
     return parts.length === 1 ? task : parts
   }
@@ -160,24 +163,28 @@ export class ChatWindow {
   }
 
   ask(q = this.input.value.trim()) {
+    const pics = [...this.shots.list]
+    if (!q && pics.length) q = tr(pics.length > 1 ? 'Explain these pictures, step by step.' : 'Explain this picture, step by step.')
     if (!q) return
-    this.input.value = ''; this.input.style.height = 'auto'
-    if (this.gpt && this.opts.gather) return this.#askWithSelections(q)
-    if (WANTS_IMAGE.test(q)) openImageFinder({ text: q.replace(WANTS_IMAGE, ' ').trim() || this.text, context: this.text, onNote: this.opts.onNote })
+    if (this.busy) return toast('Still answering — wait or press stop')
+    if (!hasKey()) return toast('Add your API key first (the key button in the top bar)')
+    this.input.value = ''; this.input.style.height = 'auto'; this.shots.clear()
+    if (this.gpt && this.opts.gather) return this.#askWithSelections(q, pics)
+    if (!pics.length && WANTS_IMAGE.test(q)) openImageFinder({ text: q.replace(WANTS_IMAGE, ' ').trim() || this.text, context: this.text, onNote: this.opts.onNote })
     const first = !this.msgs.length
     const rule = this.gpt ? CHAT_RULE : lengthRule(this.len)
-    const content = first && this.gpt && !this.text && !this.opts.image
+    const content = first && this.gpt && !this.text && !this.opts.images
       ? `${this.pageCtx ? `The lesson I am reading now, for context:\n<page>\n${this.pageCtx.slice(0, 12000)}\n</page>\n\n` : ''}${q}${rule}`
       : first
-      ? this.#firstContent(`${this.#seed()}<text>\n${this.text}\n</text>\n\nAbout the selected text: ${q}${rule}`)
+      ? this.#firstContent(`${this.#seed()}<text>\n${this.text}\n</text>\n\n${this.opts.images ? 'The picture shows this part of the screen exactly as I see it. About it' : 'About the selected text'}: ${q}${rule}`)
       : q + rule
-    this.#send(content, q, this.gpt ? null : this.len)
+    this.#send(withPictures(content, pics.map(p => p.src)), q, this.gpt ? null : this.len, pics)
   }
 
   /** 8.13.1 (book chat): every message picks up what you have selected in the book right now — selected text,
    *  the AI panel's selection or lasso, Topic grabs (images + text), picked pages — and the page you are on.
    *  It is sent again only when it changed, and the message shows what was attached. */
-  async #askWithSelections(q) {
+  async #askWithSelections(q, pics = []) {
     if (this.busy) { this.input.value = q; return toast('Still answering — wait or press stop') }
     let g = null
     try { g = await this.opts.gather() } catch (e) { console.warn('gather', e) }
@@ -190,7 +197,7 @@ export class ChatWindow {
     const images = fresh ? g.images : []
     const content = images.length ? [...images.map(d => ({ type: 'image', dataURL: d })), { type: 'text', text }] : text
     const shown = fresh && g.labels.length ? `${q}\n📎 ${g.labels.join(' · ')}` : q
-    this.#send(content, shown, null)
+    this.#send(withPictures(content, pics.map(p => p.src)), shown, null, pics)
   }
 
   /** Continue this conversation about another passage (right-click inside this window). */
@@ -225,12 +232,12 @@ export class ChatWindow {
   }
   #regenerate(t) {
     if (this.busy) return toast('Still answering — wait or press stop')
-    if (this.#dropFrom(t)) this.#send(t.content, t.display, t.len)
+    if (this.#dropFrom(t)) this.#send(t.content, t.display, t.len, t.pics)
   }
   #editTurn(t) {
     if (this.busy) return toast('Still answering — wait or press stop')
     if (!this.#dropFrom(t)) return
-    this.input.value = t.display.replace(/\n📎 .*$/s, '')
+    this.input.value = t.display.replace(/\n📎 .*$/s, ''); this.shots.set(t.pics)
     if (t.mi === 0 || this.turns.length === 0) this.lastGather = null // re-attach the selections when the first message is edited
     this.input.dispatchEvent(new Event('input'))
     this.input.focus()
@@ -240,10 +247,10 @@ export class ChatWindow {
     return [`> ${this.text.replace(/\n/g, '\n> ')}`, ...this.turns.filter(t => t.md).map(t => `**Q:** ${t.display}\n\n${stripImages(t.md)}`)].join('\n\n---\n\n')
   }
 
-  async #send(content, display, len) {
+  async #send(content, display, len, pics = []) {
     if (this.busy) return toast('Still answering — wait or press stop')
     if (!hasKey()) return toast('Add your API key first (the key button in the top bar)')
-    const t = { display, md: '', mi: this.msgs.length, content, len }
+    const t = { display, md: '', mi: this.msgs.length, content, len, pics }
     this.msgs.push({ role: 'user', content })
     t.body = h('div', { class: 'md' }, h('span', { class: 'snip-status' }, h('span', { class: 'dots' }), 'Thinking…'))
     t.foot = h('div', { class: 'snip-card-foot', hidden: true },
@@ -253,7 +260,7 @@ export class ChatWindow {
       this.opts.onNote ? h('button', { class: 'mini-btn', title: 'Save this answer as a note', onclick: () => this.opts.onNote(t.md, display) }, 'Save note') : null,
       cardsButton(() => ({ text: t.md, context: this.text, book: this.opts.book || null, source: 'AI chat' })),
       this.gpt ? h('button', { class: 'mini-btn', title: 'Write this reply again', onclick: () => this.#regenerate(t) }, icon('refresh', 13), ' Regenerate') : null)
-    t.el = h('div', { class: 'cw-turn' },
+    t.el = h('div', { class: 'cw-turn' }, row(pics, 'mine'),
       h('div', { class: 'cw-q' }, this.gpt ? h('button', { class: 'cw-edit', title: 'Edit this message and ask again', onclick: () => this.#editTurn(t) }, icon('edit', 13)) : icon('message', 14), h('span', {}, display), len ? h('span', { class: 'tag len' }, len[0].toUpperCase() + len.slice(1)) : null),
       h('div', { class: 'cw-a' }, t.body, t.foot))
     this.turns.push(t)
