@@ -13,13 +13,14 @@ import type { SourceRef } from '../lib/knowledge';
 import { loadPrefs, savePrefs, useT, type History } from '../lib/store';
 import { Md } from './Md';
 import { ReasoningMapView, REASONING_PROMPT, parseReasoning } from './ReasoningMap';
+import { Ico } from './siteIcons';
 
 export type { AiCtx } from '../lib/aicontext';
 export type AiMode = 'copilot' | 'tutor' | 'interview';
 type Mode = AiMode;
 interface Src { n: number; ref: SourceRef; title: string; where: string }
 interface QKey { answer: number; tol: number; verified: boolean }
-interface M extends Msg { sources?: Src[]; sent?: string[]; meta?: string; reasoning?: boolean; check?: { ok: boolean; expected: string; verified: boolean }; qkey?: QKey }
+interface M extends Msg { act?: string; depth?: Depth; sources?: Src[]; sent?: string[]; meta?: string; reasoning?: boolean; check?: { ok: boolean; expected: string; verified: boolean }; qkey?: QKey }
 interface Thread { id: string; title: string; mode: Mode; ctxTitle: string; pinned?: boolean; ts: number; msgs: M[]; cfg?: Record<string, unknown> }
 export interface AiHost { openGame: (id: string) => void; openRef: (r: SourceRef) => void; go: (page: string) => void; popOut?: () => void; fullPage?: () => void }
 
@@ -38,47 +39,52 @@ const PERSONAS: [string, string, string, string][] = [
   ['strict', 'Strict', 'Sert', 'terse, time-pressured, no hints, expects precise numbers'],
 ];
 
-function quick(ctx: AiCtx, t: (a: string, b: string) => string): [string, string][] {
+/** One action of the "Ask the AI to…" console: label, prompt, a short "what you get" line and an icon (Marginalia layout). */
+interface QA { l: string; p: string; s: string; i: string }
+function quick(ctx: AiCtx, t: (a: string, b: string) => string): QA[] {
   const c = ctx.kind === 'library' ? ctx.libKind : ctx.kind;
-  const common: [string, string][] = [[t('Explain this', 'Bunu açıkla'), t('Explain what is on this page clearly.', 'Bu sayfadakini net bir şekilde açıkla.')]];
-  const cards: [string, string] = [t('Turn into flashcards', 'Karta dönüştür'), t('Turn the key facts of this page into 6–10 flashcards (add_flashcards action).', 'Bu sayfanın önemli bilgilerini 6–10 karta dönüştür (add_flashcards eylemi).')];
+  const q = (l: [string, string], p: [string, string], sub: [string, string], i: string): QA => ({ l: t(...l), p: t(...p), s: t(...sub), i });
+  const explain = q(['Explain this', 'Bunu açıkla'], ['Explain what is on this page clearly.', 'Bu sayfadakini net bir şekilde açıkla.'], ['idea → steps → example', 'fikir → adımlar → örnek'], 'help');
+  const cards = q(['Turn into flashcards', 'Karta dönüştür'], ['Turn the key facts of this page into 6–10 flashcards (add_flashcards action).', 'Bu sayfanın önemli bilgilerini 6–10 karta dönüştür (add_flashcards eylemi).'], ['6–10 cards → review', '6–10 kart → tekrar'], 'cardsm');
   if (c === 'game') return [
-    [t('Explain the rules', 'Kuralları açıkla'), t('Explain this game’s rules simply, with one small worked example.', 'Bu oyunun kurallarını sade bir dille, küçük bir çözümlü örnekle anlat.')],
-    [t('Fastest strategy', 'En hızlı strateji'), t('Teach me the fastest strategy and mental shortcuts for this game.', 'Bu oyun için en hızlı stratejiyi ve zihinsel kısayolları öğret.')],
-    [t('Explain my last mistake', 'Son hatamı açıkla'), t('Explain my most recent wrong answer in this game: what went wrong, the fastest correct method, and a drill to fix it.', 'Bu oyundaki en son yanlış cevabımı açıkla: hata neydi, en hızlı doğru yöntem ne, düzeltmek için bir alıştırma.')],
-    [t('5 similar problems', '5 benzer problem'), t('Give me five similar problems without answers; after I answer, check me. If they are pure arithmetic also add a practice_questions action.', 'Cevapsız beş benzer problem ver; cevaplayınca kontrol et. Saf aritmetikse bir practice_questions eylemi de ekle.')],
-    [t('Compare methods', 'Yöntemleri karşılaştır'), t('Compare alternative calculation methods for this game’s typical question and say when each is fastest.', 'Bu oyunun tipik sorusu için farklı hesaplama yöntemlerini karşılaştır, hangisi ne zaman en hızlı söyle.')],
-    [t('Targeted drill', 'Hedefli alıştırma'), t('From my recorded answers, recommend one targeted drill in this app and propose it as an action.', 'Kayıtlı cevaplarıma bakarak bu uygulamada tek bir hedefli alıştırma öner ve eylem olarak sun.')],
+    q(['Explain the rules', 'Kuralları açıkla'], ['Explain this game’s rules simply, with one small worked example.', 'Bu oyunun kurallarını sade bir dille, küçük bir çözümlü örnekle anlat.'], ['rules → small example → scoring', 'kurallar → küçük örnek → puanlama'], 'bookopen'),
+    q(['Fastest strategy', 'En hızlı strateji'], ['Teach me the fastest strategy and mental shortcuts for this game.', 'Bu oyun için en hızlı stratejiyi ve zihinsel kısayolları öğret.'], ['method → shortcuts → traps', 'yöntem → kısayollar → tuzaklar'], 'zap'),
+    q(['Explain my last mistake', 'Son hatamı açıkla'], ['Explain my most recent wrong answer in this game: what went wrong, the fastest correct method, and a drill to fix it.', 'Bu oyundaki en son yanlış cevabımı açıkla: hata neydi, en hızlı doğru yöntem ne, düzeltmek için bir alıştırma.'], ['mistake → right way → drill', 'hata → doğru yol → alıştırma'], 'tgt'),
+    q(['5 similar problems', '5 benzer problem'], ['Give me five similar problems without answers; after I answer, check me. If they are pure arithmetic also add a practice_questions action.', 'Cevapsız beş benzer problem ver; cevaplayınca kontrol et. Saf aritmetikse bir practice_questions eylemi de ekle.'], ['no answers → you solve → check', 'cevapsız → sen çöz → kontrol'], 'list'),
+    q(['Compare methods', 'Yöntemleri karşılaştır'], ['Compare alternative calculation methods for this game’s typical question and say when each is fastest.', 'Bu oyunun tipik sorusu için farklı hesaplama yöntemlerini karşılaştır, hangisi ne zaman en hızlı söyle.'], ['', ''], 'columns'),
+    q(['Targeted drill', 'Hedefli alıştırma'], ['From my recorded answers, recommend one targeted drill in this app and propose it as an action.', 'Kayıtlı cevaplarıma bakarak bu uygulamada tek bir hedefli alıştırma öner ve eylem olarak sun.'], ['', ''], 'todo'),
   ];
-  if (c === 'lesson') return [...common,
-    [t('Summarise', 'Özetle'), t('Summarise this lesson in the points I must remember.', 'Bu dersi hatırlamam gereken noktalar halinde özetle.')],
-    [t('Intuitive example', 'Sezgisel örnek'), t('Show an intuitive example of the main concept.', 'Ana kavramın sezgisel bir örneğini göster.')],
-    [t('Derive the formula', 'Formülü türet'), t('Derive the key formula of this lesson step by step.', 'Bu dersin temel formülünü adım adım türet.')],
-    [t('Prerequisites', 'Ön koşullar'), t('Which prerequisites does this lesson assume? Point me to internal sources for each.', 'Bu ders hangi ön bilgileri varsayıyor? Her biri için iç kaynak göster.')],
-    [t('Quiz me', 'Beni sına'), t('Quiz me on this lesson with 5 short questions, one at a time.', 'Bu ders hakkında beni 5 kısa soruyla, birer birer sına.')],
-    [t('Exercise', 'Alıştırma'), t('Generate one exercise on this lesson (answer hidden until I reply).', 'Bu dersle ilgili bir alıştırma üret (cevabı ben yazana kadar gizli).')], cards];
-  if (c === 'article') return [...common,
-    [t('Summarise', 'Özetle'), t('Summarise this article.', 'Bu makaleyi özetle.')],
-    [t('Explain terms', 'Terimleri açıkla'), t('Explain the technical terms used here.', 'Burada kullanılan teknik terimleri açıkla.')],
-    [t('Key numbers', 'Önemli sayılar'), t('Extract the key numerical findings and what they imply.', 'Önemli sayısal bulguları ve ne anlama geldiklerini çıkar.')],
-    [t('Explain the model', 'Modeli açıkla'), t('Explain any mathematical model used here, with its assumptions.', 'Burada kullanılan matematiksel modeli varsayımlarıyla açıkla.')],
-    [t('Interview quiz', 'Mülakat sınavı'), t('Turn this article into a 5-question interview quiz, one question at a time.', 'Bu makaleyi birer birer sorulan 5 soruluk bir mülakat sınavına çevir.')], cards];
+  if (c === 'lesson') return [explain,
+    q(['Summarise', 'Özetle'], ['Summarise this lesson in the points I must remember.', 'Bu dersi hatırlamam gereken noktalar halinde özetle.'], ['points to remember', 'hatırlanacak noktalar'], 'sparkles'),
+    q(['Derive the formula', 'Formülü türet'], ['Derive the key formula of this lesson step by step.', 'Bu dersin temel formülünü adım adım türet.'], ['formula → pieces → why', 'formül → parçalar → neden'], 'function'),
+    q(['Quiz me', 'Beni sına'], ['Quiz me on this lesson with 5 short questions, one at a time.', 'Bu ders hakkında beni 5 kısa soruyla, birer birer sına.'], ['5 questions, one at a time', '5 soru, birer birer'], 'check'),
+    q(['Intuitive example', 'Sezgisel örnek'], ['Show an intuitive example of the main concept.', 'Ana kavramın sezgisel bir örneğini göster.'], ['', ''], 'bulb'),
+    q(['Prerequisites', 'Ön koşullar'], ['Which prerequisites does this lesson assume? Point me to internal sources for each.', 'Bu ders hangi ön bilgileri varsayıyor? Her biri için iç kaynak göster.'], ['', ''], 'map'),
+    q(['Exercise', 'Alıştırma'], ['Generate one exercise on this lesson (answer hidden until I reply).', 'Bu dersle ilgili bir alıştırma üret (cevabı ben yazana kadar gizli).'], ['', ''], 'todo'), cards];
+  if (c === 'article') return [explain,
+    q(['Summarise', 'Özetle'], ['Summarise this article.', 'Bu makaleyi özetle.'], ['main points in short', 'ana noktalar kısaca'], 'sparkles'),
+    q(['Key numbers', 'Önemli sayılar'], ['Extract the key numerical findings and what they imply.', 'Önemli sayısal bulguları ve ne anlama geldiklerini çıkar.'], ['numbers → what they mean', 'sayılar → ne anlama gelir'], 'chart'),
+    q(['Interview quiz', 'Mülakat sınavı'], ['Turn this article into a 5-question interview quiz, one question at a time.', 'Bu makaleyi birer birer sorulan 5 soruluk bir mülakat sınavına çevir.'], ['5 questions → your answers → check', '5 soru → cevapların → kontrol'], 'check'),
+    q(['Explain terms', 'Terimleri açıkla'], ['Explain the technical terms used here.', 'Burada kullanılan teknik terimleri açıkla.'], ['', ''], 'bookopen'),
+    q(['Explain the model', 'Modeli açıkla'], ['Explain any mathematical model used here, with its assumptions.', 'Burada kullanılan matematiksel modeli varsayımlarıyla açıkla.'], ['', ''], 'function'), cards];
   if (c === 'question') return [
-    [t('Hint (no answer)', 'İpucu (cevapsız)'), t('Give me one hint for this question without revealing the answer.', 'Bu soru için cevabı söylemeden tek bir ipucu ver.')],
-    [t('Step by step', 'Adım adım'), t('Solve this question step by step.', 'Bu soruyu adım adım çöz.')],
-    [t('Faster method', 'Daha hızlı yol'), t('Show the fastest mental method for this question.', 'Bu soru için en hızlı zihinsel yöntemi göster.')],
-    [t('Challenge my answer', 'Cevabımı sına'), t('I will give my answer next; challenge it like an interviewer would.', 'Sıradaki mesajda cevabımı vereceğim; bir mülakatçı gibi sına.')],
-    [t('Similar question', 'Benzer soru'), t('Give me a new question similar to this one (no answer yet).', 'Buna benzer yeni bir soru ver (henüz cevapsız).')],
-    [t('Open related formulas', 'İlgili formüller'), t('Which formulas from the app are relevant here? Propose open_formulas with a search word.', 'Burada uygulamadaki hangi formüller ilgili? Bir arama kelimesiyle open_formulas öner.')], cards];
+    q(['Hint (no answer)', 'İpucu (cevapsız)'], ['Give me one hint for this question without revealing the answer.', 'Bu soru için cevabı söylemeden tek bir ipucu ver.'], ['one nudge, answer stays hidden', 'tek ipucu, cevap gizli kalır'], 'bulb'),
+    q(['Step by step', 'Adım adım'], ['Solve this question step by step.', 'Bu soruyu adım adım çöz.'], ['setup → steps → result', 'kurulum → adımlar → sonuç'], 'list'),
+    q(['Faster method', 'Daha hızlı yol'], ['Show the fastest mental method for this question.', 'Bu soru için en hızlı zihinsel yöntemi göster.'], ['shortcut → why it works', 'kısayol → neden çalışır'], 'zap'),
+    q(['Challenge my answer', 'Cevabımı sına'], ['I will give my answer next; challenge it like an interviewer would.', 'Sıradaki mesajda cevabımı vereceğim; bir mülakatçı gibi sına.'], ['you answer → interviewer pushes back', 'sen cevapla → mülakatçı sorgular'], 'users'),
+    q(['Similar question', 'Benzer soru'], ['Give me a new question similar to this one (no answer yet).', 'Buna benzer yeni bir soru ver (henüz cevapsız).'], ['', ''], 'question'),
+    q(['Open related formulas', 'İlgili formüller'], ['Which formulas from the app are relevant here? Propose open_formulas with a search word.', 'Burada uygulamadaki hangi formüller ilgili? Bir arama kelimesiyle open_formulas öner.'], ['', ''], 'sigma'), cards];
   if (c === 'performance' || c === 'home') return [
-    [t('Performance patterns', 'Performans kalıpları'), t('Identify the patterns in my statistics and recurring mistakes, with the evidence.', 'İstatistiklerimdeki ve tekrarlayan hatalarımdaki kalıpları kanıtlarıyla göster.')],
-    [t('Skill bottleneck', 'Darboğaz beceri'), t('Which skill is limiting my progress most? Show the numbers.', 'İlerlememi en çok hangi beceri sınırlıyor? Sayılarla göster.')],
-    [t('Recurring mistakes', 'Tekrarlayan hatalar'), t('Explain my recurring mistakes across games and how to fix each, citing the examples.', 'Oyunlar arası tekrarlayan hatalarımı örnekleriyle açıkla ve her birinin çaresini söyle.')],
-    [t('Most useful exercises', 'En faydalı alıştırmalar'), t('Recommend the three most useful exercises in this app now, as actions.', 'Şu an bu uygulamadaki en faydalı üç alıştırmayı eylem olarak öner.')],
-    [t('Training plan', 'Antrenman planı'), t('Build a personalised 30-minute plan for today (build_plan action) and explain why.', 'Bugün için kişisel 30 dakikalık bir plan kur (build_plan eylemi) ve nedenini açıkla.')],
+    q(['Performance patterns', 'Performans kalıpları'], ['Identify the patterns in my statistics and recurring mistakes, with the evidence.', 'İstatistiklerimdeki ve tekrarlayan hatalarımdaki kalıpları kanıtlarıyla göster.'], ['statistics → patterns → evidence', 'istatistik → kalıplar → kanıt'], 'chart'),
+    q(['Skill bottleneck', 'Darboğaz beceri'], ['Which skill is limiting my progress most? Show the numbers.', 'İlerlememi en çok hangi beceri sınırlıyor? Sayılarla göster.'], ['weakest skill, with numbers', 'en zayıf beceri, sayılarla'], 'tgt'),
+    q(['Recurring mistakes', 'Tekrarlayan hatalar'], ['Explain my recurring mistakes across games and how to fix each, citing the examples.', 'Oyunlar arası tekrarlayan hatalarımı örnekleriyle açıkla ve her birinin çaresini söyle.'], ['mistake → example → fix', 'hata → örnek → çare'], 'history'),
+    q(['Training plan', 'Antrenman planı'], ['Build a personalised 30-minute plan for today (build_plan action) and explain why.', 'Bugün için kişisel 30 dakikalık bir plan kur (build_plan eylemi) ve nedenini açıkla.'], ['30 minutes for today', 'bugün için 30 dakika'], 'todo'),
+    q(['Most useful exercises', 'En faydalı alıştırmalar'], ['Recommend the three most useful exercises in this app now, as actions.', 'Şu an bu uygulamadaki en faydalı üç alıştırmayı eylem olarak öner.'], ['', ''], 'zap'),
   ];
-  return [...common, [t('How to use this page', 'Bu sayfa nasıl kullanılır'), t('How do I use this page well?', 'Bu sayfayı en iyi nasıl kullanırım?')]];
+  return [explain, q(['How to use this page', 'Bu sayfa nasıl kullanılır'], ['How do I use this page well?', 'Bu sayfayı en iyi nasıl kullanırım?'], ['what is here → how to use it', 'burada ne var → nasıl kullanılır'], 'map')];
 }
+const TILE = ['info', 'destr', 'success', 'warning'];
+const SHORT: Record<Depth, string> = { short: 'S', medium: 'M', long: 'L', xl: 'XL' };
 
 export default function AiPanel({ ctx, history, lang: appLang, onClose, openSettings, host, layout = 'dock', initialMode }: {
   ctx: AiCtx; history: History; lang: string; onClose?: () => void; openSettings: () => void; host: AiHost; layout?: 'dock' | 'page' | 'window'; initialMode?: Mode;
@@ -95,6 +101,9 @@ export default function AiPanel({ ctx, history, lang: appLang, onClose, openSett
   const [h1, setH1] = useState('');
   const handle = useRef<{ cancel: () => void } | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const [collapsed, setCollapsedRaw] = useState(() => loadPrefs('ai.ui', { collapsed: false }).collapsed);
+  const setCollapsed = (v: boolean) => { setCollapsedRaw(v); savePrefs('ai.ui', { collapsed: v }); };
   const [iv, setIv] = useState(() => loadPrefs('ai.ivcfg', { firm: 'Any firm', topics: ['prob', 'mental'], persona: 'professional', n: 6, minutes: 20, diff: 'graduate', follow: 'medium', hints: 'request', feedback: 'each' }));
   const [tutor, setTutor] = useState(() => loadPrefs('ai.tutorcfg', { topic: '', level: 'some' }));
   useEffect(() => { savePrefs('ai.ivcfg', iv); }, [iv]);
@@ -104,7 +113,7 @@ export default function AiPanel({ ctx, history, lang: appLang, onClose, openSett
   // a detached AI window writes the same store: pick its changes up
   useEffect(() => { const h = (e: StorageEvent) => { if (e.key?.endsWith('prefs.ai.conv')) setThreads(loadThreads()); }; window.addEventListener('storage', h); return () => window.removeEventListener('storage', h); }, []);
   // another page can hand over a prompt (e.g. Brainteaser lab → "Ask the AI tutor")
-  useEffect(() => { const take = () => { try { const p = sessionStorage.getItem('ti.aiPrompt'); if (p) { sessionStorage.removeItem('ti.aiPrompt'); setInput(p); setTimeout(() => (document.querySelector('.ai-input textarea') as HTMLTextAreaElement | null)?.focus(), 50); } } catch { /* ignore */ } }; take(); window.addEventListener('ti-ai-prompt', take); return () => window.removeEventListener('ti-ai-prompt', take); }, []);
+  useEffect(() => { const take = () => { try { const p = sessionStorage.getItem('ti.aiPrompt'); if (p) { sessionStorage.removeItem('ti.aiPrompt'); setInput(p); setTimeout(() => inputRef.current?.focus(), 50); } } catch { /* ignore */ } }; take(); window.addEventListener('ti-ai-prompt', take); return () => window.removeEventListener('ti-ai-prompt', take); }, []);
   const sub = h1 || ctx.sub || '';
   const title = ctx.kind === 'game' || !sub || ctx.title.includes(sub) ? ctx.title : `${ctx.title} · ${sub}`;
   const thread = useMemo(() => threads.find((x) => x.id === activeId) ?? (mode === 'copilot' && activeId === null ? threads.filter((x) => x.mode === 'copilot' && x.ctxTitle === title).sort((a, b) => b.ts - a.ts)[0] : undefined), [threads, activeId, mode, title]);
@@ -128,13 +137,13 @@ At the end (after the last question or when the candidate says finish) give a re
 Follow this sequence over the conversation, one step per message, waiting for the learner each time: 1 assess existing knowledge with 1–2 short questions; 2 detect missing prerequisites (point to internal sources); 3 explain the core concept; 4 a worked example; 5 guided practice; 6 an independent question; 7 analyse the response; 8 adjust the explanation; 9 retrieval practice; 10 propose a later review (add_flashcards action).
 When analysing answers, distinguish lack of conceptual knowledge, slow calculation, repeated procedural errors and difficulty applying a known concept — as an educational interpretation of the observed answers, never a medical or psychological diagnosis.`;
 
-  const send = async (text: string, opts: { reasoning?: boolean; depth?: Depth; base?: Thread | null } = {}) => {
+  const send = async (text: string, opts: { reasoning?: boolean; depth?: Depth; base?: Thread | null; act?: string } = {}) => {
     if (!text.trim() || busy) return;
     if (examLocked()) { setErr(t('AI is paused while a Reference run is in progress. It is back as soon as you finish.', 'Bir Referans oyunu sürerken AI duraklatılır. Bitirince geri gelir.')); return; }
     const base = opts.base === undefined ? thread : opts.base ?? undefined;
     const m: Mode = base?.mode ?? mode;
     const th = base ?? newThread(m, text, m === 'interview' ? { ...iv } : m === 'tutor' ? { ...tutor } : undefined);
-    let userMsg: M = { role: 'user', content: text.trim(), reasoning: opts.reasoning };
+    let userMsg: M = { role: 'user', content: text.trim(), reasoning: opts.reasoning, act: opts.act };
     const lastQ = [...th.msgs].reverse().find((x) => x.role === 'assistant')?.qkey;
     if (m === 'interview' && lastQ) {
       const tok = text.match(/[-−]?\d[\d.,/ ]*%?/)?.[0]?.trim() ?? '';
@@ -143,7 +152,7 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
     }
     const hist = [...th.msgs, userMsg];
     const pending: Thread = { ...th, ts: Date.now(), msgs: [...hist, { role: 'assistant', content: '' }] };
-    upsert(pending); setActiveId(pending.id); setInput(''); setBusy(true); setErr(''); setStatus('');
+    upsert(pending); setActiveId(pending.id); if (!opts.act) setInput(''); if (inputRef.current) inputRef.current.style.height = ''; setBusy(true); setErr(''); setStatus('');
     const extra = m === 'interview' ? ivSystem((th.cfg as typeof iv) ?? iv) : m === 'tutor' ? tutorSystem((th.cfg as typeof tutor) ?? tutor) : opts.reasoning ? REASONING_PROMPT : undefined;
     const built = await buildContext(ctx, text, history, { depth: opts.depth ?? ai.depth, style: ai.style, mode: m === 'interview' ? 'interview' : 'copilot', extra, lang });
     if (built.refused) { setBusy(false); setErr(t('AI is paused while a Reference run is in progress.', 'Referans oyunu sürerken AI duraklatılır.')); upsert({ ...th, msgs: hist.slice(0, -1) }); return; }
@@ -164,7 +173,7 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
       return '';
     }).trim();
     const meta = [`${((r.ms ?? Date.now() - t0) / 1000).toFixed(1)} s`, r.usage?.input !== undefined ? `${r.usage.input} → ${r.usage.output ?? '?'} tokens` : '', `${ai.provider} · ${ai.model}`, r.attempts && r.attempts > 1 ? `${r.attempts} attempts` : ''].filter(Boolean).join(' · ');
-    const final: M = { role: 'assistant', content, sources: built.sources, sent: built.sent, meta, reasoning: opts.reasoning, qkey };
+    const final: M = { role: 'assistant', content, sources: built.sources, sent: built.sent, meta, reasoning: opts.reasoning, qkey, depth: opts.depth ?? ai.depth };
     if (r.error && !(r.kind === 'cancelled' && acc)) { setErr(explainError(r.kind, r.error, lang === 'tr')); upsert({ ...pending, msgs: acc ? [...hist, final] : hist }); }
     else upsert({ ...pending, msgs: [...hist, final] });
     setBusy(false); setStatus('');
@@ -176,28 +185,57 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
     if (i < 0) return;
     const u = thread.msgs[i]; const base = { ...thread, msgs: thread.msgs.slice(0, i) };
     saveAi({ depth: d });
-    void send(u.content, { depth: d, reasoning: u.reasoning, base });
+    void send(u.content, { depth: d, reasoning: u.reasoning, base, act: u.act });
   };
   const filtered = threads.filter((x) => !filter || `${x.title} ${x.msgs.map((mm) => mm.content).join(' ')}`.toLowerCase().includes(filter.toLowerCase()));
   const startNew = () => { setActiveId(''); };
 
+  const qa = quick({ ...ctx, title }, t);
+  const tiles = qa.filter((x) => x.s).slice(0, 4); const tools = qa.filter((x) => !tiles.includes(x));
+  const answers = msgs.map((m, i) => (m.role === 'assistant' ? i : -1)).filter((i) => i >= 0);
+  const grow = (el: HTMLTextAreaElement) => { el.style.height = 'auto'; el.style.height = `${Math.min(140, el.scrollHeight)}px`; };
+  const reasoningMap = () => send(input.trim() || t('Build a Reasoning Map for what is on this page.', 'Bu sayfadaki için bir Akıl Yürütme Haritası çıkar.'), { reasoning: true, act: t('Reasoning Map', 'Akıl Yürütme Haritası') });
+  const runAct = (x: QA) => { void send(x.p, { act: x.l }); if (window.innerWidth < 640) setCollapsed(true); };
+  const showConsole = !collapsed || !msgs.length;
+  const consoleBody = mode === 'copilot' ? <>
+    <div className="mg-step"><span className="mg-step-l">1 · {t('Selected', 'Seçili')}</span>
+      <span className="mg-chip" title={title}><Ico k="note" size={13} /><span>{t('This page', 'Bu sayfa')} · {title}</span></span></div>
+    <div className="mg-step"><span className="mg-step-l">2 · {t('Ask the AI to…', 'AI’dan iste…')}</span><span style={{ flex: 1 }} />
+      <select className="mg-mini" value={ai.style} onChange={(e) => saveAi({ style: e.target.value as Style })} aria-label={t('Style', 'Stil')} title={t('Explanation style', 'Anlatım stili')}>{STYLES.map(([v, en, tr]) => <option key={v} value={v}>{t(en, tr)}</option>)}</select>
+      <span className="mg-lab">{t('Length', 'Uzunluk')}</span>
+      <div className="mg-seg" role="group" aria-label={t('Answer length', 'Cevap uzunluğu')}>{DEPTHS.map(([v, en, tr]) => <button key={v} className={ai.depth === v ? 'on' : ''} title={t(en, tr)} onClick={() => saveAi({ depth: v })}>{SHORT[v]}</button>)}</div></div>
+    <div className="mg-tiles">{tiles.map((x, k) => <button key={x.l} className={`mg-tile mg-${TILE[k]}`} disabled={busy} onClick={() => runAct(x)}><Ico k={x.i} size={16} /><span><b>{x.l}</b><small>{x.s}</small></span></button>)}</div>
+    <div className="mg-tools">{tools.map((x) => <button key={x.l} className="mg-tool" disabled={busy} title={x.l} onClick={() => runAct(x)}><Ico k={x.i} size={15} /><span>{x.l}</span></button>)}
+      <button className="mg-tool" disabled={busy} onClick={reasoningMap} title={t('Evidence → assumptions → relations → conclusion', 'Kanıt → varsayımlar → ilişkiler → sonuç')}><Ico k="merge" size={15} /><span>{t('Reasoning Map', 'Akıl Yürütme Haritası')}</span></button></div>
+  </> : mode === 'interview' ? (msgs.length ? <div className="mg-step"><span className="mg-step-l">{t('Interview', 'Mülakat')}</span>
+      <button className="mg-tool" disabled={busy} onClick={() => send(t('Finish now and give me the full report.', 'Şimdi bitir ve tam raporu ver.'), { act: t('Finish and report', 'Bitir ve raporla') })}><Ico k="done" size={15} /><span>{t('Finish and report', 'Bitir ve raporla')}</span></button>
+      {iv.hints !== 'none' && <button className="mg-tool" disabled={busy} onClick={() => send(t('Can I have a hint?', 'İpucu alabilir miyim?'))}><Ico k="bulb" size={15} /><span>{t('Hint', 'İpucu')}</span></button>}</div>
+    : <><div className="mg-step"><span className="mg-step-l">1 · {t('Set up the interview', 'Mülakatı kur')}</span></div><InterviewSetup iv={iv} setIv={setIv} onStart={() => send(t('Start the interview.', 'Mülakatı başlat.'), { base: null, act: t('Interview started', 'Mülakat başladı') })} /></>)
+  : (msgs.length ? <div className="mg-step"><span className="mg-step-l">{t('Lesson', 'Ders')}</span><span className="mg-chip"><Ico k="cap" size={13} /><span>{String((thread?.cfg as { topic?: string } | undefined)?.topic ?? tutor.topic)}</span></span></div>
+    : <><div className="mg-step"><span className="mg-step-l">1 · {t('Topic', 'Konu')}</span></div>
+      <div className="ai-mock col">
+        <label>{t('What should I teach you?', 'Size ne öğreteyim?')}<input className="field" value={tutor.topic} placeholder={t('e.g. conditional probability, put-call parity, duration', 'ör. koşullu olasılık, put-call paritesi, durasyon')} onChange={(e) => setTutor({ ...tutor, topic: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter' && tutor.topic.trim()) send(t(`Teach me ${tutor.topic}.`, `Bana ${tutor.topic} öğret.`), { base: null }); }} /></label>
+        <label>{t('What I already know', 'Ne biliyorum')}<select className="field" value={tutor.level} onChange={(e) => setTutor({ ...tutor, level: e.target.value })}><option value="none">{t('Nothing yet', 'Henüz hiçbir şey')}</option><option value="some">{t('Some basics', 'Biraz temel')}</option><option value="solid">{t('Solid, want depth', 'Sağlam, derinlik istiyorum')}</option></select></label>
+        <button className="mg-go" disabled={!tutor.topic.trim()} onClick={() => send(t(`Teach me ${tutor.topic}.`, `Bana ${tutor.topic} öğret.`), { base: null })}><Ico k="cap" size={15} />{t('Start lesson', 'Derse başla')}</button>
+      </div></>);
+
   return (
-    <aside className={`ai-drawer ai-${layout}`} role="complementary" aria-label="AI Copilot"
+    <aside className={`ai-drawer ai-mg ai-${layout}`} role="complementary" aria-label="AI Copilot"
       // plain keys typed in the copilot never reach a game running behind it; Ctrl/Alt shortcuts and F-keys still work
       onKeyDown={(e) => { if (!e.ctrlKey && !e.altKey && !e.metaKey && !/^F\d+$/.test(e.key)) e.stopPropagation(); }}>
-      {layout !== 'page' && <div className="ai-head">
-        <b>AI Copilot</b>
-        <div className="seg sm">{([['copilot', 'Copilot', 'Copilot'], ['tutor', 'Tutor', 'Öğretmen'], ['interview', 'Interviewer', 'Mülakatçı']] as const).map(([v, en, tr]) => <button key={v} className={mode === v ? 'on' : ''} onClick={() => { setMode(v); setActiveId(v === 'copilot' ? null : ''); }}>{t(en, tr)}</button>)}</div>
+      {layout !== 'page' && <div className="mg-tabs">
+        <span className="mg-brand"><Ico k="sparkles" size={15} />AI</span>
+        <div className="mg-tablist" role="tablist">{([['copilot', 'Copilot', 'Copilot', 'sparkles'], ['tutor', 'Tutor', 'Öğretmen', 'cap'], ['interview', 'Interviewer', 'Mülakatçı', 'users']] as const).map(([v, en, tr, ic]) => <button key={v} role="tab" aria-selected={mode === v} className={mode === v ? 'on' : ''} onClick={() => { setMode(v); setActiveId(v === 'copilot' ? null : ''); }}><Ico k={ic} size={14} /><span>{t(en, tr)}</span></button>)}</div>
         <span style={{ flex: 1 }} />
-        {layout === 'dock' && host.fullPage && <button className="btn sm ghost" onClick={host.fullPage} title={t('Open the AI workspace as a full page', 'AI çalışma alanını tam sayfa aç')} aria-label={t('Full page', 'Tam sayfa')}>⤢</button>}
-        {layout !== 'window' && host.popOut && <button className="btn sm ghost" onClick={host.popOut} title={t('Detach into its own window (e.g. another monitor)', 'Ayrı pencereye al (ör. başka monitör)')} aria-label={t('Detach', 'Ayır')}>⧉</button>}
-        {onClose && <button className="btn sm ghost" onClick={onClose} aria-label={t('Close', 'Kapat')} title="Ctrl+J">×</button>}
+        {layout === 'dock' && host.fullPage && <button className="mg-icon" onClick={host.fullPage} title={t('Open the AI workspace as a full page', 'AI çalışma alanını tam sayfa aç')} aria-label={t('Full page', 'Tam sayfa')}><Ico k="maximize" size={15} /></button>}
+        {layout !== 'window' && host.popOut && <button className="mg-icon" onClick={host.popOut} title={t('Detach into its own window (e.g. another monitor)', 'Ayrı pencereye al (ör. başka monitör)')} aria-label={t('Detach', 'Ayır')}><Ico k="popout" size={15} /></button>}
+        {onClose && <button className="mg-icon" onClick={onClose} aria-label={t('Close', 'Kapat')} title="Ctrl+J"><Ico k="x" size={16} /></button>}
       </div>}
       <div className="ai-body">
         {layout !== 'dock' && (
           <nav className="ai-threads" aria-label={t('Conversations', 'Sohbetler')}>
+            <button className="mg-go" onClick={startNew}><Ico k="plus" size={15} />{t('New conversation', 'Yeni sohbet')}</button>
             <input className="field" placeholder={t('Search conversations', 'Sohbetlerde ara')} value={filter} onChange={(e) => setFilter(e.target.value)} />
-            <button className="btn sm" onClick={startNew}>+ {t('New conversation', 'Yeni sohbet')}</button>
             {[...filtered].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.ts - a.ts).map((x) => (
               <div key={x.id} className={`ai-thread ${thread?.id === x.id ? 'on' : ''}`}>
                 <button className="ai-thread-t" onClick={() => { setMode(x.mode); setActiveId(x.id); }}>{x.pinned ? '● ' : ''}{x.title}<small>{x.mode} · {x.ctxTitle} · {new Date(x.ts).toLocaleDateString()}</small></button>
@@ -207,14 +245,6 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
           </nav>
         )}
         <div className="ai-main">
-          {mode === 'copilot' && <div className="ai-ctx faint">{title}</div>}
-          <div className="ai-opts">
-            <div className="seg sm" title={t('Explanation depth', 'Açıklama derinliği')}>{DEPTHS.map(([v, en, tr]) => <button key={v} className={ai.depth === v ? 'on' : ''} onClick={() => saveAi({ depth: v })}>{t(en, tr)}</button>)}</div>
-            <select className="field sm" value={ai.style} onChange={(e) => saveAi({ style: e.target.value as Style })} aria-label={t('Style', 'Stil')}>{STYLES.map(([v, en, tr]) => <option key={v} value={v}>{t(en, tr)}</option>)}</select>
-            {layout === 'dock' && threads.length > 0 && <select className="field sm" value={thread?.id ?? ''} onChange={(e) => { const x = threads.find((y) => y.id === e.target.value); if (x) { setMode(x.mode); setActiveId(x.id); } }} aria-label={t('Conversation', 'Sohbet')}>
-              <option value="">{t('Conversations…', 'Sohbetler…')}</option>{threads.slice(0, 30).map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}</select>}
-            {msgs.length > 0 && <button className="btn sm ghost" onClick={startNew}>{t('New', 'Yeni')}</button>}
-          </div>
           {off ? (
             <div className="ai-off col">
               <p>{t('AI is optional. Three things are needed — nothing is sent before all three are done. Games, lessons, notes and statistics work offline without it.', 'AI isteğe bağlıdır. Üç şey gerekir — üçü tamamlanmadan hiçbir şey gönderilmez. Oyunlar, dersler, notlar ve istatistikler onsuz da çevrimdışı çalışır.')}</p>
@@ -228,29 +258,31 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
           ) : locked ? (
             <div className="ai-off"><p>{t('AI is paused while a Reference-mode run is in progress: it cannot read the page, the question, hidden values or your current answers, and it cannot take actions. It is available again as soon as you finish.', 'Referans modunda bir oyun sürerken AI duraklatılır: sayfayı, soruyu, gizli değerleri veya o anki cevaplarınızı okuyamaz ve eylem yapamaz. Oyun bitince yeniden kullanılabilir.')}</p></div>
           ) : <>
-            {mode === 'interview' && !msgs.length && <InterviewSetup iv={iv} setIv={setIv} onStart={() => send(t('Start the interview.', 'Mülakatı başlat.'), { base: null })} />}
-            {mode === 'tutor' && !msgs.length && (
-              <div className="ai-mock col">
-                <label>{t('What should I teach you?', 'Size ne öğreteyim?')}<input className="field" value={tutor.topic} placeholder={t('e.g. conditional probability, put-call parity, duration', 'ör. koşullu olasılık, put-call paritesi, durasyon')} onChange={(e) => setTutor({ ...tutor, topic: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter' && tutor.topic.trim()) send(t(`Teach me ${tutor.topic}.`, `Bana ${tutor.topic} öğret.`), { base: null }); }} /></label>
-                <label>{t('What I already know', 'Ne biliyorum')}<select className="field" value={tutor.level} onChange={(e) => setTutor({ ...tutor, level: e.target.value })}><option value="none">{t('Nothing yet', 'Henüz hiçbir şey')}</option><option value="some">{t('Some basics', 'Biraz temel')}</option><option value="solid">{t('Solid, want depth', 'Sağlam, derinlik istiyorum')}</option></select></label>
-                <button className="btn primary" disabled={!tutor.topic.trim()} onClick={() => send(t(`Teach me ${tutor.topic}.`, `Bana ${tutor.topic} öğret.`), { base: null })}>{t('Start lesson', 'Derse başla')}</button>
+            {showConsole && <div className="mg-console">{consoleBody}</div>}
+            {((layout === 'dock' && threads.length > 0) || msgs.length > 0) && <div className="mg-grip">
+              {layout === 'dock' && threads.length > 0 && <select className="mg-mini" value={thread?.id ?? ''} onChange={(e) => { const x = threads.find((y) => y.id === e.target.value); if (x) { setMode(x.mode); setActiveId(x.id); } }} aria-label={t('Conversation', 'Sohbet')}>
+                <option value="">{t('Conversations…', 'Sohbetler…')}</option>{threads.slice(0, 30).map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}</select>}
+              {msgs.length > 0 && <button className="mg-pill" onClick={startNew}><Ico k="plus" size={13} />{t('New', 'Yeni')}</button>}
+              <span style={{ flex: 1 }} />
+              {msgs.length > 0 && <button className="mg-pill" onClick={() => setCollapsed(!collapsed)} aria-expanded={!collapsed}><Ico k={collapsed ? 'chevD' : 'maximize'} size={13} />{collapsed ? t('Show the tools', 'Araçları göster') : t('Answers full height', 'Cevaplar tam yükseklik')}</button>}
+            </div>}
+            <div className="mg-chatwrap">
+              <div className="ai-msgs mg-chat" aria-live="polite">
+                {!msgs.length && !status && !err && <div className="mg-empty"><Ico k="sparkles" size={22} /><p>{mode === 'copilot' ? t('Pick an action above, or ask a question below.', 'Yukarıdan bir eylem seç ya da aşağıya bir soru yaz.') : mode === 'tutor' ? t('Choose a topic and start the lesson.', 'Bir konu seç ve derse başla.') : t('Set up the interview and start.', 'Mülakatı kur ve başlat.')}</p><small>{t('The AI reads this page, your recent answers in it and the app’s own material.', 'AI bu sayfayı, buradaki son cevaplarını ve uygulamanın kendi içeriğini okur.')}</small></div>}
+                {msgs.map((m, i) => <Message key={i} id={`mg-a-${i}`} m={m} n={answers.indexOf(i) + 1} ctxTitle={thread?.ctxTitle === 'Interview' ? t('Interview', 'Mülakat') : thread?.ctxTitle === 'Tutor' ? t('Tutor', 'Öğretmen') : thread?.ctxTitle ?? title} act={m.role === 'assistant' ? msgs[i - 1]?.act : undefined} last={i === msgs.length - 1} busy={busy} host={host} onRegen={regenerate} onChat={() => inputRef.current?.focus()} onReasoning={() => { const q = msgs.slice(0, i).reverse().find((x) => x.role === 'user'); if (q) void send(q.content, { reasoning: true, act: t('Reasoning Map', 'Akıl Yürütme Haritası') }); }} />)}
+                {status && <div className="faint">{status}</div>}
+                {err && <div className="banner warn">{err}</div>}
+                <div ref={endRef} />
               </div>
-            )}
-            <div className="ai-msgs" aria-live="polite">
-              {msgs.map((m, i) => <Message key={i} m={m} last={i === msgs.length - 1} busy={busy} host={host} onRegen={regenerate} onReasoning={() => { const q = msgs.slice(0, i).reverse().find((x) => x.role === 'user'); if (q) void send(q.content, { reasoning: true }); }} />)}
-              {status && <div className="faint">{status}</div>}
-              {err && <div className="banner warn">{err}</div>}
-              <div ref={endRef} />
+              {answers.length > 1 && <nav className="mg-rail" aria-label={t('Answers', 'Cevaplar')}>{answers.map((i, k) => <button key={i} title={msgs[i - 1]?.act ?? msgs[i - 1]?.content.slice(0, 60)} onClick={() => document.getElementById(`mg-a-${i}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })}><b>{k + 1}</b><Ico k={msgs[i - 1]?.act ? 'note' : 'message'} size={13} /></button>)}</nav>}
             </div>
-            {mode === 'copilot' && <div className="ai-quick">{quick({ ...ctx, title }, t).map(([l, p]) => <button key={l} className="btn sm" disabled={busy} onClick={() => send(p)}>{l}</button>)}
-              <button className="btn sm" disabled={busy} onClick={() => send(input.trim() || t('Build a Reasoning Map for what is on this page.', 'Bu sayfadaki için bir Akıl Yürütme Haritası çıkar.'), { reasoning: true })} title={t('Evidence → assumptions → relations → conclusion', 'Kanıt → varsayımlar → ilişkiler → sonuç')}>{t('Reasoning Map', 'Akıl Yürütme Haritası')}</button></div>}
-            {mode === 'interview' && msgs.length > 0 && <div className="ai-quick"><button className="btn sm" disabled={busy} onClick={() => send(t('Finish now and give me the full report.', 'Şimdi bitir ve tam raporu ver.'))}>{t('Finish and report', 'Bitir ve raporla')}</button>{iv.hints !== 'none' && <button className="btn sm" disabled={busy} onClick={() => send(t('Can I have a hint?', 'İpucu alabilir miyim?'))}>{t('Hint', 'İpucu')}</button>}</div>}
-            <div className="ai-input">
-              <textarea className="field" rows={2} value={input} placeholder={mode === 'interview' ? t('Your answer… (Enter sends, Shift+Enter new line)', 'Cevabınız… (Enter gönderir, Shift+Enter yeni satır)') : t('Ask anything… (Enter sends, Shift+Enter new line, Esc stops)', 'Her şeyi sorun… (Enter gönderir, Shift+Enter yeni satır, Esc durdurur)')}
-                onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(input); } if (e.key === 'Escape' && busy) { e.preventDefault(); e.stopPropagation(); stop(); } }} />
-              <div className="row" style={{ justifyContent: 'space-between' }}>
-                <span className="faint" style={{ fontSize: 11 }}>{ai.provider} · {ai.model || '—'}</span>
-                {busy ? <button className="btn sm" onClick={stop}>{t('Stop', 'Durdur')}</button> : <button className="btn sm primary" disabled={!input.trim()} onClick={() => send(input)}>{t('Send', 'Gönder')}</button>}
+            <div className="mg-compose">
+              <div className="mg-compose-l"><b>{mode === 'copilot' ? '3' : '2'} · {mode === 'interview' ? t('Your answer', 'Cevabın') : t('Ask about it', 'Bununla ilgili sor')}</b><span>{mode === 'copilot' ? title : `${ai.provider} · ${ai.model || '—'}`}</span></div>
+              <div className="mg-compose-row">
+                <textarea ref={inputRef} className="mg-input" rows={1} title={t('Enter sends · Shift+Enter new line · Esc stops', 'Enter gönderir · Shift+Enter yeni satır · Esc durdurur')} value={input} placeholder={mode === 'interview' ? t('Your answer… (Enter sends)', 'Cevabın… (Enter gönderir)') : t('Type your question…', 'Sorunu yaz…')}
+                  onChange={(e) => { setInput(e.target.value); grow(e.target); }} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(input); } if (e.key === 'Escape' && busy) { e.preventDefault(); e.stopPropagation(); stop(); } }} />
+                {busy ? <button className="mg-send stop" onClick={stop} title={t('Stop (Esc)', 'Durdur (Esc)')} aria-label={t('Stop', 'Durdur')}><Ico k="stop" size={16} /></button>
+                  : <button className="mg-send" disabled={!input.trim()} onClick={() => send(input)} title={t('Send', 'Gönder')} aria-label={t('Send', 'Gönder')}><Ico k="send" size={17} /></button>}
               </div>
             </div>
           </>}
@@ -285,43 +317,59 @@ function InterviewSetup({ iv, setIv, onStart }: { iv: IvCfg; setIv: (v: IvCfg) =
   );
 }
 
-function Message({ m, last, busy, host, onRegen, onReasoning }: { m: M; last: boolean; busy: boolean; host: AiHost; onRegen: (d: Depth) => void; onReasoning: () => void }) {
+function Message({ id, m, n, ctxTitle, act, last, busy, host, onRegen, onReasoning, onChat }: { id: string; m: M; n: number; ctxTitle: string; act?: string; last: boolean; busy: boolean; host: AiHost; onRegen: (d: Depth) => void; onReasoning: () => void; onChat: () => void }) {
   const t = useT();
   const [applied, setApplied] = useState<Record<number, string>>({});
   const [saved, setSaved] = useState('');
-  if (m.role === 'user') return <div className="ai-msg user"><div className="ai-user">{m.content}</div>{m.check && <div className={`ai-check ${m.check.ok ? 'up' : 'down'}`}>{m.check.ok ? '✓' : '✗'} {t('App check', 'Uygulama kontrolü')}: {m.check.ok ? t('correct', 'doğru') : `${t('incorrect — expected', 'yanlış — beklenen')} ${m.check.expected}`}{m.check.verified ? t(' (key verified by the app)', ' (anahtar uygulamaca doğrulandı)') : t(' (answer key from the AI, not independently verified)', ' (cevap anahtarı AI’dan, bağımsız doğrulanmadı)')}</div>}</div>;
+  const [shut, setShut] = useState(false);
+  if (m.role === 'user') {
+    if (m.act && !m.check) return null; // an action button: the answer card names it
+    return <div className="ai-msg user"><div className="ai-user">{m.content}</div>{m.check && <div className={`ai-check ${m.check.ok ? 'up' : 'down'}`}>{m.check.ok ? '✓' : '✗'} {t('App check', 'Uygulama kontrolü')}: {m.check.ok ? t('correct', 'doğru') : `${t('incorrect — expected', 'yanlış — beklenen')} ${m.check.expected}`}{m.check.verified ? t(' (key verified by the app)', ' (anahtar uygulamaca doğrulandı)') : t(' (answer key from the AI, not independently verified)', ' (cevap anahtarı AI’dan, bağımsız doğrulanmadı)')}</div>}</div>;
+  }
   const streaming = busy && last;
   const { clean, raw } = extractActions(m.content);
   const checked: Checked[] = streaming ? [] : raw.map((r) => check(r, m.sources ?? []));
   const rm = m.reasoning && !streaming ? parseReasoning(clean) : null;
   const cited = new Set([...clean.matchAll(/\[S(\d+)\]/g)].map((x) => +x[1]));
+  const head = (clean.split('\n').find((l) => l.trim()) ?? '').replace(/^#+\s*/, '').replace(/\*\*/g, '');
+  const depthName = DEPTHS.find((d) => d[0] === m.depth);
+  const copy = () => { void navigator.clipboard?.writeText(clean); setSaved(t('Copied', 'Kopyalandı')); };
+  const card = () => { const k = addCards([{ front: head.slice(0, 200) || 'AI answer', back: clean.slice(0, 1200), kind: 'concept', deck: 'AI cards', source: { kind: 'ai' } }]); setSaved(k ? t('Saved as a card', 'Kart yapıldı') : t('Already a card', 'Zaten kart')); };
   return (
-    <div className="ai-msg assistant">
-      {rm ? <ReasoningMapView map={rm} /> : <Md text={clean.replace(/\[S(\d+)\]/g, '⟨S$1⟩') || (streaming ? '…' : '')} />}
-      {checked.map((c, i) => (
-        <div key={i} className={`ai-action ${c.ok ? '' : 'bad'}`}>
-          <span>{c.ok ? t(c.preview[0], c.preview[1]) : `${t('Action rejected', 'Eylem reddedildi')}: ${c.problem}`}</span>
-          {c.ok && (applied[i] ? <span className="faint">{applied[i]}</span> : <button className="btn sm primary" onClick={() => setApplied({ ...applied, [i]: apply(c, m.sources ?? [], host) })}>{t('Apply', 'Uygula')}</button>)}
+    <div className={`ai-msg assistant mg-card ${shut ? 'shut' : ''}`} id={id}>
+      <div className="mg-card-h"><Ico k={act ? 'note' : 'message'} size={13} /><span>{ctxTitle}</span><span style={{ flex: 1 }} />
+        {!streaming && <button className="mg-icon sm" onClick={() => setShut(!shut)} aria-expanded={!shut} title={shut ? t('Open the answer', 'Cevabı aç') : t('Fold the answer', 'Cevabı katla')}><Ico k={shut ? 'chevD' : 'chevU'} size={14} /></button>}</div>
+      {shut ? <div className="mg-card-fold">{head || '…'}</div> : <>
+        {rm ? <ReasoningMapView map={rm} /> : <Md text={clean.replace(/\[S(\d+)\]/g, '⟨S$1⟩') || (streaming ? '…' : '')} />}
+        {checked.map((c, i) => (
+          <div key={i} className={`ai-action ${c.ok ? '' : 'bad'}`}>
+            <span>{c.ok ? t(c.preview[0], c.preview[1]) : `${t('Action rejected', 'Eylem reddedildi')}: ${c.problem}`}</span>
+            {c.ok && (applied[i] ? <span className="faint">{applied[i]}</span> : <button className="btn sm primary" onClick={() => setApplied({ ...applied, [i]: apply(c, m.sources ?? [], host) })}>{t('Apply', 'Uygula')}</button>)}
+          </div>
+        ))}
+        {(m.sources?.length ?? 0) > 0 && !streaming && (
+          <div className="ai-sources">
+            <span className="faint">{t('Internal sources', 'İç kaynaklar')}:</span>
+            {m.sources!.map((s) => <button key={s.n} className={`ai-src ${cited.has(s.n) ? 'cited' : ''}`} title={`${s.where} — ${s.title}`} onClick={() => host.openRef(s.ref)}>S{s.n} · {s.title.slice(0, 42)}</button>)}
+          </div>
+        )}
+      </>}
+      {!streaming && <>
+        <div className="mg-meta"><span>{act ?? t('Question', 'Soru')}{n ? ` · #${n}` : ''}</span>
+          {last ? <select className="mg-chipsel" value={m.depth ?? ''} onChange={(e) => onRegen(e.target.value as Depth)} title={t('Answer again at another length', 'Başka uzunlukta yeniden cevapla')} aria-label={t('Length', 'Uzunluk')}>
+            {!m.depth && <option value="">{t('Length', 'Uzunluk')}</option>}{DEPTHS.map(([d, en, tr]) => <option key={d} value={d}>{t(en, tr)}</option>)}</select>
+            : depthName && <span className="mg-chipsel static">{t(depthName[1], depthName[2])}</span>}
+          {saved && <span className="faint">{saved}</span>}</div>
+        <div className="mg-acts">
+          {last && <button className="mg-icon" onClick={() => onRegen(m.depth ?? 'medium')} title={t('Answer again', 'Yeniden cevapla')} aria-label={t('Answer again', 'Yeniden cevapla')}><Ico k="refresh" size={15} /></button>}
+          <button className="mg-icon" onClick={copy} title={t('Copy', 'Kopyala')} aria-label={t('Copy', 'Kopyala')}><Ico k="copy" size={15} /></button>
+          <button className="mg-act" onClick={onChat}><Ico k="message" size={14} />{t('Chat', 'Sohbet')}</button>
+          <button className="mg-act" onClick={card}><Ico k="cardsm" size={14} />{t('Save as card', 'Kart yap')}</button>
+          {!m.reasoning && <button className="mg-act" onClick={onReasoning}><Ico k="merge" size={14} />{t('Reasoning Map', 'Akıl Yürütme Haritası')}</button>}
         </div>
-      ))}
-      {(m.sources?.length ?? 0) > 0 && !streaming && (
-        <div className="ai-sources">
-          <span className="faint">{t('Internal sources', 'İç kaynaklar')}:</span>
-          {m.sources!.map((s) => <button key={s.n} className={`ai-src ${cited.has(s.n) ? 'cited' : ''}`} title={`${s.where} — ${s.title}`} onClick={() => host.openRef(s.ref)}>S{s.n} · {s.title.slice(0, 42)}</button>)}
-        </div>
-      )}
-      {!streaming && (
-        <div className="ai-foot">
-          <span className="faint">{cited.size ? t('Cited parts come from the app’s own material; the rest is AI explanation.', 'Atıflı kısımlar uygulamanın kendi içeriğinden; geri kalanı AI açıklamasıdır.') : t('AI explanation — no internal source cited.', 'AI açıklaması — iç kaynak gösterilmedi.')}</span>
-          <span style={{ flex: 1 }} />
-          <button className="btn sm ghost" onClick={() => { void navigator.clipboard?.writeText(clean); setSaved(t('Copied', 'Kopyalandı')); }}>{t('Copy', 'Kopyala')}</button>
-          <button className="btn sm ghost" onClick={() => { const n = addCards([{ front: (clean.split('\n').find((l) => l.trim()) ?? 'AI answer').replace(/^#+\s*/, '').slice(0, 200), back: clean.slice(0, 1200), kind: 'concept', deck: 'AI cards', source: { kind: 'ai' } }]); setSaved(n ? t('Saved as a card', 'Kart yapıldı') : t('Already a card', 'Zaten kart')); }}>{t('Save as card', 'Kart yap')}</button>
-          {last && <>{DEPTHS.map(([d, en, tr]) => <button key={d} className="btn sm ghost" onClick={() => onRegen(d)} title={t('Answer again at this depth', 'Bu derinlikte yeniden cevapla')}>{t(en, tr)}</button>)}
-            {!m.reasoning && <button className="btn sm ghost" onClick={onReasoning}>{t('Reasoning Map', 'Akıl Yürütme Haritası')}</button>}</>}
-          {saved && <span className="faint">{saved}</span>}
-        </div>
-      )}
-      {(m.sent?.length || m.meta) && !streaming && <div className="ai-sent faint">{t('Sent context', 'Gönderilen bağlam')}: {m.sent?.join(' · ') || t('your messages only', 'yalnızca mesajlarınız')}{m.meta ? ` — ${m.meta}` : ''}</div>}
+        <div className="ai-sent faint">{cited.size ? t('Cited parts come from the app’s own material; the rest is AI explanation.', 'Atıflı kısımlar uygulamanın kendi içeriğinden; geri kalanı AI açıklamasıdır.') : t('AI explanation — no internal source cited.', 'AI açıklaması — iç kaynak gösterilmedi.')}</div>
+        {(m.sent?.length || m.meta) ? <details className="mg-sent"><summary>{t('Sent context', 'Gönderilen bağlam')}</summary><div>{m.sent?.join(' · ') || t('your messages only', 'yalnızca mesajlarınız')}{m.meta ? ` — ${m.meta}` : ''}</div></details> : null}
+      </>}
     </div>
   );
 }

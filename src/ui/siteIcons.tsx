@@ -83,8 +83,40 @@ export const SVG: Record<string, ReactNode> = {
 };
 
 /** A Lucide-style line icon. */
+/** 3.3.4: the stroke icons of Marginalia's AI panel, same 24×24 Lucide style. */
+export const MG: Record<string, string> = {
+  sparkles: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z',
+  send: 'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z',
+  copy: 'M9 9h11v11H9zM5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1',
+  x: 'M18 6L6 18M6 6l12 12',
+  stop: 'M6 6h12v12H6z',
+  refresh: 'M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0114.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0020.5 15',
+  message: 'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z',
+  note: 'M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9l-6-6zM14 3v6h6M8 13h8M8 17h5',
+  layersm: 'M12 2l10 5-10 5L2 7l10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
+  cardsm: 'M2 7h15v13H2zM7 4h15v13',
+  maximize: 'M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3',
+  popout: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5',
+  bulb: 'M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7c.6.5 1 1.2 1 2.3h6c0-1.1.4-1.8 1-2.3A7 7 0 0012 2z',
+  function: 'M9 21c1.5 0 2-1 2.5-3l3-12C15 4 15.5 3 17 3M7 10h9',
+  sigma: 'M18 7V4H6l6 8-6 8h12v-3',
+  merge: 'M6 4v5a5 5 0 005 5h7M14 10l4 4-4 4M6 20v-2',
+  columns: 'M3 4h18v16H3zM14 4v16',
+  check: 'M20 6L9 17l-5-5',
+  help: 'M12 22a10 10 0 100-20 10 10 0 000 20zM9.1 9a3 3 0 015.8 1c0 2-3 3-3 3M12 17h.01',
+  tgt: 'M12 22a10 10 0 100-20 10 10 0 000 20zM12 18a6 6 0 100-12 6 6 0 000 12zM12 14a2 2 0 100-4 2 2 0 000 4z',
+  bookopen: 'M2 4h6a4 4 0 014 4v13a3 3 0 00-3-3H2zM22 4h-6a4 4 0 00-4 4v13a3 3 0 013-3h7z',
+  chart: 'M3 3v18h18M7 15l4-4 3 3 5-6',
+  calc: 'M5 2h14v20H5zM8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8',
+  history: 'M3 12a9 9 0 109-9 9.7 9.7 0 00-6.7 2.7L3 8M3 3v5h5M12 7v5l4 2',
+  chevU: 'M18 15l-6-6-6 6',
+  plus: 'M12 5v14M5 12h14',
+  grip: 'M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01',
+  users: 'M16 20v-1.5a3.5 3.5 0 00-3.5-3.5h-5A3.5 3.5 0 004 18.5V20M10 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7z',
+};
+
 export const Ico = ({ k, size = 24 }: { k: string; size?: number }) => (
-  <svg className="ti-line-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{SVG[k]}</svg>
+  <svg className="ti-line-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{SVG[k] ?? (MG[k] ? <path d={MG[k]} /> : null)}</svg>
 );
 
 /** The tile colour the site gives each game. */

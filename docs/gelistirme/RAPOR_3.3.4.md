@@ -1,0 +1,23 @@
+# Trading Interview 3.3.4 — AI paneli Marginalia düzeninde
+
+İstek: "AI'ı Marginalia'daki gibi yapar mısın, renkler uyacak şekilde."
+
+## Yapılan
+- AI paneli Marginalia Trader 8.13.1'deki AI panelinin düzenine göre yeniden kuruldu:
+  - Üst satır: ✦ AI, alt çizgili sekmeler (Copilot / Öğretmen / Mülakatçı), tam sayfa, ayır, kapat.
+  - **1 · Seçili**: AI'ın okuduğu sayfa bir çip olarak.
+  - **2 · AI'dan iste…**: anlatım stili, S/M/L/XL uzunluk; sayfaya göre değişen 4 renkli büyük eylem kartı (başlık + "ne alırsın" satırı) ve küçük araç düğmeleri, Akıl Yürütme Haritası dahil.
+  - Cevaplar kart halinde: başlıkta bağlam, katla/aç, altında eylem adı + numara, uzunluk seçici (son cevapta başka uzunlukta yeniden cevaplar), ↻ Yeniden, Kopyala, Sohbet, Kart yap, Akıl Yürütme Haritası; "Gönderilen bağlam" açılır satırda.
+  - Sağda numaralı cevap şeridi (2+ cevapta), tıklayınca cevaba gider.
+  - "Cevaplar tam yükseklik" / "Araçları göster" ile araç bölümü gizlenir; telefonda bir eylemden sonra kendiliğinden gizlenir.
+  - **3 · Bununla ilgili sor**: yazma kutusu + kare gönder düğmesi (cevap gelirken durdur).
+- Renkler temanın kendi değişkenlerinden geliyor (açık, koyu ve özel temalarda uyumlu); Marginalia'nın sabit siyahı kullanılmadı.
+- Hiçbir işlev kaldırılmadı: sohbet geçmişi, sabitleme, arama, Öğretmen ve Mülakatçı kurulumları, uygulama eylemleri (Uygula), iç kaynaklar, sayısal cevap kontrolü aynen duruyor.
+- Hata düzeltmesi: 401–447 px genişlikte (telefon) üstteki bölüm menüsü satırı sayfayı genişletiyordu (3.3.3'ten). Düzeltildi; 360–760 px arası sayfa genişliği ekran genişliğine eşit.
+
+## Test
+- Birim testleri: 142/142.
+- AI akışları (gerçek AI'a istek gitmeden, sahte cevapla): eylem kartı, uzunluk S, yazılı soru, uzunluk seçiciyle yeniden cevap, şerit, katla/aç, araçları gizle/göster, Kart yap, Sohbet, Yeni sohbet, Öğretmen, Mülakatçı, tam sayfa — hata yok.
+- Gezinme, oyun ekranı ve masaüstü test akışları yeniden geçti.
+- Ekranlar: 1440 açık/koyu, 904 (Fold açık), 412 (telefon).
+- Gerçek bir AI sağlayıcısıyla istek bu sürümde denenmedi; istek gönderme kodu değişmedi.
