@@ -5,6 +5,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { GAMES, gameById, type GameMeta } from '../catalog';
 import { RULES } from '../content/rules';
 import { useLang, useT, type History } from '../lib/store';
+import { FIRM_CLASS, GC, Ico, SITE_NAME, SVG } from './siteIcons';
 
 type Open = (id: string) => void;
 
@@ -47,33 +48,44 @@ export const ICO = {
 };
 export const Arrow = () => <span className="hub-arrow" aria-hidden="true">{ICO.arrow}</span>;
 
-/** "AC", "DRW", "SIG": the two-to-three letter firm tile of the site. */
+/** "AC", "DRW", "SIG": the two-to-three letter firm tile of the site, in the site's company colours. */
 const CODE: Record<string, string> = {
   'co-akuna-tt': 'AC', 'co-akuna-abc': 'AC', 'co-maven': 'MS', 'co-citadel': 'CS', 'co-drw': 'DRW', 'co-fiverings': 'FR', 'co-imc': 'IMC', 'co-sig': 'SIG', 'co-mako': 'MT', 'co-davinci': 'DV',
   'mt-akuna': 'AC', 'mt-ao': 'AO', 'mt-flow': 'FT', 'mt-flow-hk': 'FT', 'st-akuna': 'AC', 'st-ao': 'AO', 'st-flow': 'FT',
 };
-const HUE: Record<string, number> = { AC: 160, AO: 0, CS: 225, DV: 200, DRW: 165, FR: 230, FT: 350, IMC: 195, JS: 215, JT: 355, MT: 220, MS: 40, SIG: 215, VF: 140, OC: 220 };
-export const Code = ({ c }: { c: string }) => <span className="hub-code" style={{ ['--h' as string]: HUE[c] ?? 220 }}>{c}</span>;
+export const Code = ({ c, cls = 'ti-practice-item-icon' }: { c: string; cls?: string }) => <span className={`${cls} ti-company-${FIRM_CLASS[c] ?? 'other'}`} data-plain="1">{c}</span>;
+/** The tile in front of a game in the site's lists: firm code, or the game's line icon on its colour. */
+export function GameTile({ id, cls = 'ti-practice-item-icon' }: { id: string; cls?: string }) {
+  const code = CODE[id];
+  if (code) return <Code c={code} cls={cls} />;
+  return <span className={`${cls} ti-gc ti-gc-${GC[id] ?? 'slate'}`}>{SVG[id] ? <Ico k={id} size={18} /> : null}</span>;
+}
 
-function GameRow({ g, open, history, sub }: { g: GameMeta; open: Open; history: History; sub?: string }) {
+function GameRow({ id, open, history, tag }: { id: string; open: Open; history: History; tag?: string }) {
   const t = useT();
-  const n = history[g.id]?.length ?? 0;
-  const code = CODE[g.id];
+  const g = gameById(id); if (!g) return null;
+  const n = history[id]?.length ?? 0;
   return (
-    <button className="hub-row" onClick={() => open(g.id)}>
-      {code ? <Code c={code} /> : <span className="hub-dot" />}
-      <span className="hub-row-name">{g.name}{sub && <small className="hub-badge">{sub}</small>}</span>
-      {n > 0 && <span className="hub-played" title={t('Rounds played', 'Oynanan tur')}>{n}</span>}
+    <button className="ti-practice-item" onClick={() => open(id)}>
+      <GameTile id={id} />
+      <span className="ti-practice-item-text">{SITE_NAME[id] ?? g.name}</span>
+      {tag && <span className="ti-practice-item-tag" data-plain="1">{tag}</span>}
+      {n > 0 && <span className="ti-practice-item-played" title={t('Rounds played', 'Oynanan tur')} data-plain="1">{n}</span>}
     </button>
   );
 }
-function ListCard({ title, ids, open, history, subs }: { title: string; ids: string[]; open: Open; history: History; subs?: Record<string, string> }) {
+function Category({ title, ids, open, history, tags, wide }: { title: string; ids: string[]; open: Open; history: History; tags?: Record<string, string>; wide?: boolean }) {
   return (
-    <div className="hub-card hub-list">
-      <h3>{title}</h3>
-      {ids.map((id) => { const g = gameById(id); return g ? <GameRow key={id} g={g} open={open} history={history} sub={subs?.[id]} /> : null; })}
+    <div className={`ti-practice-category ${wide ? 'ti-practice-category--wide' : ''}`}>
+      <h3 className="ti-practice-category-title">{title}</h3>
+      <div className="ti-practice-items" style={wide ? { ['--wide-rows' as string]: Math.ceil(ids.length / 2) } : undefined}>
+        {ids.map((id) => <GameRow key={id} id={id} open={open} history={history} tag={tags?.[id]} />)}
+      </div>
     </div>
   );
+}
+function SecHead({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
+  return <><span className="ti-sechead-kicker">{kicker}</span><h2 className="ti-sechead-title">{title}</h2>{sub && <p className="ti-sechead-sub">{sub}</p>}</>;
 }
 
 /** "Pick up where you left off": the last games played, newest first, each one click away. */
@@ -87,12 +99,12 @@ function Recent({ history, open }: { history: History; open: Open }) {
   const ago = (ts: number) => { const d = Math.floor((Date.now() - ts) / 86400000); return d <= 0 ? t('today', 'bugün') : d === 1 ? t('yesterday', 'dün') : t(`${d} days ago`, `${d} gün önce`); };
   return (
     <div className="hub-recent">
-      <h3>{t('Pick up where you left off', 'Kaldığın yerden devam et')}</h3>
-      <div className="hub-recent-row">{items.map(({ id, last, n }) => { const g = gameById(id)!; const code = CODE[id]; return (
-        <button key={id} className="hub-card hub-recent-it" onClick={() => open(id)}>
-          {code ? <Code c={code} /> : <span className="hub-dot" />}
-          <span className="hub-recent-tx"><b>{g.name}</b><small>{t('Last', 'Son')}: {Number.isFinite(last.score) ? Math.round(last.score * 10) / 10 : '–'} · {ago(last.ts)} · {n} {t('rounds', 'tur')}</small></span>
-          <Arrow />
+      <h3 className="ti-practice-category-title hub-recent-h">{t('Pick up where you left off', 'Kaldığın yerden devam et')}</h3>
+      <div className="ti-firmdir-grid">{items.map(({ id, last, n }) => { const g = gameById(id)!; return (
+        <button key={id} className="ti-firmdir-card" onClick={() => open(id)}>
+          <GameTile id={id} cls="ti-firmdir-card-chip" />
+          <span className="ti-firmdir-card-name"><b>{SITE_NAME[id] ?? g.name}</b><small data-plain="1">{t('Last', 'Son')}: {Number.isFinite(last.score) ? Math.round(last.score * 10) / 10 : '–'} · {ago(last.ts)} · {n} {t('rounds', 'tur')}</small></span>
+          <span className="ti-firmdir-card-arrow"><Ico k="chevR" size={16} /></span>
         </button>); })}</div>
     </div>
   );
@@ -108,81 +120,103 @@ export function PracticeHub({ history, open, openQuestions, openCompanyCourse, o
   const ids = (cat: string) => GAMES.filter((g) => g.cat === cat).map((g) => g.id);
   const show = (s: Sec) => sec === 'all' || sec === s;
   const played = useMemo(() => Object.values(history).filter((r) => r.length).length, [history]);
+  const order = (cat: string, want: string[]) => { const have = ids(cat); return [...want.filter((x) => have.includes(x)), ...have.filter((x) => !want.includes(x))]; };
+  const feature = (ico: string, gc: string, title: string, desc: string, go: () => void) => (
+    <button className="ti-practice-card ti-practice-card-featured" onClick={go}>
+      <span className={`ti-practice-card-icon ti-gc ti-gc-${gc}`}><Ico k={ico} /></span>
+      <span className="ti-practice-card-content"><span className="ti-practice-card-title">{title}</span><span className="ti-practice-card-description">{desc}</span></span>
+    </button>
+  );
   return (
-    <div className="hub">
+    <div className="hub ti-site">
       <HubHead title={t('Practice Resources', 'Pratik kaynakları')} lead={t('Everything you need to prepare for your trading interview', 'Trading mülakatına hazırlanmak için gereken her şey')} />
-      <HubSection eyebrow={t('Start here', 'Buradan başla')} title={t('Interview preparation', 'Mülakat hazırlığı')} lead={t('The core resources: the full question bank, timed trainer sessions drawn from it, and firm-specific preparation courses.', 'Temel kaynaklar: soru bankasının tamamı, ondan çekilen süreli antrenör oturumları ve firmaya özel hazırlık kursları.')}>
-        <div className="hub-grid3">
-          <button className="hub-card hub-feature" onClick={openQuestions}><span className="hub-ico c-blue">{ICO.q}</span><span><b>{t('Interview Questions', 'Mülakat soruları')}</b><span>{t('A comprehensive collection of interview questions for aspiring traders and quants.', 'Trader ve quant adayları için kapsamlı mülakat soruları koleksiyonu.')}</span></span></button>
-          <button className="hub-card hub-feature" onClick={() => open('iq-trainer')}><span className="hub-ico c-gold">{ICO.clock}</span><span><b>{t('Interview Questions Trainer', 'Mülakat soruları antrenörü')}</b><span>{t('Create your own assessment: timed practice sessions drawn from the question bank, by topic, difficulty and length.', 'Kendi testini kur: soru bankasından konu, zorluk ve uzunluğa göre süreli oturumlar.')}</span></span></button>
-          <button className="hub-card hub-feature" onClick={openCompanyCourse}><span className="hub-ico c-red">{ICO.cap}</span><span><b>{t('Company Preparation Courses', 'Firma hazırlık kursları')}</b><span>{t('Firm-specific interview prep for top trading firms like Jane Street, Citadel, SIG and more.', 'Jane Street, Citadel, SIG ve diğer büyük firmalar için firmaya özel hazırlık.')}</span></span></button>
-        </div>
-        <Recent history={history} open={open} />
-        {played > 0 && <button className="hub-resume" onClick={openDash}>{t('Your dashboard: daily plan, review queue and progress', 'Kontrol panelin: günlük plan, tekrar sırası ve ilerleme')}<Arrow /></button>}
-      </HubSection>
-      <div className="hub-pills" role="tablist" aria-label={t('Exercise groups', 'Egzersiz grupları')}>
-        {([['all', t('All exercises', 'Tüm egzersizler')], ['oa', t('Online Assessments', 'Online testler')], ['mm', t('Market Making Games', 'Piyasa yapıcılık oyunları')], ['ms', t('Math & Sequences', 'Matematik ve diziler')], ['other', t('Other Games', 'Diğer oyunlar')]] as [Sec, string][]).map(([k, l]) =>
-          <button key={k} role="tab" aria-selected={sec === k} className={sec === k ? 'on' : ''} onClick={() => setSec(k)}>{l}</button>)}
+      <div className="ti-practice-content">
+        <section className="ti-practice-section">
+          <SecHead kicker={t('Start here', 'Buradan başla')} title={t('Interview preparation', 'Mülakat hazırlığı')} sub={t('The core resources: our full question bank, timed trainer sessions drawn from it, and firm-specific preparation courses.', 'Temel kaynaklar: soru bankasının tamamı, ondan çekilen süreli antrenör oturumları ve firmaya özel hazırlık kursları.')} />
+          <div className="ti-practice-cards-grid">
+            {feature('question', 'blue', t('Interview Questions', 'Mülakat soruları'), t('A comprehensive collection of interview questions for aspiring traders and quants.', 'Trader ve quant adayları için kapsamlı mülakat soruları koleksiyonu.'), openQuestions)}
+            {feature('clock', 'amber', t('Interview Questions Trainer', 'Mülakat soruları antrenörü'), t('Create your own assessment: timed practice sessions drawn from the question bank, by topic, difficulty and length.', 'Kendi testini kur: soru bankasından konu, zorluk ve uzunluğa göre süreli oturumlar.'), () => open('iq-trainer'))}
+            {feature('cap', 'red', t('Company Preparation Courses', 'Firma hazırlık kursları'), t('Firm-specific interview prep for top trading firms like Jane Street, Citadel, SIG and more.', 'Jane Street, Citadel, SIG ve diğer büyük firmalar için firmaya özel hazırlık.'), openCompanyCourse)}
+          </div>
+          <Recent history={history} open={open} />
+          {played > 0 && <button className="hub-resume" onClick={openDash}>{t('Your dashboard: daily plan, review queue and progress', 'Kontrol panelin: günlük plan, tekrar sırası ve ilerleme')}<Ico k="arrowR" size={16} /></button>}
+        </section>
+        <section className="ti-practice-section">
+          <div className="tg-more tg-more--index">
+            <div className="tg-more__filters" role="tablist" aria-label={t('Exercise groups', 'Egzersiz grupları')}>
+              {([['all', t('All exercises', 'Tüm egzersizler')], ['oa', t('Online Assessments', 'Online testler')], ['mm', t('Market Making Games', 'Piyasa yapıcılık oyunları')], ['ms', t('Math & Sequences', 'Matematik ve diziler')], ['other', t('Other Games', 'Diğer oyunlar')]] as [Sec, string][]).map(([k, l]) =>
+                <button key={k} role="tab" aria-selected={sec === k} className={`tg-more__filter ${sec === k ? 'is-active' : ''}`} onClick={() => setSec(k)}>{l}</button>)}
+            </div>
+            {show('oa') && <div className="tg-more__group">
+              <SecHead kicker={t('Assessments', 'Testler')} title={t('Online Assessments', 'Online testler')} sub={t('Practice versions of the online tests firms actually send, plus timed math and sequences tests.', 'Firmaların gerçekten gönderdiği online testlerin pratik sürümleri, ayrıca süreli matematik ve dizi testleri.')} />
+              <div className="ti-practice-columns">
+                <Category title={t('Company Assessments', 'Firma testleri')} ids={order('company', ['co-akuna-tt', 'co-akuna-abc', 'co-maven', 'co-citadel', 'co-drw', 'co-fiverings', 'co-imc', 'co-sig', 'co-mako', 'co-davinci'])} open={open} history={history} />
+                <Category title={t('Math Tests', 'Matematik testleri')} ids={order('mathtest', ['mt-akuna', 'mt-ao', 'mt-flow', 'mt-flow-hk'])} open={open} history={history} />
+                <Category title={t('Sequences Tests', 'Dizi testleri')} ids={order('seqtest', ['st-akuna', 'st-ao', 'st-flow'])} open={open} history={history} />
+              </div>
+            </div>}
+            {show('mm') && <div className="tg-more__group">
+              <SecHead kicker={t('Games', 'Oyunlar')} title={t('Market Making Games', 'Piyasa yapıcılık oyunları')} sub={t('Interactive games that train quoting, pricing and risk management under pressure.', 'Baskı altında kotasyon, fiyatlama ve risk yönetimini çalıştıran etkileşimli oyunlar.')} />
+              <div className="ti-practice-columns ti-practice-columns-1">
+                <Category title={t('Market Making Games', 'Piyasa yapıcılık oyunları')} ids={order('mm', ['moc', 'probbet', 'fruit', 'mmm', 'cards', 'dicecards', 'basketball', 'etf', 'nextcard', 'fermi', 'marble'])} open={open} history={history} />
+              </div>
+            </div>}
+            {show('ms') && <div className="tg-more__group">
+              <SecHead kicker={t('Drills', 'Alıştırmalar')} title={t('Math & Sequences', 'Matematik ve diziler')} sub={t('Untimed and timed drills to build speed on arithmetic and number patterns.', 'İşlem ve sayı örüntülerinde hız kazandıran süreli ve süresiz alıştırmalar.')} />
+              <div className="ti-practice-columns ti-practice-columns-2">
+                <Category title={t('Mental Math Practice', 'Zihinden matematik pratiği')} ids={order('mental', ['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom'])} open={open} history={history} />
+                <Category title={t('Sequences Practice', 'Dizi pratiği')} ids={order('seqprac', ['seq-easy', 'seq-med', 'seq-hard'])} open={open} history={history} />
+              </div>
+            </div>}
+            {show('other') && <div className="tg-more__group">
+              <SecHead kicker={t('More', 'Diğer')} title={t('Other Games', 'Diğer oyunlar')} sub={t('Derivatives exercises and the cognitive tests some firms add to their assessment.', 'Türev egzersizleri ve bazı firmaların testlerine eklediği bilişsel testler.')} />
+              <div className="ti-practice-columns ti-practice-columns-1-2">
+                <Category title={t('Derivatives Exercises', 'Türev egzersizleri')} ids={order('deriv', ['dv-be', 'dv-etf', 'dv-omm', 'dv-fut'])} open={open} history={history} />
+                <Category wide title={t('Cognitive Tests', 'Bilişsel testler')} ids={order('cog', ['cg-multi', 'cg-shl', 'cg-memory', 'cg-cannon', 'cg-connect', 'cg-attention', 'cg-full', 'cg-reaction', 'cg-balloon', 'cg-arrow', 'cg-door', 'cg-expr', 'cg-order'])} open={open} history={history}
+                  tags={{ 'cg-shl': 'SHL', 'cg-memory': 'NEUROLYMPICS 1', 'cg-cannon': 'NEUROLYMPICS 2', 'cg-connect': 'NEUROLYMPICS 3', 'cg-attention': 'NEUROLYMPICS 4', 'cg-full': 'NEUROLYMPICS', 'cg-balloon': 'ARCTIC SHORES', 'cg-arrow': 'ARCTIC SHORES', 'cg-door': 'ARCTIC SHORES', 'cg-expr': 'ARCTIC SHORES', 'cg-order': 'ARCTIC SHORES' }} />
+              </div>
+            </div>}
+          </div>
+        </section>
       </div>
-      {show('oa') && <HubSection eyebrow={t('Assessments', 'Testler')} title={t('Online Assessments', 'Online testler')} lead={t('Practice versions of the online tests firms actually send, plus timed math and sequences tests.', 'Firmaların gerçekten gönderdiği online testlerin pratik sürümleri, ayrıca süreli matematik ve dizi testleri.')}>
-        <div className="hub-grid3">
-          <ListCard title={t('Company Assessments', 'Firma testleri')} ids={ids('company')} open={open} history={history} />
-          <ListCard title={t('Math Tests', 'Matematik testleri')} ids={ids('mathtest')} open={open} history={history} />
-          <ListCard title={t('Sequences Tests', 'Dizi testleri')} ids={ids('seqtest')} open={open} history={history} />
-        </div>
-      </HubSection>}
-      {show('mm') && <HubSection eyebrow={t('Games', 'Oyunlar')} title={t('Market Making Games', 'Piyasa yapıcılık oyunları')} lead={t('Interactive games that train quoting, pricing and risk management under pressure.', 'Baskı altında kotasyon, fiyatlama ve risk yönetimini çalıştıran etkileşimli oyunlar.')}>
-        <ListCard title={t('Market Making Games', 'Piyasa yapıcılık oyunları')} ids={ids('mm')} open={open} history={history} />
-      </HubSection>}
-      {show('ms') && <HubSection eyebrow={t('Drills', 'Alıştırmalar')} title={t('Math & Sequences', 'Matematik ve diziler')} lead={t('Untimed and timed drills to build speed on arithmetic and number patterns.', 'İşlem ve sayı örüntülerinde hız kazandıran süreli ve süresiz alıştırmalar.')}>
-        <div className="hub-grid2">
-          <ListCard title={t('Mental Math Practice', 'Zihinden matematik pratiği')} ids={ids('mental')} open={open} history={history} />
-          <ListCard title={t('Sequences Practice', 'Dizi pratiği')} ids={ids('seqprac')} open={open} history={history} />
-        </div>
-      </HubSection>}
-      {show('other') && <HubSection eyebrow={t('More', 'Diğer')} title={t('Other Games', 'Diğer oyunlar')} lead={t('Derivatives exercises and the cognitive tests some firms add to their assessment.', 'Türev egzersizleri ve bazı firmaların testlerine eklediği bilişsel testler.')}>
-        <div className="hub-grid2">
-          <ListCard title={t('Derivatives Exercises', 'Türev egzersizleri')} ids={ids('deriv')} open={open} history={history} />
-          <ListCard title={t('Cognitive Tests', 'Bilişsel testler')} ids={ids('cog')} open={open} history={history}
-            subs={{ 'cg-shl': 'SHL', 'cg-memory': 'NEUROLYMPICS 1', 'cg-cannon': 'NEUROLYMPICS 2', 'cg-connect': 'NEUROLYMPICS 3', 'cg-attention': 'NEUROLYMPICS 4', 'cg-full': 'NEUROLYMPICS', 'cg-balloon': 'ARCTIC SHORES', 'cg-arrow': 'ARCTIC SHORES', 'cg-door': 'ARCTIC SHORES', 'cg-expr': 'ARCTIC SHORES', 'cg-order': 'ARCTIC SHORES' }} />
-        </div>
-      </HubSection>}
     </div>
   );
 }
 
 const MM_TAG: Record<string, 'make' | 'take' | 'both'> = { mmm: 'make', probbet: 'take', cards: 'take', fruit: 'take', dicecards: 'take', basketball: 'take', moc: 'both', etf: 'take', nextcard: 'take', fermi: 'make', marble: 'take' };
-const MM_ICO: Record<string, ReactNode> = { mmm: ICO.arrows, probbet: ICO.coin, cards: ICO.card, fruit: ICO.apple, dicecards: ICO.dice, basketball: ICO.ball, moc: ICO.robot, etf: ICO.trend, nextcard: ICO.updown, fermi: ICO.bulb, marble: ICO.trophy };
 const MM_ORDER = ['mmm', 'probbet', 'cards', 'fruit', 'dicecards', 'basketball', 'moc', 'etf', 'nextcard', 'fermi', 'marble'];
 
 export function MmGamesHub({ history, open }: { history: History; open: Open }) {
   const t = useT(); const tr = useLang() === 'tr';
   const [f, setF] = useState<'all' | 'make' | 'take' | 'multi'>('all');
   const tagName = (k: 'make' | 'take' | 'both') => (k === 'make' ? t('Market Making', 'Piyasa yapma') : k === 'take' ? t('Market Taking', 'Piyasa alma') : t('Market Making & Taking', 'Yapma ve alma'));
+  const cat = (k: 'make' | 'take' | 'both') => (k === 'make' ? 'market-making' : k === 'take' ? 'market-taking' : 'both');
   const games = MM_ORDER.filter((id) => f === 'all' || (f === 'multi' ? id === 'moc' : MM_TAG[id] === f || MM_TAG[id] === 'both'));
   return (
-    <div className="hub">
+    <div className="hub ti-site">
       <HubHead title={t('Market Making Games', 'Piyasa yapıcılık oyunları')} lead={t('Master the art of market making and taking with our interactive trading games', 'Etkileşimli trading oyunlarıyla piyasa yapma ve almayı öğren')} />
-      <div className="hub-pills" role="tablist" aria-label={t('Game type', 'Oyun türü')}>
-        {([['all', t('All Games', 'Tüm oyunlar')], ['make', t('Market Making', 'Piyasa yapma')], ['take', t('Market Taking', 'Piyasa alma')], ['multi', t('Multiplayer', 'Çok oyunculu')]] as ['all' | 'make' | 'take' | 'multi', string][]).map(([k, l]) =>
-          <button key={k} role="tab" aria-selected={f === k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>{l}</button>)}
+      <div className="ti-mm-games-container">
+        <div className="ti-mm-filter-controls" role="tablist" aria-label={t('Game type', 'Oyun türü')}>
+          {([['all', t('All Games', 'Tüm oyunlar')], ['make', t('Market Making', 'Piyasa yapma')], ['take', t('Market Taking', 'Piyasa alma')], ['multi', t('Multiplayer', 'Çok oyunculu')]] as ['all' | 'make' | 'take' | 'multi', string][]).map(([k, l]) =>
+            <button key={k} role="tab" aria-selected={f === k} data-filter={k === 'take' ? 'market-taking' : k} className={`ti-mm-filter-button ${f === k ? 'active' : ''}`} onClick={() => setF(k)}>{l}</button>)}
+        </div>
+        <div className="ti-mm-games-grid">
+          {games.map((id) => {
+            const g = gameById(id)!; const r = RULES[id]; const tag = MM_TAG[id]; const n = history[id]?.length ?? 0;
+            const desc = r ? (tr ? r.summary[1] : r.summary[0]) : '';
+            return (
+              <button key={id} className="ti-mm-game-card" data-category={cat(tag)} onClick={() => open(id)}>
+                <span className="ti-mm-game-meta"><span className={`ti-mm-category-badge ti-mm-category-${cat(tag)}`}>{tagName(tag)}</span>{n > 0 && <span className="ti-mm-played" data-plain="1">{t(`${n} rounds`, `${n} tur`)}</span>}</span>
+                <span className="ti-mm-game-header">
+                  <span className={`ti-mm-game-emoji ti-gc ti-gc-${GC[id] ?? 'blue'}`}><Ico k={id} size={22} /></span>
+                  <span className="ti-mm-game-info"><span className="ti-mm-game-title">{SITE_NAME[id] ?? g.name}</span><span className="ti-mm-game-description">{desc.length > 170 ? `${desc.slice(0, 167).replace(/\s+\S*$/, '')}…` : desc}</span></span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        {f === 'multi' && <p className="hub-note">{t('The site’s online multiplayer room (marketmakinggames.com) needs the internet; here Market of Cards is played against computer traders.', 'Sitenin çevrimiçi çok oyunculu odası (marketmakinggames.com) internet ister; burada Market of Cards bilgisayar trader’lara karşı oynanır.')}</p>}
       </div>
-      <div className="hub-grid4">
-        {games.map((id) => {
-          const g = gameById(id)!; const r = RULES[id]; const tag = MM_TAG[id]; const n = history[id]?.length ?? 0;
-          const desc = r ? (tr ? r.summary[1] : r.summary[0]) : '';
-          return (
-            <button key={id} className={`hub-card hub-game tag-${tag}`} onClick={() => open(id)}>
-              <span className="hub-tag"><i />{tagName(tag)}</span>
-              <span className="hub-game-head"><span className="hub-ico">{MM_ICO[id]}</span><b>{g.name}</b></span>
-              <span className="hub-game-desc">{desc.length > 170 ? `${desc.slice(0, 167).replace(/\s+\S*$/, '')}…` : desc}</span>
-              <span className="hub-game-foot"><span>{t(g.time[0], g.time[1])}</span>{n > 0 && <span>{t(`${n} rounds`, `${n} tur`)}</span>}</span>
-            </button>
-          );
-        })}
-      </div>
-      {f === 'multi' && <p className="hub-note">{t('The site’s online multiplayer room (marketmakinggames.com) needs the internet; here Market of Cards is played against computer traders.', 'Sitenin çevrimiçi çok oyunculu odası (marketmakinggames.com) internet ister; burada Market of Cards bilgisayar trader’lara karşı oynanır.')}</p>}
     </div>
   );
 }
-

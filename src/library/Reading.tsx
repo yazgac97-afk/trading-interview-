@@ -5,7 +5,7 @@ import { toggleBookmark, useBookmarks } from '../lib/ui';
 import { useEffect, useRef, useState } from 'react';
 import { NotesBox } from './Notes';
 import { loadRead, saveRead, useT } from '../lib/store';
-import { Md, registerImages } from '../ui/Md';
+import { imageOf, Md, registerImages } from '../ui/Md';
 import type { LibNav, LibView, ReadTab } from './nav';
 
 interface Page { sec: 'firms' | 'articles'; g: string; t: string; b: string }
@@ -16,6 +16,8 @@ export const VIDEOS = DATA.videos;
 const GROUP: Record<Exclude<ReadTab, 'articles' | 'videos'>, string> = { profiles: 'Company profiles', guides: 'Firm interview guides', lists: 'Prop trading firm lists', overviews: 'Industry overviews', examples: 'Example questions', site: 'Site guides' };
 const pagesOf = (tab: ReadTab) => PAGES.map((p, i) => [p, i] as const).filter(([p]) => (tab === 'articles' ? p.sec === 'articles' : tab !== 'videos' && p.g === GROUP[tab]));
 const rk = (i: number) => `r:${PAGES[i].t}`;
+/** First figure of a page: the card picture of the blog grid. */
+const firstImg = (b: string) => { const m = b.match(/!\[[^\]]*\]\(img:([^)\s]+)\)/); return m ? imageOf(m[1]) : undefined; };
 /** First real sentence of a page, for the list. */
 const blurb = (b: string) => (b.split('\n').find((l) => l.length > 60 && !l.startsWith('#') && !l.startsWith('[') && !l.startsWith('@') && !l.startsWith('![')) || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_#>]/g, '').trim().slice(0, 150);
 
@@ -38,33 +40,45 @@ function ReadingList({ tab, nav }: { tab: ReadTab; nav: LibNav }) {
   const blog = ['articles', 'videos', 'site'].includes(tab);
   const shownTabs = tabs.filter(([k]) => ['articles', 'videos', 'site'].includes(k) === blog);
   const rows = pagesOf(tab).filter(([p]) => !q || p.t.toLowerCase().includes(q.toLowerCase()) || p.b.toLowerCase().includes(q.toLowerCase()));
+  const label: Record<string, string> = Object.fromEntries(tabs.map(([k, l]) => [k, l]));
   return (
-    <div className="col" style={{ gap: 14 }}>
-      <div><h1>{blog ? t('Blog', 'Blog') : t('Firms library', 'Firma kütüphanesi')}</h1>
-        <p className="muted" style={{ maxWidth: 760 }}>{blog ? t('The site\'s articles, videos and guide pages, all offline.', 'Sitenin makaleleri, videoları ve rehber sayfaları; hepsi çevrimdışı.') : t('What each firm does and how it hires, interview guides, lists of prop firms by city and example questions, all offline.', 'Her firmanın ne yaptığı ve nasıl işe aldığı, mülakat rehberleri, şehirlere göre prop firma listeleri ve örnek sorular; hepsi çevrimdışı.')}</p></div>
-      <div className="tabs" style={{ margin: 0 }}>{shownTabs.map(([k, label, n]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => (nav.tab ?? nav.replace)({ page: 'read', tab: k })}>{label} ({n})</button>)}</div>
-      {tab === 'videos' ? (
-        <section className="wl">
-          {VIDEOS.map((v) => (
-            <a key={v.u} className="lib-row vid" href={v.u.replace('/embed/', '/watch?v=')} target="_blank" rel="noopener noreferrer">
-              <span className="nm">{v.t}</span><span className="ms">YouTube</span><span className="go">↗</span>
-            </a>
-          ))}
-          <div className="faint" style={{ padding: '10px 16px', fontSize: 12 }}>{t('Videos play on YouTube and need an internet connection.', 'Videolar YouTube\'da oynar ve internet bağlantısı ister.')}</div>
-        </section>
-      ) : (
-        <>
-          <input className="field" style={{ maxWidth: 420 }} placeholder={t('Search these pages…', 'Bu sayfalarda ara…')} value={q} onChange={(e) => setQ(e.target.value)} />
-          <section className="wl">
-            {rows.map(([p, i]) => (
-              <button key={i} className="lib-row art" onClick={() => nav.go({ page: 'article', i })}>
-                <span className="nm">{p.t}</span><span className="ms">{blurb(p.b)}</span><span className="ck">{read[rk(i)] ? '✓' : ''}</span><span className="go">›</span>
-              </button>
+    <div className="hub ti-site">
+      <header className="hub-head"><h1 className="hub-title">{blog ? t('Blog', 'Blog') : t('Firms library', 'Firma kütüphanesi')}</h1>
+        <p className="hub-lead">{blog ? t('Stay informed with the site\'s articles, videos and guide pages, all offline.', 'Sitenin makaleleri, videoları ve rehber sayfaları; hepsi çevrimdışı.') : t('What each firm does and how it hires, interview guides, lists of prop firms by city and example questions, all offline.', 'Her firmanın ne yaptığı ve nasıl işe aldığı, mülakat rehberleri, şehirlere göre prop firma listeleri ve örnek sorular; hepsi çevrimdışı.')}</p></header>
+      <div className="ti-blog-content">
+        <div className="ti-blog-filters">
+          <div className="ti-category-filters" role="tablist">{shownTabs.map(([k, l, n]) => <button key={k} role="tab" aria-selected={tab === k} className={`ti-filter-btn ${tab === k ? 'active' : ''}`} onClick={() => (nav.tab ?? nav.replace)({ page: 'read', tab: k })}>{l} <span className="ti-filter-n" data-plain="1">{n}</span></button>)}</div>
+          {tab !== 'videos' && <div className="ti-blog-search"><input className="ti-search-input" placeholder={t('Search…', 'Ara…')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('Search these pages', 'Bu sayfalarda ara')} />{q && <button className="ti-search-clear visible" onClick={() => setQ('')} aria-label={t('Clear', 'Temizle')}>×</button>}</div>}
+        </div>
+        {tab === 'videos' ? (
+          <div className="ti-posts-grid">
+            {VIDEOS.map((v) => (
+              <article key={v.u} className="ti-post-card">
+                <a className="ti-post-card-image ti-post-noimg" href={v.u.replace('/embed/', '/watch?v=')} target="_blank" rel="noopener noreferrer"><span className="ti-post-play" aria-hidden="true">▶</span></a>
+                <div className="ti-post-card-content">
+                  <div className="ti-post-card-category"><span className="ti-category-badge ti-category-badge--small">YouTube</span></div>
+                  <h2 className="ti-post-card-title"><a href={v.u.replace('/embed/', '/watch?v=')} target="_blank" rel="noopener noreferrer">{v.t}</a></h2>
+                  <div className="ti-post-card-meta"><span className="ti-card-date">{t('Needs internet', 'İnternet gerekir')}</span><a className="ti-post-card-link" href={v.u.replace('/embed/', '/watch?v=')} target="_blank" rel="noopener noreferrer">{t('Watch', 'İzle')} ↗</a></div>
+                </div>
+              </article>
             ))}
-            {!rows.length && <div className="banner info" style={{ margin: 12 }}>{t('Nothing matches.', 'Eşleşen sayfa yok.')}</div>}
-          </section>
-        </>
-      )}
+          </div>
+        ) : (
+          <div className="ti-posts-grid">
+            {rows.map(([p, i]) => { const img = blog ? firstImg(p.b) : undefined; const go = () => nav.go({ page: 'article', i }); return (
+              <article key={i} className={`ti-post-card ${img ? '' : 'ti-post-card--text'}`}>
+                {blog && <button className={`ti-post-card-image ${img ? '' : 'ti-post-noimg'}`} onClick={go} aria-label={p.t}>{img ? <img className="ti-card-img" src={img} alt="" loading="lazy" /> : <span className="ti-post-initial" data-plain="1">{p.t.slice(0, 1)}</span>}</button>}
+                <div className="ti-post-card-content">
+                  <div className="ti-post-card-category"><span className="ti-category-badge ti-category-badge--small">{p.sec === 'articles' ? t('Article', 'Makale') : label[tab]}</span></div>
+                  <h2 className="ti-post-card-title"><button onClick={go}>{p.t}</button></h2>
+                  <div className="ti-post-card-excerpt"><p>{blurb(p.b)}</p></div>
+                  <div className="ti-post-card-meta"><span className="ti-card-date">{read[rk(i)] ? t('Read ✓', 'Okundu ✓') : t('Not read yet', 'Henüz okunmadı')}</span><button className="ti-post-card-link" onClick={go}>{t('Read more →', 'Devamını oku →')}</button></div>
+                </div>
+              </article>); })}
+            {!rows.length && <div className="banner info">{t('Nothing matches.', 'Eşleşen sayfa yok.')}</div>}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

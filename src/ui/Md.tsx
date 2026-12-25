@@ -10,6 +10,8 @@ const md = new Marked({ gfm: true, breaks: false });
 /** Figures copied from the site, by id. Each library module registers its own set when it loads. */
 const IMAGES: Record<string, string> = {};
 export const registerImages = (m: Record<string, string>) => { Object.assign(IMAGES, m); };
+/** The image behind an img:<id> reference, if it is registered. */
+export const imageOf = (id: string): string | undefined => IMAGES[id];
 md.use({
   renderer: {
     // Raw HTML in a captured text is shown as text, never run.

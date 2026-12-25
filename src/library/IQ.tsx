@@ -9,9 +9,10 @@ import { srsUpdate } from '../lib/srs';
 import { toggleBookmark, useBookmarks } from '../lib/ui';
 import { Md, registerImages } from '../ui/Md';
 import { NO_FILTER, type IqFilter, type IqTab, type LibNav, type LibView } from './nav';
-import { findLessonFor } from './Courses';
+import { COURSES, findLessonFor } from './Courses';
 import { addCards } from '../lib/flashcards';
 import { parseExact, draftNote } from '../lib/rational';
+import { Ico } from '../ui/siteIcons';
 
 interface BT { n: number; a?: string; x?: string; r?: string[]; k?: string }
 export interface Q { id: number; s: string; t: string; c: string; u: string; d: string; q?: string; h?: string; a?: string; sol?: string; co?: number[]; bt?: BT }
@@ -81,78 +82,201 @@ export default function IQ({ view, nav }: { view: LibView; nav: LibNav }) {
   return null;
 }
 
+const findCompanyCourse = () => COURSES.findIndex((c) => c.name === 'Company Preparation Courses');
+const openPage = (v: object) => window.dispatchEvent(new CustomEvent('ti-open-page', { detail: v }));
+const PLAN_LOOK: Record<string, [string, string, string, string]> = {
+  // icon, tile colour, EN line, TR line (the site's study plan cards)
+  Cards: ['cards', 'indigo', 'Practice card questions', 'Kart soruları pratiği'],
+  Coins: ['probbet', 'amber', 'Practice coin questions', 'Yazı-tura soruları pratiği'],
+  Dice: ['dicecards', 'pink', 'Practice dice questions', 'Zar soruları pratiği'],
+  'Quant Guide': ['chart', 'green', 'For future Quant Traders and Quant Researchers', 'Geleceğin quant trader ve araştırmacıları için'],
+};
+
+/** One of the site's filter buttons with its drop-down list (single choice). */
+function Drop({ label, value, items, onPick, disabled }: { label: string; value: string; items: [string, string][]; onPick: (v: string) => void; disabled?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (!open) return; const f = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); }; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); }; document.addEventListener('mousedown', f); document.addEventListener('keydown', k); return () => { document.removeEventListener('mousedown', f); document.removeEventListener('keydown', k); }; }, [open]);
+  const cur = items.find(([v]) => v === value);
+  return (
+    <div className="btq-dropdown" ref={ref}>
+      <button className={`btq-filter-button ${open ? 'active' : ''} ${value ? 'has-value' : ''}`} disabled={disabled} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span>{cur && value ? cur[1] : label}</span><Ico k="chevD" size={16} />
+      </button>
+      {open && <div className="btq-dropdown-menu show" role="listbox">
+        {value && <button className="btq-dropdown-item" onClick={() => { onPick(''); setOpen(false); }}><span className="item-text">{label}</span></button>}
+        {items.map(([v, l]) => <button key={v} role="option" aria-selected={v === value} className={`btq-dropdown-item ${v === value ? 'active' : ''}`} onClick={() => { onPick(v); setOpen(false); }}><span className="item-text">{l}</span>{v === value && <span className="checkmark">✓</span>}</button>)}
+      </div>}
+    </div>
+  );
+}
+
+type SortKey = 'title' | 'category' | 'subcategory' | 'difficulty' | 'status';
+const DIFF_RANK: Record<string, number> = { Easy: 0, Medium: 1, Hard: 2 };
+
 function QuestionsHome({ tab, nav, rule, from }: { tab: IqTab; nav: LibNav; rule?: string; from?: string }) {
   const t = useT(); const lang = useLang(); const tr = lang === 'tr';
   const N = (n: number) => n.toLocaleString(tr ? 'tr-TR' : 'en-US');
-  const [both, setBoth] = useState<boolean>(() => loadPrefs('iq-bilingual', { on: false }).on);
   const m = useMarks();
-  const [f, setF] = useFilter()
-  const all = countBy(QS, m);
-  const shown = useMemo(() => applyFilter(f, m), [f, m]);
-  const setTab = (tb: IqTab) => (nav.tab ?? nav.replace)({ page: 'iq', tab: tb });
-  const pick = (patch: Partial<IqFilter>) => { setF({ ...NO_FILTER, ...patch }); setTab('list'); };
-  return (
+  const [f, setF] = useFilter();
+  const [pTab, setPTab] = useState<'cat' | 'co'>(tab === 'firms' ? 'co' : 'cat');
+  const [drawer, setDrawer] = useState<string | null>(null);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [sort, setSort] = useState<[SortKey, 1 | -1]>(['title', 1]);
+  const [limit, setLimit] = useState(50);
+  const [size, setSize] = useState<number>(20);
+  const bankRef = useRef<HTMLDivElement>(null);
+  useEffect(() => setLimit(50), [f, sort]);
+  const shown = useMemo(() => {
+    const st = (q: Q) => { const s = m[q.id]?.s; return s === 'solved' ? 0 : s === 'review' ? 1 : s === 'missed' ? 2 : 3; };
+    const key: Record<SortKey, (q: Q) => string | number> = { title: (q) => q.t.toLowerCase(), category: (q) => q.c, subcategory: (q) => q.u, difficulty: (q) => DIFF_RANK[q.d] ?? 9, status: st };
+    const k = key[sort[0]];
+    return applyFilter(f, m).sort((a, b) => { const x = k(a), y = k(b); return (x < y ? -1 : x > y ? 1 : byTitle(a, b)) * sort[1]; });
+  }, [f, m, sort]);
+  if (tab === 'rules') return (
     <div className="col" style={{ gap: 14 }}>
-      <div>
-        <h1>{t('Interview questions', 'Mülakat soruları')}</h1>
-        <p className="muted" style={{ maxWidth: 760 }}>{t('All 1,071 questions of the site with hints, answers and full solutions, the firms that ask them, and your own progress.', 'Sitedeki 1.071 sorunun tamamı: ipuçları, cevaplar ve tam çözümler, hangi firmaların sorduğu ve kendi ilerlemeniz.')}</p>
+      <div><h1>{t('Brain teaser rules', 'Brain teaser kuralları')}</h1></div>
+      <RulesCatalogue open={rule} from={from} back={nav.back} />
+    </div>
+  );
+  const all = countBy(QS, m);
+  const filtered = JSON.stringify(f) !== JSON.stringify(NO_FILTER);
+  const toBank = (patch: Partial<IqFilter>) => { setF({ ...NO_FILTER, ...patch }); setDrawer(null); setTimeout(() => bankRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 30); };
+  const ids = shown.map((q) => q.id);
+  const startSession = () => { const pickIds = shuffle(ids).slice(0, size || ids.length); if (pickIds.length) nav.go({ page: 'q', id: pickIds[0], list: pickIds, session: true }); };
+  const firmCounts = COMPANIES.map((c, i) => [c, i, QS.filter((q) => q.co?.includes(i)).length] as const).sort((a, b) => b[2] - a[2]);
+  const topFirms = firmCounts.slice(0, 10); const moreFirms = firmCounts.slice(10);
+  const subsOf = [...new Set(QS.filter((q) => !f.cat || q.c === f.cat).map((q) => q.u))].sort();
+  const solvedOf = (qs: Q[]) => qs.filter((q) => m[q.id]?.s === 'solved').length;
+  const ppRows: [string, Q[], Partial<IqFilter>][] = pTab === 'cat'
+    ? CATS.map((c) => [catName(c, tr), QS.filter((q) => q.c === c), { cat: c }])
+    : COMPANIES.map((c, i) => [c, QS.filter((q) => q.co?.includes(i)), { firm: i }]);
+  const dr = drawer ? ppRows.find(([n]) => n === drawer) : undefined;
+  const th = (k: SortKey, label: string, center?: boolean) => (
+    <th className={`btq-sort ${sort[0] === k ? `sorted ${sort[1] > 0 ? 'asc' : 'desc'}` : ''}`} style={center ? { textAlign: 'center' } : undefined} onClick={() => setSort([k, sort[0] === k ? (sort[1] > 0 ? -1 : 1) : 1])} aria-sort={sort[0] === k ? (sort[1] > 0 ? 'ascending' : 'descending') : 'none'}>{label}</th>
+  );
+  const explore = (ico: string, gc: string, title: string, desc: string, go: () => void) => (
+    <button className="btq-explore-card" onClick={go}>
+      <span className={`btq-explore-icon ti-gc ti-gc-${gc}`}><Ico k={ico} size={20} /></span>
+      <span className="btq-explore-text"><span className="btq-explore-title">{title}</span><span className="btq-explore-desc">{desc}</span></span>
+      <span className="btq-explore-arrow">→</span>
+    </button>
+  );
+  return (
+    <div className="hub ti-site btq">
+      <header className="hub-head"><h1 className="hub-title">{t('Interview Questions', 'Mülakat soruları')}</h1></header>
+      <div className="btq-top-row">
+        <div className="btq-left-column">
+          <div className="introduction"><p>{t('Discover a comprehensive collection of interview questions for aspiring traders and quants. Easily filter the questions by category, subcategory, or company to find exactly what you need. Effortlessly track your progress across categories and subcategories. Looking for online assessments tailored to specific firms? Explore our ', 'Trader ve quant adayları için kapsamlı mülakat soruları. Soruları kategoriye, alt kategoriye veya firmaya göre süz, aradığını bul; kategoriler ve alt kategoriler boyunca ilerlemeni takip et. Firmalara özel online testler mi arıyorsun? ')}<button className="linkish ti-inline-link" onClick={() => nav.go({ page: 'course', c: Math.max(0, findCompanyCourse()) })}>{t('Company Preparation Courses', 'Firma hazırlık kurslarına')}</button>{t(' and get ready to ace your interviews!', ' göz at ve mülakatlarına hazırlan!')}</p></div>
+          <div className="btq-explore-row">
+            {explore('clock', 'amber', t('Interview Questions Trainer', 'Mülakat soruları antrenörü'), t('Create your own assessment', 'Kendi testini kur'), () => nav.openGame('iq-trainer'))}
+            {explore('gamepad', 'blue', t('Market Making Games', 'Piyasa yapıcılık oyunları'), t('Play & sharpen your edge', 'Oyna, keskinleş'), () => openPage({ page: 'mmgames' }))}
+            {explore('cap', 'purple', t('All Courses', 'Tüm kurslar'), t('The full prep platform', 'Hazırlık platformunun tamamı'), () => nav.go({ page: 'courses' }))}
+            {explore('building', 'teal', t('Firms & Mock Interviews', 'Firmalar ve deneme mülakatları'), t('Explore firms & careers', 'Firmalar ve kariyer'), () => openPage({ page: 'firms' }))}
+          </div>
+          <div className="btq-study-plans-desktop">
+            <div className="btq-study-plans-grid">
+              {PLANS.map((p) => {
+                const [ico, gc, en, trd] = PLAN_LOOK[p.name] ?? ['list', 'slate', '', ''];
+                const done = p.items.filter((i) => m[i]?.s === 'solved').length; const pct = p.items.length ? Math.round((done / p.items.length) * 100) : 0;
+                return (
+                  <button key={p.name} className="btq-study-plan-card-link" onClick={() => nav.go({ page: 'plan', name: p.name })}>
+                    <div className={`btq-study-plan-card ti-gc-${gc}`}><div className="btq-card-body">
+                      <div className="btq-plan-head"><span className="btq-plan-icon ti-gc"><Ico k={ico} size={21} /></span><div className="btq-plan-title">{tr ? PLAN_TR[p.name] ?? p.name : p.name}</div></div>
+                      <div className="btq-plan-description">{t(en, trd)}</div>
+                      <div className="btq-plan-progress"><div className="btq-plan-progress-track"><span style={{ width: `${pct}%` }} /></div>
+                        <div className="btq-plan-progress-label" data-plain="1"><span>{done} / {p.items.length} {t('completed', 'tamamlandı')}</span><span className="btq-plan-progress-pct">{pct}%</span></div></div>
+                      <div className="btq-card-footer"><span className="btq-cta-text">{t('Start Study Plan', 'Plana başla')} <span className="btq-cta-arrow">→</span></span></div>
+                    </div></div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+        <div className="btq-right-column">
+          <div className="progress-tabs-container">
+            <div className="progress-tabs" role="tablist">
+              <button role="tab" aria-selected={pTab === 'cat'} className={`progress-tab ${pTab === 'cat' ? 'active' : ''}`} onClick={() => { setPTab('cat'); setDrawer(null); }}>{t('By Category', 'Kategoriye göre')}</button>
+              <button role="tab" aria-selected={pTab === 'co'} className={`progress-tab ${pTab === 'co' ? 'active' : ''}`} onClick={() => { setPTab('co'); setDrawer(null); }}>{t('By Company', 'Firmaya göre')}</button>
+            </div>
+            <div className={`btq-pp ${dr ? 'btq-pp-open' : ''}`}>
+              <div className="btq-pp-list">
+                {ppRows.map(([name, qs, patch]) => { const d = solvedOf(qs); return (
+                  <div key={name} className="btq-pp-row" role="button" tabIndex={0} onClick={() => setDrawer(name)} onKeyDown={(e) => { if (e.key === 'Enter') setDrawer(name); }}>
+                    <span className="btq-pp-name"><span className="btq-progress-filter" onClick={(e) => { e.stopPropagation(); toBank(patch); }}>{name}</span></span>
+                    <span className="btq-pp-bar"><span style={{ width: `${qs.length ? (d / qs.length) * 100 : 0}%` }} /></span>
+                    <span className="btq-pp-count" data-plain="1">{d} / {qs.length}</span>
+                    <Ico k="chevR" size={14} />
+                  </div>); })}
+              </div>
+              {pTab === 'cat' && <div className="btq-pp-total" data-plain="1"><span>{t('Total', 'Toplam')}</span><span>{all.solved} / {N(QS.length)}</span></div>}
+              <div className="btq-pp-backdrop" onClick={() => setDrawer(null)} />
+              <div className={`btq-pp-drawer ${dr ? 'open' : ''}`} aria-hidden={!dr}>
+                {dr && <>
+                  <div className="btq-pp-drawer-head"><span className="btq-pp-drawer-title">{dr[0]}</span><button className="btq-pp-drawer-close" onClick={() => setDrawer(null)} aria-label={t('Close', 'Kapat')}>✕</button></div>
+                  <div className="btq-pp-drawer-body">
+                    <div className="btq-pp-drawer-summary" data-plain="1">{t(`${solvedOf(dr[1])} of ${dr[1].length} completed`, `${dr[1].length} sorudan ${solvedOf(dr[1])} tamamlandı`)} · {dr[1].length ? Math.round((solvedOf(dr[1]) / dr[1].length) * 100) : 0}%</div>
+                    <div className="btq-pp-section-label">{pTab === 'cat' ? t('Subcategories', 'Alt kategoriler') : t('Categories', 'Kategoriler')}</div>
+                    {[...new Set(dr[1].map((q) => (pTab === 'cat' ? q.u : q.c)))].sort().map((k) => { const qs = dr[1].filter((q) => (pTab === 'cat' ? q.u : q.c) === k); const d = solvedOf(qs); return (
+                      <div key={k} className="btq-pp-subrow"><span className="btq-pp-subname"><span className="btq-progress-filter" onClick={() => toBank(pTab === 'cat' ? { ...dr[2], sub: k } : { ...dr[2], cat: k })}>{pTab === 'cat' ? k : catName(k, tr)}</span></span><span className="btq-pp-subbar"><span style={{ width: `${(d / qs.length) * 100}%` }} /></span><span className="btq-pp-subcount" data-plain="1">{d} / {qs.length}</span></div>); })}
+                    <div className="btq-pp-section-label">{t('Difficulties', 'Zorluklar')}</div>
+                    {(['Easy', 'Medium', 'Hard'] as const).map((k) => { const qs = dr[1].filter((q) => q.d === k); if (!qs.length) return null; const d = solvedOf(qs); return (
+                      <div key={k} className="btq-pp-subrow"><span className="btq-pp-subname"><span className="btq-progress-filter" onClick={() => toBank({ ...dr[2], diff: k })}>{tr ? DIFF_TR[k] : k}</span></span><span className="btq-pp-subbar"><span style={{ width: `${(d / qs.length) * 100}%` }} /></span><span className="btq-pp-subcount" data-plain="1">{d} / {qs.length}</span></div>); })}
+                  </div>
+                </>}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div className="strip lib-strip">
-        <div><span className="k">{t('Questions', 'Soru')}</span><div className="v">{QS.length.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US')}</div></div>
-        <div><span className="k">{t('Solved', 'Çözüldü')}</span><div className="v up">{all.solved}</div></div>
-        <div><span className="k">{t('To review', 'Tekrar bakılacak')}</span><div className="v gold">{all.review}</div></div>
-        <div><span className="k">{t('Missed', 'Yapılamadı')}</span><div className="v down">{all.missed}</div></div>
-        <div><span className="k">{t('Not started', 'Başlanmadı')}</span><div className="v">{N(QS.length - all.solved - all.review - all.missed)}</div></div>
+
+      <div className="interview-questions-section btq-bank" ref={bankRef}>
+        <div className="btq-filters-wrapper">
+          <div className="btq-filter-tags-container btq-company-row">
+            {topFirms.map(([c, i, n]) => <button key={c} className={`btq-company-tag ${f.firm === i ? 'active' : ''}`} onClick={() => setF({ ...f, firm: f.firm === i ? -1 : i })}>{c}<span className="btq-company-tag-count" data-plain="1">{n}</span>{f.firm === i && <span className="btq-filter-tag-remove" aria-hidden="true"> ×</span>}</button>)}
+            {moreFirms.length > 0 && <div className="btq-company-more">
+              <button className="btq-company-more-button" aria-expanded={moreOpen} onClick={() => setMoreOpen(!moreOpen)}>{t(`More firms (${moreFirms.length})`, `Diğer firmalar (${moreFirms.length})`)}<Ico k="chevD" size={14} /></button>
+              {moreOpen && <div className="btq-dropdown-menu btq-company-more-menu show">
+                {moreFirms.map(([c, i, n]) => <button key={c} className={`btq-dropdown-item btq-company-more-item ${f.firm === i ? 'active' : ''}`} onClick={() => { setF({ ...f, firm: f.firm === i ? -1 : i }); setMoreOpen(false); }}><span className="item-text">{c}</span><span className="btq-company-more-count" data-plain="1">{n}</span></button>)}
+              </div>}
+            </div>}
+          </div>
+          <div className="btq-filters-container">
+            <Drop label={t('Categories', 'Kategoriler')} value={f.cat} items={CATS.map((c) => [c, catName(c, tr)])} onPick={(v) => setF({ ...f, cat: v, sub: '' })} />
+            <Drop label={t('Subcategories', 'Alt kategoriler')} value={f.sub} items={subsOf.map((x) => [x, x])} onPick={(v) => setF({ ...f, sub: v })} />
+            <Drop label={t('Difficulty', 'Zorluk')} value={f.diff} items={(['Easy', 'Medium', 'Hard'] as const).map((d) => [d, tr ? DIFF_TR[d] : d])} onPick={(v) => setF({ ...f, diff: v })} />
+            <Drop label={t('Status', 'Durum')} value={f.status} items={[['new', t('Not started', 'Başlanmadı')], ['solved', t('Solved', 'Çözüldü')], ['review', t('To review', 'Tekrar bakılacak')], ['missed', t('Missed', 'Yapılamadı')]]} onPick={(v) => setF({ ...f, status: v })} />
+            <div className="btq-search-wrapper"><Ico k="search" size={15} /><input className={`btq-search-input ${f.q ? 'has-value' : ''}`} placeholder={t('Search by title…', 'Başlıkta ara…')} value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} aria-label={t('Search by title', 'Başlıkta ara')} /><button className="btq-search-clear" onClick={() => setF({ ...f, q: '' })} aria-label={t('Clear', 'Temizle')}>×</button></div>
+            <button className={`btq-filter-button btq-reset ${filtered ? '' : 'btq-disabled'}`} disabled={!filtered} onClick={() => setF(NO_FILTER)}>{t('Reset Filters', 'Filtreleri sıfırla')}<Ico k="reset" size={14} /></button>
+          </div>
+        </div>
+        <div className="btq-bank-meta">
+          <span className="btq-practice">
+            <span className="faint">{t('Practice session', 'Antrenman')}:</span>
+            <Seg value={size} options={[{ v: 10, label: '10' }, { v: 20, label: '20' }, { v: 50, label: '50' }, { v: 0, label: t('All', 'Hepsi') }]} onChange={setSize} />
+            <button className="btn primary sm" disabled={!shown.length} onClick={startSession}>{t('Start practice', 'Antrenmanı başlat')}</button>
+            <button className="btn sm" disabled={!shown.length} onClick={() => { const r = shown[Math.floor(Math.random() * shown.length)]; nav.go({ page: 'q', id: r.id, list: ids }); }}>{t('Random question', 'Rastgele soru')}</button>
+            <button className="linkish" onClick={() => (nav.tab ?? nav.replace)({ page: 'iq', tab: 'rules' })}>{t('Brain teaser rules (47)', 'Brain teaser kuralları (47)')}</button>
+          </span>
+          <div className={`interview-questions-count ${filtered ? 'filtered' : ''}`} data-plain="1">{N(shown.length)} {t('questions', 'soru')}</div>
+        </div>
+        <div className="table-container">
+          <table id="btq-questions-table">
+            <thead><tr>{th('title', t('Title', 'Başlık'))}{th('category', t('Category', 'Kategori'))}{th('subcategory', t('Subcategory', 'Alt kategori'))}{th('difficulty', t('Difficulty', 'Zorluk'), true)}{th('status', t('Status', 'Durum'), true)}</tr></thead>
+            <tbody>
+              {shown.slice(0, limit).map((q) => { const s = m[q.id]?.s; return (
+                <tr key={q.id} onClick={() => nav.go({ page: 'q', id: q.id, list: ids })} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') nav.go({ page: 'q', id: q.id, list: ids }); }}>
+                  <td><span className="row-link">{q.t}</span></td><td>{catName(q.c, tr)}</td><td>{q.u}</td>
+                  <td className={`td-${q.d.toLowerCase()}`}><span className={`btq-diff-pill btq-diff-${q.d.toLowerCase()}`}>{tr ? DIFF_TR[q.d] ?? q.d : q.d}</span></td>
+                  <td className="question-table-status"><span className={`btq-status btq-status-${s ?? 'todo'}`} title={s === 'solved' ? t('Solved', 'Çözüldü') : s === 'review' ? t('To review', 'Tekrar bakılacak') : s === 'missed' ? t('Missed', 'Yapılamadı') : t('Not Started', 'Başlanmadı')}><Ico k={s === 'solved' ? 'done' : 'todo'} size={20} /></span></td>
+                </tr>); })}
+            </tbody>
+          </table>
+          {!shown.length && <div className="banner info" style={{ margin: 12 }}>{t('No question matches these filters.', 'Bu filtrelere uyan soru yok.')}</div>}
+        </div>
+        {shown.length > limit && <div className="btq-table-footer"><button className="btn" onClick={() => setLimit(limit + 100)}>{t('Show more', 'Daha fazla göster')} ({N(shown.length - limit)})</button></div>}
       </div>
-      <div className="tabs" style={{ margin: '4px 0 0' }}>
-        <button className={tab === 'cats' ? 'on' : ''} onClick={() => setTab('cats')}>{t('By category', 'Kategoriye göre')}</button>
-        <button className={tab === 'list' ? 'on' : ''} onClick={() => setTab('list')}>{t('Questions', 'Sorular')} ({N(shown.length)})</button>
-        <button className={tab === 'firms' ? 'on' : ''} onClick={() => setTab('firms')}>{t('By firm', 'Firmaya göre')}</button>
-        <button className={tab === 'rules' ? 'on' : ''} onClick={() => setTab('rules')}>{t('Brain teaser rules', 'Brain teaser kuralları')} (47)</button>
-      </div>
-
-      {tab === 'cats' && tr && <label className="row faint" style={{ gap: 6, fontSize: 12.5 }}><input type="checkbox" checked={both} onChange={(e) => { setBoth(e.target.checked); savePrefs('iq-bilingual', { on: e.target.checked }); }} />Kategori adlarının İngilizcesini de göster</label>}
-      {tab === 'cats' && (
-        <section className="wl">
-          <div className="lib-cols cat"><span>{t('Category', 'Kategori')}</span><span>{t('Subcategories', 'Alt kategoriler')}</span><span className="r">{t('Easy', 'Kolay')}</span><span className="r">{t('Medium', 'Orta')}</span><span className="r">{t('Hard', 'Zor')}</span><span>{t('Progress', 'İlerleme')}</span><span /></div>
-          {CATS.map((c) => {
-            const qs = QS.filter((q) => q.c === c); const k = countBy(qs, m); const subsN = new Set(qs.map((q) => q.u)).size;
-            return (
-              <button key={c} className="lib-row cat" onClick={() => pick({ cat: c })}>
-                <span className="nm">{catName(c, tr)}{tr && both && <small className="faint"> {c}</small>}</span>
-                <span className="ms">{subsN}</span>
-                {(['Easy', 'Medium', 'Hard'] as const).map((d) => <span key={d} className="r mono">{qs.filter((q) => q.d === d).length}</span>)}
-                <span className="pg"><Prog done={k.solved} total={qs.length} /><span className="mono faint">{N(k.solved)} / {N(qs.length)}</span></span>
-                <span className="go">›</span>
-              </button>
-            );
-          })}
-          <div className="lib-row cat total"><span className="nm">{t('Total', 'Toplam')}</span><span className="ms">{new Set(QS.map((q) => q.c + q.u)).size}</span>
-            {(['Easy', 'Medium', 'Hard'] as const).map((d) => <span key={d} className="r mono">{QS.filter((q) => q.d === d).length}</span>)}
-            <span className="pg"><Prog done={all.solved} total={QS.length} /><span className="mono faint">{N(all.solved)} / {N(QS.length)}</span></span><span /></div>
-        </section>
-      )}
-
-      {tab === 'list' && <QuestionList f={f} setF={setF} shown={shown} m={m} nav={nav} />}
-
-      {tab === 'firms' && (
-        <section className="wl">
-          <div className="lib-cols firm"><span>{t('Firm', 'Firma')}</span><span className="r">{t('Questions', 'Soru')}</span><span>{t('Mostly asked', 'En çok sorulan')}</span><span>{t('Progress', 'İlerleme')}</span><span /></div>
-          {COMPANIES.map((c, i) => {
-            const qs = QS.filter((q) => q.co?.includes(i)); const k = countBy(qs, m);
-            const top = Object.entries(qs.reduce<Record<string, number>>((a, q) => { a[q.c] = (a[q.c] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 3);
-            return (
-              <button key={c} className="lib-row firm" onClick={() => pick({ firm: i })}>
-                <span className="nm">{c}</span><span className="r mono">{qs.length}</span>
-                <span className="ms">{top.map(([cc, n]) => `${catName(cc, tr)} ${n}`).join(' · ')}</span>
-                <span className="pg"><Prog done={k.solved} total={qs.length} /><span className="mono faint">{k.solved} / {qs.length}</span></span><span className="go">›</span>
-              </button>
-            );
-          })}
-        </section>
-      )}
-
-      {tab === 'rules' && <RulesCatalogue open={rule} from={from} back={nav.back} />}
     </div>
   );
 }

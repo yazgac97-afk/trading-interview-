@@ -6,6 +6,7 @@ import { NotesBox } from './Notes';
 import { loadRead, saveRead, useLang, useT, type ReadMarks } from '../lib/store';
 import { Md, registerImages } from '../ui/Md';
 import type { LibNav, LibView } from './nav';
+import { FIRM_CLASS, Ico } from '../ui/siteIcons';
 
 interface Item { k: 'L' | 'T' | 'Q'; t: string; dp: number; b: string; g?: string; x?: number }
 interface Course { name: string; intro: string; items: Item[] }
@@ -35,19 +36,19 @@ export default function Courses({ view, nav }: { view: LibView; nav: LibNav }) {
 
 /** Course cards in the site's order, with its one-line description and a tinted icon. */
 const COURSE_CARD: [string, string, string, string, string][] = [
-  // name in courses.json, icon glyph, colour class, EN description, TR description
-  ['Mental Arithmetic', '×', 'c-violet', 'Practice rapid mental math calculations', 'Hızlı zihinden işlem pratiği'],
-  ['Sequences', '⋰', 'c-green', 'Learn pattern recognition and sequence analysis', 'Örüntü tanıma ve dizi analizi'],
-  ['Market Making', '⇅', 'c-blue', 'The most complete preparation course to prepare for market making games', 'Piyasa yapıcılık oyunlarına en kapsamlı hazırlık kursu'],
-  ['Probability and Statistics Theory', '%', 'c-green', 'Recap the probability and statistics theory and practice with interview questions', 'Olasılık ve istatistik teorisini tekrar et, mülakat sorularıyla çalış'],
-  ['Brain Teasers', '?', 'c-gold', 'Practice problem-solving and logical thinking', 'Problem çözme ve mantıksal düşünme pratiği'],
-  ['Derivatives Theory', '$', 'c-green', 'Learn about options, futures, ETFs and fixed-income concepts', 'Opsiyon, vadeli, ETF ve sabit getiri kavramları'],
-  ['Digital Assets - Crypto', '₿', 'c-gold', 'Understand the digital asset markets and the technologies involved', 'Dijital varlık piyasaları ve arkasındaki teknolojiler'],
-  ['Energy Trading', 'ϟ', 'c-red', 'Learn about the techniques and trading dynamics in energy markets', 'Enerji piyasalarında teknikler ve trading dinamikleri'],
-  ['Linear Algebra', '#', 'c-violet', 'Recap the theory and prepare for quant role interviews', 'Teoriyi tekrar et, quant rol mülakatlarına hazırlan'],
-  ['Asset Pricing', '∑', 'c-blue', 'Recap the asset pricing topics and practice with interview questions', 'Varlık fiyatlama konularını tekrar et, mülakat sorularıyla çalış'],
-  ['Programming', '</>', 'c-blue', 'Practice coding problems for trading roles and read about the dos and don\'ts', 'Trading rolleri için kodlama soruları ve yapılması/yapılmaması gerekenler'],
-  ['Machine Learning', '◈', 'c-violet', 'Learn the key concepts, algorithms, and applications relevant to trading', 'Trading için temel kavramlar, algoritmalar ve uygulamalar'],
+  // name in courses.json, line icon, tile colour (as on the site), EN description, TR description
+  ['Mental Arithmetic', 'mm-int', 'indigo', 'Practice rapid mental math calculations', 'Hızlı zihinden işlem pratiği'],
+  ['Sequences', 'seq-med', 'green', 'Learn pattern recognition and sequence analysis', 'Örüntü tanıma ve dizi analizi'],
+  ['Market Making', 'mmm', 'blue', 'The most complete preparation course to prepare for market making games', 'Piyasa yapıcılık oyunlarına en kapsamlı hazırlık kursu'],
+  ['Probability and Statistics Theory', 'dicecards', 'teal', 'Recap the probability and statistics theory and practice with interview questions', 'Olasılık ve istatistik teorisini tekrar et, mülakat sorularıyla çalış'],
+  ['Brain Teasers', 'puzzle', 'amber', 'Practice problem-solving and logical thinking', 'Problem çözme ve mantıksal düşünme pratiği'],
+  ['Derivatives Theory', 'dv-omm', 'green', 'Learn about options, futures, ETFs and fixed-income concepts', 'Opsiyon, vadeli, ETF ve sabit getiri kavramları'],
+  ['Digital Assets - Crypto', 'coin', 'orange', 'Understand the digital asset markets and the technologies involved', 'Dijital varlık piyasaları ve arkasındaki teknolojiler'],
+  ['Energy Trading', 'zap', 'red', 'Learn about the techniques and trading dynamics in energy markets', 'Enerji piyasalarında teknikler ve trading dinamikleri'],
+  ['Linear Algebra', 'grid', 'purple', 'Recap the theory and prepare for quant role interviews', 'Teoriyi tekrar et, quant rol mülakatlarına hazırlan'],
+  ['Asset Pricing', 'etf', 'teal', 'Recap the asset pricing topics and practice with interview questions', 'Varlık fiyatlama konularını tekrar et, mülakat sorularıyla çalış'],
+  ['Programming', 'code', 'slate', 'Practice coding problems for trading roles and read about the dos and don\'ts', 'Trading rolleri için kodlama soruları ve yapılması/yapılmaması gerekenler'],
+  ['Machine Learning', 'cpu', 'cyan', 'Learn the key concepts, algorithms, and applications relevant to trading', 'Trading için temel kavramlar, algoritmalar ve uygulamalar'],
 ];
 const FIRM_CODE: Record<string, string> = { 'Jane Street': 'JS', SIG: 'SIG', 'Citadel Securities': 'CS', DRW: 'DRW', 'Five Rings': 'FR', 'Jump Trading': 'JT', IMC: 'IMC', 'Flow Traders': 'FT', 'Maven Securities': 'MS', 'All Options': 'AO', Mako: 'MT', 'Akuna Capital': 'AC', 'Da Vinci': 'DV', 'Virtu Financial': 'VF', 'Mako Trading': 'MT', 'IMC Trading': 'IMC' };
 
@@ -57,39 +58,46 @@ function CourseList({ nav }: { nav: LibNav }) {
   const prog = (ci: number) => { const c = COURSES[ci]; const rd = c.items.filter(readable); const done = rd.filter((x) => m[key(ci, c.items.indexOf(x))]).length; return [done, rd.length] as const; };
   const company = COURSES.findIndex((c) => c.name === 'Company Preparation Courses');
   const firms = company < 0 ? [] : COURSES[company].items.map((it, i) => [it, i] as const).filter(([it]) => it.k === 'L');
+  const firmIntro = (name: string) => { const lines = COURSES[company].items.find((x) => x.t === name)?.b.split('\n').map((l) => l.replace(/[*_#>]/g, '').trim()).filter((l) => l.length > 40 && !l.startsWith('!') && !l.startsWith('[')) ?? []; const l = lines[0] ?? ''; return l.length > 110 ? `${l.slice(0, 107).replace(/\s+\S*$/, '')}…` : l; };
   return (
-    <div className="hub">
+    <div className="hub ti-site">
       <header className="hub-head"><h1 className="hub-title">{t('The Trading Interview Platform', 'Trading Interview Platformu')}</h1><p className="hub-lead">{t('Everything you need to land your dream trading role. Every lesson and topic of the 13 courses, readable offline.', 'Hayalindeki trading rolü için gereken her şey. 13 kursun bütün ders ve konuları, çevrimdışı.')}</p></header>
-      <section className="hub-sec">
-        <div className="hub-kicker">{t('Learn', 'Öğren')}</div>
-        <h2 className="hub-h2">{t('Courses', 'Kurslar')}</h2>
-        <p className="hub-sublead">{t('Structured courses covering every topic trading firms test, from mental math to derivatives.', 'Zihinden matematikten türevlere, trading firmalarının test ettiği her konuyu kapsayan kurslar.')}</p>
-        <div className="hub-grid3">
-          {COURSE_CARD.map(([name, glyph, col, en, trd]) => {
-            const ci = COURSES.findIndex((c) => c.name === name); if (ci < 0) return null;
-            const [done, all] = prog(ci);
-            return (
-              <button key={name} className="hub-card hub-feature hub-course" onClick={() => nav.go({ page: 'course', c: ci })}>
-                <span className={`hub-ico sm ${col}`}><b className="glyph">{glyph}</b></span>
-                <span><b>{courseName(name, tr)}</b><span>{t(en, trd)}</span>
-                  <span className="hub-cprog"><span className="lib-prog"><i style={{ width: `${all ? (done / all) * 100 : 0}%` }} /></span><span className="faint">{done} / {all}</span></span></span>
-              </button>
-            );
-          })}
+      <div className="ti-platform-container">
+        <div className="ti-platform-section">
+          <span className="ti-sechead-kicker">{t('Learn', 'Öğren')}</span>
+          <h2 className="ti-sechead-title">{t('Courses', 'Kurslar')}</h2>
+          <p className="ti-sechead-sub">{t('Structured courses covering every topic trading firms test, from mental math to derivatives.', 'Zihinden matematikten türevlere, trading firmalarının test ettiği her konuyu kapsayan kurslar.')}</p>
+          <div className="ti-platform-cards-grid">
+            {COURSE_CARD.map(([name, ico, gc, en, trd]) => {
+              const ci = COURSES.findIndex((c) => c.name === name); if (ci < 0) return null;
+              const [done, all] = prog(ci);
+              return (
+                <button key={name} className="ti-platform-card" onClick={() => nav.go({ page: 'course', c: ci })}>
+                  <span className="ti-platform-card-content">
+                    <span className={`ti-platform-card-icon ti-gc ti-gc-${gc}`}><Ico k={ico} /></span>
+                    <span className="ti-platform-card-text"><span className="ti-h3">{courseName(name, tr)}</span><span className="ti-p">{t(en, trd)}</span>
+                      {done > 0 && <span className="ti-platform-prog"><span className="lib-prog"><i style={{ width: `${all ? (done / all) * 100 : 0}%` }} /></span><span data-plain="1">{done} / {all}</span></span>}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </section>
-      {company >= 0 && <section className="hub-sec">
-        <div className="hub-kicker">{t('Firms', 'Firmalar')}</div>
-        <h2 className="hub-h2"><button className="linkish" onClick={() => nav.go({ page: 'course', c: company })}>{t('Company Preparation Courses', 'Firma hazırlık kursları')}</button></h2>
-        <p className="hub-sublead">{t('Every round of each firm\'s interview process, with the practice tests that match it.', 'Her firmanın mülakat sürecinin her turu, ona uyan pratik testlerle.')}</p>
-        <div className="hub-grid3">
-          {firms.map(([it, i]) => (
-            <button key={it.t} className="hub-card hub-firm" onClick={() => nav.go({ page: 'lesson', c: company, i })}>
-              <span className="hub-code" style={{ ['--h' as string]: 215 }}>{FIRM_CODE[it.t] ?? it.t.slice(0, 2).toUpperCase()}</span><span>{it.t}</span><span className="hub-arrow" aria-hidden="true">›</span>
-            </button>
-          ))}
-        </div>
-      </section>}
+        {company >= 0 && <div className="ti-platform-section">
+          <span className="ti-sechead-kicker">{t('Firm-specific prep', 'Firmaya özel hazırlık')}</span>
+          <h2 className="ti-sechead-title"><button className="linkish ti-platform-section-link" onClick={() => nav.go({ page: 'course', c: company })}>{t('Company Preparation Courses', 'Firma hazırlık kursları')}</button></h2>
+          <p className="ti-sechead-sub">{t('Every round of each firm\'s interview process, with the practice tests that match it.', 'Her firmanın mülakat sürecinin her turu, ona uyan pratik testlerle.')}</p>
+          <div className="ti-platform-cards-grid">
+            {firms.map(([it, i]) => { const code = FIRM_CODE[it.t] ?? 'OC'; return (
+              <button key={it.t} className="ti-platform-card" onClick={() => nav.go({ page: 'lesson', c: company, i })}>
+                <span className="ti-platform-card-content">
+                  <span className={`ti-platform-card-icon ti-gc ti-company-${FIRM_CLASS[code] ?? 'other'}`}><span className="ti-platform-initials" data-plain="1">{code}</span></span>
+                  <span className="ti-platform-card-text"><span className="ti-h3">{it.t}</span><span className="ti-p">{firmIntro(it.t)}</span></span>
+                </span>
+              </button>); })}
+          </div>
+        </div>}
+      </div>
     </div>
   );
 }

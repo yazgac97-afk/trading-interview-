@@ -206,6 +206,8 @@ export default function App() {
   const root = useCallback((v: View) => { fwd.current = []; setStack([{ page: 'home' }, v]); }, []);
   // games link to a question of the bank (the Interview Questions Trainer review): pushed on top, Back returns to the results
   useEffect(() => { const f = (e: Event) => { const id = (e as CustomEvent<number>).detail; if (typeof id === 'number') go({ page: 'q', id }); }; window.addEventListener('ti-open-question', f); return () => window.removeEventListener('ti-open-question', f); }, [go]);
+  // site pages linked from inside the library (Questions → MM games, Firms)
+  useEffect(() => { const f = (e: Event) => { const v = (e as CustomEvent<View>).detail; if (v && typeof v === 'object') go(v); }; window.addEventListener('ti-open-page', f); return () => window.removeEventListener('ti-open-page', f); }, [go]);
 
   // Android back button / back gesture: close what is open on top first, then go to the previous menu, tab or
   // page; on the start page a second back within 2 s closes the app (the first one only says so)
@@ -508,6 +510,8 @@ export default function App() {
   const dark = !LIGHT_THEMES.includes(baseTheme);
   /** the moon / sun of the site: each theme switches to its own light or dark partner; themes without one use Trading Interview light / dark */
   const PAIR: Record<string, Settings['theme']> = { ti: 'ti-dark', 'ti-dark': 'ti', 'tt-light': 'tt-dark', 'tt-dark': 'tt-light', 'tt-mono': 'tt-black', 'tt-black': 'tt-mono', 'pro-light': 'navy', navy: 'pro-light' };
+  // site colours for dark themes (tile and company colours switch to their light-on-dark values)
+  useEffect(() => { document.documentElement.classList.toggle('dark', dark); }, [dark]);
   const toggleDark = () => setSettings({ ...settings, theme: PAIR[settings.theme] ?? (dark ? 'ti' : 'ti-dark') });
   const pickTheme = (id: Settings['theme']) => setSettings({ ...settings, theme: id });
   const themeList = (onPick: (id: Settings['theme']) => void) => (['light', 'dark'] as const).map((grp) => (
@@ -556,7 +560,7 @@ export default function App() {
             <button className="tn-icon tn-burger" onClick={() => setMnav((o) => !o)} aria-label={t('Menu', 'Menü')} aria-expanded={mnav}><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" /></svg></button>
           </div>
           {mnav && <div className="tn-drop" role="dialog" aria-label={t('Menu', 'Menü')}>
-            {TOP.map(([k, label, go_]) => <button key={k} className={`tn-drop-item ${tsec === k ? 'on' : ''}`} onClick={() => { setMnav(false); go_(); }}>{label}</button>)}
+            {TOP.map(([k, label, go_]) => <button key={k} className={`tn-drop-item tn-drop-top ${tsec === k ? 'on' : ''}`} onClick={() => { setMnav(false); go_(); }}>{label}</button>)}
             <div className="tn-drop-sep" />
             {ACCOUNT.map(([gt, items]) => <details key={gt} className="tn-drop-group"><summary>{gt}</summary>{items.map(([on, lb, fn, cnt]) => <button key={lb} className={`tn-drop-sub ${on ? 'on' : ''}`} onClick={() => { setMnav(false); fn(); }}>{lb}{cnt ? <span>{cnt}</span> : null}</button>)}</details>)}
             <details className="tn-drop-group tn-drop-theme"><summary>{t('Theme', 'Tema')}</summary><div className="tn-drop-themes">{themeList((id) => pickTheme(id))}</div></details>
