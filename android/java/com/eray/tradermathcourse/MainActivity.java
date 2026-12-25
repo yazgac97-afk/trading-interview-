@@ -92,7 +92,11 @@ public class MainActivity extends Activity {
 
     @Override protected void onActivityResult(int code, int result, Intent data) {
         super.onActivityResult(code, result, data);
-        if (code == PICK && picked != null) { picked.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data)); picked = null; }
+        if (code == PICK && picked != null) {
+            ClipData many = data == null || result != RESULT_OK ? null : data.getClipData(); Uri[] l = null;
+            if (many != null && many.getItemCount() > 0) { l = new Uri[many.getItemCount()]; for (int i = 0; i < l.length; i++) l[i] = many.getItemAt(i).getUri(); }
+            picked.onReceiveValue(l != null ? l : WebChromeClient.FileChooserParams.parseResult(result, data)); picked = null;
+        }
         if (code == LISTEN && listening != null) {
             ArrayList<String> l = data == null ? null : data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
             answer(listening, true, l == null || l.isEmpty() ? "" : l.get(0)); listening = null;
@@ -141,7 +145,7 @@ public class MainActivity extends Activity {
         @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
             if (picked != null) picked.onReceiveValue(null);
             picked = cb;
-            try { startActivityForResult(p.createIntent(), PICK); return true; } catch (Exception e) { picked = null; return false; }
+            try { Intent i = p.createIntent(); if (p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE) i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true); startActivityForResult(i, PICK); return true; } catch (Exception e) { picked = null; return false; }
         }
     }
 

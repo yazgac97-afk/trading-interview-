@@ -11,3 +11,5 @@ It lives on its own branch of this repository and shares nothing with Trading In
 - Checks: `node test/tex.mjs`, `node test/charts.mjs`, `node test/gen.mjs`, `node test/walk.mjs 412x915 light`, `node test/use.mjs`, `node test/cards.mjs`, `node test/ai.mjs` and `node test/shots.mjs` (the AI, area selection and screenshots with a made-up service, no key).
 
 No account and no tracking. The lessons work without internet; only the AI uses it, with your own key, which is stored encrypted on the device. Progress, notes and flashcards stay on the device; Settings can copy them to another one.
+
+The phone and Windows checks on GitHub run only when a file `test/run-checks` is added or changed: every run uses the account's GitHub minutes.

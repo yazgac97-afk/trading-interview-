@@ -2,7 +2,7 @@ name: Course starts on Windows
 on:
   push:
     branches: [trader-math-course]
-    paths: ['win/**', 'src/**', 'test/desk.mjs', '.github/workflows/windows.yml']
+    paths: ['test/run-checks'] # only when asked for: every run uses the account's GitHub minutes
   workflow_dispatch:
 permissions: { contents: read }
 jobs:

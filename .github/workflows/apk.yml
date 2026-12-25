@@ -2,7 +2,7 @@ name: Course APK starts
 on:
   push:
     branches: [trader-math-course]
-    paths: ['apk/**', 'test/android.sh', '.github/workflows/apk.yml']
+    paths: ['test/run-checks'] # only when asked for: every run uses the account's GitHub minutes
   workflow_dispatch:
 permissions: { contents: read }
 jobs:
