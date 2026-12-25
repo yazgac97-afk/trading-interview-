@@ -3,7 +3,7 @@ import { h, icon, toast } from '../marginalia/ui/dom.js'
 import { layer } from '../marginalia/ui/layers.js'
 import { t } from '../marginalia/i18n.js'
 export const MAX = 10
-const SIDE = 1568, touch = () => matchMedia('(pointer:coarse)').matches
+const SIDE = 1568, touch = () => tmTouch()
 /** a picture in the size the AI reads best, and a small copy for the conversation */
 export async function shrink(from) {
   const url = typeof from === 'string' ? from : URL.createObjectURL(from), img = new Image()

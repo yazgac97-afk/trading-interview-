@@ -5,7 +5,7 @@ import { layer } from '../marginalia/ui/layers.js'
 import { inside } from './text.js'
 import { shrink } from './shots.js'
 let el = null
-const touch = () => matchMedia('(pointer:coarse)').matches, frames = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 40))))
+const touch = () => tmTouch(), frames = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 40))))
 export const selecting = () => !!el
 export const cancelArea = () => { el?.remove(); el = null }
 /** what lies on top in the middle of the rectangle: a chat window, the AI panel or the page */
@@ -18,7 +18,7 @@ export function selectArea(done) {
   getSelection()?.removeAllRanges()
   const size = h('span', { class: 'snip-size' }), box = h('div', { class: 'snip-rect' }, size)
   const hint = h('div', { class: 'snip-hint' }, h('span', {}, touch() ? 'Drag over the area with your finger' : 'Drag over the area to ask about · Esc cancels'), h('button', { type: 'button', title: 'Cancel', 'aria-label': 'Cancel', onpointerdown: e => e.stopPropagation(), onclick: () => cancelArea() }, icon('x', 15)))
-  const L = el = h('div', { class: 'snip-layer area on explicit', role: 'application', 'aria-label': 'Select an area' }, box, hint); let a = null, z = null
+  const L = el = h('div', { class: 'snip-layer area on explicit', role: 'dialog', 'aria-label': 'Select an area' }, box, hint); let a = null, z = null
   const rect = e => ({ left: Math.max(0, Math.min(a.x, e.clientX)), top: Math.max(0, Math.min(a.y, e.clientY)), right: Math.min(innerWidth, Math.max(a.x, e.clientX)), bottom: Math.min(innerHeight, Math.max(a.y, e.clientY)) })
   L.addEventListener('contextmenu', e => { e.preventDefault(); cancelArea() })
   L.addEventListener('wheel', e => { if (a) return; const y = [...document.elementsFromPoint(e.clientX, e.clientY)].find(x => !L.contains(x) && x.scrollHeight > x.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(x).overflowY)); if (y) y.scrollTop += e.deltaY }, { passive: true })

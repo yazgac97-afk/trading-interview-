@@ -129,7 +129,7 @@ function watch() {
   let tm = 0, down = false
   const look = () => { clearTimeout(tm); tm = setTimeout(() => { if (down) return; const s = current(); if (!s) return; sel = s; showPop(s) }, 260) }
   document.addEventListener('pointerdown', e => { down = true; if (pop && !pop.contains(e.target)) hidePop() }, true); const up = e => { down = false; if (!pop?.contains(e.target)) look() }; document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true)
-  document.addEventListener('keyup', e => { if (e.shiftKey || e.key === 'Shift') look() }); document.addEventListener('selectionchange', () => { if (getSelection()?.isCollapsed) { clearTimeout(tm); if (pop && !pop.contains(document.activeElement)) hidePop() } else if (matchMedia('(pointer:coarse)').matches) { down = false; look() } })
+  document.addEventListener('keyup', e => { if (e.shiftKey || e.key === 'Shift') look() }); document.addEventListener('selectionchange', () => { if (getSelection()?.isCollapsed) { clearTimeout(tm); if (pop && !pop.contains(document.activeElement)) hidePop() } else if (tmTouch()) { down = false; look() } })
   document.addEventListener('scroll', e => { if (!pop || pop.contains(e.target)) return; if (pop.classList.contains('docked')) pop._mark?.remove(); else hidePop() }, { passive: true, capture: true })
 }
 // ───────── an area of the page (S), and pictures from the clipboard or a file ─────────

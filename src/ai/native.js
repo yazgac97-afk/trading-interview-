@@ -2,6 +2,8 @@
 // Loaded before everything else. In a plain browser nothing of this exists and the web functions are used.
 const A = globalThis.TMAndroid, wait = new Map(); let n = 0
 globalThis.MG = () => document.getElementById('mg')
+// a phone is used by finger, also when it says that a mouse or a pen is connected
+globalThis.tmTouch = () => !!A || matchMedia('(pointer:coarse)').matches
 if (A?.secret) {
   globalThis.tmNative = (id, ok, v) => { const w = wait.get(id); if (!w) return; wait.delete(id); ok ? w[0](v) : w[1](new Error(v || 'Not available on this phone')) }
   const call = (name, ...a) => new Promise((res, rej) => { const id = String(++n); wait.set(id, [res, rej]); try { A[name](id, ...a) } catch (e) { wait.delete(id); rej(e) } })

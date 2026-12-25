@@ -276,7 +276,7 @@ export class AIPanel {
     const FULL = { lasso: this.context ? this.context.what ? `Selection — ${this.context.what}` : (this.context.kind === 'selection' ? 'Selection — your selected text' : 'Selection — the picture you added') : 'Selection — select text first', page: 'This lesson', pages: pick ? `Lessons — ${pickLabel(pick)}` : 'Lessons — pick them…', section: 'This section', document: 'Whole course' }
     this.scopeSel?.replaceChildren(...SCOPES.map(([k]) => h('option', { value: k, disabled: k === 'lasso' && !this.context }, FULL[k])), ...(SCOPES.some(([k]) => k === this.scope) ? [] : [h('option', { value: this.scope }, this.scopeName(this.scope))]))
     if (this.scopeSel) this.scopeSel.value = this.scope
-    this.scopeWhy?.replaceChildren(...(this.context ? [] : [h('span', {}, 'Nothing is selected. Select text in the lesson, or press the AI mark on a chart, an example or a question.'), ' ', h('button', { class: 'link small area-btn', onclick: () => this.app.area() }, matchMedia('(pointer:coarse)').matches ? 'Select an area' : 'Select an area (S)')]))
+    this.scopeWhy?.replaceChildren(...(this.context ? [] : [h('span', {}, 'Nothing is selected. Select text in the lesson, or press the AI mark on a chart, an example or a question.'), ' ', h('button', { class: 'link small area-btn', onclick: () => this.app.area() }, tmTouch() ? 'Select an area' : 'Select an area (S)')]))
     const v = this.app.viewer
     const where = {
       lasso: () => this.context ? this.context.what || (this.context.kind === 'selection' ? 'your selected text' : 'the picture you added') : 'select text first',
@@ -339,7 +339,7 @@ export class AIPanel {
         h('div', { class: 'ai-empty-icon' }, icon('sparkles', 28)),
         h('p', {}, 'Pick a scope and an action, or ask a question.'),
         h('p', { class: 'muted small' }, 'Select any text in the lesson, or press the AI mark on a chart, an example or a question, then choose what to do with it.'),
-        h('p', { class: 'muted small' }, matchMedia('(pointer:coarse)').matches ? 'The + button adds screenshots and marks an area of the page.' : 'Press S and drag to mark any area of the page. Paste screenshots with Ctrl+V, several if you like.'),
+        h('p', { class: 'muted small' }, tmTouch() ? 'The + button adds screenshots and marks an area of the page.' : 'Press S and drag to mark any area of the page. Paste screenshots with Ctrl+V, several if you like.'),
         hasKey() ? null : keyCard({ onDone: () => this.#renderChat() })))
       return
     }
