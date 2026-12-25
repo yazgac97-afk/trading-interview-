@@ -17,12 +17,12 @@ jobs:
       - run: npm i --no-save electron@45.3.1 @electron/asar@3 @playwright/test@1
       - run: node node_modules/electron/install.js
       - run: node build.mjs
-      - run: node win/pack.mjs node_modules/electron/dist electron.exe 1.0.0
+      - run: node win/pack.mjs node_modules/electron/dist electron.exe 2.0.0
       - run: node test/desk.mjs "out/win/Trader Math Course/Trader Math Course.exe" -
         env: { SHOT: shot }
       - run: |
           $i = (Get-Item "out/win/Trader Math Course/Trader Math Course.exe").VersionInfo; "$($i.ProductName) $($i.ProductVersion) $($i.CompanyName)"
-          if ($i.ProductVersion -notlike "1.0.0*") { exit 1 }
+          if ($i.ProductVersion -notlike "2.0.0*") { exit 1 }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: windows, path: shot-1.png }
+        with: { name: windows, path: shot-*.png }

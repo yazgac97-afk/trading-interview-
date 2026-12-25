@@ -2,8 +2,12 @@
 import { h, T, fx, md, t, DATA, btn, icon, rec, save, mark, fit } from './core.js'
 import { W, SIMS, EXPLAIN, GOALS } from '../w/all.js'
 import { setW } from '../w/plot.js'
-const live = new Set(); let lastW = innerWidth
-addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; for (const c of live) c.el.isConnected ? c.draw() : live.delete(c) })
+import { mark as aiMark } from '../ai/index.js'
+import { chartNow } from '../ai/text.js'
+const live = new Set()
+export const liveCharts = () => { for (const c of live) if (!c.el.isConnected) live.delete(c); return [...live] }
+/** the space beside the menus changed: draw again at the new width */
+export const redraw = () => liveCharts().forEach(c => { const w = c.el.clientWidth; if (w && w !== c.w) { c.w = w; c.draw() } })
 const norm = c => c.k !== undefined ? { k: c.k, l: c.l, o: c.o, act: c.act, a: c.a, b: c.b, s: c.s, u: c.u } : { k: c.key, l: c.label, o: c.options, a: c.min, b: c.max, s: c.step, u: c.unit }
 const dec = s => (String(s).split('.')[1] || '').length
 export const chartsOf = l => [...l.b.filter(b => b.t === 'sim').map(b => ({ sim: b.id })), ...(W[l.id] || []).map((_, i) => ({ i }))]
@@ -13,8 +17,10 @@ function panel({ title, foot, ctl, start, run, goals, key, L, tries, expl }) {
   const put = (k, v) => { p[k] = v; fields[k]?.(v); draw(); test() }
   const drawG = []; const glist = goals.length ? h('ul', { class: 'goals' }, goals.map((g, i) => { const id = `${key}:${i}`, tip = h('span', { class: 'hint', hidden: true, html: fx(g[2] || '') }), li = h('li', {}, h('span', { class: 'gb' }, icon('check')), h('span', { class: 'gt' }, h('span', { html: fx(g[0]) }), tip), g[2] ? btn(t('Hint'), () => { tip.hidden = !tip.hidden }, 'text') : null); drawG.push(() => li.classList.toggle('on', !!r.g?.[id])); return li })) : null
   const test = () => { let ch = false; goals.forEach((g, i) => { const id = `${key}:${i}`; let ok = false; try { ok = g[1](p) } catch { } if (ok && !r.g?.[id]) { (r.g ||= {})[id] = 1; ch = true } }); if (ch) { mark(); drawG.forEach(f => f()); dispatchEvent(new CustomEvent('tm-progress')) } }
+  let lastO = null; const shown = c0 => { const c = norm(c0), v = p[c.k]; return [c.l, c.o ? c.o.find(x => x[0] === v)?.[1] ?? v : `${v}${c.u ? ' ' + c.u : ''}`] }
+  const state = () => ({ title, controls: ctl.filter(c => !norm(c).act).map(shown), results: (lastO?.r || []).map(r => [r[0], r[1]]), note: String(lastO?.note || ''), goals: goals.map(g => g[0]) })
   const draw = () => {
-    setW((pic.clientWidth || (innerWidth < 820 ? innerWidth - 44 : 640))); let o; try { o = run(p) } catch { return }
+    setW((pic.clientWidth || (innerWidth < 820 ? innerWidth - 44 : 640))); let o; try { o = run(p) } catch { return } lastO = o
     out.replaceChildren(...o.r.map(([a, v, c]) => h('div', { class: 'tile' + (c ? ' ' + c : '') + (String(v).length > 26 ? ' wide' : '') }, h('span', { html: fx(a) }), h('b', { html: fx(v) }))))
     pic.innerHTML = (o.chart || '').replace(/([Sc])_([udT])/g, '$1<tspan dy="4" font-size="75%">$2</tspan><tspan dy="-4">\u200b</tspan>').replace(/\^([−-]?[\d.]+)/g, '<tspan dy="-5" font-size="80%">$1</tspan>') + (o.html || ''); pic.hidden = !pic.innerHTML; note.innerHTML = fx(o.note || ''); note.hidden = !o.note; if (ex) { ex.replaceChildren(...expl(p)); fit(ex) }
   }
@@ -35,8 +41,8 @@ function panel({ title, foot, ctl, start, run, goals, key, L, tries, expl }) {
     fields[c.k] = show; box.append(h('div', { class: 'cr' }, h('label', { for: id, html: fx(c.l) }), h('div', { class: 'nvw' }, step(-1), h('span', { class: 'nvb' }, nm, c.u ? h('i', {}, c.u) : null), step(1)), rg)); show(p[c.k])
   }
   const reset = btn([icon('reset'), t('Reset')], () => { Object.assign(p, start); for (const k in fields) fields[k](p[k]); draw() }, 'text')
-  const el = h('section', { class: 'chart' }, h('header', {}, h('h3', {}, title), reset), pic, out, note, box, tries?.length ? h('div', { class: 'tries' }, h('span', { class: 'lab' }, t('Try this')), tries.map(x => btn(x[0], () => { for (const [k, v] of Object.entries(x[1](p))) { p[k] = v; fields[k]?.(v) } draw(); test() }, 'soft'))) : null, glist ? h('div', { class: 'gw' }, h('h4', {}, t('Goals')), glist) : null, ex ? h('details', { class: 'ed' }, h('summary', {}, icon('next'), t('What the numbers say')), ex) : null, foot ? h('p', { class: 'cnote' }, foot) : null)
-  drawG.forEach(f => f()); live.add({ el, draw }); draw(); requestAnimationFrame(() => el.isConnected && draw()); return el
+  const el = h('section', { class: 'chart' }, h('header', {}, h('h3', {}, title), reset, aiMark('chart', () => chartNow(state()), L, title)), pic, out, note, box, tries?.length ? h('div', { class: 'tries' }, h('span', { class: 'lab' }, t('Try this')), tries.map(x => btn(x[0], () => { for (const [k, v] of Object.entries(x[1](p))) { p[k] = v; fields[k]?.(v) } draw(); test() }, 'soft'))) : null, glist ? h('div', { class: 'gw' }, h('h4', {}, t('Goals')), glist) : null, ex ? h('details', { class: 'ed' }, h('summary', {}, icon('next'), t('What the numbers say')), ex) : null, foot ? h('p', { class: 'cnote' }, foot) : null)
+  drawG.forEach(f => f()); live.add({ el, draw, id: key, state, w: 0 }); draw(); requestAnimationFrame(() => el.isConnected && draw()); return el
 }
 export const chart = (L, i) => { const d = W[L.id][i]; let last = null; return panel({ title: d.title, ctl: d.c, start: Object.fromEntries(d.c.map(c => [c.k, c.v])), run: p => last = d.f(p), key: 'c' + i, L, goals: d.g.map(g => [g.q, p => !!g.ok((last || d.f(p)).x, p), g.hint]) }) }
 export function sim(id, L) {

@@ -3,7 +3,7 @@ const macros = (ans) => ({ '\\E': '\\mathbb{E}', '\\P': '\\mathbb{P}', '\\Var': 
 const cache = new Map()
 export function tex(x, display = false, ans) {
   const k = (display ? 'D' : 'I') + (ans === undefined ? '' : ans ? '1' : '0') + x; let h = cache.get(k)
-  if (!h) { try { h = katex.renderToString(display ? x : x.replace(/\\dfrac/g, '\\frac'), { displayMode: display, throwOnError: true, strict: false, trust: c => c.command === '\\htmlClass', macros: macros(ans), output: 'html' }) } catch (e) { h = `<code class="texerr">${x.replace(/</g, '&lt;')}</code>`; (globalThis.TEXERR ||= []).push([x, e.message]) } cache.set(k, h) }
+  if (!h) { try { h = katex.renderToString(display ? x : x.replace(/\\dfrac/g, '\\frac'), { displayMode: display, throwOnError: true, strict: false, trust: c => c.command === '\\htmlClass', macros: macros(ans), output: 'html' }).replace('<span class="katex">', () => `<span class="katex" data-x="${x.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}">`) } catch (e) { h = `<code class="texerr">${x.replace(/</g, '&lt;')}</code>`; (globalThis.TEXERR ||= []).push([x, e.message]) } cache.set(k, h) }
   return h
 }
 /** small HTML with ⟦inline maths⟧ */

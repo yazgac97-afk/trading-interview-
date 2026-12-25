@@ -1,13 +1,14 @@
 import DATA from '../data/course.json'
 import { T, tex, plain, md, fx } from '../tex.js'
+import TR from './tr.js'
 export { T, tex, plain, md, fx, DATA }
-export const VERSION = '1.0.0'
+export const VERSION = '2.0.0'
 // ───────── content index ─────────
 export const BOOKS = DATA.books, LES = {}, ORDER = []
 for (const b of BOOKS) { b.all = []; b.sections.forEach((s, i) => { s.i = i; s.book = b; s.lessons.forEach(l => { l.book = b; l.sec = s; l.bi = b.all.length; b.all.push(l); LES[l.id] = l; ORDER.push(l) }) }); b.nq = b.all.reduce((a, l) => a + (l.quiz?.length || 0), 0); b.nx = b.all.reduce((a, l) => a + (l.ex?.length || 0), 0); b.nd = b.all.reduce((a, l) => a + (l.drill?.length || 0), 0) }
 export const BOOK = Object.fromEntries(BOOKS.map(b => [b.id, b]))
 // ───────── what you have done, kept on this device ─────────
-const KEY = 'tm-course-1', blank = () => ({ v: 1, set: { theme: 'auto', size: 1, lang: 'en', all: false }, L: {}, R: {}, X: {}, days: {}, last: {} })
+const KEY = 'tm-course-1', blank = () => ({ v: 1, set: { theme: 'auto', size: 1, lang: /^tr/i.test(navigator.language) ? 'tr' : 'en', all: false }, L: {}, R: {}, X: {}, C: {}, N: {}, H: [], days: {}, last: {} })
 export let S = blank()
 const merge = o => { const b = blank(); return { ...b, ...o, set: { ...b.set, ...(o.set || {}) } } }
 try { let raw = localStorage.getItem(KEY); if (!raw && globalThis.tmDesk) raw = globalThis.tmDesk.load(); if (raw) S = merge(JSON.parse(raw)) } catch { /* first start, or storage switched off */ }
@@ -22,13 +23,8 @@ export const isDone = id => !!S.L[id]?.d
 export const doneIn = ls => ls.filter(l => isDone(l.id)).length
 export const nextOf = b => { const i = b.all.findIndex(l => l.id === S.last[b.id]); if (i >= 0 && !isDone(b.all[i].id)) return b.all[i]; return b.all.slice(Math.max(0, i)).find(l => !isDone(l.id)) || b.all.find(l => !isDone(l.id)) || null }
 // ───────── language of the buttons (the lessons stay in English) ─────────
-const TR = {
-  'Courses': 'Kurslar', 'Trainers': 'Antrenörler', 'Review': 'Tekrar', 'Formulas': 'Formüller', 'Search': 'Ara', 'Settings': 'Ayarlar', 'Course outline': 'Kurs içeriği', 'Back to course': 'Kursa dön', 'Continue': 'Devam et', 'Start': 'Başla', 'Start the course': 'Kursa başla', 'Continue the course': 'Kaldığın yerden devam et', 'Course finished': 'Kurs bitti',
-  'of': '/', 'done': 'tamam', 'You are here': 'Buradasın', 'Search lessons in this course': 'Bu kursta ders ara', 'Show more': 'Daha fazla', 'Show less': 'Daha az', 'Exercises': 'Alıştırmalar', 'Test your knowledge': 'Bilgini sına', 'Try it yourself': 'Kendin dene', 'Show the whole lesson': 'Dersin tamamını göster', 'Next step': 'Sonraki adım', 'Show the answer': 'Cevabı göster', 'Check': 'Kontrol et', 'Show solution': 'Çözümü göster', 'Solution': 'Çözüm', 'Got it': 'Yaptım', 'Almost': 'Az kaldı', 'Not yet': 'Olmadı', 'How did it go?': 'Nasıl gitti?', 'Your answer': 'Cevabın', 'Next lesson': 'Sonraki ders', 'Previous lesson': 'Önceki ders', 'Mark as done': 'Bitti olarak işaretle', 'Lesson done': 'Ders bitti', 'Goals': 'Hedefler', 'Hint': 'İpucu', 'Reset': 'Sıfırla', 'This lesson': 'Bu ders', 'Read': 'Okuma', 'Goals reached': 'Ulaşılan hedef', 'Quiz': 'Quiz', 'Related brainteasers': 'İlgili bilmeceler', 'Section test': 'Bölüm testi', 'Course exam': 'Kurs sınavı', 'questions': 'soru', 'lessons': 'ders', 'sections': 'bölüm', 'Try this': 'Şunu dene', 'What the numbers say': 'Rakamlar ne diyor', 'In the interview': 'Mülakatta', 'Memory hook': 'Akılda kalsın', 'Key idea': 'Ana fikir', 'Formula': 'Formül',
-  'Right': 'Doğru', 'Not quite': 'Tam değil', 'Try again': 'Tekrar dene', 'Outline': 'İçindekiler', 'Close': 'Kapat', 'Ten questions': 'On soru', 'Endless': 'Sonsuz', 'The original ten': 'Orijinal sorular', 'Next question': 'Sonraki soru', 'Finish': 'Bitir', 'Start the test': 'Teste başla', 'Repeat the wrong ones': 'Yanlışları tekrarla', 'Back': 'Geri', 'due today': 'bugün tekrar', 'Turn over': 'Çevir', 'Forgot': 'Unuttum', 'Hard': 'Zor', 'Good': 'İyi',
-  'Suggested plan': 'Önerilen plan', 'Values to know cold': 'Ezbere bilinecekler', 'Notation': 'Gösterim', 'Sources': 'Kaynaklar', 'About this course': 'Kurs hakkında', 'Theme': 'Tema', 'Same as the device': 'Cihazla aynı', 'Light': 'Açık', 'Dark': 'Koyu', 'Text size': 'Yazı boyutu', 'Small': 'Küçük', 'Normal': 'Normal', 'Large': 'Büyük', 'Language of the buttons': 'Buton dili', 'Lessons open': 'Dersler açılsın', 'Part by part': 'Bölüm bölüm', 'All at once': 'Hepsi birden', 'Move your progress': 'İlerlemeni taşı', 'Copy my progress': 'İlerlememi kopyala', 'Load progress': 'İlerlemeyi yükle', 'Start over': 'Baştan başla', 'Copied': 'Kopyalandı', 'Cancel': 'Vazgeç', 'Yes, delete everything': 'Evet, hepsini sil',
-}
-export const t = s => S.set.lang === 'tr' ? TR[s] ?? s : s
+export const t = (s, v) => { let o = S.set.lang === 'tr' ? TR[s] ?? (MISS.add(s), s) : s; if (v) for (const k in v) o = o.replaceAll(`{${k}}`, v[k]); return o }
+export const MISS = new Set()
 // ───────── DOM ─────────
 export function h(tag, p = {}, ...kids) {
   const e = document.createElement(tag)
@@ -38,11 +34,14 @@ export function h(tag, p = {}, ...kids) {
 }
 export const ICON = {
   back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', down: 'M6 9l6 6 6-6', check: 'M5 12.5l4.5 4.5L19 7.5', search: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20', menu: 'M4 7h16M4 12h16M4 17h10', close: 'M6 6l12 12M18 6L6 18',
+  home: 'M4 11l8-7 8 7M6 9.5V20h12V9.500M10 20v-6h4v6', target: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 11.900v.2', note: 'M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h4', side: 'M4 5h16v14H4zM9.500 5v14', spark: 'M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900zM19 15l.8 2.200L22 18l-2.200.8L19 21l-.8-2.200L16 18l2.200-.8z', chat: 'M20 15.500a2 2 0 0 1-2 2H8l-4 3.500V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z', type: 'M3 18l4.500-12L12 18M4.500 14h6M14 18l3-8 3 8M15 15.500h4', up: 'M6 15l6-6 6 6', list: 'M9 6h11M9 12h11M9 18h11M4.500 6h.1M4.500 12h.1M4.500 18h.1', edit: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', trash: 'M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', flag: 'M6 21V4h11l-2.500 4L17 12H6', key: 'M15.500 4a4.500 4.500 0 1 0 0 9a4.500 4.500 0 0 0 0-9zM12.200 11.500L4 20M7 17l2.500 2.500', clock: 'M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16zM12 8v4.500l3 2',
   book: 'M5 5.5A2 2 0 0 1 7 4h12v14H7a2 2 0 0 0-2 2zM5 20V5.5M9 8.5h6', cards: 'M8 4h11v13H8zM5 8v12h11', fx: 'M14 4c-3 0-3 2-3.500 5L9 17c-.5 3-2 3-4 3M7 10h7M14.500 13l5 6M19.500 13l-5 6', gear: 'M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100', reset: 'M5 12a7 7 0 1 1 2.200 5.100M5 19v-4.500h4.500', bulb: 'M9 18h6M10 21h4M8.500 14.500A6 6 0 1 1 15.500 14.500c-.6.7-1 1.300-1 2h-5c0-.7-.4-1.300-1-2z',
 }
 export const icon = (k, c = '') => { const s = h('span', { class: 'ic ' + c, 'aria-hidden': 'true' }); s.innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[k]}"/></svg>`; return s }
 export const btn = (label, on, c = '', p = {}) => h('button', { class: 'b ' + c, type: 'button', onclick: on, ...p }, label)
 export const link = (href, c, ...k) => h('a', { href, class: c }, ...k)
+/** the page scrolls inside its own frame, so its scroll bar stays beside it and not behind the AI */
+export const toTop = () => document.querySelector('.page')?.scrollTo(0, 0)
 export const go = x => { location.hash = x }
 /** the four quarters of a lesson: read, chart goals, exercises, quiz */
 export function dot(l, cur) {
@@ -58,11 +57,14 @@ export function prog(l) {
 // ───────── spaced review ─────────
 const GAP = [0, 1, 3, 7, 16, 35, 90]
 export const addCard = (id, now) => { if (!S.R[id]) S.R[id] = { i: 1, d: today() + (now ? 0 : 1) }; else if (now) S.R[id] = { i: 0, d: today() } }
+/** notes: your own and saved AI answers */
+export const addNote = ({ title, body, lesson, id }) => { id ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 6); S.N[id] = { t: String(title || 'Note').slice(0, 200), b: String(body || '').replace(/!\[([^\]]*)\]\(data:[^)]+\)/g, '*[picture: $1]*'), l: lesson || S.N[id]?.l || null, d: Date.now() }; save(true); return id }
 export const due = () => Object.keys(S.R).filter(k => S.R[k].d <= today() && cardOf(k))
 export function grade(id, g) { const r = S.R[id]; r.i = g === 0 ? 0 : g === 1 ? Math.max(1, r.i) : Math.min(GAP.length - 1, r.i + 1); r.d = today() + (g === 0 ? 0 : GAP[r.i]); mark() }
 export const forms = l => l.b.filter(b => b.t === 'box' && b.k === 'formula'), hook = l => l.b.find(b => b.t === 'box' && b.k === 'hook'), gloss = l => l.b.find(b => b.t === 'cards')
 export function cardOf(k) {
   const [ty, id, i] = k.split(':')
+  if (ty === 'c') { const c = S.C[id]; return c && { ty, own: c, l: LES[c.l], book: LES[c.l]?.book } }
   if (ty === 'v') { const v = BOOK[id]?.vals?.[+i]; return v && { ty, book: BOOK[id], front: v[0], back: v[1] } }
   const l = LES[id]; if (!l) return null
   if (ty === 'f') { const f = forms(l)[+i]; return f && { ty, l, front: f.title === 'Formula' ? l.title : f.title, back: f.b } }

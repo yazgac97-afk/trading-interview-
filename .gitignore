@@ -4,3 +4,4 @@ out/
 *.jks
 pass.txt
 __pycache__/
+shots/
