@@ -69,7 +69,7 @@ function frame({ main, nav, title, book, lesson, steps, wide, ...bar }) {
 function setDrawer(v) { if (drawer === v) return; drawer = v; root.classList.toggle('drawer', v); drawBottom(); if (v) { drawMenu(true); $('.mx')?.focus({ preventScroll: true }) } }
 /** who gets which space: phone, open Fold, PC, with or without the AI */
 function layout() {
-  const w = innerWidth, phone = w < 760, ai = AI.isOpen(), dock = ai && !phone ? AI.width() : 0, free = w - dock, menu = !phone && !S.set.nomenu && free >= 880, c = free - (menu ? 288 : 0)
+  const w = innerWidth, phone = w < 760, ai = AI.isOpen(), dock = ai && !phone ? AI.width() : 0, free = w - dock, menu = !phone && !S.set.nomenu && free >= 840, c = free - (menu ? 288 : 0)
   const k = { phone, hasmenu: menu, aidock: ai, narrow: c < 720, roomy: c >= 1040 }; for (const x in k) HT.classList.toggle(x, !!k[x]); HT.style.setProperty('--dock', dock + 'px'); if (menu && drawer) { drawer = false; root.classList.remove('drawer') }
   $('.aib')?.setAttribute('aria-expanded', String(ai)); drawBottom(); requestAnimationFrame(() => { redraw(); fit(mainEl) })
 }
