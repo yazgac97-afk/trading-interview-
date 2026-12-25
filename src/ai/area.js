@@ -20,6 +20,8 @@ export function selectArea(done) {
   const hint = h('div', { class: 'snip-hint' }, h('span', {}, touch() ? 'Drag over the area with your finger' : 'Drag over the area to ask about · Esc cancels'), h('button', { type: 'button', title: 'Cancel', 'aria-label': 'Cancel', onpointerdown: e => e.stopPropagation(), onclick: () => cancelArea() }, icon('x', 15)))
   const L = el = h('div', { class: 'snip-layer area on explicit', role: 'dialog', 'aria-label': 'Select an area' }, box, hint); let a = null, z = null
   const rect = e => ({ left: Math.max(0, Math.min(a.x, e.clientX)), top: Math.max(0, Math.min(a.y, e.clientY)), right: Math.min(innerWidth, Math.max(a.x, e.clientX)), bottom: Math.min(innerHeight, Math.max(a.y, e.clientY)) })
+  // without this the browser takes the drag for a scroll, and swallows the first tap after it as "stop scrolling"
+  L.addEventListener('touchstart', e => { if (!e.target.closest('button')) e.preventDefault() }, { passive: false })
   L.addEventListener('contextmenu', e => { e.preventDefault(); cancelArea() })
   L.addEventListener('wheel', e => { if (a) return; const y = [...document.elementsFromPoint(e.clientX, e.clientY)].find(x => !L.contains(x) && x.scrollHeight > x.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(x).overflowY)); if (y) y.scrollTop += e.deltaY }, { passive: true })
   L.addEventListener('pointerdown', e => { if (e.button || a) return; e.preventDefault(); a = { x: e.clientX, y: e.clientY, id: e.pointerId }; L.setPointerCapture(e.pointerId); L.classList.add('dragging'); z = null; box.style.cssText = `left:${a.x}px;top:${a.y}px;width:0;height:0` })
