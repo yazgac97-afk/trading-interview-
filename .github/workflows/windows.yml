@@ -1,0 +1,65 @@
+# Windows desktop build on GitHub's Windows machine: installer (setup.exe), portable .exe and zip.
+# Before publishing, the built app is started once on that clean machine (no real user data there) and must stay
+# running with its window open; a screenshot of it goes into the release.
+name: Windows desktop
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx vitest run
+      - run: npx vite build
+      - name: Package (installer, portable, folder)
+        run: npx electron-builder --win nsis portable dir --publish never
+      - name: Version
+        shell: bash
+        run: echo "VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+      - name: Zip of the app folder
+        shell: pwsh
+        run: |
+          Rename-Item "release/win-unpacked" "Trading Interview"
+          Compress-Archive -Path "release/Trading Interview" -DestinationPath "release/Trading Interview-$env:VERSION-win-x64.zip"
+      - name: Start the app once and check it runs
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path "release/Trading Interview/Trading Interview.exe"
+          $p = Start-Process -FilePath $exe -PassThru
+          Start-Sleep -Seconds 25
+          $alive = Get-Process -Id $p.Id -ErrorAction SilentlyContinue
+          $wins = Get-Process -Name "Trading Interview" -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("release/windows-start-check.png")
+          Write-Host "process alive: $([bool]$alive)  window: $($wins.MainWindowTitle -join ', ')"
+          if (-not $alive) { Write-Error "The app did not stay running"; exit 1 }
+          if (-not ($wins | Where-Object { $_.MainWindowTitle -like "Trading Interview*" })) { Write-Error "No Trading Interview window"; exit 1 }
+          Get-Process -Name "Trading Interview" | Stop-Process -Force
+      - name: Publish
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd release
+          gh release create "trading-interview-win-v${VERSION}-${{ github.run_number }}" \
+            "Trading Interview-${VERSION}-setup.exe" "Trading Interview-${VERSION}-portable.exe" "Trading Interview-${VERSION}-win-x64.zip" windows-start-check.png \
+            -R "${{ github.repository }}" --target "${{ github.sha }}" --latest=false \
+            --title "Trading Interview ${VERSION} (Windows)" \
+            --notes "setup.exe installs with Desktop and Start-menu shortcuts and keeps your progress on update or uninstall. portable.exe runs without installing. The zip is the same app as a folder. This build was started once on a clean Windows machine before publishing (windows-start-check.png)."
