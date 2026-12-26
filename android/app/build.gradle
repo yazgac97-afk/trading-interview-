@@ -23,19 +23,25 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Fixed sideload key (private repo) so updates keep the same signature and your on-device history.
+    // Sideload signing key: NOT in the repository. CI writes it from the SD_KEYSTORE_B64 secret and passes the
+    // passwords from secrets; a local build needs SD_STORE_PASSWORD (and the keystore file next to this script).
+    def sdStore = file(System.getenv("SD_KEYSTORE_PATH") ?: "sd-sideload.keystore")
+    def sdPass = System.getenv("SD_STORE_PASSWORD")
+    def sdReady = sdStore.exists() && sdPass
     signingConfigs {
         sideload {
-            storeFile file("sd-sideload.keystore")
-            storePassword "sd-sideload"
-            keyAlias "sd"
-            keyPassword "sd-sideload"
+            if (sdReady) {
+                storeFile sdStore
+                storePassword sdPass
+                keyAlias(System.getenv("SD_KEY_ALIAS") ?: "sd")
+                keyPassword(System.getenv("SD_KEY_PASSWORD") ?: sdPass)
+            }
         }
     }
     buildTypes {
-        debug { signingConfig signingConfigs.sideload }
+        debug { if (sdReady) signingConfig signingConfigs.sideload }
         release {
-            signingConfig signingConfigs.sideload
+            if (sdReady) signingConfig signingConfigs.sideload
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

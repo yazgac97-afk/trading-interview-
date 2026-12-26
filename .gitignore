@@ -4,3 +4,7 @@ release
 *.log
 .env
 dist-single
+
+# signing key stays out of the repository (CI gets it from secrets)
+*.keystore
+*.jks
