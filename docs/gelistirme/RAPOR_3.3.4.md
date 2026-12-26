@@ -21,3 +21,9 @@
 - Gezinme, oyun ekranı ve masaüstü test akışları yeniden geçti.
 - Ekranlar: 1440 açık/koyu, 904 (Fold açık), 412 (telefon).
 - Gerçek bir AI sağlayıcısıyla istek bu sürümde denenmedi; istek gönderme kodu değişmedi.
+
+# 3.3.5 — Windows'ta yatay kaydırma çubuğu
+
+- Sayfa başlıklarının arkasındaki tam genişlik bant (`.hub-head::before`, `.g-head::before`) sağdan taşıp ana alana yatay kaydırma çubuğu ekliyordu; Windows'ta GitHub'ın temiz makinesinde açılan uygulamanın ekran görüntüsünde görüldü. Bant artık `border-image-outset` ile çiziliyor: kenarlara kadar uzanıyor ama kaydırma yaratmıyor. 984–1280 px arası ana alanın genişliği ekran genişliğine eşit.
+- Windows paketleri artık GitHub'ın Windows makinesinde derleniyor (`.github/workflows/windows.yml`): setup.exe, portable.exe ve zip; yayından önce uygulama bir kez açılıp penceresi kontrol ediliyor.
+- APK imza anahtarı repodan çıkarıldı; CI anahtarı Secrets'tan alıyor ve APK imzasının telefondakiyle aynı olduğunu kontrol ediyor.

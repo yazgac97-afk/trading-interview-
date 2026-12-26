@@ -1396,9 +1396,15 @@ body.playing-generic .gamepage .g-head, body.playing-generic .gamepage .g-crumb,
 
 /* the header band of the site: full width, light gradient, a hairline under it; drawn behind the page content */
 .app .body > .main { isolation: isolate; }
-.hub-head::before, .gamepage .g-head::before { content: ''; position: absolute; z-index: -1; top: -400px; bottom: 0; left: -100vmax; right: -100vmax; background: linear-gradient(135deg, var(--panel), var(--panel2)); border-bottom: 1px solid var(--line); }
-[data-theme='ti'] .hub-head::before, [data-theme='ti'] .gamepage .g-head::before { background: linear-gradient(135deg, #ffffff, #f1f5f9); border-bottom-color: #e1e7ef; }
-body.playing-generic .gamepage .g-head::before { display: none; }
+/* 3.3.4: full-width band drawn with border-image-outset, which paints past the edges without making the page scroll sideways
+   (the old left/right: -100vmax box gave the page a horizontal scrollbar on Windows). */
+.hub-head::before, .gamepage .g-head::before { content: ''; position: absolute; z-index: -1; inset: 0; --band: linear-gradient(135deg, var(--panel), var(--panel2));
+  border-image: var(--band) fill 0 / 0 / 400px 100vmax 0 100vmax; }
+.hub-head::after, .gamepage .g-head::after { content: ''; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 1px; --bandline: var(--line);
+  border-image: linear-gradient(var(--bandline), var(--bandline)) fill 0 / 0 / 0 100vmax; }
+[data-theme='ti'] .hub-head::before, [data-theme='ti'] .gamepage .g-head::before { --band: linear-gradient(135deg, #ffffff, #f1f5f9); }
+[data-theme='ti'] .hub-head::after, [data-theme='ti'] .gamepage .g-head::after { --bandline: #e1e7ef; }
+body.playing-generic .gamepage .g-head::before, body.playing-generic .gamepage .g-head::after { display: none; }
 /* every tab strip as the site's grey segmented control */
 .main .tabs { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4.5px; margin: 14px 0 18px; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; position: static; max-width: 100%; }
 .main .tabs button, .main .tabs .tab { border: 0 !important; border-radius: 6px !important; padding: 8px 15px !important; margin: 0 !important; background: none; color: var(--muted); font: 500 14px Roboto, system-ui, sans-serif; box-shadow: none !important; }
@@ -1458,7 +1464,7 @@ body.playing-generic .gamepage .g-head::before { display: none; }
 body.playing-desk .gamepage .g-head, body.playing-desk .gamepage .g-crumb, body.playing-desk .gamepage .g-bar,
 body.playing-desk .gamepage .g-tabsrow, body.playing-desk .gamepage .mode-note, body.playing-desk .page-back,
 body.playing-desk .statusbar { display: none !important; }
-body.playing-desk .gamepage .g-head::before { display: none; }
+body.playing-desk .gamepage .g-head::before, body.playing-desk .gamepage .g-head::after { display: none; }
 body.playing-desk .main { padding-top: 26px; }
 .stage.desk { --sd-info: #3b82f6; position: relative; inset: auto; z-index: auto; display: block; background: transparent; color: var(--text);
   font-family: Roboto, system-ui, sans-serif; min-height: calc(100vh - 170px); }
