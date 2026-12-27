@@ -11,6 +11,7 @@ import { App as CapApp } from '@capacitor/app';
 import { installAiProbe, installKeyboardFix } from './lib/mobile';
 import iconUrl from './assets/icon.png';
 import type { LibNav, LibView } from './library/nav';
+import { zoom, useZoom } from './lib/zoom';
 import { applyTypo, DEFAULT_COLS as DEFAULT_COLS_UI, loadBookmarks as loadBm, DENSITIES, applyWorkspace, cycleDensity, deleteWorkspace, saveWorkspace, setUi, togglePanel, togglePin, toggleBookmark, useBookmarks, useUi, type ColId } from './lib/ui';
 import { MODES, ModeCtx, withMode, type Mode } from './lib/mode';
 import { attemptsVersion, clearAttempts, loadAttempts, stats, subscribeAttempts } from './lib/attempts';
@@ -151,7 +152,7 @@ export default function App() {
   const setToast = (m: string) => { setToastRaw(m); window.clearTimeout(toastT.current); toastT.current = window.setTimeout(() => setToastRaw(''), 2600); };
   // desktop zoom: show the new level briefly (not for the level restored when the window opens)
   // keys reach the page only if the desktop shell did not already take them (it normally does); then zoom from here
-  useEffect(() => { const d = desktop(); if (!d?.zoom) return; const h = (e: KeyboardEvent) => { if (!(e.ctrlKey || e.metaKey) || e.altKey) return; const op = e.key === '+' || e.key === '=' || e.code === 'NumpadAdd' ? 'in' : e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract' ? 'out' : e.key === '0' || e.code === 'Numpad0' ? 'reset' : null; if (!op) return; e.preventDefault(); e.stopPropagation(); void d.zoom!(op); }; window.addEventListener('keydown', h, true); return () => window.removeEventListener('keydown', h, true); }, []);
+  useEffect(() => { const h = (e: KeyboardEvent) => { if (!(e.ctrlKey || e.metaKey) || e.altKey) return; const op = e.key === '+' || e.key === '=' || e.code === 'NumpadAdd' ? 'in' : e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract' ? 'out' : e.key === '0' || e.code === 'Numpad0' ? 'reset' : null; if (!op) return; e.preventDefault(); e.stopPropagation(); zoom(op); }; window.addEventListener('keydown', h, true); return () => window.removeEventListener('keydown', h, true); }, []);
   useEffect(() => { const d = desktop(); if (!d?.onZoom) return; const since = Date.now(); return d.onZoom((z) => { if (Date.now() - since > 1500) setToast(`${loadSettings().lang === 'tr' ? 'Yakınlaştırma' : 'Zoom'}: ${Math.round(z * 100)}%`); }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const restartArm = useRef(0);
   const ai = useAi();
@@ -170,6 +171,8 @@ export default function App() {
   // Esc closes the AI panel (it used to stay over the page until its own ✕ was found)
   useEffect(() => { if (!aiOpen) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('.overlay, .stage')) { setAiOpen(false); } }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [aiOpen]); // eslint-disable-line react-hooks/exhaustive-deps
   const ui = useUi(); const gp = useGameplay();
+  const scaleSeen = useRef(ui.type.scale);
+  useEffect(() => { if (desktop()?.zoom || scaleSeen.current === ui.type.scale) return; scaleSeen.current = ui.type.scale; setToast(`${loadSettings().lang === 'tr' ? 'Yakınlaştırma' : 'Zoom'}: ${Math.round(ui.type.scale * 100)}%`); }, [ui.type.scale]); // eslint-disable-line react-hooks/exhaustive-deps
   const view = stack[stack.length - 1];
 
 
@@ -365,11 +368,9 @@ export default function App() {
       { id: 'a-side', label: t('Collapse / expand sidebar', 'Kenar çubuğunu daralt / genişlet'), group: A_, keys: 'Alt+B', run: () => setUi((u) => ({ sidebarCollapsed: !u.sidebarCollapsed })) },
       { id: 'a-insp', label: t('Game inspector pane on/off', 'Oyun inceleme paneli aç/kapat'), group: A_, run: () => setUi((u) => ({ inspector: !u.inspector })) },
       { id: 'a-help', label: t('Keyboard shortcuts', 'Klavye kısayolları'), group: A_, keys: '?', run: () => setHelp(true) },
-      ...(desktop()?.zoom ? [
-        { id: 'a-zin', label: t('Zoom in', 'Yakınlaştır'), group: A_, keys: 'Ctrl++', run: () => { void desktop()!.zoom!('in'); } },
-        { id: 'a-zout', label: t('Zoom out', 'Uzaklaştır'), group: A_, keys: 'Ctrl+−', run: () => { void desktop()!.zoom!('out'); } },
-        { id: 'a-z0', label: t('Zoom to 100%', 'Yakınlaştırmayı %100 yap'), group: A_, keys: 'Ctrl+0', run: () => { void desktop()!.zoom!('reset'); } },
-      ] : []),
+      { id: 'a-zin', label: t('Zoom in', 'Yakınlaştır'), group: A_, keys: 'Ctrl++', run: () => zoom('in') },
+      { id: 'a-zout', label: t('Zoom out', 'Uzaklaştır'), group: A_, keys: 'Ctrl+−', run: () => zoom('out') },
+      { id: 'a-z0', label: t('Zoom to 100%', 'Yakınlaştırmayı %100 yap'), group: A_, keys: 'Ctrl+0', run: () => zoom('reset') },
       ...ui.workspaces.map((w) => ({ id: `w-${w.name}`, label: `${t('Workspace', 'Çalışma alanı')}: ${w.name}`, group: A_, run: () => { const th = applyWorkspace(w.name); if (th) setSettings((s) => ({ ...s, theme: th as Settings['theme'] })); } })),
     ];
   }, [lang, ui.workspaces, ui.pinned, openGame, root]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -557,8 +558,9 @@ export default function App() {
             </details>
             {view.page === 'game' && <button className={`tn-icon ${ui.focus ? 'on' : ''}`} onClick={() => setUi((u) => ({ focus: !u.focus }))} title={`${ui.focus ? t('Exit focus mode', 'Odak modundan çık') : t('Enter focus mode', 'Odak moduna gir')} (Alt+F)`} aria-pressed={ui.focus}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5" /><path d="M6 2.5v11" /></svg></button>}
             <details className="view-menu tn-theme" onToggle={(e) => { const d = e.currentTarget; if (d.open) { const close = (ev: MouseEvent) => { if (!d.contains(ev.target as Node)) { d.open = false; document.removeEventListener('mousedown', close); } }; document.addEventListener('mousedown', close); } }}>
-              <summary className="tn-icon" title={t('Choose a theme', 'Tema seç')} aria-label={t('Choose a theme', 'Tema seç')}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M8 1.8a6.2 6.2 0 100 12.4c.9 0 1.3-.6 1.3-1.2 0-.8-.7-1-.7-1.8 0-.7.6-1.2 1.3-1.2h1.5a2.8 2.8 0 002.8-2.8C14.2 4.3 11.4 1.8 8 1.8z" /><circle cx="4.8" cy="7.2" r=".9" fill="currentColor" /><circle cx="7" cy="4.6" r=".9" fill="currentColor" /><circle cx="10.2" cy="4.8" r=".9" fill="currentColor" /></svg></summary>
+              <summary className="tn-icon" title={t('Zoom and theme', 'Yakınlaştırma ve tema')} aria-label={t('Zoom and theme', 'Yakınlaştırma ve tema')}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M8 1.8a6.2 6.2 0 100 12.4c.9 0 1.3-.6 1.3-1.2 0-.8-.7-1-.7-1.8 0-.7.6-1.2 1.3-1.2h1.5a2.8 2.8 0 002.8-2.8C14.2 4.3 11.4 1.8 8 1.8z" /><circle cx="4.8" cy="7.2" r=".9" fill="currentColor" /><circle cx="7" cy="4.6" r=".9" fill="currentColor" /><circle cx="10.2" cy="4.8" r=".9" fill="currentColor" /></svg></summary>
               <div className="view-menu-pop tn-theme-pop">
+                <ZoomCtl cls="tn-zoom" label={t('Zoom', 'Yakınlaştırma')} />
                 {themeList((id) => pickTheme(id))}
                 <button className="menu-row tn-theme-more" onClick={(e) => { (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; root({ page: 'appearance' }); }}>{t('Custom theme, fonts and colours…', 'Özel tema, yazı tipi ve renkler…')}</button>
               </div>
@@ -572,6 +574,7 @@ export default function App() {
             {TOP.map(([k, label, go_]) => <button key={k} className={`tn-drop-item tn-drop-top ${tsec === k ? 'on' : ''}`} onClick={() => { setMnav(false); go_(); }}>{label}</button>)}
             <div className="tn-drop-sep" />
             {ACCOUNT.map(([gt, items]) => <details key={gt} className="tn-drop-group"><summary>{gt}</summary>{items.map(([on, lb, fn, cnt]) => <button key={lb} className={`tn-drop-sub ${on ? 'on' : ''}`} onClick={() => { setMnav(false); fn(); }}>{lb}{cnt ? <span>{cnt}</span> : null}</button>)}</details>)}
+            <ZoomCtl cls="tn-zoom tn-drop-zoom" label={t('Zoom', 'Yakınlaştırma')} />
             <details className="tn-drop-group tn-drop-theme"><summary>{t('Theme', 'Tema')}</summary><div className="tn-drop-themes">{themeList((id) => pickTheme(id))}</div></details>
             <div className="tn-drop-sep" />
             <div className="tn-drop-row">
@@ -713,17 +716,15 @@ function BookmarksPage({ open }: { open: (k: string) => void }) {
 }
 
 /** TT-style status bar: connection (offline, local data), what is open, mode, answers today, clock. */
-/** Desktop only: − 100% + in the status bar (Chromium zoom of the whole window, so the layout adapts like a browser zoom). */
-function ZoomCtl() {
-  const t = useT(); const d = desktop();
-  const [z, setZ] = useState(1);
-  useEffect(() => { if (!d?.zoom) return; void d.zoom('get').then(setZ); return d.onZoom?.(setZ); }, [d]);
-  if (!d?.zoom) return null;
+/** − 100% + zoom buttons: status bar (desktop), the theme/view menu and the phone menu. */
+function ZoomCtl({ cls = 'sb-zoom', label }: { cls?: string; label?: string }) {
+  const t = useT(); const { z, min, max } = useZoom();
   return (
-    <span className="sb-zoom" role="group" aria-label={t('Zoom', 'Yakınlaştırma')}>
-      <button onClick={() => void d.zoom!('out')} disabled={z <= 0.5} title={t('Zoom out (Ctrl −)', 'Uzaklaştır (Ctrl −)')} aria-label={t('Zoom out', 'Uzaklaştır')}>−</button>
-      <button className="sb-zoom-v" onClick={() => void d.zoom!('reset')} title={t('Back to 100% (Ctrl 0)', '%100’e döndür (Ctrl 0)')}>{Math.round(z * 100)}%</button>
-      <button onClick={() => void d.zoom!('in')} disabled={z >= 3} title={t('Zoom in (Ctrl +)', 'Yakınlaştır (Ctrl +)')} aria-label={t('Zoom in', 'Yakınlaştır')}>+</button>
+    <span className={cls} role="group" aria-label={t('Zoom', 'Yakınlaştırma')}>
+      {label && <span className="zoom-lab">{label}</span>}
+      <button onClick={() => zoom('out')} disabled={z <= min + 1e-3} title={t('Zoom out (Ctrl −)', 'Uzaklaştır (Ctrl −)')} aria-label={t('Zoom out', 'Uzaklaştır')}>−</button>
+      <button className="sb-zoom-v" onClick={() => zoom('reset')} title={t('Back to 100% (Ctrl 0)', '%100’e döndür (Ctrl 0)')}>{Math.round(z * 100)}%</button>
+      <button onClick={() => zoom('in')} disabled={z >= max - 1e-3} title={t('Zoom in (Ctrl +)', 'Yakınlaştır (Ctrl +)')} aria-label={t('Zoom in', 'Yakınlaştır')}>+</button>
     </span>
   );
 }
@@ -742,7 +743,7 @@ function StatusBar({ history, view }: { history: History; view: View }) {
       <span className="sp" />
       <span className="hide-m faint">{t('Density', 'Yoğunluk')}: {ui.density === 'compact' ? t('compact', 'sıkı') : ui.density === 'normal' ? t('balanced', 'dengeli') : t('comfortable', 'rahat')} · {t('Ctrl K search · ? shortcuts', 'Ctrl K arama · ? kısayollar')}</span>
       <span className="hide-m">{t('Runs today', 'Bugünkü oyun')}: {today}</span>
-      <ZoomCtl />
+      {desktop()?.zoom && <ZoomCtl />}
       <span className="mono">{now.toLocaleTimeString('en-GB')}</span>
     </footer>
   );
@@ -1403,7 +1404,7 @@ function KeysPage() {
   return (
     <div className="col" style={{ maxWidth: 760 }}>
       <h1>{t('Keyboard shortcuts', 'Klavye kısayolları')}</h1>
-      {desktop()?.zoom && <p className="faint" style={{ margin: '0 0 10px' }}>{t('Zoom (fixed): Ctrl + zooms in, Ctrl − zooms out, Ctrl 0 goes back to 100%. Ctrl + mouse wheel and touchpad pinch also work, and so do the − 100% + buttons in the status bar.', 'Yakınlaştırma (sabit): Ctrl + yakınlaştırır, Ctrl − uzaklaştırır, Ctrl 0 %100’e döndürür. Ctrl + fare tekerleği, dokunmatik yüzeyde iki parmak ve durum çubuğundaki − %100 + düğmeleri de çalışır.')}</p>}
+      <p className="faint" style={{ margin: '0 0 10px' }}>{t('Zoom (fixed): Ctrl + zooms in, Ctrl − zooms out, Ctrl 0 goes back to 100%. The − 100% + buttons are in the theme menu at the top (the palette icon), in the phone menu and, on the desktop, in the status bar; Ctrl + mouse wheel and touchpad pinch also work there.', 'Yakınlaştırma (sabit): Ctrl + yakınlaştırır, Ctrl − uzaklaştırır, Ctrl 0 %100’e döndürür. − %100 + düğmeleri üstteki tema menüsünde (palet simgesi), telefon menüsünde ve masaüstünde durum çubuğunda; masaüstünde Ctrl + fare tekerleği ve dokunmatik yüzeyde iki parmak da çalışır.')}</p>
       <p className="muted" style={{ margin: 0 }}>{t('Click Change, then press the new combination (Esc cancels). Inside games Enter / Numpad Enter submit, 1–9 and A–E pick a choice, Y/N and T/F answer, B/S/P buy, sell and pass, ↑/↓ step a number and Esc closes — those keys are fixed and are never taken while you type. Letters are matched as typed; a key that types a Turkish letter (ç, ğ, ı, ö, ş, ü) or an AltGr symbol is matched by its physical position.', 'Değiştir’e tıklayın, sonra yeni tuş birleşimine basın (Esc iptal eder). Oyunlarda Enter / Numpad Enter gönderir, 1–9 ve A–E seçeneği seçer, Y/N ve T/F cevaplar, B/S/P al, sat ve pas, ↑/↓ sayıyı değiştirir, Esc kapatır — bu tuşlar sabittir ve siz yazarken asla kullanılmaz. Harfler yazıldığı gibi eşleşir; Türkçe harf (ç, ğ, ı, ö, ş, ü) veya AltGr sembolü üreten tuş fiziksel konumuna göre eşleşir.')}</p>
       <div className="panel" style={{ padding: 0 }}><table className="t dense"><tbody>{KEY_ACTIONS.map((a) => (
         <tr key={a.id}><td>{t(a.en, a.tr)}</td><td><kbd className={clash(a.id) ? 'down' : ''}>{rec === a.id ? t('press keys…', 'tuşlara basın…') : combo(a.id)}</kbd>{clash(a.id) && <span className="down" style={{ fontSize: 12, marginLeft: 6 }}>{t('used twice', 'iki kez kullanılmış')}</span>}{gameClash(a.id) && <span className="gold" style={{ fontSize: 12, marginLeft: 6 }}>{t('also a key inside games — add Ctrl or Alt', 'oyun içinde de kullanılan tuş — Ctrl veya Alt ekleyin')}</span>}</td>

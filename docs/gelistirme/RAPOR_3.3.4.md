@@ -38,3 +38,9 @@
 # 3.3.7 — Yeni simge
 
 - Eray'ın verdiği "Trading Interview Lichtenstein" .ico (16–256 px, 8 boyut) uygulamanın simgesi oldu: Windows .exe / pencere / görev çubuğu / kurulum ve kaldırma ekranı (build/icon.ico), uygulama içi favicon ve icon.png, Android başlatıcı simgeleri (kare, yuvarlak ve uyarlanabilir ön plan; arka plan rengi simgenin laciverti #010435) ve açılış ekranları.
+
+# 3.3.8 — Yakınlaştırma menüde
+
+- Üstteki tema menüsünün (palet simgesi, artık "Yakınlaştırma ve tema") en üstünde "Yakınlaştırma − %100 +" satırı; telefon menüsünde de aynı satır. Komut paletinde Yakınlaştır / Uzaklaştır / %100 artık her yerde.
+- Masaüstünde pencerenin kendi yakınlaştırması (%50–%300); telefonda ve tarayıcıda Arayüz ölçeği ayarı (%80–%150, 600 px'ten geniş ekranda %125'e kadar — CSS zoom genişlik kurallarını değiştirmediği için Fold açıkken %150 sayfayı yana taşırıyordu). Ctrl + / − / 0 telefon klavyesinde ve tarayıcıda da çalışır.
+- Test: tarayıcıda menüden %125, uyarı, Ctrl 0 / Ctrl −, yeniden açınca seviye kalıyor; telefonda menüden %110, taşma yok; 412 px'te %150 ve 904 px'te %125 taşmasız; Electron'da menü düğmesi pencere yakınlaştırmasını değiştiriyor (CSS zoom kullanılmıyor).
