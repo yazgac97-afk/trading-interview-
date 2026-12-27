@@ -5,7 +5,8 @@
   "backgroundColor": "#0E0F11",
   "android": {
     "allowMixedContent": false,
-    "webContentsDebuggingEnabled": false
+    "webContentsDebuggingEnabled": false,
+    "zoomEnabled": true
   },
   "plugins": {
     "SystemBars": {

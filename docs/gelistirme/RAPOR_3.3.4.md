@@ -27,3 +27,10 @@
 - Sayfa başlıklarının arkasındaki tam genişlik bant (`.hub-head::before`, `.g-head::before`) sağdan taşıp ana alana yatay kaydırma çubuğu ekliyordu; Windows'ta GitHub'ın temiz makinesinde açılan uygulamanın ekran görüntüsünde görüldü. Bant artık `border-image-outset` ile çiziliyor: kenarlara kadar uzanıyor ama kaydırma yaratmıyor. 984–1280 px arası ana alanın genişliği ekran genişliğine eşit.
 - Windows paketleri artık GitHub'ın Windows makinesinde derleniyor (`.github/workflows/windows.yml`): setup.exe, portable.exe ve zip; yayından önce uygulama bir kez açılıp penceresi kontrol ediliyor.
 - APK imza anahtarı repodan çıkarıldı; CI anahtarı Secrets'tan alıyor ve APK imzasının telefondakiyle aynı olduğunu kontrol ediyor.
+
+# 3.3.6 — Yakınlaştırma / uzaklaştırma
+
+- Masaüstü: Ctrl + yakınlaştırır, Ctrl − uzaklaştırır, Ctrl 0 %100'e döner; Ctrl + fare tekerleği ve dokunmatik yüzeyde iki parmak da çalışır. Durum çubuğunda − %100 + düğmeleri. Seviye %50–%300 arası, tarayıcıdaki adımlarla; pencere kapanınca kaydedilir, açılınca geri gelir. Pencerenin kendi (Chromium) yakınlaştırması kullanılıyor, bu yüzden düzen tarayıcıdaki gibi uyum sağlıyor, yatay taşma yok.
+- Komut paletinde Yakınlaştır / Uzaklaştır / %100 komutları; Klavye kısayolları sayfasında not.
+- Telefon: iki parmakla yakınlaştırma açıldı (Capacitor `android.zoomEnabled`).
+- Test: Electron sanal ekranda: tuşlar, düğmeler, uyarı, %125'te taşma yok, kapatıp açınca %125 geri geldi. Windows derlemesinde gerçek Ctrl + basımı ile %125 ve kaydedilmesi kontrol ediliyor.

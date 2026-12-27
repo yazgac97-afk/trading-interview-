@@ -1,6 +1,6 @@
 {
   "name": "spread-desk",
-  "version": "3.3.5",
+  "version": "3.3.6",
   "private": true,
   "description": "Trading Interview — private quantitative trading interview training application (EN/TR)",
   "type": "module",

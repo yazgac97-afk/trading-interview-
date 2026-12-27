@@ -53,6 +53,8 @@ export interface Desktop {
   aiCancel?(id: string): Promise<boolean>;
   aiChat?(req: object): Promise<{ text?: string; error?: string; status?: number }>;
   openWindow?(hash: string): Promise<boolean>;
+  zoom?(op: 'in' | 'out' | 'reset' | 'get'): Promise<number>;
+  onZoom?(cb: (z: number) => void): () => void;
 }
 export const desktop = (): Desktop | null => (typeof window !== 'undefined' && (window as unknown as { tiDesktop?: Desktop }).tiDesktop) || null;
 export async function dailyDiskBackup(force = false) {

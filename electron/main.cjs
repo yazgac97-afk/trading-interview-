@@ -56,8 +56,22 @@ function loadBounds(name = 'main') {
   return name === 'main' ? { width: 1440, height: 920 } : { width: 560, height: 860 };
 }
 function saveBounds(win, name = 'main') {
-  try { fs.writeFileSync(stateFile(name), JSON.stringify({ ...win.getNormalBounds(), maximized: win.isMaximized() })); } catch { /* ignore */ }
+  try { fs.writeFileSync(stateFile(name), JSON.stringify({ ...win.getNormalBounds(), maximized: win.isMaximized(), zoom: win.webContents.getZoomFactor() })); } catch { /* ignore */ }
 }
+// Zoom (3.3.6): Ctrl + / Ctrl − / Ctrl 0, Ctrl + mouse wheel or touchpad pinch, and the − 100% + buttons in the status bar.
+// The built-in menu is off (see below), so its zoom accelerators are re-created here. The level is kept per window.
+const ZOOMS = [0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+function setZoom(wc, z) {
+  const v = Math.min(3, Math.max(0.5, Number(z) || 1));
+  // Chromium keeps one zoom level per origin, so every app window (main, detached AI) shares it; tell them all
+  wc.setZoomFactor(v); for (const w of BrowserWindow.getAllWindows()) if (!w.isDestroyed()) w.webContents.send('ti:zoom', v); return v;
+}
+function stepZoom(wc, dir) {
+  const z = wc.getZoomFactor();
+  if (dir === 0) return setZoom(wc, 1);
+  return setZoom(wc, dir > 0 ? (ZOOMS.find((v) => v > z + 0.001) ?? 3) : ([...ZOOMS].reverse().find((v) => v < z - 0.001) ?? 0.5));
+}
+ipcMain.handle('ti:zoom', (e, op) => (op === 'in' ? stepZoom(e.sender, 1) : op === 'out' ? stepZoom(e.sender, -1) : op === 'reset' ? stepZoom(e.sender, 0) : e.sender.getZoomFactor()));
 const isExternalHttp = (url) => { try { const u = new URL(url); return u.protocol === 'https:' || u.protocol === 'http:'; } catch { return false; } };
 const fold = (p) => { const n = path.normalize(p).replace(/^[\\/](?=[A-Za-z]:)/, ''); return process.platform === 'win32' ? n.toLowerCase() : n; };
 const isAppFile = (url) => { try { const u = new URL(url); return u.protocol === 'file:' && fold(decodeURIComponent(u.pathname)).startsWith(fold(APP_ROOT)); } catch { return false; } };
@@ -82,6 +96,16 @@ function createWindow(name = 'main') {
   win.webContents.setWindowOpenHandler(({ url }) => { if (isExternalHttp(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (isAppFile(url)) return; e.preventDefault(); if (isExternalHttp(url)) shell.openExternal(url); });
   win.webContents.on('will-attach-webview', (e) => e.preventDefault());
+  const wc = win.webContents;
+  wc.on('did-finish-load', () => { if (name === 'main') setZoom(wc, Number.isFinite(b.zoom) ? b.zoom : 1); else wc.send('ti:zoom', wc.getZoomFactor()); });
+  wc.on('zoom-changed', (_e, dir) => stepZoom(wc, dir === 'in' ? 1 : -1)); // Ctrl + wheel, touchpad pinch
+  wc.on('before-input-event', (e, input) => {
+    if (input.type !== 'keyDown' || !(input.control || input.meta) || input.alt) return;
+    const k = input.key, c = input.code;
+    if (k === '+' || k === '=' || c === 'NumpadAdd') { e.preventDefault(); stepZoom(wc, 1); }
+    else if (k === '-' || k === '_' || c === 'NumpadSubtract') { e.preventDefault(); stepZoom(wc, -1); }
+    else if (k === '0' || c === 'Numpad0') { e.preventDefault(); stepZoom(wc, 0); }
+  });
   win.on('close', () => saveBounds(win, name));
   windows.set(name, win); win.on('closed', () => { if (windows.get(name) === win) windows.delete(name); });
   return win;

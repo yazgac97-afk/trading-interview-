@@ -149,6 +149,10 @@ export default function App() {
   useEffect(() => { if (!mnav) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setMnav(false); } }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, [mnav]);
   const [toast, setToastRaw] = useState(''); const toastT = useRef(0);
   const setToast = (m: string) => { setToastRaw(m); window.clearTimeout(toastT.current); toastT.current = window.setTimeout(() => setToastRaw(''), 2600); };
+  // desktop zoom: show the new level briefly (not for the level restored when the window opens)
+  // keys reach the page only if the desktop shell did not already take them (it normally does); then zoom from here
+  useEffect(() => { const d = desktop(); if (!d?.zoom) return; const h = (e: KeyboardEvent) => { if (!(e.ctrlKey || e.metaKey) || e.altKey) return; const op = e.key === '+' || e.key === '=' || e.code === 'NumpadAdd' ? 'in' : e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract' ? 'out' : e.key === '0' || e.code === 'Numpad0' ? 'reset' : null; if (!op) return; e.preventDefault(); e.stopPropagation(); void d.zoom!(op); }; window.addEventListener('keydown', h, true); return () => window.removeEventListener('keydown', h, true); }, []);
+  useEffect(() => { const d = desktop(); if (!d?.onZoom) return; const since = Date.now(); return d.onZoom((z) => { if (Date.now() - since > 1500) setToast(`${loadSettings().lang === 'tr' ? 'Yakınlaştırma' : 'Zoom'}: ${Math.round(z * 100)}%`); }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const restartArm = useRef(0);
   const ai = useAi();
   // the AI panel reopens by itself only on wide screens; on the phone it would cover the page you opened
@@ -361,6 +365,11 @@ export default function App() {
       { id: 'a-side', label: t('Collapse / expand sidebar', 'Kenar çubuğunu daralt / genişlet'), group: A_, keys: 'Alt+B', run: () => setUi((u) => ({ sidebarCollapsed: !u.sidebarCollapsed })) },
       { id: 'a-insp', label: t('Game inspector pane on/off', 'Oyun inceleme paneli aç/kapat'), group: A_, run: () => setUi((u) => ({ inspector: !u.inspector })) },
       { id: 'a-help', label: t('Keyboard shortcuts', 'Klavye kısayolları'), group: A_, keys: '?', run: () => setHelp(true) },
+      ...(desktop()?.zoom ? [
+        { id: 'a-zin', label: t('Zoom in', 'Yakınlaştır'), group: A_, keys: 'Ctrl++', run: () => { void desktop()!.zoom!('in'); } },
+        { id: 'a-zout', label: t('Zoom out', 'Uzaklaştır'), group: A_, keys: 'Ctrl+−', run: () => { void desktop()!.zoom!('out'); } },
+        { id: 'a-z0', label: t('Zoom to 100%', 'Yakınlaştırmayı %100 yap'), group: A_, keys: 'Ctrl+0', run: () => { void desktop()!.zoom!('reset'); } },
+      ] : []),
       ...ui.workspaces.map((w) => ({ id: `w-${w.name}`, label: `${t('Workspace', 'Çalışma alanı')}: ${w.name}`, group: A_, run: () => { const th = applyWorkspace(w.name); if (th) setSettings((s) => ({ ...s, theme: th as Settings['theme'] })); } })),
     ];
   }, [lang, ui.workspaces, ui.pinned, openGame, root]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -704,6 +713,21 @@ function BookmarksPage({ open }: { open: (k: string) => void }) {
 }
 
 /** TT-style status bar: connection (offline, local data), what is open, mode, answers today, clock. */
+/** Desktop only: − 100% + in the status bar (Chromium zoom of the whole window, so the layout adapts like a browser zoom). */
+function ZoomCtl() {
+  const t = useT(); const d = desktop();
+  const [z, setZ] = useState(1);
+  useEffect(() => { if (!d?.zoom) return; void d.zoom('get').then(setZ); return d.onZoom?.(setZ); }, [d]);
+  if (!d?.zoom) return null;
+  return (
+    <span className="sb-zoom" role="group" aria-label={t('Zoom', 'Yakınlaştırma')}>
+      <button onClick={() => void d.zoom!('out')} disabled={z <= 0.5} title={t('Zoom out (Ctrl −)', 'Uzaklaştır (Ctrl −)')} aria-label={t('Zoom out', 'Uzaklaştır')}>−</button>
+      <button className="sb-zoom-v" onClick={() => void d.zoom!('reset')} title={t('Back to 100% (Ctrl 0)', '%100’e döndür (Ctrl 0)')}>{Math.round(z * 100)}%</button>
+      <button onClick={() => void d.zoom!('in')} disabled={z >= 3} title={t('Zoom in (Ctrl +)', 'Yakınlaştır (Ctrl +)')} aria-label={t('Zoom in', 'Yakınlaştır')}>+</button>
+    </span>
+  );
+}
+
 function StatusBar({ history, view }: { history: History; view: View }) {
   const aiOn = useAi().enabled;
   const t = useT(); const ui = useUi();
@@ -718,6 +742,7 @@ function StatusBar({ history, view }: { history: History; view: View }) {
       <span className="sp" />
       <span className="hide-m faint">{t('Density', 'Yoğunluk')}: {ui.density === 'compact' ? t('compact', 'sıkı') : ui.density === 'normal' ? t('balanced', 'dengeli') : t('comfortable', 'rahat')} · {t('Ctrl K search · ? shortcuts', 'Ctrl K arama · ? kısayollar')}</span>
       <span className="hide-m">{t('Runs today', 'Bugünkü oyun')}: {today}</span>
+      <ZoomCtl />
       <span className="mono">{now.toLocaleTimeString('en-GB')}</span>
     </footer>
   );
@@ -1378,6 +1403,7 @@ function KeysPage() {
   return (
     <div className="col" style={{ maxWidth: 760 }}>
       <h1>{t('Keyboard shortcuts', 'Klavye kısayolları')}</h1>
+      {desktop()?.zoom && <p className="faint" style={{ margin: '0 0 10px' }}>{t('Zoom (fixed): Ctrl + zooms in, Ctrl − zooms out, Ctrl 0 goes back to 100%. Ctrl + mouse wheel and touchpad pinch also work, and so do the − 100% + buttons in the status bar.', 'Yakınlaştırma (sabit): Ctrl + yakınlaştırır, Ctrl − uzaklaştırır, Ctrl 0 %100’e döndürür. Ctrl + fare tekerleği, dokunmatik yüzeyde iki parmak ve durum çubuğundaki − %100 + düğmeleri de çalışır.')}</p>}
       <p className="muted" style={{ margin: 0 }}>{t('Click Change, then press the new combination (Esc cancels). Inside games Enter / Numpad Enter submit, 1–9 and A–E pick a choice, Y/N and T/F answer, B/S/P buy, sell and pass, ↑/↓ step a number and Esc closes — those keys are fixed and are never taken while you type. Letters are matched as typed; a key that types a Turkish letter (ç, ğ, ı, ö, ş, ü) or an AltGr symbol is matched by its physical position.', 'Değiştir’e tıklayın, sonra yeni tuş birleşimine basın (Esc iptal eder). Oyunlarda Enter / Numpad Enter gönderir, 1–9 ve A–E seçeneği seçer, Y/N ve T/F cevaplar, B/S/P al, sat ve pas, ↑/↓ sayıyı değiştirir, Esc kapatır — bu tuşlar sabittir ve siz yazarken asla kullanılmaz. Harfler yazıldığı gibi eşleşir; Türkçe harf (ç, ğ, ı, ö, ş, ü) veya AltGr sembolü üreten tuş fiziksel konumuna göre eşleşir.')}</p>
       <div className="panel" style={{ padding: 0 }}><table className="t dense"><tbody>{KEY_ACTIONS.map((a) => (
         <tr key={a.id}><td>{t(a.en, a.tr)}</td><td><kbd className={clash(a.id) ? 'down' : ''}>{rec === a.id ? t('press keys…', 'tuşlara basın…') : combo(a.id)}</kbd>{clash(a.id) && <span className="down" style={{ fontSize: 12, marginLeft: 6 }}>{t('used twice', 'iki kez kullanılmış')}</span>}{gameClash(a.id) && <span className="gold" style={{ fontSize: 12, marginLeft: 6 }}>{t('also a key inside games — add Ctrl or Alt', 'oyun içinde de kullanılan tuş — Ctrl veya Alt ekleyin')}</span>}</td>

@@ -52,14 +52,27 @@ jobs:
           Write-Host "process alive: $([bool]$alive)  window: $($wins.MainWindowTitle -join ', ')"
           if (-not $alive) { Write-Error "The app did not stay running"; exit 1 }
           if (-not ($wins | Where-Object { $_.MainWindowTitle -like "Trading Interview*" })) { Write-Error "No Trading Interview window"; exit 1 }
-          Get-Process -Name "Trading Interview" | Stop-Process -Force
+          # zoom with real key presses: Ctrl + numpad plus twice -> 125%, then close normally; the level must be saved
+          $sig = '[DllImport("user32.dll")] public static extern bool SetForegroundWindow(System.IntPtr h);'
+          $u32 = Add-Type -MemberDefinition $sig -Name W -Namespace U -PassThru
+          $main = $wins | Where-Object { $_.MainWindowTitle -like "Trading Interview*" } | Select-Object -First 1
+          [void]$u32::SetForegroundWindow($main.MainWindowHandle); Start-Sleep -Milliseconds 800
+          [System.Windows.Forms.SendKeys]::SendWait("^{ADD}"); Start-Sleep -Milliseconds 500
+          [System.Windows.Forms.SendKeys]::SendWait("^{ADD}"); Start-Sleep -Seconds 2
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("release/windows-zoom-check.png")
+          [void]$main.CloseMainWindow(); Start-Sleep -Seconds 4
+          Get-Process -Name "Trading Interview" -ErrorAction SilentlyContinue | Stop-Process -Force
+          $state = Get-Content "$env:APPDATA/Spread Desk/window-state.json" -Raw | ConvertFrom-Json
+          Write-Host "saved zoom: $($state.zoom)"
+          if ([math]::Abs([double]$state.zoom - 1.25) -gt 0.01) { Write-Error "Zoom keys did not work (saved zoom $($state.zoom))"; exit 1 }
       - name: Publish
         shell: bash
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           cd release
           gh release create "trading-interview-win-v${VERSION}-${{ github.run_number }}" \
-            "Trading Interview-${VERSION}-setup.exe" "Trading Interview-${VERSION}-portable.exe" "Trading Interview-${VERSION}-win-x64.zip" windows-start-check.png \
+            "Trading Interview-${VERSION}-setup.exe" "Trading Interview-${VERSION}-portable.exe" "Trading Interview-${VERSION}-win-x64.zip" windows-start-check.png windows-zoom-check.png \
             -R "${{ github.repository }}" --target "${{ github.sha }}" --latest=false \
             --title "Trading Interview ${VERSION} (Windows)" \
-            --notes "setup.exe installs with Desktop and Start-menu shortcuts and keeps your progress on update or uninstall. portable.exe runs without installing. The zip is the same app as a folder. This build was started once on a clean Windows machine before publishing (windows-start-check.png)."
+            --notes "setup.exe installs with Desktop and Start-menu shortcuts and keeps your progress on update or uninstall. portable.exe runs without installing. The zip is the same app as a folder. This build was started once on a clean Windows machine before publishing (windows-start-check.png) and zoomed to 125% with Ctrl + (windows-zoom-check.png)."
