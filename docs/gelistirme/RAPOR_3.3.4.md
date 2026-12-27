@@ -34,3 +34,7 @@
 - Komut paletinde Yakınlaştır / Uzaklaştır / %100 komutları; Klavye kısayolları sayfasında not.
 - Telefon: iki parmakla yakınlaştırma açıldı (Capacitor `android.zoomEnabled`).
 - Test: Electron sanal ekranda: tuşlar, düğmeler, uyarı, %125'te taşma yok, kapatıp açınca %125 geri geldi. Windows derlemesinde gerçek Ctrl + basımı ile %125 ve kaydedilmesi kontrol ediliyor.
+
+# 3.3.7 — Yeni simge
+
+- Eray'ın verdiği "Trading Interview Lichtenstein" .ico (16–256 px, 8 boyut) uygulamanın simgesi oldu: Windows .exe / pencere / görev çubuğu / kurulum ve kaldırma ekranı (build/icon.ico), uygulama içi favicon ve icon.png, Android başlatıcı simgeleri (kare, yuvarlak ve uyarlanabilir ön plan; arka plan rengi simgenin laciverti #010435) ve açılış ekranları.
