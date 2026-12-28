@@ -65,6 +65,41 @@ function coinEvents(): EventDef[] {
 
 export const EVENTS: Record<Cat, EventDef[]> = { dice: diceEvents(), cards: cardEvents(), coins: coinEvents() };
 
+/** 3.4.0: the events exactly as tradinginterview.com words them (archive runs 01–02); the game quotes only these. */
+function siteEvents(): EventDef[] {
+  const S = (o: Outcome) => o.dice[0] + o.dice[1]; const h = (o: Outcome) => o.coins.filter(Boolean).length;
+  const even = (r: number, a: boolean) => R(r, a) % 2 === 0;
+  return [
+    { id: 's:sum>7', cat: 'dice', en: 'Sum of dice is greater than 7', tr: 'Zarların toplamı 7\'den büyük', test: (o) => S(o) > 7 },
+    { id: 's:prime', cat: 'dice', en: 'Sum of dice is a prime number (2,3,5,7,11)', tr: 'Zarların toplamı asal sayı (2,3,5,7,11)', test: (o) => [2, 3, 5, 7, 11].includes(S(o)) },
+    { id: 's:one5', cat: 'dice', en: 'At least one die is 5 or higher', tr: 'En az bir zar 5 veya üstü', test: (o) => Math.max(...o.dice) >= 5 },
+    { id: 's:double', cat: 'dice', en: 'One die is exactly double the other', tr: 'Bir zar diğerinin tam iki katı', test: (o) => o.dice[0] === 2 * o.dice[1] || o.dice[1] === 2 * o.dice[0] },
+    { id: 's:odd', cat: 'dice', en: 'Sum of dice is an odd number', tr: 'Zarların toplamı tek sayı', test: (o) => S(o) % 2 === 1 },
+    { id: 's:7', cat: 'dice', en: 'Sum of dice is exactly 7', tr: 'Zarların toplamı tam 7', test: (o) => S(o) === 7 },
+    { id: 's:div3', cat: 'dice', en: 'Sum of dice is divisible by 3', tr: 'Zarların toplamı 3\'e bölünür', test: (o) => S(o) % 3 === 0 },
+    { id: 's:same', cat: 'dice', en: 'Both dice show the same number', tr: 'İki zar da aynı sayıyı gösterir', test: (o) => o.dice[0] === o.dice[1] },
+    { id: 's:sum>=7', cat: 'dice', en: 'Sum of both dice is 7 or more', tr: 'İki zarın toplamı 7 veya fazla', test: (o) => S(o) >= 7 },
+    { id: 's:face', cat: 'cards', en: 'At least one card is a face card (J,Q,K)', tr: 'En az bir kart resimli (J,Q,K)', test: (o) => face(o.cards[0]) || face(o.cards[2]) },
+    { id: 's:sum<10', cat: 'cards', en: 'Card values sum to less than 10', tr: 'Kart değerlerinin toplamı 10\'dan az', test: (o, a) => R(o.cards[0], a) + R(o.cards[2], a) < 10 },
+    { id: 's:ace', cat: 'cards', en: 'At least one card is an Ace', tr: 'En az bir kart as', test: (o) => o.cards[0] === 14 || o.cards[2] === 14 },
+    { id: 's:black', cat: 'cards', en: 'Both cards are black (clubs or spades)', tr: 'İki kart da siyah (sinek veya maça)', test: (o) => !isRedS(o.cards[1]) && !isRedS(o.cards[3]) },
+    { id: 's:suit', cat: 'cards', en: 'Both cards are the same suit', tr: 'İki kart da aynı renkten (suit)', test: (o) => o.cards[1] === o.cards[3] },
+    { id: 's:even', cat: 'cards', en: 'Both cards are even', tr: 'İki kart da çift', test: (o, a) => even(o.cards[0], a) && even(o.cards[2], a) },
+    { id: 's:sum>20', cat: 'cards', en: 'Card values sum to more than 20', tr: 'Kart değerlerinin toplamı 20\'den fazla', test: (o, a) => R(o.cards[0], a) + R(o.cards[2], a) > 20 },
+    { id: 's:alt', cat: 'coins', en: 'No two adjacent coins are the same', tr: 'Yan yana iki para aynı değil', test: (o) => o.coins[0] !== o.coins[1] && o.coins[1] !== o.coins[2] },
+    { id: 's:<=1h', cat: 'coins', en: 'At most one coin shows heads', tr: 'En fazla bir para tura', test: (o) => h(o) <= 1 },
+    { id: 's:>=1h', cat: 'coins', en: 'At least one coin shows heads', tr: 'En az bir para tura', test: (o) => h(o) >= 1 },
+    { id: 's:lastT', cat: 'coins', en: 'Last coin shows tails', tr: 'Son para yazı', test: (o) => !o.coins[2] },
+    { id: 's:firstH', cat: 'coins', en: 'First coin shows heads', tr: 'İlk para tura', test: (o) => o.coins[0] },
+    { id: 's:3h', cat: 'coins', en: 'All three coins show heads', tr: 'Üç para da tura', test: (o) => h(o) === 3 },
+    { id: 's:1t', cat: 'coins', en: 'Exactly one coin shows tails', tr: 'Tam bir para yazı', test: (o) => h(o) === 2 },
+    { id: 's:not2t', cat: 'coins', en: 'Not exactly two tails', tr: 'Tam iki yazı değil', test: (o) => h(o) !== 1 },
+    { id: 's:sameside', cat: 'coins', en: 'All three coins show the same side', tr: 'Üç para da aynı yüzü gösterir', test: (o) => h(o) === 0 || h(o) === 3 },
+    { id: 's:maj', cat: 'coins', en: 'Majority heads (2 or 3 heads)', tr: 'Çoğunluk tura (2 veya 3 tura)', test: (o) => h(o) >= 2 },
+  ];
+}
+export const SITE_EVENTS: Record<Cat, EventDef[]> = { dice: siteEvents().filter((e) => e.cat === 'dice'), cards: siteEvents().filter((e) => e.cat === 'cards'), coins: siteEvents().filter((e) => e.cat === 'coins') };
+
 // ---- enumeration of each category's outcome space ----
 type Part = { w: number; o: Partial<Outcome> };
 const DICE: Part[] = []; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) DICE.push({ w: 1 / 36, o: { dice: [a, b] } });
@@ -82,10 +117,10 @@ export function probability(e: EventDef, aceHigh: boolean): number {
 
 export interface Offer { ev: EventDef; p: number; odds: number; fair: number; edge: number }
 /** Quote odds: about half priced exactly fair, a third generous (+10..30%), the rest stingy (−10..−28%). */
-export function makeOffers(perCat: number, aceHigh: boolean): Offer[] {
+export function makeOffers(perCat: number, aceHigh: boolean, lib: Record<Cat, EventDef[]> = EVENTS): Offer[] {
   const out: Offer[] = [];
   for (const cat of ['dice', 'cards', 'coins'] as Cat[]) {
-    const evs = sample(EVENTS[cat].filter((e) => { const p = probability(e, aceHigh); return p > 0.04 && p < 0.92; }), perCat);
+    const evs = sample(lib[cat].filter((e) => { const p = probability(e, aceHigh); return p > 0.04 && p < 0.92; }), perCat);
     for (const ev of evs) {
       const p = probability(ev, aceHigh);
       const fair = (1 - p) / p;
