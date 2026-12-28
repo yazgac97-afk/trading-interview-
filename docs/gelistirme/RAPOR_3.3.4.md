@@ -83,3 +83,14 @@
 - Cevabın içinde sorma: bir AI cevabında metin seç → Açıkla / Daha basit / Örnek / Neden? ya da kendi sorun; yanıt aynı cevabın içinde, seçilen paragrafın altında akar; kaydedilir; çöp kutusuyla kaldırılır (Geri al).
 - Türkçe: üst barda TR | EN düğmesi (telefon menüsünde de); AI panelinde "Dil: Oto / TR / EN" (cevap dili, uygulama dilinden bağımsız); her sayfada "Türkçe anlat" eylemi (İngilizce kaynak metni Türkçe, adım adım).
 - Test (tarayıcı, sahte sağlayıcı): sohbet sil → Geri al → 3 sohbet geri; hepsini sil → kayıt 0 → Geri al → 3; cevap sil; seçimden içeride soru → kutu doğru paragrafın altında, 2 formül, yeniden yüklemede duruyor; "Türkçe anlat" isteği Türkçe, EN seçimi İngilizce.
+
+## 3.4.0 — oyunlar orijinal sitedeki gibi
+
+- Market Making oyunlarının hepsi tradinginterview.com'daki kendi ekranlarına göre yeniden yapıldı (arşivdeki oyun kayıtları ve ekran görüntüleri esas alındı): Cards, Dice & Cards, Fruit, Next Card, Probability Betting, The Marble Olympics, ETF Challenge, Basketball, Market of Cards, Make Me a Market ve Fermi Questions. Her birinde sitedeki ayar kartı, "How to play" anlatımı, oyun ekranı düzeni ve oyun sonu ekranı (sonuç tabloları, tekrar oynatma, inceleme) var.
+- Oyun sayfaları sitedeki gibi Rules / Scoring / Top Scores / History sekmeleriyle ve yeşil Play Now ile açılıyor; oyun ekranında "← Game Overview" ve Focus mode.
+- Oyun adları ve süreleri sitedekiyle aynı (ör. Basketball Market Making Game ~6 min).
+- Fermi puanı sitedeki basamaklı log ölçeğine çevrildi: ~%12 → 10, ~%26 → 8, 1.4x → 6, 2x → 4, 3.2x → 2, 10x → 1; ortalama sapma geometrik ortalama.
+- Sequences Practice: sitedeki süre kartları (12.5 dk / 25 dk), beş seçenek, alttaki soru numarası çubuğu (Previous / Skip), Submit Test; sonuç ekranı "Test Complete!" (Final Score, Time Used, her soru seçenekleri ve kuralıyla). Matematik testleri de Reference modda aynı sonuç ekranını kullanıyor.
+- Şirket değerlendirmeleri, türev alıştırmaları ve bilişsel testlerde başlangıç ekranı sitedeki "Pick an exercise" düzeninde.
+- Kalan: oyunların kurallar/puanlama metinlerinin Türkçe karşılıkları (TR modunda şimdilik İngilizce görünüyor).
+- Test: 158 birim testi; Marble, ETF, Basketball, Market of Cards, Make Me a Market ve Fermi tarayıcıda baştan sona oynandı (hata yok).
