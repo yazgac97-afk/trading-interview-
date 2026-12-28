@@ -550,7 +550,7 @@ export default function App() {
           </nav>
           <div className="tn-tools">
             <button className="tn-icon" onClick={() => setPalette(true)} title={`${t('Search everything', 'Her yerde ara')} (Ctrl+K)`} aria-label={t('Search everything', 'Her yerde ara')}><SearchIcon /></button>
-            <button className="tn-lang" onClick={() => setSettings({ ...settings, lang: lang === 'tr' ? 'en' : 'tr' })} title={t('Language', 'Dil')} aria-label={t('Switch language', 'Dili değiştir')}>{lang === 'tr' ? 'TR' : 'EN'}</button>
+            <div className="tn-lang tn-langseg" role="group" aria-label={t('App language', 'Uygulama dili')}>{(['tr', 'en'] as const).map((l) => <button key={l} className={lang === l ? 'on' : ''} aria-pressed={lang === l} onClick={() => setSettings({ ...settings, lang: l })} title={l === 'tr' ? 'Türkçe' : 'English'}>{l.toUpperCase()}</button>)}</div>
             <button className={`tn-ai ${aiOpen ? 'on' : ''}`} onClick={() => setAiOpen((o) => !o)} title={`${t('AI coach on this page', 'Bu sayfada AI koç')} (Ctrl+J)`} aria-pressed={aiOpen}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M8 1.5l1.6 3.9 3.9 1.6-3.9 1.6L8 12.5 6.4 8.6 2.5 7l3.9-1.6z" /></svg>AI{!ai.enabled && <span className="ai-dot" title={t('switched off', 'kapalı')} />}</button>
             <details className="view-menu tn-acct">
               <summary className={`tn-user ${tsec === 'account' ? 'on' : ''}`} title={t('My account: dashboard, progress, tools, AI and settings', 'Hesabım: kontrol paneli, ilerleme, araçlar, AI ve ayarlar')}>
@@ -578,6 +578,7 @@ export default function App() {
             <div className="tn-drop-sep" />
             {ACCOUNT.map(([gt, items]) => <details key={gt} className="tn-drop-group"><summary>{gt}</summary>{items.map(([on, lb, fn, cnt]) => <button key={lb} className={`tn-drop-sub ${on ? 'on' : ''}`} onClick={() => { setMnav(false); fn(); }}>{lb}{cnt ? <span>{cnt}</span> : null}</button>)}</details>)}
             <ZoomCtl cls="tn-zoom tn-drop-zoom" label={t('Zoom', 'Yakınlaştırma')} />
+            <div className="tn-drop-lang" role="group" aria-label={t('App language', 'Uygulama dili')}><span>{t('Language', 'Dil')}</span>{(['tr', 'en'] as const).map((l) => <button key={l} className={lang === l ? 'on' : ''} aria-pressed={lang === l} onClick={() => setSettings({ ...settings, lang: l })}>{l === 'tr' ? 'Türkçe' : 'English'}</button>)}</div>
             <details className="tn-drop-group tn-drop-theme"><summary>{t('Theme', 'Tema')}</summary><div className="tn-drop-themes">{themeList((id) => pickTheme(id))}</div></details>
             <div className="tn-drop-sep" />
             <div className="tn-drop-row">

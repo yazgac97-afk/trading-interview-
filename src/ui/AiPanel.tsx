@@ -11,18 +11,20 @@ import { close, parseAnswer, evaluate } from '../lib/evalexpr';
 import { addCards } from '../lib/flashcards';
 import type { SourceRef } from '../lib/knowledge';
 import { loadPrefs, savePrefs, useT, type History } from '../lib/store';
-import { Md, StreamMd } from './Md';
+import { BlocksMd, Md, StreamMd, streamBlocks } from './Md';
 import { ReasoningMapView, REASONING_PROMPT, parseReasoning, reasoningProgress } from './ReasoningMap';
 import { Ico } from './siteIcons';
 import { addImage, getImage, imagesIn, MAX_IMAGES, type AiImage } from '../lib/aiImages';
-import { clearAiSel, removeAiSel, setSnipping, takeAsk, useAiSel } from '../lib/aiSel';
+import { clearAiSel, removeAiSel, setSnipping, takeAsk, textWithTex, useAiSel } from '../lib/aiSel';
 
 export type { AiCtx } from '../lib/aicontext';
 export type AiMode = 'copilot' | 'tutor' | 'interview';
 type Mode = AiMode;
 interface Src { n: number; ref: SourceRef; title: string; where: string }
 interface QKey { answer: number; tol: number; verified: boolean }
-interface M extends Msg { cut?: boolean; sel?: string; imgs?: AiImage[]; act?: string; depth?: Depth; sources?: Src[]; sent?: string[]; meta?: string; reasoning?: boolean; check?: { ok: boolean; expected: string; verified: boolean }; qkey?: QKey }
+/** 3.3.13: a question asked about one part of an answer; it is shown inside that answer, under the part (block b). */
+interface Ask { id: string; b: number; quote: string; q: string; a: string; live?: boolean; cut?: boolean; err?: string }
+interface M extends Msg { asks?: Ask[]; cut?: boolean; sel?: string; imgs?: AiImage[]; act?: string; depth?: Depth; sources?: Src[]; sent?: string[]; meta?: string; reasoning?: boolean; check?: { ok: boolean; expected: string; verified: boolean }; qkey?: QKey }
 interface Thread { id: string; title: string; mode: Mode; ctxTitle: string; pinned?: boolean; ts: number; msgs: M[]; cfg?: Record<string, unknown> }
 export interface AiHost { openGame: (id: string) => void; openRef: (r: SourceRef) => void; go: (page: string) => void; popOut?: () => void; fullPage?: () => void }
 
@@ -56,6 +58,50 @@ function DockResizer() {
     onPointerDown={down} onKeyDown={key} onDoubleClick={() => save(W_DEF)}><span /></div>;
 }
 
+/** Two-step "delete everything": the first click asks, the second deletes (and Undo is still offered). */
+function ClearAll({ n, onClear, label }: { n: number; onClear: () => void; label?: string }) {
+  const t = useT(); const [ask, setAsk] = useState(false);
+  useEffect(() => { if (!ask) return; const id = setTimeout(() => setAsk(false), 5000); return () => clearTimeout(id); }, [ask]);
+  return ask ? <div className="mg-clearask"><span>{t(`Delete all ${n}?`, `${n} sohbetin hepsi silinsin mi?`)}</span><button className="mg-act danger" onClick={() => { setAsk(false); onClear(); }}><Ico k="trash" size={13} />{t('Yes, delete all', 'Evet, hepsini sil')}</button><button className="mg-act" onClick={() => setAsk(false)}>{t('Cancel', 'Vazgeç')}</button></div>
+    : <button className="mg-act mg-clear" onClick={() => setAsk(true)}><Ico k="trash" size={13} />{label ?? t('Delete all conversations', 'Tüm sohbetleri sil')}</button>;
+}
+/** 3.3.13 — the docked panel's conversation list (Marginalia-style): search, open, rename, pin, delete, delete a page's or all. */
+function HistoryMenu({ threads, currentId, pageTitle, onOpen, onDelete, onRename, onPin, onClose }: { threads: Thread[]; currentId?: string; pageTitle: string; onOpen: (x: Thread) => void; onDelete: (ids: string[], label: string) => void; onRename: (id: string, v: string) => void; onPin: (x: Thread) => void; onClose: () => void }) {
+  const t = useT(); const [q, setQ] = useState(''); const [edit, setEdit] = useState<{ id: string; v: string } | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const down = (e: MouseEvent) => { const el = e.target as HTMLElement; if (box.current && !box.current.contains(el) && !el.closest('.mg-histbtn, .mg-undo')) onClose(); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && !edit) { e.stopPropagation(); onClose(); } };
+    document.addEventListener('mousedown', down); document.addEventListener('keydown', key, true);
+    return () => { document.removeEventListener('mousedown', down); document.removeEventListener('keydown', key, true); };
+  }, [onClose, edit]);
+  const MODE: Record<string, [string, string]> = { copilot: ['Copilot', 'Copilot'], tutor: ['Tutor', 'Öğretmen'], interview: ['Interviewer', 'Mülakatçı'] };
+  const list = threads.filter((x) => !q || `${x.title} ${x.ctxTitle} ${x.msgs.map((m) => m.content).join(' ')}`.toLowerCase().includes(q.toLowerCase()))
+    .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.ts - a.ts);
+  const onPage = threads.filter((x) => x.ctxTitle === pageTitle);
+  return <div className="mg-hist" ref={box} role="dialog" aria-label={t('Conversations', 'Sohbetler')}>
+    <div className="mg-hist-h"><b>{t('Conversations', 'Sohbetler')}</b><span className="faint">{threads.length}</span><span style={{ flex: 1 }} /><button className="mg-icon sm" onClick={onClose} aria-label={t('Close', 'Kapat')}><Ico k="x" size={14} /></button></div>
+    <input className="field mg-hist-q" autoFocus placeholder={t('Search titles and answers', 'Başlıklarda ve cevaplarda ara')} value={q} onChange={(e) => setQ(e.target.value)} />
+    <div className="mg-hist-list">
+      {list.length === 0 && <div className="faint mg-hist-empty">{t('No conversation matches.', 'Eşleşen sohbet yok.')}</div>}
+      {list.map((x) => { const nAns = x.msgs.filter((m) => m.role === 'assistant').length; return (
+        <div key={x.id} className={`mg-hist-row ${x.id === currentId ? 'on' : ''}`}>
+          {edit?.id === x.id
+            ? <input className="field mg-hist-edit" autoFocus value={edit.v} onChange={(e) => setEdit({ id: x.id, v: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter') { onRename(x.id, edit.v); setEdit(null); } if (e.key === 'Escape') { e.stopPropagation(); setEdit(null); } }} onBlur={() => { onRename(x.id, edit.v); setEdit(null); }} aria-label={t('New name', 'Yeni ad')} />
+            : <button className="mg-hist-t" onClick={() => { onOpen(x); onClose(); }}>{x.pinned && <Ico k="pin" size={11} />}<span>{x.title}</span>
+              <small>{t(MODE[x.mode]?.[0] ?? x.mode, MODE[x.mode]?.[1] ?? x.mode)} · {x.ctxTitle} · {new Date(x.ts).toLocaleDateString()} · {nAns} {t(nAns === 1 ? 'answer' : 'answers', 'cevap')}</small></button>}
+          <button className={`mg-icon sm ${x.pinned ? 'on' : ''}`} onClick={() => onPin(x)} title={x.pinned ? t('Unpin', 'Sabitlemeyi kaldır') : t('Pin to the top (pinned chats are never trimmed)', 'En üste sabitle (sabitlenen sohbetler hiç kırpılmaz)')} aria-label={x.pinned ? t('Unpin', 'Sabitlemeyi kaldır') : t('Pin', 'Sabitle')}><Ico k="pin" size={13} /></button>
+          <button className="mg-icon sm" onClick={() => setEdit({ id: x.id, v: x.title })} title={t('Rename', 'Yeniden adlandır')} aria-label={t('Rename', 'Yeniden adlandır')}><Ico k="edit" size={13} /></button>
+          <button className="mg-icon sm mg-del" onClick={() => onDelete([x.id], t('Conversation deleted', 'Sohbet silindi'))} title={t('Delete (Undo right after)', 'Sil (hemen ardından Geri al)')} aria-label={t('Delete', 'Sil')}><Ico k="trash" size={13} /></button>
+        </div>); })}
+    </div>
+    <div className="mg-hist-f">
+      {onPage.length > 0 && <button className="mg-act mg-clear" onClick={() => onDelete(onPage.map((x) => x.id), t(`${onPage.length} conversation(s) of this page deleted`, `Bu sayfanın ${onPage.length} sohbeti silindi`))}><Ico k="trash" size={13} />{t(`This page's conversations (${onPage.length})`, `Bu sayfanın sohbetleri (${onPage.length})`)}</button>}
+      <ClearAll n={threads.length} onClear={() => onDelete(threads.map((x) => x.id), t('All conversations deleted', 'Tüm sohbetler silindi'))} />
+    </div>
+  </div>;
+}
+
 const loadThreads = (): Thread[] => loadPrefs('ai.conv', { list: [] as Thread[] }).list;
 const saveThreads = (l: Thread[]) => { const keep = [...l.filter((x) => x.pinned), ...l.filter((x) => !x.pinned).sort((a, b) => b.ts - a.ts).slice(0, 80)]; savePrefs('ai.conv', { list: keep.map((x) => ({ ...x, msgs: x.msgs.slice(-80) })) }); };
 
@@ -72,8 +118,11 @@ const PERSONAS: [string, string, string, string][] = [
 ];
 
 /** One action of the "Ask the AI to…" console: label, prompt, a short "what you get" line and an icon (Marginalia layout). */
-interface QA { l: string; p: string; s: string; i: string }
-function quick(ctx: AiCtx, t: (a: string, b: string) => string): QA[] {
+interface QA { l: string; p: string; s: string; i: string; lg?: 'tr' }
+function quick(ctx: AiCtx, t: (a: string, b: string) => string): QA[] { return [...quick0(ctx, t), TR_EXPLAIN]; }
+/** 3.3.13: on every page — the page (often English source material) explained in Turkish, whatever the app's language. */
+const TR_EXPLAIN: QA = { l: 'Türkçe anlat', p: 'Bu sayfadakini Türkçe, adım adım ve sade bir dille anlat; terimlerin İngilizcesini parantez içinde ver; her formülü LaTeX ile yaz.', s: 'Türkçe · adım adım', i: 'globe', lg: 'tr' };
+function quick0(ctx: AiCtx, t: (a: string, b: string) => string): QA[] {
   const c = ctx.kind === 'library' ? ctx.libKind : ctx.kind;
   const q = (l: [string, string], p: [string, string], sub: [string, string], i: string): QA => ({ l: t(...l), p: t(...p), s: t(...sub), i });
   const explain = q(['Explain this', 'Bunu açıkla'], ['Explain what is on this page clearly.', 'Bu sayfadakini net bir şekilde açıkla.'], ['idea → steps → example', 'fikir → adımlar → örnek'], 'help');
@@ -181,6 +230,63 @@ export default function AiPanel({ ctx, history, lang: appLang, onClose, openSett
   const off = !ai.enabled || !ai.model || (key && !key.set && providerNeedsKey(ai.provider));
 
   const upsert = (th: Thread) => setThreads((l) => { const n = [th, ...l.filter((x) => x.id !== th.id)]; saveThreads(n); return n; });
+  // 3.3.13 — deleting, as in Marginalia: one answer (with its question), a conversation, a page's conversations or all of them,
+  // always with "Undo" for a few seconds instead of a confirmation box
+  const [undo, setUndo] = useState<{ label: string; prev: Thread[]; active: string | null } | null>(null);
+  const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const offerUndo = (label: string, prev: Thread[], active: string | null) => {
+    if (undoTimer.current) clearTimeout(undoTimer.current);
+    setUndo({ label, prev, active }); undoTimer.current = setTimeout(() => setUndo(null), 8000);
+  };
+  const doUndo = () => { if (!undo) return; setThreads(undo.prev); saveThreads(undo.prev); setActiveId(undo.active); setUndo(null); if (undoTimer.current) clearTimeout(undoTimer.current); };
+  useEffect(() => () => { if (undoTimer.current) clearTimeout(undoTimer.current); }, []);
+  const removeThreads = (ids: string[], label: string) => {
+    if (!ids.length) return;
+    if (busy && thread && ids.includes(thread.id)) handle.current?.cancel();
+    const prev = threads; const n = threads.filter((x) => !ids.includes(x.id));
+    setThreads(n); saveThreads(n); if (!n.length) setHistOpen(false);
+    if (!thread || ids.includes(thread.id)) setActiveId(''); // an empty new chat — never the next older one, which would look as if nothing was deleted
+    offerUndo(label, prev, thread?.id ?? activeId);
+  };
+  const removeAnswer = (m: M) => {
+    const th = threads.find((x) => x.msgs.includes(m)); if (!th) return;
+    if (busy && th.msgs[th.msgs.length - 1] === m) handle.current?.cancel();
+    const i = th.msgs.indexOf(m); const from = th.msgs[i - 1]?.role === 'user' ? i - 1 : i;
+    const msgs2 = [...th.msgs.slice(0, from), ...th.msgs.slice(i + 1)];
+    const prev = threads;
+    const n = msgs2.length ? threads.map((x) => (x.id === th.id ? { ...x, msgs: msgs2 } : x)) : threads.filter((x) => x.id !== th.id);
+    setThreads(n); saveThreads(n);
+    if (!msgs2.length) setActiveId(''); else setActiveId(th.id);
+    offerUndo(t('Answer deleted', 'Cevap silindi'), prev, th.id);
+  };
+  const renameThread = (id: string, title: string) => { const v = title.trim(); if (!v) return; setThreads((l) => { const n = l.map((x) => (x.id === id ? { ...x, title: v.slice(0, 80) } : x)); saveThreads(n); return n; }); };
+  const [histOpen, setHistOpen] = useState(false);
+  // 3.3.13 — asking about a part of an answer: the reply streams into that answer, under the selected part
+  const [inlineBusy, setInlineBusy] = useState(false);
+  const askInside = async (m: M, b: number, quote: string, q: string) => {
+    if (busy || inlineBusy || !q.trim()) return;
+    const th = threads.find((x) => x.msgs.includes(m)); if (!th) return;
+    const i = th.msgs.indexOf(m); const id = `k${Date.now().toString(36)}`;
+    const patch = (fn: (a: Ask) => Ask, save = false) => setThreads((l) => { const n = l.map((x) => (x.id !== th.id ? x : { ...x, msgs: x.msgs.map((mm, k) => (k !== i ? mm : { ...mm, asks: (mm.asks ?? []).map((a) => (a.id === id ? fn(a) : a)) })) })); if (save) saveThreads(n); return n; });
+    setThreads((l) => l.map((x) => (x.id !== th.id ? x : { ...x, msgs: x.msgs.map((mm, k) => (k !== i ? mm : { ...mm, asks: [...(mm.asks ?? []), { id, b, quote, q: q.trim(), a: '', live: true }] })) })));
+    setInlineBusy(true); setErr('');
+    const dep: Depth = (m.depth === 'long' || m.depth === 'xl') ? 'medium' : (m.depth ?? 'short');
+    const built = await buildContext(ctx, `${q} ${quote.slice(0, 300)}`, history, { depth: dep, style: ai.style, mode: th.mode === 'interview' ? 'interview' : 'copilot', lang });
+    if (built.refused) { patch((a) => ({ ...a, live: false, err: 'locked' }), true); setInlineBusy(false); return; }
+    const wire: Msg[] = [...th.msgs.slice(0, i + 1).map((x) => ({ role: x.role, content: x.content })),
+      { role: 'user', content: `About this part of your answer above:\n"""\n${quote.slice(0, 3000)}\n"""\n\n${q.trim()}\n\nAnswer only about this part, directly and concisely — the reply is shown inside your answer, right under that part. Do not repeat the rest of the answer. Write every formula in LaTeX.` }];
+    let acc = ''; let tick: ReturnType<typeof setTimeout> | null = null;
+    const h = streamChat(built.system, wire, (d) => { acc += d; if (!tick) tick = setTimeout(() => { tick = null; const snap = acc; patch((a) => ({ ...a, a: snap })); }, 70); }, undefined, { maxTokens: TOKENS_FOR[dep] });
+    handle.current = h; const r = await h.done; handle.current = null; if (tick) clearTimeout(tick);
+    const bad = r.error && !(r.kind === 'cancelled' && acc) ? explainError(r.kind, r.error, lang === 'tr') : undefined;
+    patch((a) => ({ ...a, a: acc, live: false, cut: cutOff(r), ...(bad ? { err: bad } : {}) }), true);
+    setInlineBusy(false);
+  };
+  const removeAsk = (m: M, askId: string) => {
+    const th = threads.find((x) => x.msgs.includes(m)); if (!th) return;
+    const prev = threads; const n = threads.map((x) => (x.id !== th.id ? x : { ...x, msgs: x.msgs.map((mm) => (mm !== m ? mm : { ...mm, asks: (mm.asks ?? []).filter((a) => a.id !== askId) })) }));
+    setThreads(n); saveThreads(n); offerUndo(t('Question removed from the answer', 'Soru cevaptan kaldırıldı'), prev, th.id);
+  };
   const newThread = (m: Mode, ttl: string, cfg?: Record<string, unknown>): Thread => ({ id: `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, title: ttl.slice(0, 60), mode: m, ctxTitle: m === 'copilot' ? title : m === 'tutor' ? 'Tutor' : 'Interview', ts: Date.now(), msgs: [], cfg });
 
   const ivSystem = (cfg: typeof iv) => {
@@ -195,10 +301,10 @@ At the end (after the last question or when the candidate says finish) give a re
 Follow this sequence over the conversation, one step per message, waiting for the learner each time: 1 assess existing knowledge with 1–2 short questions; 2 detect missing prerequisites (point to internal sources); 3 explain the core concept; 4 a worked example; 5 guided practice; 6 an independent question; 7 analyse the response; 8 adjust the explanation; 9 retrieval practice; 10 propose a later review (add_flashcards action).
 When analysing answers, distinguish lack of conceptual knowledge, slow calculation, repeated procedural errors and difficulty applying a known concept — as an educational interpretation of the observed answers, never a medical or psychological diagnosis.`;
 
-  const send = async (text: string, opts: { reasoning?: boolean; depth?: Depth; base?: Thread | null; act?: string; attach?: { sel?: string; imgs?: AiImage[] }; search?: string } = {}) => {
+  const send = async (text: string, opts: { reasoning?: boolean; depth?: Depth; base?: Thread | null; act?: string; attach?: { sel?: string; imgs?: AiImage[] }; search?: string; lang?: 'tr' | 'en' } = {}) => {
     const attach = opts.attach ?? { sel: selLive ? selText || undefined : undefined, imgs: [...(selLive ? selImgs : []), ...att].slice(0, MAX_IMAGES) };
     if (!text.trim() && (attach.sel || attach.imgs?.length)) text = attach.imgs?.length && !attach.sel ? t('What is in this picture? Explain it.', 'Bu resimde ne var? Açıkla.') : t('Explain this.', 'Bunu açıkla.');
-    if (!text.trim() || busy) return;
+    if (!text.trim() || busy || inlineBusy) return;
     if (examLocked()) { setErr(t('AI is paused while a Reference run is in progress. It is back as soon as you finish.', 'Bir Referans oyunu sürerken AI duraklatılır. Bitirince geri gelir.')); return; }
     const base = opts.base === undefined ? thread : opts.base ?? undefined;
     const m: Mode = base?.mode ?? mode;
@@ -217,7 +323,7 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
     const extra = m === 'interview' ? ivSystem((th.cfg as typeof iv) ?? iv) : m === 'tutor' ? tutorSystem((th.cfg as typeof tutor) ?? tutor) : opts.reasoning ? REASONING_PROMPT : undefined;
     // 3.3.12: the library is searched with the user's own words (and any selection), not with an app-written prompt
     const q = opts.search ?? text;
-    const built = await buildContext(ctx, attach.sel ? `${q}\n${attach.sel.slice(0, 600)}` : q, history, { depth: opts.depth ?? ai.depth, style: ai.style, mode: m === 'interview' ? 'interview' : 'copilot', extra, lang });
+    const built = await buildContext(ctx, attach.sel ? `${q}\n${attach.sel.slice(0, 600)}` : q, history, { depth: opts.depth ?? ai.depth, style: ai.style, mode: m === 'interview' ? 'interview' : 'copilot', extra, lang: opts.lang ?? lang });
     if (built.refused) { setBusy(false); setErr(t('AI is paused while a Reference run is in progress.', 'Referans oyunu sürerken AI duraklatılır.')); upsert({ ...th, msgs: hist.slice(0, -1) }); return; }
     // pictures: full size for the last three messages that have any, a note for older ones (keeps requests small)
     const withImgs = hist.map((x, i) => (x.imgs?.length ? i : -1)).filter((i) => i >= 0).slice(-3);
@@ -287,7 +393,7 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
   const answers = msgs.map((m, i) => (m.role === 'assistant' ? i : -1)).filter((i) => i >= 0);
   const grow = (el: HTMLTextAreaElement) => { el.style.height = 'auto'; el.style.height = `${Math.min(140, el.scrollHeight)}px`; };
   const reasoningMap = () => send(input.trim() || t('Build a Reasoning Map for what is on this page.', 'Bu sayfadaki için bir Akıl Yürütme Haritası çıkar.'), { reasoning: true, act: t('Reasoning Map', 'Akıl Yürütme Haritası'), ...(input.trim() ? {} : { search: '' }) });
-  const runAct = (x: QA) => { void send(x.p, { act: x.l, search: '' }); if (window.innerWidth < 640) setCollapsed(true); };
+  const runAct = (x: QA) => { void send(x.p, { act: x.l, search: '', ...(x.lg ? { lang: x.lg } : {}) }); if (window.innerWidth < 640) setCollapsed(true); };
   const showConsole = !collapsed || !msgs.length;
   const consoleBody = mode === 'copilot' ? <>
     <div className="mg-step"><span className="mg-step-l">1 · {t('Selected', 'Seçili')}</span>
@@ -304,7 +410,9 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
     <div className="mg-step"><span className="mg-step-l">2 · {t('Ask the AI to…', 'AI’dan iste…')}</span><span style={{ flex: 1 }} />
       <select className="mg-mini" value={ai.style} onChange={(e) => saveAi({ style: e.target.value as Style })} aria-label={t('Style', 'Stil')} title={t('Explanation style', 'Anlatım stili')}>{STYLES.map(([v, en, tr]) => <option key={v} value={v}>{t(en, tr)}</option>)}</select>
       <span className="mg-lab">{t('Length', 'Uzunluk')}</span>
-      <div className="mg-seg" role="group" aria-label={t('Answer length', 'Cevap uzunluğu')}>{DEPTHS.map(([v, en, tr]) => <button key={v} className={ai.depth === v ? 'on' : ''} title={t(en, tr)} onClick={() => saveAi({ depth: v })}>{SHORT[v]}</button>)}</div></div>
+      <div className="mg-seg" role="group" aria-label={t('Answer length', 'Cevap uzunluğu')}>{DEPTHS.map(([v, en, tr]) => <button key={v} className={ai.depth === v ? 'on' : ''} title={t(en, tr)} onClick={() => saveAi({ depth: v })}>{SHORT[v]}</button>)}</div>
+      <span className="mg-lab">{t('Language', 'Dil')}</span>
+      <div className="mg-seg" role="group" aria-label={t('Answer language', 'Cevap dili')}>{([['auto', 'Oto', 'Same as the app', 'Uygulamanın diliyle aynı'], ['tr', 'TR', 'Always answer in Turkish', 'Her zaman Türkçe cevapla'], ['en', 'EN', 'Always answer in English', 'Her zaman İngilizce cevapla']] as const).map(([v, lb, en, tr]) => <button key={v} className={ai.lang === v ? 'on' : ''} aria-pressed={ai.lang === v} title={t(en, tr)} onClick={() => saveAi({ lang: v })}>{lb}</button>)}</div></div>
     <div className="mg-tiles">{tiles.map((x, k) => <button key={x.l} className={`mg-tile mg-${TILE[k]}`} disabled={busy} onClick={() => runAct(x)}><Ico k={x.i} size={16} /><span><b>{x.l}</b><small>{x.s}</small></span></button>)}</div>
     <div className="mg-tools">{tools.map((x) => <button key={x.l} className="mg-tool" disabled={busy} title={x.l} onClick={() => runAct(x)}><Ico k={x.i} size={15} /><span>{x.l}</span></button>)}
       <button className="mg-tool" disabled={busy} onClick={reasoningMap} title={t('Evidence → assumptions → relations → conclusion', 'Kanıt → varsayımlar → ilişkiler → sonuç')}><Ico k="merge" size={15} /><span>{t('Reasoning Map', 'Akıl Yürütme Haritası')}</span></button></div>
@@ -341,11 +449,13 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
           <nav className="ai-threads" aria-label={t('Conversations', 'Sohbetler')}>
             <button className="mg-go" onClick={startNew}><Ico k="plus" size={15} />{t('New conversation', 'Yeni sohbet')}</button>
             <input className="field" placeholder={t('Search conversations', 'Sohbetlerde ara')} value={filter} onChange={(e) => setFilter(e.target.value)} />
+            {threads.length > 0 && <ClearAll n={threads.length} onClear={() => removeThreads(threads.map((x) => x.id), t('All conversations deleted', 'Tüm sohbetler silindi'))} />}
             {[...filtered].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.ts - a.ts).map((x) => (
               <div key={x.id} className={`ai-thread ${thread?.id === x.id ? 'on' : ''}`}>
                 <button className="ai-thread-t" onClick={() => { setMode(x.mode); setActiveId(x.id); }}>{x.pinned ? '● ' : ''}{x.title}<small>{x.mode} · {x.ctxTitle} · {new Date(x.ts).toLocaleDateString()}</small></button>
                 <button className="btn sm ghost" title={x.pinned ? t('Unpin', 'Sabitlemeyi kaldır') : t('Pin', 'Sabitle')} onClick={() => upsert({ ...x, pinned: !x.pinned })}>{x.pinned ? '−' : '+'}</button>
-                <button className="btn sm ghost" title={t('Delete conversation', 'Sohbeti sil')} onClick={() => { if (confirm(t('Delete this conversation?', 'Bu sohbet silinsin mi?'))) setThreads((l) => { const n = l.filter((y) => y.id !== x.id); saveThreads(n); return n; }); }}>×</button>
+                <button className="btn sm ghost" title={t('Rename', 'Yeniden adlandır')} aria-label={t('Rename', 'Yeniden adlandır')} onClick={() => { const v = prompt(t('New name', 'Yeni ad'), x.title); if (v) renameThread(x.id, v); }}><Ico k="edit" size={13} /></button>
+                <button className="btn sm ghost" title={t('Delete conversation (Undo right after)', 'Sohbeti sil (hemen ardından Geri al)')} aria-label={t('Delete conversation', 'Sohbeti sil')} onClick={() => removeThreads([x.id], t('Conversation deleted', 'Sohbet silindi'))}><Ico k="trash" size={13} /></button>
               </div>))}
           </nav>
         )}
@@ -365,16 +475,19 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
           ) : <>
             {showConsole && <div className="mg-console">{consoleBody}</div>}
             {((layout === 'dock' && threads.length > 0) || msgs.length > 0) && <div className="mg-grip">
-              {layout === 'dock' && threads.length > 0 && <select className="mg-mini" value={thread?.id ?? ''} onChange={(e) => { const x = threads.find((y) => y.id === e.target.value); if (x) { setMode(x.mode); setActiveId(x.id); } }} aria-label={t('Conversation', 'Sohbet')}>
-                <option value="">{t('Conversations…', 'Sohbetler…')}</option>{threads.slice(0, 30).map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}</select>}
+              {layout === 'dock' && threads.length > 0 && <button className={`mg-pill mg-histbtn ${histOpen ? 'on' : ''}`} onClick={() => setHistOpen(!histOpen)} aria-expanded={histOpen} aria-haspopup="dialog" title={t('All conversations — open, rename, pin, delete', 'Tüm sohbetler — aç, yeniden adlandır, sabitle, sil')}>
+                <Ico k="message" size={13} /><span className="mg-histt">{thread ? thread.title : t('Conversations', 'Sohbetler')}</span><span className="mg-histn">{threads.length}</span><Ico k="chevD" size={12} /></button>}
+              {thread && <button className="mg-icon sm mg-del" onClick={() => removeThreads([thread.id], t('Conversation deleted', 'Sohbet silindi'))} title={t('Delete this conversation (Undo right after)', 'Bu sohbeti sil (hemen ardından Geri al)')} aria-label={t('Delete this conversation', 'Bu sohbeti sil')}><Ico k="trash" size={14} /></button>}
               {msgs.length > 0 && <button className="mg-pill" onClick={startNew}><Ico k="plus" size={13} />{t('New', 'Yeni')}</button>}
               <span style={{ flex: 1 }} />
               {msgs.length > 0 && <button className="mg-pill" onClick={() => setCollapsed(!collapsed)} aria-expanded={!collapsed}><Ico k={collapsed ? 'chevD' : 'maximize'} size={13} />{collapsed ? t('Show the tools', 'Araçları göster') : t('Answers full height', 'Cevaplar tam yükseklik')}</button>}
             </div>}
+            {undo && <div className="mg-undo" role="status"><span>{undo.label}</span><button className="mg-act" onClick={doUndo}>{t('Undo', 'Geri al')}</button><button className="mg-icon sm" onClick={() => setUndo(null)} aria-label={t('Dismiss', 'Kapat')}><Ico k="x" size={13} /></button></div>}
+            {histOpen && layout === 'dock' && <HistoryMenu threads={threads} currentId={thread?.id} pageTitle={title} onClose={() => setHistOpen(false)} onOpen={(x) => { setMode(x.mode); setActiveId(x.id); }} onDelete={removeThreads} onRename={renameThread} onPin={(x) => upsert({ ...x, pinned: !x.pinned })} />}
             <div className="mg-chatwrap">
               <div className="ai-msgs mg-chat" aria-live="polite">
                 {!msgs.length && !status && !err && <div className="mg-empty"><Ico k="sparkles" size={22} /><p>{mode === 'copilot' ? t('Pick an action above, or ask a question below.', 'Yukarıdan bir eylem seç ya da aşağıya bir soru yaz.') : mode === 'tutor' ? t('Choose a topic and start the lesson.', 'Bir konu seç ve derse başla.') : t('Set up the interview and start.', 'Mülakatı kur ve başlat.')}</p><small>{t('The AI reads this page, your recent answers in it and the app’s own material.', 'AI bu sayfayı, buradaki son cevaplarını ve uygulamanın kendi içeriğini okur.')}</small></div>}
-                {msgs.map((m, i) => <Message key={i} id={`mg-a-${i}`} m={m} onView={showImg} selNote={m.role === 'assistant' ? (msgs[i - 1]?.sel ? (/^\[2\] /m.test(msgs[i - 1]!.sel!) ? `${(msgs[i - 1]!.sel!.match(/^\[\d+\] /gm) ?? []).length} ${t('selections', 'seçim')}` : `${t('Selection', 'Seçim')} · ${selLabel(msgs[i - 1]!.sel, 50)}`) : msgs[i - 1]?.imgs?.length ? `${msgs[i - 1]!.imgs!.length} ${t('picture(s)', 'resim')}` : undefined) : undefined} n={answers.indexOf(i) + 1} ctxTitle={thread?.ctxTitle === 'Interview' ? t('Interview', 'Mülakat') : thread?.ctxTitle === 'Tutor' ? t('Tutor', 'Öğretmen') : thread?.ctxTitle ?? title} act={m.role === 'assistant' ? msgs[i - 1]?.act : undefined} last={i === msgs.length - 1} busy={busy} since={busy && i === msgs.length - 1 ? started : 0} model={ai.model} host={host} onRegen={regenerate} onResume={() => void resume()} onChat={() => inputRef.current?.focus()} onReasoning={() => { const q = msgs.slice(0, i).reverse().find((x) => x.role === 'user'); if (q) void send(q.content, { reasoning: true, act: t('Reasoning Map', 'Akıl Yürütme Haritası') }); }} />)}
+                {msgs.map((m, i) => <Message key={i} id={`mg-a-${i}`} m={m} onView={showImg} selNote={m.role === 'assistant' ? (msgs[i - 1]?.sel ? (/^\[2\] /m.test(msgs[i - 1]!.sel!) ? `${(msgs[i - 1]!.sel!.match(/^\[\d+\] /gm) ?? []).length} ${t('selections', 'seçim')}` : `${t('Selection', 'Seçim')} · ${selLabel(msgs[i - 1]!.sel, 50)}`) : msgs[i - 1]?.imgs?.length ? `${msgs[i - 1]!.imgs!.length} ${t('picture(s)', 'resim')}` : undefined) : undefined} n={answers.indexOf(i) + 1} ctxTitle={thread?.ctxTitle === 'Interview' ? t('Interview', 'Mülakat') : thread?.ctxTitle === 'Tutor' ? t('Tutor', 'Öğretmen') : thread?.ctxTitle ?? title} act={m.role === 'assistant' ? msgs[i - 1]?.act : undefined} last={i === msgs.length - 1} busy={busy} since={busy && i === msgs.length - 1 ? started : 0} model={ai.model} host={host} onRegen={regenerate} onResume={() => void resume()} onDelete={() => removeAnswer(m)} onAsk={(b, quote, q) => void askInside(m, b, quote, q)} onRemoveAsk={(k) => removeAsk(m, k)} onStopAsk={() => handle.current?.cancel()} askBusy={busy || inlineBusy} onChat={() => inputRef.current?.focus()} onReasoning={() => { const q = msgs.slice(0, i).reverse().find((x) => x.role === 'user'); if (q) void send(q.content, { reasoning: true, act: t('Reasoning Map', 'Akıl Yürütme Haritası') }); }} />)}
                 {status && <div className="faint">{status}</div>}
                 {err && <div className="banner warn">{err}</div>}
                 <div ref={endRef} />
@@ -430,20 +543,60 @@ function InterviewSetup({ iv, setIv, onStart }: { iv: IvCfg; setIv: (v: IvCfg) =
   );
 }
 
+const streamBlocksCount = (t: string) => streamBlocks(t).length;
+/** The text selected inside one answer card (formulas kept as $TeX$), the block it starts in, and where to show the ask bar. */
+function pickIn(card: HTMLElement | null): { b: number; quote: string; x: number; y: number } | null {
+  const sel = window.getSelection(); if (!card || !sel || sel.isCollapsed || !sel.rangeCount) return null;
+  const r = sel.getRangeAt(0); const body = card.querySelector('.mg-body'); if (!body || !body.contains(r.commonAncestorContainer)) return null;
+  const quote = textWithTex(r.cloneContents()).replace(/\s+/g, ' ').trim(); if (quote.length < 2) return null;
+  const node = r.endContainer.nodeType === 1 ? r.endContainer as Element : r.endContainer.parentElement;
+  const blk = node?.closest('[data-b]') as HTMLElement | null; const b = blk ? Number(blk.dataset.b) : 0;
+  const rr = r.getBoundingClientRect(); const cr = card.getBoundingClientRect();
+  return { b, quote, x: Math.max(8, Math.min(cr.width - 330, rr.left - cr.left)), y: rr.bottom - cr.top + 6 };
+}
+const ASK_QUICK: [string, string, string, string][] = [['Explain', 'Açıkla', 'Explain this part step by step.', 'Bu kısmı adım adım açıkla.'], ['Simpler', 'Daha basit', 'Explain this part more simply, with intuition.', 'Bu kısmı daha basit, sezgisel anlat.'], ['Example', 'Örnek', 'Give a small worked example of this part.', 'Bu kısım için küçük bir çözümlü örnek ver.'], ['Why?', 'Neden?', 'Why is this true? Show where it comes from.', 'Bu neden doğru? Nereden geldiğini göster.']];
+/** The small bar under a selection inside an answer: quick questions or your own, answered inside the same answer. */
+function AskBar({ pick, busy, onAsk, onClose }: { pick: { quote: string; x: number; y: number }; busy: boolean; onAsk: (q: string) => void; onClose: () => void }) {
+  const t = useT(); const [q, setQ] = useState(''); const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { ref.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, []);
+  return <div ref={ref} className="mg-askbar" style={{ left: pick.x, top: pick.y }} onMouseDown={(e) => e.stopPropagation()} onMouseUp={(e) => e.stopPropagation()} role="dialog" aria-label={t('Ask about the selected part', 'Seçili kısım hakkında sor')}>
+    <div className="mg-askbar-q" title={pick.quote}><Ico k="crop" size={12} />“{pick.quote.slice(0, 70)}{pick.quote.length > 70 ? '…' : ''}”<span style={{ flex: 1 }} /><button className="mg-icon sm" onClick={onClose} aria-label={t('Close', 'Kapat')}><Ico k="x" size={12} /></button></div>
+    <div className="mg-askbar-quick">{ASK_QUICK.map(([en, tr, pe, pt]) => <button key={en} className="mg-act" disabled={busy} onClick={() => onAsk(t(pe, pt))}>{t(en, tr)}</button>)}</div>
+    <div className="mg-askbar-in"><input className="field" autoFocus placeholder={t('Ask about this part…', 'Bu kısım hakkında sor…')} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { e.stopPropagation(); if (e.key === 'Enter' && q.trim()) onAsk(q); if (e.key === 'Escape') onClose(); }} />
+      <button className="mg-send" disabled={busy || !q.trim()} onClick={() => onAsk(q)} aria-label={t('Ask', 'Sor')}><Ico k="send" size={15} /></button></div>
+  </div>;
+}
+/** A question asked about one part, with its answer, shown inside the answer under that part. */
+function AskBox({ a, onRemove, onStop }: { a: Ask; onRemove: () => void; onStop: () => void }) {
+  const t = useT();
+  return <div className="mg-ask">
+    <div className="mg-ask-h"><Ico k="message" size={12} /><b>{a.q}</b><span style={{ flex: 1 }} />
+      {a.live ? <button className="mg-icon sm" onClick={onStop} title={t('Stop', 'Durdur')} aria-label={t('Stop', 'Durdur')}><Ico k="stop" size={12} /></button>
+        : <button className="mg-icon sm mg-del" onClick={onRemove} title={t('Remove this question (Undo right after)', 'Bu soruyu kaldır (hemen ardından Geri al)')} aria-label={t('Remove', 'Kaldır')}><Ico k="trash" size={12} /></button>}</div>
+    <div className="mg-ask-quote">“{a.quote.slice(0, 160)}{a.quote.length > 160 ? '…' : ''}”</div>
+    {a.a ? (a.live ? <StreamMd text={a.a} /> : <Md text={a.a} />) : a.live ? <div className="mg-wait"><span className="mg-dots" aria-hidden="true"><i /><i /><i /></span>{t('Answering inside this answer…', 'Bu cevabın içinde cevaplanıyor…')}</div> : null}
+    {a.err && <div className="ai-err">{a.err}</div>}
+    {a.cut && !a.live && <div className="faint" style={{ fontSize: 11.5 }}>{t('(stopped at the length limit)', '(uzunluk sınırında durdu)')}</div>}
+  </div>;
+}
+
 /** 3.3.12: while an answer streams only its own card renders again; older cards (and their formulas) are left alone. */
-const sameCard = (a: CardProps, b: CardProps) => a.m === b.m && a.n === b.n && a.ctxTitle === b.ctxTitle && a.act === b.act && a.last === b.last && a.busy === b.busy && a.selNote === b.selNote && a.since === b.since && a.model === b.model;
-type CardProps = { id: string; m: M; onView: (im: AiImage) => void; selNote?: string; n: number; ctxTitle: string; act?: string; last: boolean; busy: boolean; since: number; model: string; host: AiHost; onRegen: (d: Depth) => void; onReasoning: () => void; onChat: () => void; onResume: () => void };
+const sameCard = (a: CardProps, b: CardProps) => a.askBusy === b.askBusy && a.m === b.m && a.n === b.n && a.ctxTitle === b.ctxTitle && a.act === b.act && a.last === b.last && a.busy === b.busy && a.selNote === b.selNote && a.since === b.since && a.model === b.model;
+type CardProps = { id: string; m: M; onView: (im: AiImage) => void; selNote?: string; n: number; ctxTitle: string; act?: string; last: boolean; busy: boolean; since: number; model: string; host: AiHost; onRegen: (d: Depth) => void; onReasoning: () => void; onChat: () => void; onResume: () => void; onDelete: () => void; onAsk: (b: number, quote: string, q: string) => void; onRemoveAsk: (id: string) => void; onStopAsk: () => void; askBusy: boolean };
 /** Seconds since the request left, ticking — so a slow model visibly works instead of showing a frozen "…". */
 function Elapsed({ since }: { since: number }) {
   const [, tick] = useState(0);
   useEffect(() => { const id = setInterval(() => tick((x) => x + 1), 1000); return () => clearInterval(id); }, []);
   return <>{Math.max(0, Math.round((Date.now() - since) / 1000))} s</>;
 }
-const Message = memo(function Message({ id, m, n, ctxTitle, act, last, busy, since, model, host, onRegen, onReasoning, onChat, onView, selNote, onResume }: CardProps) {
+const Message = memo(function Message({ id, m, n, ctxTitle, act, last, busy, since, model, host, onRegen, onReasoning, onChat, onView, selNote, onResume, onDelete, onAsk, onRemoveAsk, onStopAsk, askBusy }: CardProps) {
   const t = useT();
   const [applied, setApplied] = useState<Record<number, string>>({});
   const [saved, setSaved] = useState('');
   const [shut, setShut] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [pick, setPick] = useState<{ b: number; quote: string; x: number; y: number } | null>(null);
+  useEffect(() => { if (!pick) return; const d = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest?.('.mg-askbar')) setPick(null); }; document.addEventListener('mousedown', d); return () => document.removeEventListener('mousedown', d); }, [pick]);
   if (m.role === 'user') {
     const extras = (m.sel || m.imgs?.length) ? <div className="mg-uatt">
       {m.imgs?.map((im) => <img key={im.id} src={im.thumb} alt="" onClick={() => onView(im)} title={t('Open the picture', 'Resmi aç')} />)}
@@ -462,15 +615,21 @@ const Message = memo(function Message({ id, m, n, ctxTitle, act, last, busy, sin
   const copy = () => { void navigator.clipboard?.writeText(clean); setSaved(t('Copied', 'Kopyalandı')); };
   const card = () => { const k = addCards([{ front: head.slice(0, 200) || 'AI answer', back: clean.slice(0, 1200), kind: 'concept', deck: 'AI cards', source: { kind: 'ai' } }]); setSaved(k ? t('Saved as a card', 'Kart yapıldı') : t('Already a card', 'Zaten kart')); };
   return (
-    <div className={`ai-msg assistant mg-card ${shut ? 'shut' : ''}`} id={id}>
+    <div className={`ai-msg assistant mg-card ${shut ? 'shut' : ''}`} id={id} ref={cardRef}>
       <div className="mg-card-h"><Ico k={selNote ? 'crop' : act ? 'note' : 'message'} size={13} /><span>{selNote ?? ctxTitle}</span><span style={{ flex: 1 }} />
+        {!streaming && <button className="mg-icon sm mg-del" onClick={onDelete} title={t('Delete this answer and its question (Undo right after)', 'Bu cevabı sorusuyla birlikte sil (hemen ardından Geri al)')} aria-label={t('Delete answer', 'Cevabı sil')}><Ico k="trash" size={13} /></button>}
         {!streaming && <button className="mg-icon sm" onClick={() => setShut(!shut)} aria-expanded={!shut} title={shut ? t('Open the answer', 'Cevabı aç') : t('Fold the answer', 'Cevabı katla')}><Ico k={shut ? 'chevD' : 'chevU'} size={14} /></button>}</div>
       {shut ? <div className="mg-card-fold">{head || '…'}</div> : <>
         {streaming && !m.content ? <div className="mg-wait" role="status"><span className="mg-dots" aria-hidden="true"><i /><i /><i /></span>{t('Waiting for the first words', 'İlk kelimeler bekleniyor')} · {since ? <Elapsed since={since} /> : null}<span className="faint"> · {model}</span></div>
           : streaming && m.reasoning ? <div className="mg-wait" role="status"><span className="mg-dots" aria-hidden="true"><i /><i /><i /></span>{t('Building the map', 'Harita hazırlanıyor')} · {reasoningProgress(m.content)} {t('items', 'madde')} · {since ? <Elapsed since={since} /> : null}</div>
           : rm ? <ReasoningMapView map={rm} />
           : m.reasoning && !streaming ? <><div className="rmap-cut">{t('The map could not be read from this answer. Answer again (a longer length helps); the raw text is below.', 'Bu cevaptan harita okunamadı. Yeniden cevaplat (daha uzun bir uzunluk yardımcı olur); ham metin aşağıda.')}</div><Md text={clean.replace(/```[a-zA-Z]*\s*|```/g, '')} /></>
-          : streaming ? <StreamMd text={clean.replace(/\[S(\d+)\]/g, '⟨S$1⟩')} /> : <Md text={clean.replace(/\[S(\d+)\]/g, '⟨S$1⟩')} />}
+          : streaming ? <StreamMd text={clean.replace(/\[S(\d+)\]/g, '⟨S$1⟩')} />
+          : <div className="mg-body" onMouseUp={() => setTimeout(() => setPick(pickIn(cardRef.current)), 0)} onKeyUp={(e) => { if (e.shiftKey) setPick(pickIn(cardRef.current)); }}>
+            <BlocksMd text={clean.replace(/\[S(\d+)\]/g, '⟨S$1⟩')} after={(b) => (m.asks ?? []).filter((a) => a.b === b).map((a) => <AskBox key={a.id} a={a} onRemove={() => onRemoveAsk(a.id)} onStop={onStopAsk} />)} />
+            {(m.asks ?? []).filter((a) => a.b >= streamBlocksCount(clean)).map((a) => <AskBox key={a.id} a={a} onRemove={() => onRemoveAsk(a.id)} onStop={onStopAsk} />)}
+          </div>}
+        {pick && !streaming && <AskBar pick={pick} busy={askBusy} onClose={() => setPick(null)} onAsk={(q) => { onAsk(pick.b, pick.quote, q); setPick(null); window.getSelection()?.removeAllRanges(); }} />}
         {streaming && m.content && !m.reasoning && since ? <div className="mg-live faint" role="status">{t('Writing', 'Yazıyor')} · {m.content.split(/\s+/).length} {t('words', 'kelime')} · <Elapsed since={since} /></div> : null}
         {!streaming && m.cut && !m.reasoning && <div className="mg-cut"><span>{t('The answer reached the length limit.', 'Cevap uzunluk sınırına ulaştı.')}</span>{last && <button className="mg-act" onClick={onResume}><Ico k="send" size={13} />{t('Continue', 'Devam et')}</button>}</div>}
         {checked.map((c, i) => (

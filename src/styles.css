@@ -2116,6 +2116,55 @@ body.ai-resizing iframe { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .mg-dots i { animation: none; opacity: .7; } }
 .ai-mg .mg-cut, .rmap-cut { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding: 7px 10px; border-radius: 8px; font-size: 12.5px;
   background: color-mix(in srgb, var(--s-warning, #d9a400) 12%, transparent); border: 1px solid color-mix(in srgb, var(--s-warning, #d9a400) 40%, transparent); color: var(--mg-fg, var(--text)); }
-.md.md-stream > .md-block > :first-child { margin-top: 0; }
-.md.md-stream > .md-block + .md-block { margin-top: .75em; }
-.md.md-stream > .md-block > :last-child { margin-bottom: 0; }
+.md.md-stream > .md-bwrap > .md-block > :first-child { margin-top: 0; }
+.md.md-stream > .md-bwrap + .md-bwrap { margin-top: .75em; }
+.md.md-stream > .md-bwrap > .md-block > :last-child { margin-bottom: 0; }
+
+/* 3.3.13 — language: TR | EN in the top bar and the phone menu */
+.tnav .tn-langseg { width: auto; padding: 3px; display: inline-flex; gap: 2px; border-radius: 18px; }
+.tnav .tn-langseg button { border: 0; background: transparent; color: var(--nav-ink); font: 700 11.5px Roboto, sans-serif; letter-spacing: .04em; height: 30px; min-width: 34px; border-radius: 15px; cursor: pointer; opacity: .7; }
+.tnav .tn-langseg button.on { background: var(--s-primary, #2b7de9); color: #fff; opacity: 1; }
+.tnav .tn-langseg button:not(.on):hover { opacity: 1; }
+.tn-drop-lang { display: flex; align-items: center; gap: 6px; padding: 8px 14px; }
+.tn-drop-lang span { flex: 1; font-size: 13px; color: var(--nav-ink, inherit); opacity: .8; }
+.tn-drop-lang button { border: 1px solid color-mix(in srgb, var(--nav-ink, #fff) 25%, transparent); background: transparent; color: var(--nav-ink, inherit); border-radius: 14px; padding: 5px 12px; font: 600 12.5px Roboto, sans-serif; cursor: pointer; }
+.tn-drop-lang button.on { background: var(--s-primary, #2b7de9); border-color: transparent; color: #fff; }
+
+/* 3.3.13 — conversation list, delete with Undo, asking inside an answer */
+.ai-mg .mg-grip { position: relative; }
+.ai-mg .mg-histbtn { max-width: 58%; min-width: 0; }
+.ai-mg .mg-histbtn .mg-histt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ai-mg .mg-histbtn .mg-histn { font-size: 10.5px; padding: 0 6px; border-radius: 9px; background: color-mix(in srgb, var(--mg-acc) 18%, transparent); color: var(--mg-acc); font-variant-numeric: tabular-nums; }
+.ai-mg .mg-histbtn.on { border-color: var(--mg-acc); }
+.ai-mg .mg-del:hover { color: var(--s-destructive, #e5484d); }
+.ai-mg .mg-hist { position: relative; margin: 0 12px 8px; background: var(--mg-bg); border: 1px solid var(--mg-line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35); display: flex; flex-direction: column; max-height: min(60vh, 520px); z-index: 6; }
+.ai-mg .mg-hist-h { display: flex; align-items: center; gap: 8px; padding: 10px 12px 6px; color: var(--mg-fg); }
+.ai-mg .mg-hist-q { margin: 0 12px 8px; }
+.ai-mg .mg-hist-list { overflow-y: auto; padding: 0 6px; flex: 1; min-height: 60px; }
+.ai-mg .mg-hist-empty { padding: 14px; text-align: center; }
+.ai-mg .mg-hist-row { display: flex; align-items: center; gap: 2px; border-radius: 8px; padding: 2px 4px; }
+.ai-mg .mg-hist-row:hover, .ai-mg .mg-hist-row.on { background: color-mix(in srgb, var(--mg-acc) 10%, transparent); }
+.ai-mg .mg-hist-row.on { box-shadow: inset 3px 0 0 var(--mg-acc); }
+.ai-mg .mg-hist-t { flex: 1; min-width: 0; text-align: left; background: none; border: 0; color: var(--mg-fg); padding: 6px 6px; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font: inherit; font-size: 13px; }
+.ai-mg .mg-hist-t > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.ai-mg .mg-hist-t small { width: 100%; color: var(--mg-mut); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ai-mg .mg-hist-edit { flex: 1; margin: 3px 4px; }
+.ai-mg .mg-hist-row .mg-icon.on { color: var(--mg-acc); }
+.ai-mg .mg-hist-f { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 10px; border-top: 1px solid var(--mg-line); }
+.mg-clear:hover, .mg-act.danger { color: var(--s-destructive, #e5484d); border-color: color-mix(in srgb, var(--s-destructive, #e5484d) 50%, transparent); }
+.mg-act.danger { background: color-mix(in srgb, var(--s-destructive, #e5484d) 12%, transparent); }
+.mg-clearask { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; }
+.ai-mg .mg-undo { display: flex; align-items: center; gap: 8px; margin: 0 12px 8px; padding: 7px 8px 7px 12px; border-radius: 10px; font-size: 13px; color: var(--mg-fg);
+  background: color-mix(in srgb, var(--mg-acc) 12%, var(--mg-bg)); border: 1px solid color-mix(in srgb, var(--mg-acc) 35%, var(--mg-line)); }
+.ai-mg .mg-undo span { flex: 1; }
+.ai-mg .mg-card { position: relative; }
+.ai-mg .mg-askbar { position: absolute; z-index: 8; width: 320px; max-width: calc(100% - 16px); background: var(--mg-bg); border: 1px solid var(--mg-acc); border-radius: 10px; box-shadow: 0 10px 28px rgba(0,0,0,.4); padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.ai-mg .mg-askbar-q { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--mg-mut); white-space: nowrap; overflow: hidden; }
+.ai-mg .mg-askbar-quick { display: flex; flex-wrap: wrap; gap: 4px; }
+.ai-mg .mg-askbar-in { display: flex; gap: 6px; }
+.ai-mg .mg-askbar-in .field { flex: 1; min-width: 0; }
+.ai-mg .mg-askbar-in .mg-send { width: 34px; height: 34px; }
+.ai-mg .mg-ask { margin: 8px 0 10px 10px; padding: 8px 12px; border-left: 3px solid var(--mg-acc); border-radius: 0 8px 8px 0; background: color-mix(in srgb, var(--mg-acc) 7%, transparent); }
+.ai-mg .mg-ask-h { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mg-fg); }
+.ai-mg .mg-ask-quote { font-size: 11.5px; color: var(--mg-mut); margin: 2px 0 6px; font-style: italic; }
+.ai-mg .mg-ask .md { font-size: 13.5px; }

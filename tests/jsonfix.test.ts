@@ -44,3 +44,8 @@ describe('3.3.12 rendering details', () => {
     expect(streamBlocks('```\nx\n\ny\n```\n\nz')).toEqual(['```\nx\n\ny\n```', 'z']);
   });
 });
+describe('3.3.13 answer blocks', () => {
+  it('keeps an indented list continuation with its item', () => {
+    expect(streamBlocks('1. Item\n\n    - sub\n\nNext')).toEqual(['1. Item\n\n    - sub', 'Next']);
+  });
+});

@@ -1,6 +1,6 @@
 // Markdown + LaTeX renderer for the library texts (questions, lessons, articles captured from the site).
 // Math is cut out before Markdown runs, so underscores and asterisks inside formulas survive, then rendered with KaTeX.
-import { memo, useMemo } from 'react';
+import { memo, useMemo, type ReactNode } from 'react';
 import { Marked } from 'marked';
 import katex from 'katex';
 
@@ -98,10 +98,11 @@ export const Md = memo(function Md({ text, className, nums }: { text: string; cl
   return <div className={`md ${className ?? ''}`} dangerouslySetInnerHTML={{ __html: html }} />;
 });
 
-/** Split a growing answer into finished blocks (blank-line separated, never inside a ``` fence or an open $$…$$). */
+/** Split an answer into blocks (blank-line separated, never inside a ``` fence or an open $$…$$; an indented part — a list item's continuation — stays with the block above). */
 export function streamBlocks(text: string): string[] {
   const parts = text.split(/\n{2,}/); const out: string[] = []; let cur = '';
   for (const p of parts) {
+    if (!cur && out.length && /^[ \t]+\S/.test(p)) { cur = out.pop()!; }
     cur = cur ? `${cur}\n\n${p}` : p;
     const fences = (cur.match(/^\s*```/gm) ?? []).length; const dd = (cur.match(/\$\$/g) ?? []).length;
     const env = (cur.match(/\\begin\{/g) ?? []).length - (cur.match(/\\end\{/g) ?? []).length;
@@ -110,11 +111,16 @@ export function streamBlocks(text: string): string[] {
   if (cur) out.push(cur);
   return out;
 }
+/** 3.3.13 — a finished answer as numbered blocks, so a question asked about one part can be answered right under that part. */
+export function BlocksMd({ text, after }: { text: string; after?: (i: number) => ReactNode }) {
+  const blocks = streamBlocks(text);
+  return <div className="md md-stream">{blocks.map((b, i) => <div key={i} data-b={i} className="md-bwrap"><Md text={b} className="md-block" />{after?.(i)}</div>)}</div>;
+}
 /**
  * 3.3.12 — the same rendering while an answer is still arriving: finished paragraphs are typeset once and kept,
  * only the last one (the one still growing) renders again, so long answers with many formulas stay smooth.
  */
 export function StreamMd({ text, className }: { text: string; className?: string }) {
   const blocks = streamBlocks(text);
-  return <div className={`md md-stream ${className ?? ''}`}>{blocks.map((b, i) => <Md key={i} text={b} className="md-block" />)}</div>;
+  return <div className={`md md-stream ${className ?? ''}`}>{blocks.map((b, i) => <div key={i} data-b={i} className="md-bwrap"><Md text={b} className="md-block" /></div>)}</div>;
 }

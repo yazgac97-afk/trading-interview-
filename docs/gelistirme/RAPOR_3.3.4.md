@@ -76,3 +76,10 @@
 - İç kaynaklar: kütüphane kullanıcının kendi sözleriyle (ve seçimiyle) aranıyor, uygulamanın hazır komut metniyle değil; zayıf eşleşmeler (puan < 6 veya en iyinin %45'inden az) ve aynı başlık iki kez gönderilmiyor.
 - Panel genişliği: sol kenardan sürükle (340 px – ekran−360 px, en çok 1200), ok tuşları ±24 (Shift ±80), Home/End, çift tık/Enter varsayılan 440; genişlik saklanıyor. Telefonda panel tam ekran kalıyor.
 - Matematik denetimi: 158 ekran (her oyun başlatılmış hâliyle) tarandı — 947 formül, ham LaTeX 0. Düzeltilen iki yer: "$1, 3, 9, 27$" gibi sayı listeleri para sanılıyordu; "#1" piyasa numarası KaTeX hatası veriyordu.
+
+# 3.3.13 — sohbet silme, cevabın içinde sorma, Türkçe
+
+- Sohbetler menüsü (paneldeki sohbet düğmesi): arama (başlık + cevap metni), aç, yeniden adlandır, sabitle, sil; "Bu sayfanın sohbetleri" ve "Tüm sohbetleri sil" (iki adımlı onay). Panelde mevcut sohbet için çöp kutusu; her cevap kartında "Cevabı sil" (sorusuyla birlikte). Her silmede 8 sn "Geri al" — Marginalia'daki gibi. Tam sayfa listesinde de onay kutusu yerine Geri al + yeniden adlandırma.
+- Cevabın içinde sorma: bir AI cevabında metin seç → Açıkla / Daha basit / Örnek / Neden? ya da kendi sorun; yanıt aynı cevabın içinde, seçilen paragrafın altında akar; kaydedilir; çöp kutusuyla kaldırılır (Geri al).
+- Türkçe: üst barda TR | EN düğmesi (telefon menüsünde de); AI panelinde "Dil: Oto / TR / EN" (cevap dili, uygulama dilinden bağımsız); her sayfada "Türkçe anlat" eylemi (İngilizce kaynak metni Türkçe, adım adım).
+- Test (tarayıcı, sahte sağlayıcı): sohbet sil → Geri al → 3 sohbet geri; hepsini sil → kayıt 0 → Geri al → 3; cevap sil; seçimden içeride soru → kutu doğru paragrafın altında, 2 formül, yeniden yüklemede duruyor; "Türkçe anlat" isteği Türkçe, EN seçimi İngilizce.
