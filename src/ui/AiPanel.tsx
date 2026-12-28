@@ -14,13 +14,15 @@ import { loadPrefs, savePrefs, useT, type History } from '../lib/store';
 import { Md } from './Md';
 import { ReasoningMapView, REASONING_PROMPT, parseReasoning } from './ReasoningMap';
 import { Ico } from './siteIcons';
+import { addImage, getImage, imagesIn, MAX_IMAGES, type AiImage } from '../lib/aiImages';
+import { setAiSel, setSnipping, takeAsk, useAiSel } from '../lib/aiSel';
 
 export type { AiCtx } from '../lib/aicontext';
 export type AiMode = 'copilot' | 'tutor' | 'interview';
 type Mode = AiMode;
 interface Src { n: number; ref: SourceRef; title: string; where: string }
 interface QKey { answer: number; tol: number; verified: boolean }
-interface M extends Msg { act?: string; depth?: Depth; sources?: Src[]; sent?: string[]; meta?: string; reasoning?: boolean; check?: { ok: boolean; expected: string; verified: boolean }; qkey?: QKey }
+interface M extends Msg { sel?: string; imgs?: AiImage[]; act?: string; depth?: Depth; sources?: Src[]; sent?: string[]; meta?: string; reasoning?: boolean; check?: { ok: boolean; expected: string; verified: boolean }; qkey?: QKey }
 interface Thread { id: string; title: string; mode: Mode; ctxTitle: string; pinned?: boolean; ts: number; msgs: M[]; cfg?: Record<string, unknown> }
 export interface AiHost { openGame: (id: string) => void; openRef: (r: SourceRef) => void; go: (page: string) => void; popOut?: () => void; fullPage?: () => void }
 
@@ -102,6 +104,29 @@ export default function AiPanel({ ctx, history, lang: appLang, onClose, openSett
   const handle = useRef<{ cancel: () => void } | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  // 3.3.9: pictures waiting in the composer, and what was selected on the page (S / highlighted text)
+  const [att, setAtt] = useState<AiImage[]>([]);
+  const [dropping, setDropping] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const { sel, ask } = useAiSel();
+  const [useSel, setUseSel] = useState(true);
+  const [sentSel, setSentSel] = useState(0);
+  useEffect(() => { if (sel) setUseSel(true); }, [sel?.v]); // eslint-disable-line react-hooks/exhaustive-deps
+  const selLive = !!sel && useSel && sel.v !== sentSel;
+  const addFiles = async (files: (File | Blob | string)[]) => {
+    const room = MAX_IMAGES - att.length; if (room <= 0) { setErr(t(`Up to ${MAX_IMAGES} pictures per message.`, `Bir mesajda en çok ${MAX_IMAGES} resim.`)); return; }
+    const out: AiImage[] = [];
+    for (const f of files.slice(0, room)) { try { out.push(await addImage(f)); } catch { setErr(t('That picture could not be read.', 'Bu resim okunamadı.')); } }
+    if (out.length) { setAtt((a) => [...a, ...out].slice(0, MAX_IMAGES)); setErr(''); inputRef.current?.focus(); }
+  };
+  const [viewImg, setViewImg] = useState<string | null>(null);
+  const showImg = (im: AiImage) => { setViewImg(im.thumb); void getImage(im.id).then((u) => { if (u) setViewImg(u); }); };
+  // "Explain" / "Solve" from the selection bar: ask as soon as the panel can
+  useEffect(() => { if (!ask || busy || off || locked) return; const a = takeAsk(); if (a) { if (mode !== 'copilot') setMode('copilot'); void send(a.q, { act: a.act, base: mode === 'copilot' ? undefined : null }); } }, [ask, busy]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Ctrl+V of a picture anywhere while the panel is open (not into another text box of the page)
+  useEffect(() => { const h = (e: ClipboardEvent) => { const el = e.target as HTMLElement | null; if (el?.closest('input, textarea, [contenteditable="true"]') && !el.closest('.ai-drawer')) return; if (el?.closest('.ai-drawer textarea')) return; const f = imagesIn(e.clipboardData); if (f.length) { e.preventDefault(); void addFiles(f); } }; document.addEventListener('paste', h); return () => document.removeEventListener('paste', h); }); // eslint-disable-line react-hooks/exhaustive-deps
+  const startSnip = () => { if (layout === 'dock' && window.innerWidth < 760) onClose?.(); setSnipping(true); };
+  const selLabel = (x?: string, n = 70) => (x ? (x.length > n ? `${x.slice(0, n).trim()}…` : x).replace(/\s+/g, ' ') : '');
   const [collapsed, setCollapsedRaw] = useState(() => loadPrefs('ai.ui', { collapsed: false }).collapsed);
   const setCollapsed = (v: boolean) => { setCollapsedRaw(v); savePrefs('ai.ui', { collapsed: v }); };
   const [iv, setIv] = useState(() => loadPrefs('ai.ivcfg', { firm: 'Any firm', topics: ['prob', 'mental'], persona: 'professional', n: 6, minutes: 20, diff: 'graduate', follow: 'medium', hints: 'request', feedback: 'each' }));
@@ -137,13 +162,16 @@ At the end (after the last question or when the candidate says finish) give a re
 Follow this sequence over the conversation, one step per message, waiting for the learner each time: 1 assess existing knowledge with 1–2 short questions; 2 detect missing prerequisites (point to internal sources); 3 explain the core concept; 4 a worked example; 5 guided practice; 6 an independent question; 7 analyse the response; 8 adjust the explanation; 9 retrieval practice; 10 propose a later review (add_flashcards action).
 When analysing answers, distinguish lack of conceptual knowledge, slow calculation, repeated procedural errors and difficulty applying a known concept — as an educational interpretation of the observed answers, never a medical or psychological diagnosis.`;
 
-  const send = async (text: string, opts: { reasoning?: boolean; depth?: Depth; base?: Thread | null; act?: string } = {}) => {
+  const send = async (text: string, opts: { reasoning?: boolean; depth?: Depth; base?: Thread | null; act?: string; attach?: { sel?: string; imgs?: AiImage[] } } = {}) => {
+    const attach = opts.attach ?? { sel: selLive ? sel!.text || undefined : undefined, imgs: [...(selLive && sel!.image ? [sel!.image] : []), ...att] };
+    if (!text.trim() && (attach.sel || attach.imgs?.length)) text = attach.imgs?.length && !attach.sel ? t('What is in this picture? Explain it.', 'Bu resimde ne var? Açıkla.') : t('Explain this.', 'Bunu açıkla.');
     if (!text.trim() || busy) return;
     if (examLocked()) { setErr(t('AI is paused while a Reference run is in progress. It is back as soon as you finish.', 'Bir Referans oyunu sürerken AI duraklatılır. Bitirince geri gelir.')); return; }
     const base = opts.base === undefined ? thread : opts.base ?? undefined;
     const m: Mode = base?.mode ?? mode;
     const th = base ?? newThread(m, text, m === 'interview' ? { ...iv } : m === 'tutor' ? { ...tutor } : undefined);
-    let userMsg: M = { role: 'user', content: text.trim(), reasoning: opts.reasoning, act: opts.act };
+    let userMsg: M = { role: 'user', content: text.trim(), reasoning: opts.reasoning, act: opts.act, ...(attach.sel ? { sel: attach.sel.slice(0, 8000) } : {}), ...(attach.imgs?.length ? { imgs: attach.imgs } : {}) };
+    if (!opts.attach) { setAtt([]); if (selLive) setSentSel(sel!.v); }
     const lastQ = [...th.msgs].reverse().find((x) => x.role === 'assistant')?.qkey;
     if (m === 'interview' && lastQ) {
       const tok = text.match(/[-−]?\d[\d.,/ ]*%?/)?.[0]?.trim() ?? '';
@@ -154,9 +182,18 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
     const pending: Thread = { ...th, ts: Date.now(), msgs: [...hist, { role: 'assistant', content: '' }] };
     upsert(pending); setActiveId(pending.id); if (!opts.act) setInput(''); if (inputRef.current) inputRef.current.style.height = ''; setBusy(true); setErr(''); setStatus('');
     const extra = m === 'interview' ? ivSystem((th.cfg as typeof iv) ?? iv) : m === 'tutor' ? tutorSystem((th.cfg as typeof tutor) ?? tutor) : opts.reasoning ? REASONING_PROMPT : undefined;
-    const built = await buildContext(ctx, text, history, { depth: opts.depth ?? ai.depth, style: ai.style, mode: m === 'interview' ? 'interview' : 'copilot', extra, lang });
+    const built = await buildContext(ctx, attach.sel ? `${text}\n${attach.sel.slice(0, 600)}` : text, history, { depth: opts.depth ?? ai.depth, style: ai.style, mode: m === 'interview' ? 'interview' : 'copilot', extra, lang });
     if (built.refused) { setBusy(false); setErr(t('AI is paused while a Reference run is in progress.', 'Referans oyunu sürerken AI duraklatılır.')); upsert({ ...th, msgs: hist.slice(0, -1) }); return; }
-    const wire: Msg[] = hist.map((x) => ({ role: x.role, content: x.check ? `${x.content}\n[app check: ${x.check.ok ? 'correct' : 'incorrect'}]` : x.reasoning && x.role === 'user' ? `${x.content}\n(Answer with the Reasoning Map JSON only.)` : x.content }));
+    // pictures: full size for the last three messages that have any, a note for older ones (keeps requests small)
+    const withImgs = hist.map((x, i) => (x.imgs?.length ? i : -1)).filter((i) => i >= 0).slice(-3);
+    const wire: Msg[] = await Promise.all(hist.map(async (x, i) => {
+      const base0 = x.check ? `${x.content}\n[app check: ${x.check.ok ? 'correct' : 'incorrect'}]` : x.reasoning && x.role === 'user' ? `${x.content}\n(Answer with the Reasoning Map JSON only.)` : x.content;
+      const selTxt = x.sel ? `The user selected this on the page:\n\"\"\"\n${x.sel}\n\"\"\"\n\n` : '';
+      if (!x.imgs?.length) return { role: x.role, content: selTxt + base0 };
+      if (!withImgs.includes(i)) return { role: x.role, content: `${selTxt}[${x.imgs.length} picture(s) were attached here earlier]\n${base0}` };
+      const images = (await Promise.all(x.imgs.map(async (im) => (await getImage(im.id)) ?? im.thumb))).filter(Boolean) as string[];
+      return { role: x.role, content: selTxt + base0, images };
+    }));
     let acc = ''; const t0 = Date.now();
     const h = streamChat(built.system, wire, (d) => {
       acc += d;
@@ -185,7 +222,7 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
     if (i < 0) return;
     const u = thread.msgs[i]; const base = { ...thread, msgs: thread.msgs.slice(0, i) };
     saveAi({ depth: d });
-    void send(u.content, { depth: d, reasoning: u.reasoning, base, act: u.act });
+    void send(u.content, { depth: d, reasoning: u.reasoning, base, act: u.act, attach: { sel: u.sel, imgs: u.imgs } });
   };
   const filtered = threads.filter((x) => !filter || `${x.title} ${x.msgs.map((mm) => mm.content).join(' ')}`.toLowerCase().includes(filter.toLowerCase()));
   const startNew = () => { setActiveId(''); };
@@ -199,7 +236,14 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
   const showConsole = !collapsed || !msgs.length;
   const consoleBody = mode === 'copilot' ? <>
     <div className="mg-step"><span className="mg-step-l">1 · {t('Selected', 'Seçili')}</span>
-      <span className="mg-chip" title={title}><Ico k="note" size={13} /><span>{t('This page', 'Bu sayfa')} · {title}</span></span></div>
+      {sel && <div className="mg-seg" role="group" aria-label={t('What the AI reads', 'AI neyi okusun')}>
+        <button className={useSel ? 'on' : ''} onClick={() => { setUseSel(true); setSentSel(0); }}>{t('Selection', 'Seçim')}</button>
+        <button className={!useSel ? 'on' : ''} onClick={() => setUseSel(false)}>{t('This page', 'Bu sayfa')}</button></div>}
+      {sel && useSel ? <span className="mg-chip sel" title={sel.text.slice(0, 600)}>{sel.image ? <img src={sel.image.thumb} alt="" /> : <Ico k={sel.from === 'area' ? 'crop' : 'note'} size={13} />}
+          <span>{sel.from === 'area' ? t('Selected area', 'Seçili alan') : t('Selected text', 'Seçili metin')}{sel.text ? ` · ${selLabel(sel.text)}` : ''}</span>
+          <button className="mg-x" onClick={() => setAiSel(null)} aria-label={t('Clear the selection', 'Seçimi kaldır')} title={t('Clear the selection', 'Seçimi kaldır')}><Ico k="x" size={12} /></button></span>
+        : <span className="mg-chip" title={title}><Ico k="note" size={13} /><span>{t('This page', 'Bu sayfa')} · {title}</span></span>}
+      <button className="mg-pill mg-snipbtn" onClick={startSnip} title={t('Drag over part of the page; its text (and on the desktop a picture of it) goes to the AI', 'Sayfanın bir kısmının üzerinden sürükle; metni (masaüstünde resmi de) AI’a gider')}><Ico k="crop" size={13} />{t('Select an area', 'Alan seç')}<kbd>S</kbd></button></div>
     <div className="mg-step"><span className="mg-step-l">2 · {t('Ask the AI to…', 'AI’dan iste…')}</span><span style={{ flex: 1 }} />
       <select className="mg-mini" value={ai.style} onChange={(e) => saveAi({ style: e.target.value as Style })} aria-label={t('Style', 'Stil')} title={t('Explanation style', 'Anlatım stili')}>{STYLES.map(([v, en, tr]) => <option key={v} value={v}>{t(en, tr)}</option>)}</select>
       <span className="mg-lab">{t('Length', 'Uzunluk')}</span>
@@ -220,7 +264,10 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
       </div></>);
 
   return (
-    <aside className={`ai-drawer ai-mg ai-${layout}`} role="complementary" aria-label="AI Copilot"
+    <aside className={`ai-drawer ai-mg ai-${layout} ${dropping ? 'dropping' : ''}`} role="complementary" aria-label="AI Copilot"
+      onDragOver={(e) => { if (Array.from(e.dataTransfer.types).includes('Files')) { e.preventDefault(); setDropping(true); } }}
+      onDragLeave={(e) => { if (!(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node)) setDropping(false); }}
+      onDrop={(e) => { const f = imagesIn(e.dataTransfer); setDropping(false); if (f.length) { e.preventDefault(); void addFiles(f); } }}
       // plain keys typed in the copilot never reach a game running behind it; Ctrl/Alt shortcuts and F-keys still work
       onKeyDown={(e) => { if (!e.ctrlKey && !e.altKey && !e.metaKey && !/^F\d+$/.test(e.key)) e.stopPropagation(); }}>
       {layout !== 'page' && <div className="mg-tabs">
@@ -269,7 +316,7 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
             <div className="mg-chatwrap">
               <div className="ai-msgs mg-chat" aria-live="polite">
                 {!msgs.length && !status && !err && <div className="mg-empty"><Ico k="sparkles" size={22} /><p>{mode === 'copilot' ? t('Pick an action above, or ask a question below.', 'Yukarıdan bir eylem seç ya da aşağıya bir soru yaz.') : mode === 'tutor' ? t('Choose a topic and start the lesson.', 'Bir konu seç ve derse başla.') : t('Set up the interview and start.', 'Mülakatı kur ve başlat.')}</p><small>{t('The AI reads this page, your recent answers in it and the app’s own material.', 'AI bu sayfayı, buradaki son cevaplarını ve uygulamanın kendi içeriğini okur.')}</small></div>}
-                {msgs.map((m, i) => <Message key={i} id={`mg-a-${i}`} m={m} n={answers.indexOf(i) + 1} ctxTitle={thread?.ctxTitle === 'Interview' ? t('Interview', 'Mülakat') : thread?.ctxTitle === 'Tutor' ? t('Tutor', 'Öğretmen') : thread?.ctxTitle ?? title} act={m.role === 'assistant' ? msgs[i - 1]?.act : undefined} last={i === msgs.length - 1} busy={busy} host={host} onRegen={regenerate} onChat={() => inputRef.current?.focus()} onReasoning={() => { const q = msgs.slice(0, i).reverse().find((x) => x.role === 'user'); if (q) void send(q.content, { reasoning: true, act: t('Reasoning Map', 'Akıl Yürütme Haritası') }); }} />)}
+                {msgs.map((m, i) => <Message key={i} id={`mg-a-${i}`} m={m} onView={showImg} selNote={m.role === 'assistant' ? (msgs[i - 1]?.sel ? `${t('Selection', 'Seçim')} · ${selLabel(msgs[i - 1]!.sel, 50)}` : msgs[i - 1]?.imgs?.length ? `${msgs[i - 1]!.imgs!.length} ${t('picture(s)', 'resim')}` : undefined) : undefined} n={answers.indexOf(i) + 1} ctxTitle={thread?.ctxTitle === 'Interview' ? t('Interview', 'Mülakat') : thread?.ctxTitle === 'Tutor' ? t('Tutor', 'Öğretmen') : thread?.ctxTitle ?? title} act={m.role === 'assistant' ? msgs[i - 1]?.act : undefined} last={i === msgs.length - 1} busy={busy} host={host} onRegen={regenerate} onChat={() => inputRef.current?.focus()} onReasoning={() => { const q = msgs.slice(0, i).reverse().find((x) => x.role === 'user'); if (q) void send(q.content, { reasoning: true, act: t('Reasoning Map', 'Akıl Yürütme Haritası') }); }} />)}
                 {status && <div className="faint">{status}</div>}
                 {err && <div className="banner warn">{err}</div>}
                 <div ref={endRef} />
@@ -278,16 +325,24 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
             </div>
             <div className="mg-compose">
               <div className="mg-compose-l"><b>{mode === 'copilot' ? '3' : '2'} · {mode === 'interview' ? t('Your answer', 'Cevabın') : t('Ask about it', 'Bununla ilgili sor')}</b><span>{mode === 'copilot' ? title : `${ai.provider} · ${ai.model || '—'}`}</span></div>
+              {(att.length > 0 || selLive) && <div className="mg-att">
+                {selLive && <span className="mg-att-sel" title={sel!.text.slice(0, 600)}>{sel!.image ? <img src={sel!.image.thumb} alt="" /> : <Ico k={sel!.from === 'area' ? 'crop' : 'note'} size={13} />}<span>{sel!.text ? selLabel(sel!.text, 46) : t('Selected area', 'Seçili alan')}</span><button className="mg-x" onClick={() => setUseSel(false)} aria-label={t('Do not send the selection', 'Seçimi gönderme')}><Ico k="x" size={11} /></button></span>}
+                {att.map((im) => <span key={im.id} className="mg-att-img"><img src={im.thumb} alt="" onClick={() => showImg(im)} /><button className="mg-x" onClick={() => setAtt((a) => a.filter((x) => x.id !== im.id))} aria-label={t('Remove picture', 'Resmi kaldır')}><Ico k="x" size={11} /></button></span>)}
+              </div>}
               <div className="mg-compose-row">
-                <textarea ref={inputRef} className="mg-input" rows={1} title={t('Enter sends · Shift+Enter new line · Esc stops', 'Enter gönderir · Shift+Enter yeni satır · Esc durdurur')} value={input} placeholder={mode === 'interview' ? t('Your answer… (Enter sends)', 'Cevabın… (Enter gönderir)') : t('Type your question…', 'Sorunu yaz…')}
+                <button className="mg-icon mg-clip" onClick={() => fileRef.current?.click()} title={t('Add a picture (or paste with Ctrl+V, or drop it here)', 'Resim ekle (ya da Ctrl+V ile yapıştır, buraya sürükle)')} aria-label={t('Add a picture', 'Resim ekle')}><Ico k="clip" size={17} /></button>
+                <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={(e) => { const f = Array.from(e.target.files ?? []); e.target.value = ''; void addFiles(f); }} />
+                <textarea ref={inputRef} onPaste={(e) => { const f = imagesIn(e.clipboardData); if (f.length) { e.preventDefault(); void addFiles(f); } }} className="mg-input" rows={1} title={t('Enter sends · Shift+Enter new line · Esc stops', 'Enter gönderir · Shift+Enter yeni satır · Esc durdurur')} value={input} placeholder={mode === 'interview' ? t('Your answer… (Enter sends)', 'Cevabın… (Enter gönderir)') : t('Type your question…', 'Sorunu yaz…')}
                   onChange={(e) => { setInput(e.target.value); grow(e.target); }} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(input); } if (e.key === 'Escape' && busy) { e.preventDefault(); e.stopPropagation(); stop(); } }} />
                 {busy ? <button className="mg-send stop" onClick={stop} title={t('Stop (Esc)', 'Durdur (Esc)')} aria-label={t('Stop', 'Durdur')}><Ico k="stop" size={16} /></button>
-                  : <button className="mg-send" disabled={!input.trim()} onClick={() => send(input)} title={t('Send', 'Gönder')} aria-label={t('Send', 'Gönder')}><Ico k="send" size={17} /></button>}
+                  : <button className="mg-send" disabled={!input.trim() && !att.length && !selLive} onClick={() => send(input)} title={t('Send', 'Gönder')} aria-label={t('Send', 'Gönder')}><Ico k="send" size={17} /></button>}
               </div>
             </div>
           </>}
         </div>
       </div>
+      {dropping && <div className="mg-drop">{t('Drop the picture here', 'Resmi buraya bırak')}</div>}
+      {viewImg && <div className="mg-lightbox" onClick={() => setViewImg(null)} role="dialog" aria-label={t('Picture', 'Resim')}><img src={viewImg} alt="" /></div>}
     </aside>
   );
 }
@@ -317,14 +372,18 @@ function InterviewSetup({ iv, setIv, onStart }: { iv: IvCfg; setIv: (v: IvCfg) =
   );
 }
 
-function Message({ id, m, n, ctxTitle, act, last, busy, host, onRegen, onReasoning, onChat }: { id: string; m: M; n: number; ctxTitle: string; act?: string; last: boolean; busy: boolean; host: AiHost; onRegen: (d: Depth) => void; onReasoning: () => void; onChat: () => void }) {
+function Message({ id, m, n, ctxTitle, act, last, busy, host, onRegen, onReasoning, onChat, onView, selNote }: { id: string; m: M; onView: (im: AiImage) => void; selNote?: string; n: number; ctxTitle: string; act?: string; last: boolean; busy: boolean; host: AiHost; onRegen: (d: Depth) => void; onReasoning: () => void; onChat: () => void }) {
   const t = useT();
   const [applied, setApplied] = useState<Record<number, string>>({});
   const [saved, setSaved] = useState('');
   const [shut, setShut] = useState(false);
   if (m.role === 'user') {
-    if (m.act && !m.check) return null; // an action button: the answer card names it
-    return <div className="ai-msg user"><div className="ai-user">{m.content}</div>{m.check && <div className={`ai-check ${m.check.ok ? 'up' : 'down'}`}>{m.check.ok ? '✓' : '✗'} {t('App check', 'Uygulama kontrolü')}: {m.check.ok ? t('correct', 'doğru') : `${t('incorrect — expected', 'yanlış — beklenen')} ${m.check.expected}`}{m.check.verified ? t(' (key verified by the app)', ' (anahtar uygulamaca doğrulandı)') : t(' (answer key from the AI, not independently verified)', ' (cevap anahtarı AI’dan, bağımsız doğrulanmadı)')}</div>}</div>;
+    const extras = (m.sel || m.imgs?.length) ? <div className="mg-uatt">
+      {m.imgs?.map((im) => <img key={im.id} src={im.thumb} alt="" onClick={() => onView(im)} title={t('Open the picture', 'Resmi aç')} />)}
+      {m.sel && <details className="mg-usel"><summary><Ico k="crop" size={12} />{t('Selection', 'Seçim')}: {m.sel.slice(0, 60).replace(/\s+/g, ' ')}{m.sel.length > 60 ? '…' : ''}</summary><div>{m.sel}</div></details>}
+    </div> : null;
+    if (m.act && !m.check) return extras ? <div className="ai-msg user">{extras}</div> : null; // an action button: the answer card names it
+    return <div className="ai-msg user">{extras}<div className="ai-user">{m.content}</div>{m.check && <div className={`ai-check ${m.check.ok ? 'up' : 'down'}`}>{m.check.ok ? '✓' : '✗'} {t('App check', 'Uygulama kontrolü')}: {m.check.ok ? t('correct', 'doğru') : `${t('incorrect — expected', 'yanlış — beklenen')} ${m.check.expected}`}{m.check.verified ? t(' (key verified by the app)', ' (anahtar uygulamaca doğrulandı)') : t(' (answer key from the AI, not independently verified)', ' (cevap anahtarı AI’dan, bağımsız doğrulanmadı)')}</div>}</div>;
   }
   const streaming = busy && last;
   const { clean, raw } = extractActions(m.content);
@@ -337,7 +396,7 @@ function Message({ id, m, n, ctxTitle, act, last, busy, host, onRegen, onReasoni
   const card = () => { const k = addCards([{ front: head.slice(0, 200) || 'AI answer', back: clean.slice(0, 1200), kind: 'concept', deck: 'AI cards', source: { kind: 'ai' } }]); setSaved(k ? t('Saved as a card', 'Kart yapıldı') : t('Already a card', 'Zaten kart')); };
   return (
     <div className={`ai-msg assistant mg-card ${shut ? 'shut' : ''}`} id={id}>
-      <div className="mg-card-h"><Ico k={act ? 'note' : 'message'} size={13} /><span>{ctxTitle}</span><span style={{ flex: 1 }} />
+      <div className="mg-card-h"><Ico k={selNote ? 'crop' : act ? 'note' : 'message'} size={13} /><span>{selNote ?? ctxTitle}</span><span style={{ flex: 1 }} />
         {!streaming && <button className="mg-icon sm" onClick={() => setShut(!shut)} aria-expanded={!shut} title={shut ? t('Open the answer', 'Cevabı aç') : t('Fold the answer', 'Cevabı katla')}><Ico k={shut ? 'chevD' : 'chevU'} size={14} /></button>}</div>
       {shut ? <div className="mg-card-fold">{head || '…'}</div> : <>
         {rm ? <ReasoningMapView map={rm} /> : <Md text={clean.replace(/\[S(\d+)\]/g, '⟨S$1⟩') || (streaming ? '…' : '')} />}

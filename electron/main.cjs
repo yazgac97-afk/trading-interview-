@@ -71,6 +71,15 @@ function stepZoom(wc, dir) {
   if (dir === 0) return setZoom(wc, 1);
   return setZoom(wc, dir > 0 ? (ZOOMS.find((v) => v > z + 0.001) ?? 3) : ([...ZOOMS].reverse().find((v) => v < z - 0.001) ?? 0.5));
 }
+// 3.3.9: picture of a page area for the AI (the rectangle comes in CSS pixels; the window may be zoomed)
+ipcMain.handle('ti:capture', async (e, r) => {
+  try {
+    const wc = e.sender; const z = wc.getZoomFactor();
+    const rect = { x: Math.max(0, Math.round(r.x * z)), y: Math.max(0, Math.round(r.y * z)), width: Math.max(1, Math.round(r.width * z)), height: Math.max(1, Math.round(r.height * z)) };
+    const img = await wc.capturePage(rect);
+    return img.isEmpty() ? null : img.toDataURL();
+  } catch { return null; }
+});
 ipcMain.handle('ti:zoom', (e, op) => (op === 'in' ? stepZoom(e.sender, 1) : op === 'out' ? stepZoom(e.sender, -1) : op === 'reset' ? stepZoom(e.sender, 0) : e.sender.getZoomFactor()));
 const isExternalHttp = (url) => { try { const u = new URL(url); return u.protocol === 'https:' || u.protocol === 'http:'; } catch { return false; } };
 const fold = (p) => { const n = path.normalize(p).replace(/^[\\/](?=[A-Za-z]:)/, ''); return process.platform === 'win32' ? n.toLowerCase() : n; };

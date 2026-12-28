@@ -153,7 +153,7 @@ function Game({ p, onDone, onAgain, onSetup }: { p: Prefs; onDone: GameProps['on
   );
   const leftFrac = (mkt.closeAt - now) / WINDOW;
   return (
-    <div className="col">
+    <div className="col" data-keys-own="b s">
       <Tiles items={[
         { k: t('Time left', 'Kalan süre'), v: `${Math.floor((endAt - now) / 60000)}:${String(Math.floor(((endAt - now) % 60000) / 1000)).padStart(2, '0')}` },
         { k: t('Market', 'Piyasa'), v: `#${mkt.id + 1}` },

@@ -63,7 +63,13 @@ export async function keyInfo(provider = loadAi().provider): Promise<{ set: bool
 }
 export const providerNeedsKey = (p: Provider) => PROVIDERS.find((x) => x.id === p)!.needsKey;
 
-export interface Msg { role: 'user' | 'assistant'; content: string }
+export interface Msg { role: 'user' | 'assistant'; content: string; images?: string[] }
+/** Provider wire format for one message; pictures (data URLs) go first for Anthropic, after the text for OpenAI-style APIs. */
+export function wireMsg(m: Msg, anth: boolean): { role: string; content: unknown } {
+  if (!m.images?.length || m.role !== 'user') return { role: m.role, content: m.content };
+  if (anth) return { role: 'user', content: [...m.images.map((u) => { const [, mt, data] = /^data:([^;]+);base64,(.*)$/s.exec(u) ?? []; return { type: 'image', source: { type: 'base64', media_type: mt || 'image/png', data: data || '' } }; }), { type: 'text', text: m.content || ' ' }] };
+  return { role: 'user', content: [{ type: 'text', text: m.content || ' ' }, ...m.images.map((u) => ({ type: 'image_url', image_url: { url: u } }))] };
+}
 export interface StreamDone { error?: string; kind?: string; usage?: { input?: number; output?: number }; ms?: number; partial?: boolean; attempts?: number }
 export interface StreamHandle { cancel: () => void; done: Promise<StreamDone> }
 
@@ -132,8 +138,8 @@ async function nativeChat(req: Req, onChunk: (d: string) => void, st: { cancelle
       res = await CapacitorHttp.request({
         url: anth ? `${base}/v1/messages` : `${base}/chat/completions`, method: 'POST',
         headers: anth ? { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' } : { 'content-type': 'application/json', ...(key ? { authorization: `Bearer ${key}` } : {}) },
-        data: anth ? { model: req.model, max_tokens: req.max_tokens, system: req.system, messages: req.messages }
-          : { model: req.model, max_tokens: req.max_tokens, messages: [{ role: 'system', content: req.system }, ...req.messages] },
+        data: anth ? { model: req.model, max_tokens: req.max_tokens, system: req.system, messages: req.messages.map((m) => wireMsg(m, true)) }
+          : { model: req.model, max_tokens: req.max_tokens, messages: [{ role: 'system', content: req.system }, ...req.messages.map((m) => wireMsg(m, false))] },
         connectTimeout: 20000, readTimeout: req.timeoutSec * 1000, responseType: 'json',
       });
     } catch (e) {
@@ -177,8 +183,8 @@ async function browserStream(req: { provider: Provider; model: string; baseUrl?:
       method: 'POST', signal: ac.signal,
       headers: anth ? { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }
         : { 'content-type': 'application/json', ...(key ? { authorization: `Bearer ${key}` } : {}) },
-      body: JSON.stringify(anth ? { model: req.model, max_tokens: req.max_tokens, system: req.system, messages: req.messages, stream: true }
-        : { model: req.model, max_tokens: req.max_tokens, stream: true, messages: [{ role: 'system', content: req.system }, ...req.messages] }),
+      body: JSON.stringify(anth ? { model: req.model, max_tokens: req.max_tokens, system: req.system, messages: req.messages.map((m) => wireMsg(m, true)), stream: true }
+        : { model: req.model, max_tokens: req.max_tokens, stream: true, messages: [{ role: 'system', content: req.system }, ...req.messages.map((m) => wireMsg(m, false))] }),
     });
     if (!res.ok || !res.body) {
       const j = await res.json().catch(() => ({}));

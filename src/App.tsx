@@ -12,6 +12,8 @@ import { installAiProbe, installKeyboardFix } from './lib/mobile';
 import iconUrl from './assets/icon.png';
 import type { LibNav, LibView } from './library/nav';
 import { zoom, useZoom } from './lib/zoom';
+import AiSelect from './ui/AiSelect';
+import { setSnipping } from './lib/aiSel';
 import { applyTypo, DEFAULT_COLS as DEFAULT_COLS_UI, loadBookmarks as loadBm, DENSITIES, applyWorkspace, cycleDensity, deleteWorkspace, saveWorkspace, setUi, togglePanel, togglePin, toggleBookmark, useBookmarks, useUi, type ColId } from './lib/ui';
 import { MODES, ModeCtx, withMode, type Mode } from './lib/mode';
 import { attemptsVersion, clearAttempts, loadAttempts, stats, subscribeAttempts } from './lib/attempts';
@@ -345,6 +347,7 @@ export default function App() {
       { id: 'p-aiprov', label: t('AI providers and privacy', 'AI sağlayıcıları ve gizlilik'), group: P_, run: () => root({ page: 'aiprov' }) },
       { id: 'ai-copilot', label: t('AI copilot (full page)', 'AI copilot (tam sayfa)'), group: 'AI', run: () => root({ page: 'ai', mode: 'copilot' }) },
       { id: 'ai-dock', label: t('AI coach on this page', 'Bu sayfada AI koç'), group: 'AI', keys: 'Ctrl+J', run: () => setAiOpen(true) },
+      { id: 'ai-snip', label: t('Select an area for the AI', 'AI için alan seç'), group: 'AI', keys: 'S', run: () => setSnipping(true) },
       { id: 'ai-tutor', label: t('AI tutor: teach me a topic', 'AI öğretmen: bana bir konu öğret'), group: 'AI', run: () => root({ page: 'ai', mode: 'tutor' }) },
       { id: 'ai-iv', label: t('AI mock interview', 'AI deneme mülakatı'), group: 'AI', run: () => root({ page: 'ai', mode: 'interview' }) },
       { id: 'ai-gen', label: t('AI question generator', 'AI soru üretici'), group: 'AI', run: () => root({ page: 'ai', mode: 'generator' }) },
@@ -654,6 +657,7 @@ export default function App() {
           </main>
         </div>
         <TableDefs /><DiceDefs />
+        <AiSelect openAi={() => setAiOpen(true)} />
         {aiOpen && view.page !== 'ai' && <Suspense fallback={null}><AiPanel ctx={aiCtx} history={history} lang={lang} onClose={() => setAiOpen(false)} openSettings={() => root({ page: 'aiprov' })} host={aiHost} /></Suspense>}
         {probe && <div className="probe-line" role="status">{probe}</div>}
         {toast && <div className="toast" role="status">{toast}</div>}
@@ -1404,6 +1408,7 @@ function KeysPage() {
   return (
     <div className="col" style={{ maxWidth: 760 }}>
       <h1>{t('Keyboard shortcuts', 'Klavye kısayolları')}</h1>
+      <p className="faint" style={{ margin: '0 0 6px' }}>{t('S (fixed): drag over part of the page to hand it to the AI, with a picture of it on the desktop; Esc cancels. Highlighting text shows Ask AI / Explain / Solve. In the AI box, Ctrl+V pastes a picture; you can also drop one on the panel or use the paper clip.', 'S (sabit): sayfanın bir kısmının üzerinden sürükle, AI’a gitsin (masaüstünde resmiyle birlikte); Esc iptal eder. Metin seçince AI’a sor / Açıkla / Çöz çıkar. AI kutusunda Ctrl+V resmi yapıştırır; resmi panele sürükleyebilir ya da ataçla ekleyebilirsin.')}</p>
       <p className="faint" style={{ margin: '0 0 10px' }}>{t('Zoom (fixed): Ctrl + zooms in, Ctrl − zooms out, Ctrl 0 goes back to 100%. The − 100% + buttons are in the theme menu at the top (the palette icon), in the phone menu and, on the desktop, in the status bar; Ctrl + mouse wheel and touchpad pinch also work there.', 'Yakınlaştırma (sabit): Ctrl + yakınlaştırır, Ctrl − uzaklaştırır, Ctrl 0 %100’e döndürür. − %100 + düğmeleri üstteki tema menüsünde (palet simgesi), telefon menüsünde ve masaüstünde durum çubuğunda; masaüstünde Ctrl + fare tekerleği ve dokunmatik yüzeyde iki parmak da çalışır.')}</p>
       <p className="muted" style={{ margin: 0 }}>{t('Click Change, then press the new combination (Esc cancels). Inside games Enter / Numpad Enter submit, 1–9 and A–E pick a choice, Y/N and T/F answer, B/S/P buy, sell and pass, ↑/↓ step a number and Esc closes — those keys are fixed and are never taken while you type. Letters are matched as typed; a key that types a Turkish letter (ç, ğ, ı, ö, ş, ü) or an AltGr symbol is matched by its physical position.', 'Değiştir’e tıklayın, sonra yeni tuş birleşimine basın (Esc iptal eder). Oyunlarda Enter / Numpad Enter gönderir, 1–9 ve A–E seçeneği seçer, Y/N ve T/F cevaplar, B/S/P al, sat ve pas, ↑/↓ sayıyı değiştirir, Esc kapatır — bu tuşlar sabittir ve siz yazarken asla kullanılmaz. Harfler yazıldığı gibi eşleşir; Türkçe harf (ç, ğ, ı, ö, ş, ü) veya AltGr sembolü üreten tuş fiziksel konumuna göre eşleşir.')}</p>
       <div className="panel" style={{ padding: 0 }}><table className="t dense"><tbody>{KEY_ACTIONS.map((a) => (

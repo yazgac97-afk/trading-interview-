@@ -54,6 +54,7 @@ export interface Desktop {
   aiChat?(req: object): Promise<{ text?: string; error?: string; status?: number }>;
   openWindow?(hash: string): Promise<boolean>;
   zoom?(op: 'in' | 'out' | 'reset' | 'get'): Promise<number>;
+  capture?(rect: { x: number; y: number; width: number; height: number }): Promise<string | null>;
   onZoom?(cb: (z: number) => void): () => void;
 }
 export const desktop = (): Desktop | null => (typeof window !== 'undefined' && (window as unknown as { tiDesktop?: Desktop }).tiDesktop) || null;

@@ -18,5 +18,6 @@ contextBridge.exposeInMainWorld('tiDesktop', {
   aiChat: (req) => ipcRenderer.invoke('ti:ai-chat', req),
   openWindow: (hash) => ipcRenderer.invoke('ti:open-window', hash),
   zoom: (op) => ipcRenderer.invoke('ti:zoom', op),
+  capture: (rect) => ipcRenderer.invoke('ti:capture', rect),
   onZoom: (cb) => { const h = (_e, z) => cb(z); ipcRenderer.on('ti:zoom', h); return () => ipcRenderer.removeListener('ti:zoom', h); },
 });

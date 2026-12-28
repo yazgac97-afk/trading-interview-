@@ -45,7 +45,14 @@ function buildRequest(p, req, key) {
   const base = baseUrl(p, req.baseUrl);
   const max = Math.min(16000, Math.max(128, Number(req.max_tokens) || 2000));
   const messages = (Array.isArray(req.messages) ? req.messages : []).slice(-60)
-    .map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '').slice(0, 60000) }));
+    .map((m) => {
+      const role = m.role === 'assistant' ? 'assistant' : 'user', text = String(m.content || '').slice(0, 60000);
+      // 3.3.9: pictures (data URLs, ≤ 6 per message, ≤ 8 MB each) in each provider's own format
+      const imgs = role === 'user' && Array.isArray(m.images) ? m.images.filter((u) => typeof u === 'string' && /^data:image\/[a-z+]+;base64,/.test(u) && u.length < 8e6).slice(0, 6) : [];
+      if (!imgs.length) return { role, content: text };
+      if (p === 'anthropic') return { role, content: [...imgs.map((u) => { const [, mt, data] = /^data:([^;]+);base64,(.*)$/s.exec(u); return { type: 'image', source: { type: 'base64', media_type: mt, data } }; }), { type: 'text', text: text || ' ' }] };
+      return { role, content: [{ type: 'text', text: text || ' ' }, ...imgs.map((u) => ({ type: 'image_url', image_url: { url: u } }))] };
+    });
   const system = String(req.system || '').slice(0, 120000);
   const model = String(req.model || '').trim();
   if (!model) throw Object.assign(new Error('Choose a model first (Settings → AI providers → Load models).'), { kind: 'config' });
