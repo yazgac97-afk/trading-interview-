@@ -17,12 +17,11 @@ export function MemoryGrid({ gameId, onFinish }: GameProps) {
   const [p, setP] = useState(() => loadPrefs(gameId, { diff: 'medium' as keyof typeof DIFF, rounds: 12 }));
   const [run, setRun] = useState(0);
   if (!run) return (
-    <div className="panel col" style={{ maxWidth: 760 }}>
-      <div className="panel-h">{t('Setup', 'Ayarlar')}</div>
+    <div className="panel col o-setup" data-h={t('Pick an exercise', 'Bir alıştırma seçin')}>
       <p>{t('Part 1: blue cells flash on a 5 × 5 grid (sometimes with yellow distractors); click every blue cell back — a yellow or empty cell ends the round. Part 2: blue triangles flash, then come back with one turned; click it. A perfect round adds an item to the next one, anything less removes one.', '1. bölüm: 5 × 5 ızgarada mavi hücreler yanar (bazen sarı çeldiricilerle); her mavi hücreye tıklayın — sarı veya boş hücre turu bitirir. 2. bölüm: mavi üçgenler yanar, sonra biri dönmüş olarak geri gelir; ona tıklayın. Kusursuz tur sonrakine bir öğe ekler, eksik tur bir öğe çıkarır.')}</p>
       <Seg value={p.diff} options={[{ v: 'easy', label: t('Easy', 'Kolay') }, { v: 'medium', label: t('Medium', 'Orta') }, { v: 'hard', label: t('Hard', 'Zor') }]} onChange={(v) => setP({ ...p, diff: v })} />
       <Seg value={p.rounds} options={[{ v: 12, label: t('Full run · 12 + 12', 'Tam · 12 + 12') }, { v: 30, label: t('Long run · 30 + 30', 'Uzun · 30 + 30') }]} onChange={(v) => setP({ ...p, rounds: v })} />
-      <div><button className="btn primary lg" data-go="1" onClick={() => { savePrefs(gameId, p); setRun(1); }}>{t('Start', 'Başla')}</button></div>
+      <div><button className="btn primary lg" data-go="1" onClick={() => { savePrefs(gameId, p); setRun(1); }}>▶ {t('Start exercise', 'Alıştırmayı başlat')}</button></div>
     </div>
   );
   return <MemoryRun key={run} diff={p.diff} rounds={p.rounds} onDone={onFinish} onAgain={() => setRun((k) => k + 1)} />;
@@ -104,11 +103,10 @@ export function Cannon({ gameId, onFinish }: GameProps) {
   const [n, setN] = useState(() => loadPrefs(gameId, { n: 25 }).n);
   const [run, setRun] = useState(0);
   if (!run) return (
-    <div className="panel col" style={{ maxWidth: 760 }}>
-      <div className="panel-h">{t('Setup', 'Ayarlar')}</div>
+    <div className="panel col o-setup" data-h={t('Pick an exercise', 'Bir alıştırma seçin')}>
       <p>{t('Six spouts drop balls; colour tells the speed (blue slow, yellow faster, red fastest). Horizontal cannons 1 (left) and 0 (right) shoot low across their three lanes: 100 a hit. Diagonal cannons Q (left corner) and O (right corner) meet each lane at one height — higher the further away — and pay 100 more per lane away (up to 500). A miss costs 50 and reloads that cannon for 1.5 s.', 'Altı ağızdan top düşer; renk hızı söyler (mavi yavaş, sarı hızlı, kırmızı en hızlı). Yatay toplar 1 (sol) ve 0 (sağ) kendi üç şeritlerinde alçaktan atar: isabet başına 100. Çapraz toplar Q (sol köşe) ve O (sağ köşe) her şeridi tek bir yükseklikte keser — uzaklaştıkça daha yüksek — ve uzaklaşılan her şerit için 100 fazla öder (500\'e kadar). Iska 50 kaybettirir ve o topu 1,5 sn doldurur.')}</p>
       <Seg value={n} options={[25, 50, 75].map((v) => ({ v, label: `${v} ${t('balls', 'top')}` }))} onChange={setN} />
-      <div><button className="btn primary lg" data-go="1" onClick={() => { savePrefs(gameId, { n }); setRun(1); }}>{t('Start', 'Başla')}</button></div>
+      <div><button className="btn primary lg" data-go="1" onClick={() => { savePrefs(gameId, { n }); setRun(1); }}>▶ {t('Start exercise', 'Alıştırmayı başlat')}</button></div>
     </div>
   );
   return <CannonRun key={run} n={n} onDone={onFinish} onAgain={() => setRun((k) => k + 1)} />;
@@ -177,7 +175,7 @@ export function FullRun({ onFinish }: GameProps) {
   const add = (r: { score: number }) => { setScores((s) => [...s, r.score]); setTimeout(() => setStage((k) => k + 1), 900); };
   const reported = useRef(false);
   useEffect(() => { if (stage === 4 && !reported.current) { reported.current = true; onFinish({ score: scores.reduce((a, b) => a + b, 0), label: 'full run', detail: scores.map((s, i) => `${names[i][0]} ${s}`).join(' · ') }); } }, [stage]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (stage < 0) return <div className="panel col" style={{ maxWidth: 760 }}><p>{t('The four NeurOlympics games back to back (about 10 minutes): Memory Grid (12 + 12 rounds), Cannon Interception (25 balls), Connect (64 balls) and Attention (32 rows).', 'Dört NeurOlympics oyunu arka arkaya (~10 dakika): Hafıza Izgarası (12 + 12 tur), Top Yakalama (25 top), Bağla (64 top) ve Dikkat (32 sıra).')}</p><div><button className="btn primary lg" data-go="1" onClick={() => setStage(0)}>{t('Start', 'Başla')}</button></div></div>;
+  if (stage < 0) return <div className="panel col" style={{ maxWidth: 760 }}><p>{t('The four NeurOlympics games back to back (about 10 minutes): Memory Grid (12 + 12 rounds), Cannon Interception (25 balls), Connect (64 balls) and Attention (32 rows).', 'Dört NeurOlympics oyunu arka arkaya (~10 dakika): Hafıza Izgarası (12 + 12 tur), Top Yakalama (25 top), Bağla (64 top) ve Dikkat (32 sıra).')}</p><div><button className="btn primary lg" data-go="1" onClick={() => setStage(0)}>▶ {t('Start exercise', 'Alıştırmayı başlat')}</button></div></div>;
   if (stage >= 4) return <ResultScreen score={fmt(scores.reduce((a, b) => a + b, 0))} onAgain={() => { reported.current = false; setScores([]); setStage(0); }} tiles={scores.map((s, i) => ({ k: t(names[i][0], names[i][1]), v: fmt(s) }))} />;
   return (
     <div className="col">

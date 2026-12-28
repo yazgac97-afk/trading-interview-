@@ -54,15 +54,14 @@ export default function AbcGame({ onFinish }: GameProps) {
     return (
       <div className="col" style={{ maxWidth: 760 }}>
         <ModeNote />
-        <div className="panel col">
-          <div className="panel-h">{t('Setup', 'Ayarlar')}</div>
+        <div className="panel col o-setup" data-h={t('Online Assessment', 'Çevrimiçi Değerlendirme')}>
           <p>{t('18 questions, each on its own clock (25–60 s), no going back. Memorise the grid: questions 7–12 scramble the letters and 13–18 hide them, but the ORIGINAL positions always count. +1 right, 0 wrong or timed out.', '18 soru, her biri kendi saatinde (25–60 sn), geri dönüş yok. Izgarayı ezberleyin: 7–12. sorular harfleri karıştırır, 13–18 gizler, ama her zaman ORİJİNAL konumlar geçerlidir. Doğru +1, yanlış veya süre bitimi 0.')}</p>
           {mode === 'coach' && <p className="muted">{t('Coach: double time on every question, the working after each answer; the clock stops while you read.', 'Koç: her soruda iki kat süre, her cevaptan sonra çözüm; okurken saat durur.')}</p>}
           {mode === 'custom' && <div className="row">
             <span className="muted">{t('Time per question', 'Soru başına süre')}</span><Seg value={p.timeMul} options={[0.5, 0.75, 1, 1.5, 2, 3].map((v) => ({ v, label: `×${v}` }))} onChange={(v) => setP({ ...p, timeMul: v })} />
             <Check checked={p.coachEach} onChange={(b) => setP({ ...p, coachEach: b })}>{t('Working after each answer', 'Her cevaptan sonra çözüm')}</Check>
           </div>}
-          <div><button className="btn primary lg" data-go="1" onClick={() => { savePrefs('co-akuna-abc', p); setRun(1); }}>{t('Start', 'Başla')}</button></div>
+          <div><button className="btn primary lg" data-go="1" onClick={() => { savePrefs('co-akuna-abc', p); setRun(1); }}>▶ {t('Start Test', 'Testi başlat')}</button></div>
         </div>
       </div>
     );

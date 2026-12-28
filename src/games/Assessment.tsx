@@ -34,8 +34,7 @@ export default function Assessment({ gameId, onFinish }: GameProps) {
     return (
       <div className="col" style={{ maxWidth: 820 }}>
         <ModeNote />
-        <div className="panel col">
-          <div className="panel-h">{t('Setup', 'Ayarlar')}</div>
+        <div className="panel col o-setup" data-h={t('Online Assessment', 'Çevrimiçi Değerlendirme')}>
           {firm.modes && <Seg value={fmode} options={firm.modes.map((m) => ({ v: m.id, label: t(m.label[0], m.label[1]) }))} onChange={(v) => setPrefs({ ...prefs, mode: v, include: [] })} />}
           {conf.sections.map((s, i) => (
             <div key={i} className="row" style={{ justifyContent: 'space-between', borderBottom: '1px solid var(--line)', padding: '6px 0' }}>
@@ -52,7 +51,7 @@ export default function Assessment({ gameId, onFinish }: GameProps) {
               <Check checked={prefs.coachEach} onChange={(b) => setPrefs({ ...prefs, coachEach: b })}>{t('Solution after each answer', 'Her cevaptan sonra çözüm')}</Check></div>
             <SavedConfigs family={`assess-${gameId}`} current={prefs} onLoad={(c) => setPrefs({ ...prefs, ...c })} />
           </>}
-          <div><button className="btn primary lg" data-go="1" onClick={() => { savePrefs(gameId, prefs); setRun(1); }}>{t('Start', 'Başla')}</button></div>
+          <div><button className="btn primary lg" data-go="1" onClick={() => { savePrefs(gameId, prefs); setRun(1); }}>▶ {t('Start Test', 'Testi başlat')}</button></div>
         </div>
       </div>
     );

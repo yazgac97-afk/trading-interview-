@@ -32,8 +32,7 @@ export default function Exercises({ gameId, onFinish }: GameProps) {
     return (
       <div className="col" style={{ maxWidth: 760 }}>
         <ModeNote />
-        <div className="panel col">
-          <div className="panel-h">{t('Choose an exercise set', 'Alıştırma seti seçin')}</div>
+        <div className="panel col o-setup" data-h={t('Pick an exercise', 'Bir alıştırma seçin')}>
           <Seg value={set} options={[{ v: 'mix', label: t('Mixed', 'Karışık') }, ...sets.map((s) => ({ v: s.id, label: t(s.name[0], s.name[1]) }))]} onChange={(v) => setP({ ...p, set: v })} />
           {mode === 'reference' && <p className="muted">{t('10 questions, untimed, with the solution after every answer. Target: 100%.', '10 soru, süresiz, her cevaptan sonra çözüm. Hedef: %100.')}</p>}
           {mode === 'coach' && <p className="muted">{t('10 questions with the solution after each one; every miss comes back at the end until you get it right (only first attempts count for the score).', 'Her birinden sonra çözümüyle 10 soru; her yanlış, doğru yapana kadar sonda tekrar gelir (skora yalnızca ilk denemeler sayılır).')}</p>}
@@ -44,7 +43,7 @@ export default function Exercises({ gameId, onFinish }: GameProps) {
             </div>
             <SavedConfigs family={`deriv-${gameId}`} current={p} onLoad={(c) => setP({ ...p, ...c })} />
           </>}
-          <div><button className="btn primary lg" data-go="1" onClick={() => { savePrefs(gameId, p); setRun(1); }}>{t('Start', 'Başla')}</button></div>
+          <div><button className="btn primary lg" data-go="1" onClick={() => { savePrefs(gameId, p); setRun(1); }}>▶ {t('Start exercise', 'Alıştırmayı başlat')}</button></div>
         </div>
       </div>
     );

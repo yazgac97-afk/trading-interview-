@@ -15,7 +15,7 @@ function useKeys(h: (k: string) => void, deps: unknown[]) {
 }
 function Intro({ text, onStart, children }: { text: [string, string]; onStart: () => void; children?: React.ReactNode }) {
   const t = useT();
-  return <div className="panel col" style={{ maxWidth: 760 }}><div className="panel-h">{t('Setup', 'Ayarlar')}</div><p>{t(text[0], text[1])}</p>{children}<div><button className="btn primary lg" data-go="1" onClick={onStart}>{t('Start', 'Başla')}</button></div></div>;
+  return <div className="panel col o-setup" data-h={t('Pick an exercise', 'Bir alıştırma seçin')}><p>{t(text[0], text[1])}</p>{children}<div><button className="btn primary lg" data-go="1" onClick={onStart}>▶ {t('Start exercise', 'Alıştırmayı başlat')}</button></div></div>;
 }
 
 // ================= All Options Reaction Test =================
