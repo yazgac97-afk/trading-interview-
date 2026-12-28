@@ -2,15 +2,27 @@
 import { useSyncExternalStore } from 'react';
 import type { AiImage } from './aiImages';
 
-export interface AiSelection { text: string; image?: AiImage; from: 'area' | 'text'; v: number }
-let sel: AiSelection | null = null;
+// 3.3.10: several selections at once — each dragged area or highlighted text is one item (up to 6); they all go
+// with the next message and are cleared once sent.
+export interface AiSelItem { id: string; text: string; image?: AiImage; from: 'area' | 'text' }
+export const MAX_SEL = 6;
+let items: AiSelItem[] = [];
+let selV = 0;
 let snipping = false;
 let ask: { q: string; act?: string } | null = null;
 let ver = 0;
 const subs = new Set<() => void>();
 const emit = () => { ver++; subs.forEach((f) => f()); };
-export const useAiSel = () => { useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => ver); return { sel, snipping, ask }; };
-export const setAiSel = (s: Omit<AiSelection, 'v'> | null) => { sel = s ? { ...s, v: Date.now() } : null; emit(); };
+export const useAiSel = () => { useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => ver); return { items, selV, snipping, ask }; };
+export const selCount = () => items.length;
+/** Add one selection; false when the limit is reached. */
+export const addAiSel = (it: Omit<AiSelItem, 'id'>): boolean => {
+  if (items.length >= MAX_SEL) return false;
+  items = [...items, { ...it, id: `sel-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}` }]; selV = Date.now(); emit(); return true;
+};
+export const removeAiSel = (id: string) => { items = items.filter((x) => x.id !== id); selV = Date.now(); emit(); };
+export const removeLastAiSel = () => { if (!items.length) return; items = items.slice(0, -1); selV = Date.now(); emit(); };
+export const clearAiSel = () => { if (!items.length) return; items = []; selV = Date.now(); emit(); };
 export const setSnipping = (on: boolean) => { snipping = on; emit(); };
 export const isSnipping = () => snipping;
 /** Ask the AI about the selection right away (e.g. "Explain" in the selection bar); the panel takes it when it is open. */

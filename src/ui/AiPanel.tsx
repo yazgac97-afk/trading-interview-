@@ -15,7 +15,7 @@ import { Md } from './Md';
 import { ReasoningMapView, REASONING_PROMPT, parseReasoning } from './ReasoningMap';
 import { Ico } from './siteIcons';
 import { addImage, getImage, imagesIn, MAX_IMAGES, type AiImage } from '../lib/aiImages';
-import { setAiSel, setSnipping, takeAsk, useAiSel } from '../lib/aiSel';
+import { clearAiSel, removeAiSel, setSnipping, takeAsk, useAiSel } from '../lib/aiSel';
 
 export type { AiCtx } from '../lib/aicontext';
 export type AiMode = 'copilot' | 'tutor' | 'interview';
@@ -108,13 +108,15 @@ export default function AiPanel({ ctx, history, lang: appLang, onClose, openSett
   const [att, setAtt] = useState<AiImage[]>([]);
   const [dropping, setDropping] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
-  const { sel, ask } = useAiSel();
+  const { items: selItems, selV, ask } = useAiSel();
   const [useSel, setUseSel] = useState(true);
-  const [sentSel, setSentSel] = useState(0);
-  useEffect(() => { if (sel) setUseSel(true); }, [sel?.v]); // eslint-disable-line react-hooks/exhaustive-deps
-  const selLive = !!sel && useSel && sel.v !== sentSel;
+  useEffect(() => { if (selItems.length) setUseSel(true); }, [selV]); // eslint-disable-line react-hooks/exhaustive-deps
+  const selLive = selItems.length > 0 && useSel;
+  // all selections together: numbered when there are several; pictures of areas go along as images
+  const selText = selItems.map((x, i) => (selItems.length > 1 ? `[${i + 1}] ${x.text || '(picture only)'}` : x.text)).filter(Boolean).join('\n\n');
+  const selImgs = selItems.flatMap((x) => (x.image ? [x.image] : []));
   const addFiles = async (files: (File | Blob | string)[]) => {
-    const room = MAX_IMAGES - att.length; if (room <= 0) { setErr(t(`Up to ${MAX_IMAGES} pictures per message.`, `Bir mesajda en çok ${MAX_IMAGES} resim.`)); return; }
+    const room = MAX_IMAGES - att.length - (selLive ? selImgs.length : 0); if (room <= 0) { setErr(t(`Up to ${MAX_IMAGES} pictures per message.`, `Bir mesajda en çok ${MAX_IMAGES} resim.`)); return; }
     const out: AiImage[] = [];
     for (const f of files.slice(0, room)) { try { out.push(await addImage(f)); } catch { setErr(t('That picture could not be read.', 'Bu resim okunamadı.')); } }
     if (out.length) { setAtt((a) => [...a, ...out].slice(0, MAX_IMAGES)); setErr(''); inputRef.current?.focus(); }
@@ -163,7 +165,7 @@ Follow this sequence over the conversation, one step per message, waiting for th
 When analysing answers, distinguish lack of conceptual knowledge, slow calculation, repeated procedural errors and difficulty applying a known concept — as an educational interpretation of the observed answers, never a medical or psychological diagnosis.`;
 
   const send = async (text: string, opts: { reasoning?: boolean; depth?: Depth; base?: Thread | null; act?: string; attach?: { sel?: string; imgs?: AiImage[] } } = {}) => {
-    const attach = opts.attach ?? { sel: selLive ? sel!.text || undefined : undefined, imgs: [...(selLive && sel!.image ? [sel!.image] : []), ...att] };
+    const attach = opts.attach ?? { sel: selLive ? selText || undefined : undefined, imgs: [...(selLive ? selImgs : []), ...att].slice(0, MAX_IMAGES) };
     if (!text.trim() && (attach.sel || attach.imgs?.length)) text = attach.imgs?.length && !attach.sel ? t('What is in this picture? Explain it.', 'Bu resimde ne var? Açıkla.') : t('Explain this.', 'Bunu açıkla.');
     if (!text.trim() || busy) return;
     if (examLocked()) { setErr(t('AI is paused while a Reference run is in progress. It is back as soon as you finish.', 'Bir Referans oyunu sürerken AI duraklatılır. Bitirince geri gelir.')); return; }
@@ -171,7 +173,7 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
     const m: Mode = base?.mode ?? mode;
     const th = base ?? newThread(m, text, m === 'interview' ? { ...iv } : m === 'tutor' ? { ...tutor } : undefined);
     let userMsg: M = { role: 'user', content: text.trim(), reasoning: opts.reasoning, act: opts.act, ...(attach.sel ? { sel: attach.sel.slice(0, 8000) } : {}), ...(attach.imgs?.length ? { imgs: attach.imgs } : {}) };
-    if (!opts.attach) { setAtt([]); if (selLive) setSentSel(sel!.v); }
+    if (!opts.attach) { setAtt([]); if (selLive) clearAiSel(); } // sent selections live on in the message, so they are cleared here
     const lastQ = [...th.msgs].reverse().find((x) => x.role === 'assistant')?.qkey;
     if (m === 'interview' && lastQ) {
       const tok = text.match(/[-−]?\d[\d.,/ ]*%?/)?.[0]?.trim() ?? '';
@@ -188,7 +190,7 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
     const withImgs = hist.map((x, i) => (x.imgs?.length ? i : -1)).filter((i) => i >= 0).slice(-3);
     const wire: Msg[] = await Promise.all(hist.map(async (x, i) => {
       const base0 = x.check ? `${x.content}\n[app check: ${x.check.ok ? 'correct' : 'incorrect'}]` : x.reasoning && x.role === 'user' ? `${x.content}\n(Answer with the Reasoning Map JSON only.)` : x.content;
-      const selTxt = x.sel ? `The user selected this on the page:\n\"\"\"\n${x.sel}\n\"\"\"\n\n` : '';
+      const selTxt = x.sel ? `${/^\[2\] /m.test(x.sel) ? 'The user selected these parts of the page (numbered; pictures, if any, are in the same order):' : 'The user selected this on the page:'}\n\"\"\"\n${x.sel}\n\"\"\"\n\n` : '';
       if (!x.imgs?.length) return { role: x.role, content: selTxt + base0 };
       if (!withImgs.includes(i)) return { role: x.role, content: `${selTxt}[${x.imgs.length} picture(s) were attached here earlier]\n${base0}` };
       const images = (await Promise.all(x.imgs.map(async (im) => (await getImage(im.id)) ?? im.thumb))).filter(Boolean) as string[];
@@ -236,14 +238,16 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
   const showConsole = !collapsed || !msgs.length;
   const consoleBody = mode === 'copilot' ? <>
     <div className="mg-step"><span className="mg-step-l">1 · {t('Selected', 'Seçili')}</span>
-      {sel && <div className="mg-seg" role="group" aria-label={t('What the AI reads', 'AI neyi okusun')}>
-        <button className={useSel ? 'on' : ''} onClick={() => { setUseSel(true); setSentSel(0); }}>{t('Selection', 'Seçim')}</button>
+      {selItems.length > 0 && <div className="mg-seg" role="group" aria-label={t('What the AI reads', 'AI neyi okusun')}>
+        <button className={useSel ? 'on' : ''} onClick={() => setUseSel(true)}>{selItems.length > 1 ? `${t('Selections', 'Seçimler')} (${selItems.length})` : t('Selection', 'Seçim')}</button>
         <button className={!useSel ? 'on' : ''} onClick={() => setUseSel(false)}>{t('This page', 'Bu sayfa')}</button></div>}
-      {sel && useSel ? <span className="mg-chip sel" title={sel.text.slice(0, 600)}>{sel.image ? <img src={sel.image.thumb} alt="" /> : <Ico k={sel.from === 'area' ? 'crop' : 'note'} size={13} />}
-          <span>{sel.from === 'area' ? t('Selected area', 'Seçili alan') : t('Selected text', 'Seçili metin')}{sel.text ? ` · ${selLabel(sel.text)}` : ''}</span>
-          <button className="mg-x" onClick={() => setAiSel(null)} aria-label={t('Clear the selection', 'Seçimi kaldır')} title={t('Clear the selection', 'Seçimi kaldır')}><Ico k="x" size={12} /></button></span>
+      {selLive ? <div className="mg-sels">{selItems.map((x, i) => <span key={x.id} className="mg-chip sel" title={x.text.slice(0, 600)}>
+          {selItems.length > 1 && <b className="mg-seln">{i + 1}</b>}{x.image ? <img src={x.image.thumb} alt="" onClick={() => showImg(x.image!)} /> : <Ico k={x.from === 'area' ? 'crop' : 'note'} size={13} />}
+          <span>{x.text ? selLabel(x.text, selItems.length > 1 ? 34 : 70) : x.from === 'area' ? t('Selected area', 'Seçili alan') : t('Selected text', 'Seçili metin')}</span>
+          <button className="mg-x" onClick={() => removeAiSel(x.id)} aria-label={t('Remove this selection', 'Bu seçimi kaldır')} title={t('Remove this selection', 'Bu seçimi kaldır')}><Ico k="x" size={12} /></button></span>)}
+          {selItems.length > 1 && <button className="mg-pill" onClick={clearAiSel}>{t('Clear all', 'Hepsini kaldır')}</button>}</div>
         : <span className="mg-chip" title={title}><Ico k="note" size={13} /><span>{t('This page', 'Bu sayfa')} · {title}</span></span>}
-      <button className="mg-pill mg-snipbtn" onClick={startSnip} title={t('Drag over part of the page; its text (and on the desktop a picture of it) goes to the AI', 'Sayfanın bir kısmının üzerinden sürükle; metni (masaüstünde resmi de) AI’a gider')}><Ico k="crop" size={13} />{t('Select an area', 'Alan seç')}<kbd>S</kbd></button></div>
+      <button className="mg-pill mg-snipbtn" onClick={startSnip} title={t('Drag over as many parts of the page as you like; their text (and on the desktop a picture of each) goes to the AI', 'Sayfada istediğin kadar yerin üzerinden sürükle; metinleri (masaüstünde resimleri de) AI’a gider')}><Ico k="crop" size={13} />{selItems.length ? t('Select more', 'Daha fazla seç') : t('Select areas', 'Alan seç')}<kbd>S</kbd></button></div>
     <div className="mg-step"><span className="mg-step-l">2 · {t('Ask the AI to…', 'AI’dan iste…')}</span><span style={{ flex: 1 }} />
       <select className="mg-mini" value={ai.style} onChange={(e) => saveAi({ style: e.target.value as Style })} aria-label={t('Style', 'Stil')} title={t('Explanation style', 'Anlatım stili')}>{STYLES.map(([v, en, tr]) => <option key={v} value={v}>{t(en, tr)}</option>)}</select>
       <span className="mg-lab">{t('Length', 'Uzunluk')}</span>
@@ -316,7 +320,7 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
             <div className="mg-chatwrap">
               <div className="ai-msgs mg-chat" aria-live="polite">
                 {!msgs.length && !status && !err && <div className="mg-empty"><Ico k="sparkles" size={22} /><p>{mode === 'copilot' ? t('Pick an action above, or ask a question below.', 'Yukarıdan bir eylem seç ya da aşağıya bir soru yaz.') : mode === 'tutor' ? t('Choose a topic and start the lesson.', 'Bir konu seç ve derse başla.') : t('Set up the interview and start.', 'Mülakatı kur ve başlat.')}</p><small>{t('The AI reads this page, your recent answers in it and the app’s own material.', 'AI bu sayfayı, buradaki son cevaplarını ve uygulamanın kendi içeriğini okur.')}</small></div>}
-                {msgs.map((m, i) => <Message key={i} id={`mg-a-${i}`} m={m} onView={showImg} selNote={m.role === 'assistant' ? (msgs[i - 1]?.sel ? `${t('Selection', 'Seçim')} · ${selLabel(msgs[i - 1]!.sel, 50)}` : msgs[i - 1]?.imgs?.length ? `${msgs[i - 1]!.imgs!.length} ${t('picture(s)', 'resim')}` : undefined) : undefined} n={answers.indexOf(i) + 1} ctxTitle={thread?.ctxTitle === 'Interview' ? t('Interview', 'Mülakat') : thread?.ctxTitle === 'Tutor' ? t('Tutor', 'Öğretmen') : thread?.ctxTitle ?? title} act={m.role === 'assistant' ? msgs[i - 1]?.act : undefined} last={i === msgs.length - 1} busy={busy} host={host} onRegen={regenerate} onChat={() => inputRef.current?.focus()} onReasoning={() => { const q = msgs.slice(0, i).reverse().find((x) => x.role === 'user'); if (q) void send(q.content, { reasoning: true, act: t('Reasoning Map', 'Akıl Yürütme Haritası') }); }} />)}
+                {msgs.map((m, i) => <Message key={i} id={`mg-a-${i}`} m={m} onView={showImg} selNote={m.role === 'assistant' ? (msgs[i - 1]?.sel ? (/^\[2\] /m.test(msgs[i - 1]!.sel!) ? `${(msgs[i - 1]!.sel!.match(/^\[\d+\] /gm) ?? []).length} ${t('selections', 'seçim')}` : `${t('Selection', 'Seçim')} · ${selLabel(msgs[i - 1]!.sel, 50)}`) : msgs[i - 1]?.imgs?.length ? `${msgs[i - 1]!.imgs!.length} ${t('picture(s)', 'resim')}` : undefined) : undefined} n={answers.indexOf(i) + 1} ctxTitle={thread?.ctxTitle === 'Interview' ? t('Interview', 'Mülakat') : thread?.ctxTitle === 'Tutor' ? t('Tutor', 'Öğretmen') : thread?.ctxTitle ?? title} act={m.role === 'assistant' ? msgs[i - 1]?.act : undefined} last={i === msgs.length - 1} busy={busy} host={host} onRegen={regenerate} onChat={() => inputRef.current?.focus()} onReasoning={() => { const q = msgs.slice(0, i).reverse().find((x) => x.role === 'user'); if (q) void send(q.content, { reasoning: true, act: t('Reasoning Map', 'Akıl Yürütme Haritası') }); }} />)}
                 {status && <div className="faint">{status}</div>}
                 {err && <div className="banner warn">{err}</div>}
                 <div ref={endRef} />
@@ -326,7 +330,7 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
             <div className="mg-compose">
               <div className="mg-compose-l"><b>{mode === 'copilot' ? '3' : '2'} · {mode === 'interview' ? t('Your answer', 'Cevabın') : t('Ask about it', 'Bununla ilgili sor')}</b><span>{mode === 'copilot' ? title : `${ai.provider} · ${ai.model || '—'}`}</span></div>
               {(att.length > 0 || selLive) && <div className="mg-att">
-                {selLive && <span className="mg-att-sel" title={sel!.text.slice(0, 600)}>{sel!.image ? <img src={sel!.image.thumb} alt="" /> : <Ico k={sel!.from === 'area' ? 'crop' : 'note'} size={13} />}<span>{sel!.text ? selLabel(sel!.text, 46) : t('Selected area', 'Seçili alan')}</span><button className="mg-x" onClick={() => setUseSel(false)} aria-label={t('Do not send the selection', 'Seçimi gönderme')}><Ico k="x" size={11} /></button></span>}
+                {selLive && <span className="mg-att-sel" title={selText.slice(0, 600)}>{selImgs[0] ? <img src={selImgs[0].thumb} alt="" /> : <Ico k="crop" size={13} />}<span>{selItems.length > 1 ? `${selItems.length} ${t('selections', 'seçim')}` : selItems[0].text ? selLabel(selItems[0].text, 46) : t('Selected area', 'Seçili alan')}</span><button className="mg-x" onClick={() => setUseSel(false)} aria-label={t('Do not send the selections', 'Seçimleri gönderme')}><Ico k="x" size={11} /></button></span>}
                 {att.map((im) => <span key={im.id} className="mg-att-img"><img src={im.thumb} alt="" onClick={() => showImg(im)} /><button className="mg-x" onClick={() => setAtt((a) => a.filter((x) => x.id !== im.id))} aria-label={t('Remove picture', 'Resmi kaldır')}><Ico k="x" size={11} /></button></span>)}
               </div>}
               <div className="mg-compose-row">

@@ -7,7 +7,7 @@ import { useT } from '../lib/store';
 import { desktop } from '../lib/persist';
 import { examLocked } from '../lib/examlock';
 import { addImage } from '../lib/aiImages';
-import { askAboutSel, isSnipping, setAiSel, setSnipping, textWithTex, useAiSel } from '../lib/aiSel';
+import { addAiSel, askAboutSel, isSnipping, MAX_SEL, removeLastAiSel, selCount, setSnipping, textWithTex, useAiSel } from '../lib/aiSel';
 
 const SKIP = '.ai-drawer, .topbar, .statusbar, .mg-snip, .selpop, [data-ai-skip]';
 
@@ -49,20 +49,27 @@ function textInRect(r: DOMRect): string {
 
 export default function AiSelect({ openAi }: { openAi: () => void }) {
   const t = useT();
-  const { snipping } = useAiSel();
+  const { snipping, items } = useAiSel();
   const [box, setBox] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
+  // areas picked in this round (screen boxes, numbered); they vanish once the page scrolls
+  const [done, setDone] = useState<{ id: string; n: number; x: number; y: number; w: number; h: number }[]>([]);
+  const [msg, setMsg] = useState('');
+  const startCount = useRef(0);
+  useEffect(() => { if (snipping) { startCount.current = selCount(); setDone([]); setMsg(''); } }, [snipping]);
+  const close = (open: boolean) => { setSnipping(false); setBox(null); setDone([]); if (open && selCount() > startCount.current) openAi(); };
   const [hide, setHide] = useState(false);
   const [pop, setPop] = useState<{ x: number; y: number; text: string } | null>(null);
 
   // S toggles area selection (not while typing, not in games that use letter keys, not during a Reference run)
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isSnipping()) { e.preventDefault(); e.stopPropagation(); setSnipping(false); setBox(null); return; }
+      if (isSnipping() && (e.key === 'Escape' || e.key === 'Enter')) { e.preventDefault(); e.stopPropagation(); closeRef.current(e.key === 'Enter' || selCount() > startCount.current); return; }
+      if (isSnipping() && (e.key === 'Backspace' || (e.key === 'z' && (e.ctrlKey || e.metaKey)))) { e.preventDefault(); e.stopPropagation(); if (selCount() > startCount.current) { removeLastAiSel(); setDone((d) => d.slice(0, -1)); } return; }
       if (e.ctrlKey || e.altKey || e.metaKey || (e.key !== 's' && e.key !== 'S')) return;
       const el = e.target as HTMLElement | null;
       if (el && (el.closest('input, textarea, select, [contenteditable="true"]'))) return;
       if (document.querySelector('[data-keys-own]') || examLocked()) return;
-      e.preventDefault(); setSnipping(!isSnipping()); setBox(null); setPop(null);
+      e.preventDefault(); if (isSnipping()) closeRef.current(true); else { setSnipping(true); setBox(null); setPop(null); }
     };
     window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true);
   }, []);
@@ -106,9 +113,20 @@ export default function AiSelect({ openAi }: { openAi: () => void }) {
       try { const url = await d.capture({ x: r.left, y: r.top, width: r.width, height: r.height }); if (url) image = await addImage(url); } catch { /* text only */ }
       setHide(false);
     }
-    setSnipping(false); setBox(null);
-    if (!text && !image) return;
-    setAiSel({ text, image, from: 'area' }); openAi();
+    setBox(null);
+    if (!text && !image) { setMsg(t('Nothing readable there — try a bigger area.', 'Orada okunacak bir şey yok — daha büyük bir alan dene.')); return; }
+    if (!addAiSel({ text, image, from: 'area' })) { setMsg(t(`Up to ${MAX_SEL} selections at once.`, `Bir seferde en çok ${MAX_SEL} seçim.`)); return; }
+    setMsg(''); setDone((d) => [...d, { id: String(Date.now()), n: selCount(), x: r.left, y: r.top, w: r.width, h: r.height }]);
+  };
+  const closeRef = useRef(close); closeRef.current = close;
+  // the wheel still scrolls the page under the overlay, so areas further down can be picked too
+  const wheel = (e: React.WheelEvent) => {
+    const under = document.elementsFromPoint(e.clientX, e.clientY).find((x) => !x.closest('.mg-snip'));
+    for (let el: Element | null = under ?? null; el; el = el.parentElement) {
+      const st = getComputedStyle(el);
+      if (/(auto|scroll)/.test(st.overflowY) && el.scrollHeight > el.clientHeight) { el.scrollBy({ top: e.deltaY, left: e.deltaX }); setDone([]); return; }
+    }
+    window.scrollBy({ top: e.deltaY }); setDone([]);
   };
 
   const drag = useRef(false);
@@ -118,16 +136,23 @@ export default function AiSelect({ openAi }: { openAi: () => void }) {
         onPointerDown={(e) => { if (e.button > 0) return; e.preventDefault(); (e.target as HTMLElement).setPointerCapture(e.pointerId); drag.current = true; setBox({ x0: e.clientX, y0: e.clientY, x1: e.clientX, y1: e.clientY }); }}
         onPointerMove={(e) => { if (drag.current) setBox((b) => (b ? { ...b, x1: e.clientX, y1: e.clientY } : b)); }}
         onPointerUp={() => { drag.current = false; if (box) void finish(box); }}
-        onPointerCancel={() => { drag.current = false; setBox(null); }}>
-        <div className="mg-snip-hint">{t('Drag over what the AI should look at', 'AI’ın bakacağı yerin üzerinden sürükle')} · <b>Esc</b> {t('cancels', 'iptal')} <button onPointerDown={(e) => e.stopPropagation()} onClick={() => { setSnipping(false); setBox(null); }}>{t('Cancel', 'İptal')}</button></div>
+        onPointerCancel={() => { drag.current = false; setBox(null); }} onWheel={wheel}>
+        <div className="mg-snip-hint" onPointerDown={(e) => e.stopPropagation()}>
+          <span>{msg || t('Drag over each part the AI should look at — as many as you like', 'AI’ın bakacağı her yerin üzerinden sürükle — istediğin kadar')}</span>
+          <b className="mg-snip-n">{items.length}/{MAX_SEL}</b>
+          {items.length > startCount.current && <button onClick={() => { removeLastAiSel(); setDone((d) => d.slice(0, -1)); }} title="Backspace">{t('Undo last', 'Sonuncuyu geri al')}</button>}
+          <button className="go" onClick={() => close(true)} title="Enter">{t('Done', 'Bitti')}</button>
+          <button onClick={() => close(false)} title="Esc">{t('Close', 'Kapat')}</button>
+        </div>
+        {done.map((b) => <div key={b.id} className="mg-snip-box done" style={{ left: b.x, top: b.y, width: b.w, height: b.h }}><span>{b.n}</span></div>)}
         {box && <div className="mg-snip-box" style={{ left: Math.min(box.x0, box.x1), top: Math.min(box.y0, box.y1), width: Math.abs(box.x1 - box.x0), height: Math.abs(box.y1 - box.y0) }} />}
       </div>
     )}
     {pop && !snipping && (
       <div className="selpop" style={{ left: pop.x, top: pop.y }} onMouseDown={(e) => e.preventDefault()}>
-        <button className="on" onClick={() => { setAiSel({ text: pop.text, from: 'text' }); setPop(null); openAi(); }}><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M8 1.5l1.6 3.9 3.9 1.6-3.9 1.6L8 12.5 6.4 8.6 2.5 7l3.9-1.6z" /></svg>{t('Ask AI', 'AI’a sor')}</button>
-        <button onClick={() => { setAiSel({ text: pop.text, from: 'text' }); askAboutSel(t('Explain this.', 'Bunu açıkla.'), t('Explain the selection', 'Seçimi açıkla')); setPop(null); openAi(); window.getSelection()?.removeAllRanges(); }}>{t('Explain', 'Açıkla')}</button>
-        <button onClick={() => { setAiSel({ text: pop.text, from: 'text' }); askAboutSel(t('Solve this step by step.', 'Bunu adım adım çöz.'), t('Solve the selection', 'Seçimi çöz')); setPop(null); openAi(); window.getSelection()?.removeAllRanges(); }}>{t('Solve', 'Çöz')}</button>
+        <button className="on" onClick={() => { addAiSel({ text: pop.text, from: 'text' }); setPop(null); openAi(); window.getSelection()?.removeAllRanges(); }}><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M8 1.5l1.6 3.9 3.9 1.6-3.9 1.6L8 12.5 6.4 8.6 2.5 7l3.9-1.6z" /></svg>{t('Ask AI', 'AI’a sor')}</button>
+        <button onClick={() => { addAiSel({ text: pop.text, from: 'text' }); askAboutSel(t('Explain this.', 'Bunu açıkla.'), t('Explain the selection', 'Seçimi açıkla')); setPop(null); openAi(); window.getSelection()?.removeAllRanges(); }}>{t('Explain', 'Açıkla')}</button>
+        <button onClick={() => { addAiSel({ text: pop.text, from: 'text' }); askAboutSel(t('Solve this step by step.', 'Bunu adım adım çöz.'), t('Solve the selection', 'Seçimi çöz')); setPop(null); openAi(); window.getSelection()?.removeAllRanges(); }}>{t('Solve', 'Çöz')}</button>
       </div>
     )}
   </>;

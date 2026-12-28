@@ -2086,3 +2086,13 @@ html.dark .ti-practice-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.3); }
 .mg-usel { width: 100%; font-size: 12px; color: var(--mg-mut); text-align: right; }
 .mg-usel summary { cursor: pointer; display: inline-flex; align-items: center; gap: 5px; max-width: 100%; }
 .mg-usel div { margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: var(--s-muted); color: var(--mg-fg); text-align: left; white-space: pre-wrap; max-height: 220px; overflow: auto; }
+/* 3.3.10: several selections */
+.mg-sels { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 100%; min-width: 0; }
+.mg-sels .mg-chip.sel { flex: 0 1 auto; max-width: 100%; }
+.mg-sels .mg-chip.sel img { cursor: zoom-in; }
+.mg-seln { display: inline-grid; place-items: center; min-width: 18px; height: 18px; border-radius: 50%; background: var(--s-primary); color: var(--accent-ink, #fff); font-size: 11px; font-weight: 700; flex: none; }
+.mg-snip-box.done { box-shadow: none; background: color-mix(in srgb, var(--s-primary) 16%, transparent); border-style: solid; }
+.mg-snip-box.done span { position: absolute; top: -11px; left: -11px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--s-primary); color: var(--accent-ink, #fff); font: 700 12px Roboto, system-ui, sans-serif; }
+.mg-snip-hint .mg-snip-n { min-width: 34px; text-align: center; color: var(--s-primary); }
+.mg-snip-hint button.go { background: var(--s-primary); border-color: var(--s-primary); color: var(--accent-ink, #fff); font-weight: 600; }
+@media (max-width: 640px) { .mg-snip-hint { left: 8px; right: 8px; transform: none; white-space: normal; flex-wrap: wrap; } }

@@ -30,9 +30,32 @@ md.use({
 });
 
 function texHtml(src: string, display: boolean): string {
-  const tex = src.replace(/\\_/g, '_').replace(/\\\*/g, '*').replace(/\\#/g, '\\#').trim();
+  const tex = src.replace(/@@DOLLAR@@/g, '\\$').replace(/\\_/g, '_').replace(/\\\*/g, '*').replace(/\\#/g, '\\#').trim();
   try { return katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: 'ignore' }); }
   catch { return esc(src); }
+}
+
+/**
+ * A "$" right before a number is money unless it opens a real formula. It opens one when the next "$" on the line
+ * closes a short span that reads as math: no spaces ("$7:1$", "$5$"), or TeX / operators with no plain words
+ * ("$0.4 \\times 12.5 - 5 = 0$"). Words inside ("$5 and pays $12") or no closing "$" mean money.
+ */
+export function protectMoney(src: string): string {
+  let out = '', i = 0;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '$' && src[i + 1] === '$') { const j = src.indexOf('$$', i + 2); if (j < 0) { out += src.slice(i); break; } out += src.slice(i, j + 2); i = j + 2; continue; }
+    if (c !== '$') { out += c; i++; continue; }
+    const eol = src.indexOf('\n', i); const end = eol < 0 ? src.length : eol;
+    const j = src.indexOf('$', i + 1);
+    const body = j > 0 && j < end ? src.slice(i + 1, j) : null;
+    const digitAfterClose = body !== null && /\d/.test(src[j + 1] ?? '');
+    const money = /\d/.test(src[i + 1] ?? '') && (body === null || digitAfterClose || (/\s/.test(body) && (/(^|[^\\a-zA-Z])[a-zA-Z]{3,}/.test(body.replace(/\\[a-zA-Z]+/g, ' ')) || !/[\\^_=+*/<>×÷]/.test(body))));
+    if (money) { out += '@@DOLLAR@@'; i++; continue; }
+    if (body === null) { out += c; i++; continue; }
+    out += src.slice(i, j + 1); i = j + 1; // a formula: copy it whole so its closing "$" is not mistaken for money
+  }
+  return out;
 }
 
 /** Markdown with $…$, $$…$$, \(…\), \[…\] and equation environments. */
@@ -40,7 +63,8 @@ export function renderMd(src: string, nums = false): string {
   if (!src) return '';
   const store: string[] = [];
   const hold = (html: string) => `@@M${store.push(html) - 1}@@`;
-  let s = src.replace(/\\\$/g, '@@DOLLAR@@');
+  // a written-out dollar (\$) and money amounts ("$1,000", "$1 staked", "$12.50,") are text, not the start of a formula
+  let s = protectMoney(src.replace(/\\\$/g, '@@DOLLAR@@'));
   s = s.replace(/^[ \t]*•[ \t]*/gm, '- ');
   s = s.replace(/\[IMG ([^\]\s]+)\]/g, (_m, u: string) => hold(`<span class="md-fig">${esc(decodeURIComponent(u.split('/').pop() || 'figure'))}</span>`));
   s = s.replace(/\[image: ([^\]]*)\]/g, (_m, a: string) => hold(`<span class="md-fig">${esc(a || 'image')}</span>`));
