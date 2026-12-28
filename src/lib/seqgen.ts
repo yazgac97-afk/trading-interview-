@@ -129,23 +129,23 @@ function genSeqRaw(level: Level, opts: { letters?: boolean; fractions?: boolean 
 }
 
 /** Four choices: the answer plus plausible wrong continuations. */
-export function seqChoices(q: SeqQ, n = 4): string[] {
+export function seqChoices(q: SeqQ, count = 4): string[] {
   const out = new Set<string>([q.answer]);
   if (q.kind === 'letter') {
     const p = q.answer.charCodeAt(0) - 64;
-    for (const d of shuffle([1, -1, 2, -2, 3, -3])) { if (out.size >= n) break; out.add(L(p + d)); }
+    for (const d of shuffle([1, -1, 2, -2, 3, -3])) { if (out.size >= count) break; out.add(L(p + d)); }
   } else if (q.kind === 'frac') {
     const [n, d] = q.answer.split('/').map(Number);
-    for (const c of shuffle([`${n + 1}/${d}`, `${n}/${d + 1}`, `${n - 1}/${d + 1}`, `${n + 2}/${d + 2}`, `${n}/${d - 1}`, `${n + 1}/${d + 1}`])) { if (out.size >= n) break; out.add(c); }
+    for (const c of shuffle([`${n + 1}/${d}`, `${n}/${d + 1}`, `${n - 1}/${d + 1}`, `${n + 2}/${d + 2}`, `${n}/${d - 1}`, `${n + 1}/${d + 1}`])) { if (out.size >= count) break; out.add(c); }
   } else {
     const a = Number(q.answer);
     const t = q.terms.map(Number);
     const last = t[t.length - 1], prevDiff = last - t[t.length - 2];
     const cands = [last + prevDiff, a + 1, a - 1, a + 2, a - 2, a + Math.max(2, Math.round(Math.abs(a) * 0.05)), last * 2, a + prevDiff].filter((x) => x !== a);
-    for (const c of shuffle(cands)) { if (out.size >= n) break; out.add(String(c)); }
+    for (const c of shuffle(cands)) { if (out.size >= count) break; out.add(String(c)); }
   }
   let k = 3;
-  while (out.size < n) out.add(String(Number(q.answer) + k++ || `${q.answer}${k}`));
+  while (out.size < count) out.add(String(Number(q.answer) + k++ || `${q.answer}${k}`));
   return shuffle([...out]);
 }
 

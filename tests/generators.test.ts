@@ -105,3 +105,10 @@ describe('fermi scoring', () => {
     expect(fermiPoints(2000, 100).pts).toBe(0);
   });
 });
+
+import { genSeq as _gen, seqChoices as _ch } from '../src/lib/seqgen';
+describe('sequence practice choices', () => {
+  it('gives five distinct options with the answer for the practice tests', () => {
+    for (const lv of ['easy', 'medium', 'hard'] as const) for (let k = 0; k < 150; k++) { const q = _gen(lv, { letters: true }); const ch = _ch(q, 5); expect(new Set(ch).size).toBe(5); expect(ch).toContain(q.answer); }
+  });
+});
