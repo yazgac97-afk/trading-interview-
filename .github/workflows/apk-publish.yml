@@ -1,5 +1,5 @@
 # Publishes an APK that was signed outside GitHub (when the signing key is not in the repository secrets):
-# the signed file is uploaded to the draft release made by the APK workflow; this checks it carries the sideload
+# the signed file is pushed alone to a drop branch; this checks it carries the sideload
 # certificate (so it updates the installed app in place), installs and starts it on an Android 14 emulator, and only
 # then publishes it as the latest release.
 name: APK — publish a signed build
@@ -7,9 +7,14 @@ name: APK — publish a signed build
 on:
   workflow_dispatch:
     inputs:
-      draft:
-        description: 'Draft release tag holding TradingInterview-<version>.apk (signed)'
+      drop_branch:
+        description: 'Branch whose root holds the signed TradingInterview-<version>.apk (deleted after publishing)'
         required: true
+        default: apk-drop
+      draft:
+        description: 'Draft release with the unsigned build, deleted after publishing (optional)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -20,13 +25,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
-      - name: Get the signed APK from the draft
-        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Get the signed APK from the drop branch
         run: |
-          gh release download "${{ inputs.draft }}" -R "${{ github.repository }}" -p 'TradingInterview-*.apk' -D dl
-          ls -l dl; rm -f dl/*-unsigned.apk
-          test "$(ls dl/*.apk | wc -l)" = 1 || { echo "::error::Expected exactly one signed TradingInterview-<version>.apk in the draft"; exit 1; }
-          cp dl/*.apk .
+          git fetch --depth 1 origin "${{ inputs.drop_branch }}"
+          mkdir dl && git archive FETCH_HEAD | tar -x -C dl
+          ls -l dl
+          test "$(ls dl/TradingInterview-*.apk | wc -l)" = 1 || { echo "::error::Expected exactly one signed TradingInterview-<version>.apk"; exit 1; }
+          cp dl/TradingInterview-*.apk .
       - name: Signature check (sideload certificate, v2 scheme)
         run: |
           SIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
@@ -75,4 +80,5 @@ jobs:
           gh release create "trading-interview-v${V}-s${{ github.run_number }}" TradingInterview-*.apk -R "${{ github.repository }}" --target "${{ github.sha }}" --latest \
             --title "Trading Interview ${V} (Android)" \
             --notes "Open the .apk on the phone and allow installing unknown apps if asked. Updates install over the previous version and keep your progress. Signed with the sideload key (checked), installed and started on an Android 14 emulator before publishing."
-          gh release delete "${{ inputs.draft }}" -R "${{ github.repository }}" --yes || true
+          if [ -n "${{ inputs.draft }}" ]; then gh release delete "${{ inputs.draft }}" -R "${{ github.repository }}" --yes --cleanup-tag || true; fi
+          gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/${{ inputs.drop_branch }}" || true
