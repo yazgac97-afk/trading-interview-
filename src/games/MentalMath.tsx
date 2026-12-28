@@ -9,6 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { GameProps } from '../catalog';
 import { choices, genPreset, genQ, isCorrectText, PRESET, type GenOpts, type MathQ, type Op } from '../lib/mathgen';
 import { explainMath } from '../lib/mathexplain';
+import { TestComplete } from '../orig/TestComplete';
 import { loadAttempts } from '../lib/attempts';
 import { useAttemptLog, useMode } from '../lib/mode';
 import { loadPrefs, savePrefs, useLang, useT } from '../lib/store';
@@ -46,7 +47,7 @@ const FIRM: Record<string, Conf> = {
 const PRESET_OF: Record<string, keyof typeof PRESET> = { 'mm-int': 'int', 'mm-dec': 'dec', 'mm-frac': 'frac', 'mm-full': 'full', 'mm-custom': 'int' };
 const MATH_GAMES = ['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom', 'mt-akuna', 'mt-ao', 'mt-flow', 'mt-flow-hk'];
 
-interface Answered { q: MathQ; given: string; ok: boolean; ms: number; timedOut?: boolean }
+interface Answered { q: MathQ; given: string; ok: boolean; ms: number; timedOut?: boolean; opts?: string[] }
 
 /** Wrong answers from all mental-math games that were never answered correctly afterwards. */
 function mistakeQueue(): MathQ[] {
@@ -272,6 +273,7 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
   const reported = useRef(false);
   const penalty = conf.penalty ?? 1;
   const coach = conf.feedback === 'coach';
+  const refUI = useMode() === 'reference';
 
   useEffect(() => { if (conf.format === 'mc') setOpts(choices(q)); }, [q, conf.format]);
   const finished = over || now >= endAt || (conf.count !== undefined && log.length >= conf.count);
@@ -308,7 +310,7 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
     const ok = !timedOut && isCorrectText(q, given);
     ok ? sfx.good() : sfx.bad();
     const ms = answerNow() - shownAt;
-    const a: Answered = { q, given, ok, ms, timedOut };
+    const a: Answered = { q, given, ok, ms, timedOut, opts: conf.format === 'mc' ? opts : undefined };
     setLog((l) => [...l, a]);
     log$({ k: `${q.kind}:${q.op}`, d: conf.preset ?? 'custom', q: q.text, a: q.display, u: given, ok, ms, c: label, ...(hint ? { h: 1 as const } : {}) });
     // adaptive difficulty: last five answers decide
@@ -337,6 +339,19 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
     for (const a of log) { const k = `${a.q.kind}:${a.q.op}`; (byOp.get(k) || byOp.set(k, []).get(k)!).push(a); }
     const wrong = log.filter((a) => !a.ok).map((a) => a.q);
     const typeName = (k: string) => k.replace('int:', t('integer ', 'tam sayı ')).replace('dec:', t('decimal ', 'ondalık ')).replace('frac:', t('fraction ', 'kesir ')).replace('pct:%', t('percent', 'yüzde'));
+    if (refUI) {
+      const used = Number.isFinite(endAt) ? Math.min(conf.minutes * 60_000, Date.now() - (endAt - conf.minutes * 60_000)) : Date.now() - startedAt.current;
+      return (
+        <TestComplete score={score} right={ok} wrong={log.length - ok} total={conf.count || log.length} usedMs={used} limitMs={conf.minutes ? conf.minutes * 60_000 : undefined} onBack={onSetup} onAgain={onAgain}
+          rows={log.map((a) => { const ex = explainMath(a.q.text, a.q.display); return {
+            q: <M v={`${a.q.text}${a.q.text.includes('?') ? '' : ' = ?'}`} />, ok: a.ok, ms: a.ms,
+            your: a.timedOut ? t('time ran out', 'süre doldu') : <M v={a.given || '—'} />, correct: <M v={a.q.display} />,
+            options: a.opts?.length ? a.opts.map((o) => ({ label: o, chosen: o === a.given, right: isCorrectText(a.q, o) })) : undefined,
+            explain: ex ? <MathText dfrac text={t(ex.fast[0], ex.fast[1])} /> : undefined }; })}>
+          {wrong.length > 0 && <div className="tc-btns"><button className="o-btn fr-ghost sm" onClick={() => onReview(wrong)}>{t('Practise the ones I missed', 'Kaçırdıklarımı çalış')} ({wrong.length})</button></div>}
+        </TestComplete>
+      );
+    }
     return (
       <ResultScreen
         score={score} scoreLabel={conf.target ? `${t('Target', 'Hedef')} ${conf.target} · ${score >= conf.target ? t('target reached', 'hedefe ulaşıldı') : t('below target', 'hedefin altında')}` : undefined}

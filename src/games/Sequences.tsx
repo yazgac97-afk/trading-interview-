@@ -9,17 +9,17 @@ import { loadPrefs, savePrefs, useT } from '../lib/store';
 import { sfx } from '../lib/sound';
 import { pick } from '../lib/util';
 import { Check, Countdown, Field, NumBox, ResultScreen, Seg, useNow } from '../ui/kit';
-import { AnswerLine, BigPad, PlayStage, StageClock } from '../ui/PlayStage';
+import { AnswerLine, BigPad, PlayStage, StageClock, useDeskStage } from '../ui/PlayStage';
 import { useAttemptLog, useMode } from '../lib/mode';
 import { CoachCard, ModeNote, SavedConfigs } from '../ui/train';
+import { TestComplete } from '../orig/TestComplete';
 
-interface Conf { count: number; minutes: number; typed: boolean; levels: Level[]; letters: boolean; target?: number; penalty?: number; drill?: boolean; adaptive?: boolean }
+interface Conf { count: number; minutes: number; typed: boolean; levels: Level[]; letters: boolean; target?: number; penalty?: number; drill?: boolean; adaptive?: boolean; firm?: boolean }
 const FIRM: Record<string, Conf> = {
   'st-akuna': { count: 24, minutes: 12, typed: true, levels: ['medium', 'medium', 'hard', 'easy'], letters: true, target: 14 },
   'st-ao': { count: 26, minutes: 25, typed: false, levels: ['easy', 'medium', 'medium', 'hard'], letters: false },
   'st-flow': { count: 26, minutes: 25, typed: false, levels: ['easy', 'medium', 'hard', 'hard'], letters: false },
 };
-const FIRM_LABEL = new Set<Conf>(Object.values(FIRM));
 const LEVEL: Record<string, Level> = { 'seq-easy': 'easy', 'seq-med': 'medium', 'seq-hard': 'hard' };
 const TARGET: Record<Level, [number, number]> = { easy: [12, 24], medium: [11, 21], hard: [8, 16] };
 
@@ -47,7 +47,7 @@ export default function Sequences({ gameId, onFinish }: GameProps) {
   const [prefs, setPrefs] = useState(() => loadPrefs(gameId, { full: false, c: { count: 20, minutes: 15, typed: false, levels: [level ?? 'medium'] as Level[], letters: !!firm?.letters, penalty: 1, drill: false }, adaptive: true }));
   const [conf, setConf] = useState<Conf | null>(null);
   const [runKey, setRunKey] = useState(0);
-  const base = (): Conf => firm ?? { count: prefs.full ? 26 : 13, minutes: prefs.full ? 25 : 12.5, typed: false, levels: [level], letters: false, target: TARGET[level][prefs.full ? 1 : 0] };
+  const base = (): Conf => firm ? { ...firm, firm: true } : { count: prefs.full ? 26 : 13, minutes: prefs.full ? 25 : 12.5, typed: false, levels: [level], letters: false, target: TARGET[level][prefs.full ? 1 : 0] };
   const start = () => {
     savePrefs(gameId, prefs);
     if (mode === 'custom') setConf({ ...prefs.c, target: undefined });
@@ -56,6 +56,23 @@ export default function Sequences({ gameId, onFinish }: GameProps) {
   };
   const c = prefs.c;
   const setC = (p: Partial<typeof c>) => setPrefs({ ...prefs, c: { ...c, ...p } });
+  const desk = useDeskStage();
+  if (!conf && desk && mode === 'reference') {
+    // wide screen, Reference mode: the site's own start screen (duration cards, Start Test)
+    const durs = firm ? [{ full: true, m: firm.minutes, name: t('Full Practice', 'Tam deneme'), n: firm.count }] : [{ full: false, m: 12.5, name: t('Quick Practice', 'Hızlı pratik'), n: 13 }, { full: true, m: 25, name: t('Full Practice', 'Tam deneme'), n: 26 }];
+    return (
+      <div className="sd-setup">
+        <h3 className="sd-h">{t('Select Duration', 'Süre seç')}</h3>
+        <div className="sd-durs" role="radiogroup" aria-label={t('Duration', 'Süre')}>{durs.map((d) => (
+          <button key={d.m} role="radio" aria-checked={firm ? true : prefs.full === d.full} className={`sd-dur ${firm || prefs.full === d.full ? 'on' : ''}`} onClick={() => { if (!firm) setPrefs({ ...prefs, full: d.full }); }}>
+            <b data-plain="1">{d.m} {t('min', 'dk')}</b><span>{d.name}</span>
+            <small data-plain="1"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" /><path d="M5 8l2 2 4-4" /></svg>{d.n} {t('questions', 'soru')}</small>
+          </button>))}</div>
+        <div className="sd-startbar"><button className="sd-start" data-go="1" onClick={start}><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>{t('Start Test', 'Testi başlat')}</button></div>
+        <div className="sd-foot"><span data-plain="1">{firm ? t(`${firm.count} questions in ${firm.minutes} minutes, ${firm.typed ? 'typed answers' : 'multiple choice'} · move freely between questions · +1 right, −1 wrong, skipped 0`, `${firm.minutes} dakikada ${firm.count} soru, ${firm.typed ? 'yazarak' : 'çoktan seçmeli'} · sorular arasında serbest gezinme · doğru +1, yanlış −1, boş 0`) : t(`Five options per question · move freely between questions, skip and come back · Target ${TARGET[level][prefs.full ? 1 : 0]}`, `Soru başına beş seçenek · sorular arasında serbest gezinme, atlayıp geri dönme · Hedef ${TARGET[level][prefs.full ? 1 : 0]}`)}</span></div>
+      </div>
+    );
+  }
   if (!conf) {
     return (
       <div className="col" style={{ maxWidth: 760 }}>
@@ -163,7 +180,7 @@ function Drill({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GamePro
         {conf.adaptive && <span data-plain="1">{t('level', 'seviye')}: {lvl === 'easy' ? t('easy', 'kolay') : lvl === 'medium' ? t('medium', 'orta') : t('hard', 'zor')}</span>}
       </>}
     >
-      <div className="stage-q seq">{q.terms.join(',  ')},  ?</div>
+      <div className="stage-q seq">{conf.typed ? `${q.terms.join(',  ')},  ?` : <span data-plain="1" className="sq-terms">{q.terms.map((x, i) => <span key={i}>{x}</span>)}<span className="sq-blank">__</span></span>}</div>
       {card ? <div className="stage-card"><CoachCard ok={card.ok} given={card.given} answer={q.answer} fast={q.rule} rule={undefined} onNext={next} /></div>
         : conf.typed ? <>
           <AnswerLine value={val}><NumBox value={val} onChange={setVal} onEnter={() => submit(val)} big autoFocus padOnly={q.kind !== 'letter'} letters={q.kind === 'letter'} placeholder="?" /></AnswerLine>
@@ -189,7 +206,7 @@ function Test({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GameProp
       const key = q.terms.join(',');
       if (seen.has(key)) continue;
       seen.add(key);
-      out.push({ q, opts: conf.typed ? [] : seqChoices(q) });
+      out.push({ q, opts: conf.typed ? [] : seqChoices(q, conf.firm ? 4 : 5) });
     }
     // easier first, like the real tests
     const rank = { easy: 0, medium: 1, hard: 2 } as const;
@@ -222,26 +239,21 @@ function Test({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GameProp
       reported.current = true;
       spent.current[cur] += Date.now() - since.current;
       qs.forEach(({ q }, i) => { if (ans[i].trim()) log$({ k: `seq:${q.level}${q.kind !== 'num' ? `:${q.kind}` : ''}`, d: q.level, q: q.terms.join(', '), a: q.answer, u: ans[i], ok: results[i] === true, ms: spent.current[i], c: `${conf.count}q` }); });
-      onDone({ score, label: `${conf.count}q · ${conf.minutes} min · ${conf.typed ? 'typed' : 'MC'}${conf.levels.length > 1 && !FIRM_LABEL.has(conf) ? ` · ${conf.levels.join('/')}` : ''}${conf.penalty !== undefined && conf.penalty !== 1 ? ` · pen ${conf.penalty}` : ''}`, detail: `${nOk} ✓ / ${nBad} ✗ / ${conf.count - nOk - nBad} skipped${conf.target ? ` · target ${conf.target}` : ''}` });
+      onDone({ score, label: `${conf.count}q · ${conf.minutes} min · ${conf.typed ? 'typed' : 'MC'}${conf.levels.length > 1 && !conf.firm ? ` · ${conf.levels.join('/')}` : ''}${conf.penalty !== undefined && conf.penalty !== 1 ? ` · pen ${conf.penalty}` : ''}`, detail: `${nOk} ✓ / ${nBad} ✗ / ${conf.count - nOk - nBad} skipped${conf.target ? ` · target ${conf.target}` : ''}` });
       score >= (conf.target ?? Infinity) ? sfx.good() : undefined;
     }
   }, [over]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (over) {
+    const used = Math.min(conf.minutes ? conf.minutes * 60_000 : Infinity, spent.current.reduce((x, y) => x + y, 0) + (Date.now() - since.current));
     return (
-      <ResultScreen score={score} scoreLabel={conf.target ? `${t('Target', 'Hedef')} ${conf.target}` : undefined}
-        tiles={[{ k: t('Correct', 'Doğru'), v: nOk, cls: 'up' }, { k: t('Wrong', 'Yanlış'), v: nBad, cls: 'down' }, { k: t('Skipped', 'Boş'), v: conf.count - nOk - nBad }]}
-        onAgain={onAgain} onSetup={onSetup}>
-        <div className="panel scroll-x">
-          <div className="panel-h">{t('Review with the rule behind each sequence', 'Her dizinin kuralıyla inceleme')}</div>
-          <table className="t"><thead><tr><th>#</th><th>{t('Sequence', 'Dizi')}</th><th className="r">{t('You', 'Siz')}</th><th className="r">{t('Answer', 'Cevap')}</th><th>{t('Rule', 'Kural')}</th></tr></thead>
-            <tbody>{qs.map(({ q }, i) => (
-              <tr key={i}><td className="faint">{i + 1}</td><td className="mono">{q.terms.join(', ')}, ?</td>
-                <td className={`r mono ${results[i] === true ? 'up' : results[i] === false ? 'down' : 'faint'}`}>{ans[i] || '—'}</td>
-                <td className="r mono">{q.answer}</td><td className="muted">{t(q.rule[0], q.rule[1])} <span className="pill">{q.level}</span></td></tr>
-            ))}</tbody></table>
-        </div>
-      </ResultScreen>
+      <TestComplete score={score} right={nOk} wrong={nBad} total={conf.count} usedMs={used} limitMs={conf.minutes ? conf.minutes * 60_000 : undefined} onBack={onSetup} onAgain={onAgain}
+        rows={qs.map(({ q, opts }, i) => ({
+          q: <span className="sq-terms" data-plain="1">{q.terms.map((x, k) => <span key={k}>{x}</span>)}<span className="sq-blank">__</span></span>,
+          ok: results[i], ms: spent.current[i], your: ans[i] || '—', correct: q.answer,
+          options: opts.length ? opts.map((o) => ({ label: o, chosen: ans[i] === o, right: normSeqAnswer(o) === normSeqAnswer(q.answer) })) : undefined,
+          explain: <>{t(q.rule[0], q.rule[1])}{conf.typed ? '' : ` → ${q.answer}`}</>,
+        }))} />
     );
   }
 
@@ -256,9 +268,9 @@ function Test({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GameProp
       countdown={Number.isFinite(endAt)}
       progress={Number.isFinite(endAt) ? (endAt - now) / (conf.minutes * 60_000) : answered / conf.count}
       qLabel={`${t('Question', 'Soru')} ${cur + 1} / ${conf.count}`}
-      sub={<div className="stage-qnav" role="navigation" aria-label={t('Questions', 'Sorular')}>{qs.map((_, i) => <button key={i} data-plain="1" aria-current={i === cur ? 'true' : undefined} className={`${i === cur ? 'cur' : ''} ${ans[i].trim() ? 'ans' : ''}`} onClick={() => setCur(i)}>{i + 1}</button>)}</div>}
+      sub={!conf.typed ? undefined : <div className="stage-qnav" role="navigation" aria-label={t('Questions', 'Sorular')}>{qs.map((_, i) => <button key={i} data-plain="1" aria-current={i === cur ? 'true' : undefined} className={`${i === cur ? 'cur' : ''} ${ans[i].trim() ? 'ans' : ''}`} onClick={() => setCur(i)}>{i + 1}</button>)}</div>}
     >
-      <div className="stage-q seq">{q.terms.join(',  ')},  ?</div>
+      <div className="stage-q seq">{conf.typed ? `${q.terms.join(',  ')},  ?` : <span data-plain="1" className="sq-terms">{q.terms.map((x, i) => <span key={i}>{x}</span>)}<span className="sq-blank">__</span></span>}</div>
       {conf.typed ? <>
         <AnswerLine value={ans[cur]}><NumBox value={ans[cur]} onChange={setA} onEnter={() => setCur((c) => Math.min(qs.length - 1, c + 1))} big autoFocus padOnly={q.kind !== 'letter'} letters={q.kind === 'letter'} placeholder="?" /></AnswerLine>
         <div className="stage-navrow">
@@ -268,12 +280,13 @@ function Test({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GameProp
         </div>
         {q.kind !== 'letter' && <BigPad value={ans[cur]} onChange={setA} onEnter={() => setCur((c) => Math.min(qs.length - 1, c + 1))} allowFrac={q.kind === 'frac'} />}
       </> : <>
-        <div className="stage-navrow">
-          <button className="stage-link" disabled={cur === 0} onClick={() => setCur(cur - 1)}>← {t('Previous', 'Önceki')}</button>
-          {ans[cur] && <button className="stage-link" onClick={() => setA('')}>{t('Clear (skip)', 'Temizle (boş bırak)')}</button>}
-          <button className="stage-link" disabled={cur === qs.length - 1} onClick={() => setCur(cur + 1)}>{t('Next', 'Sonraki')} →</button>
+        <div className="stage-choices sq-five">{opts.map((o) => <button key={o} className={`stage-key ${ans[cur] === o ? 'sel' : ''}`} aria-pressed={ans[cur] === o} onClick={() => setA(ans[cur] === o ? '' : o)}>{o}</button>)}</div>
+        <div className="sq-nav" role="navigation" aria-label={t('Questions', 'Sorular')}>
+          <button className="stage-link" disabled={cur === 0} onClick={() => setCur(cur - 1)}>‹ {t('Previous', 'Önceki')}</button>
+          <span className="sq-nums">{qs.map((_, i) => <button key={i} data-plain="1" aria-current={i === cur ? 'true' : undefined} className={`${i === cur ? 'cur' : ''} ${ans[i].trim() ? 'ans' : ''}`} onClick={() => setCur(i)}>{i + 1}</button>)}</span>
+          <button className="stage-link" onClick={() => setCur((c) => (c + 1) % qs.length)}>{ans[cur] ? t('Next', 'Sonraki') : t('Skip', 'Atla')} ›</button>
         </div>
-        <div className="stage-choices">{opts.map((o, k) => <button key={o} className={`stage-key ${ans[cur] === o ? 'sel' : ''}`} aria-pressed={ans[cur] === o} onClick={() => setA(ans[cur] === o ? '' : o)}><span className="stage-kn" data-plain="1">{k + 1}</span>{o}</button>)}</div>
+        <div className="sq-submit"><button className="sd-start" onClick={() => setOver(true)}>✓ {t('Submit Test', 'Testi Gönder')}</button></div>
       </>}
     </PlayStage>
   );
