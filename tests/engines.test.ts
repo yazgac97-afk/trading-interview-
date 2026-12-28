@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { productSD, expectedCardProduct } from '../src/games/DiceCards';
+import { productSD, expectedCardProduct, firstCardValue } from '../src/games/DiceCards';
 import { allowed, booked, cardValue, type MktEvent, valueOfFirstCard } from '../src/games/CardsMM';
 import { fruitValue } from '../src/games/Fruit';
 import { mocValue } from '../src/games/MarketOfCards';
@@ -87,5 +87,15 @@ describe('marble', () => {
     const fv = priceSide(bet, 0, 0, a, b, 90, 20000);
     const mu = a.rate * a.acc * 90;
     expect(fv).toBeGreaterThan(mu * mu); // convexity: E[X²] > E[X]²
+  });
+});
+
+describe('dice and cards (checked against the site runs)', () => {
+  it('standard deviations and the first-card value the site accepted', () => {
+    expect(productSD(1, 2, true)).toBeCloseTo(91.31, 2);
+    expect(productSD(2, 2, false)).toBeCloseTo(743.42, 2);
+    expect(productSD(2, 2, true)).toBeCloseTo(885.91, 2);
+    expect(productSD(1, 2, false) - productSD(1, 2, true)).toBeCloseTo(-6.82, 2);
+    expect(firstCardValue(1, 2, 14, 62, 72)).toBeCloseTo(531 / 13 - 26, 9);
   });
 });

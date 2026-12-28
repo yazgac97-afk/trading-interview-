@@ -1,22 +1,24 @@
 /** @jsxImportSource ../mathjsx */
-// Dice and Cards Game: a market on the PRODUCT of cards and dice. Each round opens with a standard-deviation
-// question; then take a side, watch the reveal and book your P&L from memory. Cards are not replaced.
-import { useEffect, useMemo, useRef, useState } from 'react';
+// Dice and Cards Market Making Game — rebuilt to match tradinginterview.com's own game (archive runs 01–06):
+// settings (Number of Cards, Number of Dice, Ace Value, Rounds, Card/Dice Visibility Duration, Show EV Hint),
+// three pre-game questions (standard deviation, its change with the other Ace value, value of the first card),
+// rounds quoted as "Buy at X, Sell at Y" on the PRODUCT of cards and dice, the P&L question with the site's
+// scoring, "You started with 500,000 points. What is your final score?", Extra Information and the Game Review.
+import { useMemo, useRef, useState, useEffect } from 'react';
 import type { GameProps } from '../catalog';
-import { type Card, deck, rankLabel, rankVal } from '../lib/cards';
+import { type Card, deck } from '../lib/cards';
 import { loadPrefs, savePrefs, useT } from '../lib/store';
 import { sfx } from '../lib/sound';
-import { chance, clamp, fmt, parseNum, randInt, shuffle, signed } from '../lib/util';
-import { Check, Die, Field, NumBox, PlayingCard, Quote, ResultScreen, Seg, Tiles } from '../ui/kit';
-import { useMode } from '../lib/mode';
-import { ModeNote } from '../ui/train';
-import { Blotter, TradeAnalysis, type TradeRow } from '../ui/trades';
+import { parseNum, randInt, shuffle } from '../lib/util';
+import { OAnswer, OBoard, OCard, ODie, OHead, OModal, OQuote, OReview, OSelect, OSettings, OShares, OSlider, OTrade, type Preset, yesNo } from '../orig/O';
 
-type Preset = 'easy' | 'medium' | 'hard' | 'custom';
-interface Prefs { preset: Preset; cards: number; dice: number; rounds: number; aceHigh: boolean; revealSec: number; hint: boolean; sdq: boolean }
-const PRESETS = { easy: { cards: 1, dice: 1, rounds: 4 }, medium: { cards: 1, dice: 2, rounds: 6 }, hard: { cards: 2, dice: 2, rounds: 8 } };
+interface Prefs { preset: Preset; cards: 1 | 2; dice: 1 | 2; ace: 14 | 1; rounds: number; visSec: number; hint: boolean }
+const BASE: Omit<Prefs, 'preset'> = { cards: 1, dice: 1, ace: 14, rounds: 4, visSec: 2, hint: false };
+/** The site's presets (run 01): Easy 1 card 1 die 4 rounds; Medium 1 card 2 dice 6 rounds; Hard 2 cards 2 dice 8 rounds. */
+const PRESETS: Record<Exclude<Preset, 'custom'>, Omit<Prefs, 'preset'>> = { easy: { ...BASE }, medium: { ...BASE, dice: 2, rounds: 6 }, hard: { ...BASE, cards: 2, dice: 2, rounds: 8 } };
+const START = 500000;
 
-/** Standard deviation of the product (cards uniform on the 13 ranks with replacement, fair dice). */
+/** Standard deviation of the product: cards uniform on the 13 ranks (independent), fair dice — as the site scores it (91.31, 743.42, 885.91). */
 export function productSD(cards: number, dice: number, aceHigh: boolean) {
   const ranks = Array.from({ length: 13 }, (_, i) => (aceHigh ? i + 2 : i + 1));
   const m1 = ranks.reduce((a, b) => a + b, 0) / 13, m2 = ranks.reduce((a, b) => a + b * b, 0) / 13;
@@ -31,166 +33,152 @@ export function expectedCardProduct(vals: number[], k: number): number {
   let c = 1; for (let j = 0; j < k; j++) c = (c * (vals.length - j)) / (j + 1);
   return e[k] / c;
 }
+/** Value of seeing the first card before a forced trade, as the site scores it (run 02: 531/13 − 26). */
+export function firstCardValue(cards: number, dice: number, ace: number, bid: number, ask: number): number {
+  const ranks = Array.from({ length: 13 }, (_, i) => (ace === 14 ? i + 2 : i + 1)); const m = ranks.reduce((a, b) => a + b, 0) / 13;
+  const other = m ** (cards - 1) * 3.5 ** dice; const ev = m * other;
+  const blind = Math.max(ev - ask, bid - ev);
+  return ranks.reduce((s, c) => s + Math.max(c * other - ask, bid - c * other), 0) / 13 - blind;
+}
 
-interface RoundLog { cards: Card[]; dice: number[]; bid: number; ask: number; fair: number; side: 'buy' | 'sell' | 'pass'; size: number; actual: number; pnl: number; booked: number; okPnl: boolean | null; sdOk: boolean | null }
+interface RoundLog { cards: Card[]; dice: number[]; bid: number; ask: number; fair: number; side: 'buy' | 'sell'; size: number; product: number; pnl: number; said: number | null; ok: boolean; booked: number }
 
 export default function DiceCards({ gameId, onFinish }: GameProps) {
   const t = useT();
-  const mode = useMode();
-  const [p, setP] = useState<Prefs>(() => loadPrefs(gameId, { preset: 'easy', cards: 1, dice: 1, rounds: 4, aceHigh: true, revealSec: 3, hint: false, sdq: true } as Prefs));
+  const [p, setP] = useState<Prefs>(() => ({ preset: 'easy', ...PRESETS.easy, ...loadPrefs<Partial<Prefs>>(`${gameId}.o`, {}) }));
   const [run, setRun] = useState(0);
   if (!run) {
+    const off = p.preset !== 'custom'; const set = (x: Partial<Prefs>) => setP({ ...p, ...x });
     return (
-      <div className="col" style={{ maxWidth: 760 }}><ModeNote extra={mode === 'coach' ? <span>{t('Here: fair value shown before each trade, live blotter with edge and P&L.', 'Burada: her işlemden önce adil değer, avantaj ve K/Z ile canlı işlem defteri.')}</span> : mode === 'reference' ? <span>{t('Here: no EV hint, P&L from memory as in the original.', 'Burada: BD ipucu yok, orijinaldeki gibi K/Z hafızadan.')}</span> : undefined} />
-      <div className="panel col">
-        <div className="panel-h">{t('Setup', 'Ayarlar')}</div>
-        <Field label={t('Difficulty', 'Zorluk')}><Seg value={p.preset} options={[{ v: 'easy', label: t('Easy', 'Kolay') }, { v: 'medium', label: t('Medium', 'Orta') }, { v: 'hard', label: t('Hard', 'Zor') }, { v: 'custom', label: t('Custom', 'Özel') }]} onChange={(v) => setP(v === 'custom' ? { ...p, preset: v } : { ...p, preset: v, ...PRESETS[v] })} /></Field>
-        <p className="muted">{p.cards} {t('card(s)', 'kart')} × {p.dice} {t('dice', 'zar')} · {p.rounds} {t('rounds', 'tur')} · {t('start 500,000', 'başlangıç 500.000')}</p>
-        {p.preset === 'custom' && (
-          <div className="grid3">
-            <Field label={`${t('Cards', 'Kart')}: ${p.cards}`}><input type="range" min={0} max={3} value={p.cards} onChange={(e) => setP({ ...p, cards: +e.target.value })} style={{ width: '100%' }} /></Field>
-            <Field label={`${t('Dice', 'Zar')}: ${p.dice}`}><input type="range" min={0} max={3} value={p.dice} onChange={(e) => setP({ ...p, dice: +e.target.value })} style={{ width: '100%' }} /></Field>
-            <Field label={`${t('Rounds', 'Tur')}: ${p.rounds}`}><input type="range" min={3} max={10} value={p.rounds} onChange={(e) => setP({ ...p, rounds: +e.target.value })} style={{ width: '100%' }} /></Field>
-          </div>
-        )}
-        <div className="grid2">
-          <Field label={t('Ace', 'As')}><Seg value={p.aceHigh} options={[{ v: true, label: t('High = 14', 'Yüksek = 14') }, { v: false, label: t('Low = 1', 'Düşük = 1') }]} onChange={(v) => setP({ ...p, aceHigh: v })} /></Field>
-          <Field label={`${t('Reveal time', 'Gösterim süresi')}: ${p.revealSec}s`}><input type="range" min={1} max={8} value={p.revealSec} onChange={(e) => setP({ ...p, revealSec: +e.target.value })} style={{ width: '100%' }} /></Field>
-        </div>
-        <div className="row"><Check checked={p.sdq} onChange={(b) => setP({ ...p, sdq: b })}>{t('Standard-deviation question each round', 'Her tur standart sapma sorusu')}</Check>{mode === 'custom' && <Check checked={p.hint} onChange={(b) => setP({ ...p, hint: b })}>{t('Show EV hint', 'BD ipucu')}</Check>}</div>
-        <div><button className="btn primary lg" data-go="1" disabled={p.cards + p.dice === 0} onClick={() => { savePrefs(gameId, p); setRun(1); }}>{t('Start', 'Başla')}</button></div>
-      </div></div>
+      <OSettings preset={p.preset} onPreset={(pr) => setP(pr === 'custom' ? { ...p, preset: pr } : { preset: pr, ...PRESETS[pr] })} onStart={() => { savePrefs(`${gameId}.o`, p); setRun(1); }}
+        groups={[
+          { title: t('Cards & Dice', 'Kartlar ve Zarlar'), items: [
+            <OSelect key="c" label={t('Number of Cards', 'Kart Sayısı')} value={p.cards} options={[{ v: 1 as const, label: t('1 Card', '1 Kart') }, { v: 2 as const, label: t('2 Cards', '2 Kart') }]} onChange={(cards) => set({ cards })} disabled={off} />,
+            <OSelect key="d" label={t('Number of Dice', 'Zar Sayısı')} value={p.dice} options={[{ v: 1 as const, label: t('1 Die', '1 Zar') }, { v: 2 as const, label: t('2 Dice', '2 Zar') }]} onChange={(dice) => set({ dice })} disabled={off} />,
+            <OSelect key="a" label={t('Ace Value', 'As Değeri')} help={t('Whether the Ace is the highest (14) or the lowest (1) card', 'Asın en yüksek (14) mi en düşük (1) mi olduğu')} value={p.ace} options={[{ v: 14 as const, label: t('14 (Highest)', '14 (En yüksek)') }, { v: 1 as const, label: t('1 (Lowest)', '1 (En düşük)') }]} onChange={(ace) => set({ ace })} disabled={off} />,
+          ] },
+          { title: t('Gameplay', 'Oynanış'), items: [
+            <OSlider key="r" label={t('Rounds', 'Turlar')} min={1} max={12} value={p.rounds} onChange={(rounds) => set({ rounds })} unit={(v) => t(`${v} rounds`, `${v} tur`)} disabled={off} />,
+            <OSlider key="v" label={t('Card/Dice Visibility Duration', 'Kart/Zar Görünme Süresi')} help={t('How long the cards and dice stay face up', 'Kartların ve zarların açık kaldığı süre')} min={1} max={10} value={p.visSec} onChange={(visSec) => set({ visSec })} unit={(v) => t(`${v} seconds`, `${v} saniye`)} disabled={off} />,
+          ] },
+          { title: t('Assistance', 'Yardım'), items: [
+            <OSelect key="h" label={t('Show EV Hint', 'Beklenen Değer İpucu')} help={t('Shows the expected value next to the quote', 'Kotasyonun yanında beklenen değeri gösterir')} value={p.hint} options={yesNo(t)} onChange={(hint) => set({ hint })} disabled={off} />,
+          ] },
+        ]} />
     );
   }
-  return <Game key={run} p={mode === 'coach' ? { ...p, hint: true } : mode === 'reference' ? { ...p, hint: false } : p} coach={mode === 'coach'} onDone={onFinish} onAgain={() => setRun((k) => k + 1)} onSetup={() => setRun(0)} />;
+  return <Game key={run} p={p} onDone={onFinish} onAgain={() => setRun((k) => k + 1)} onSetup={() => setRun(0)} />;
 }
 
-function Game({ p, coach, onDone, onAgain, onSetup }: { p: Prefs; coach?: boolean; onDone: GameProps['onFinish']; onAgain: () => void; onSetup: () => void }) {
+function Game({ p, onDone, onAgain, onSetup }: { p: Prefs; onDone: GameProps['onFinish']; onAgain: () => void; onSetup: () => void }) {
   const t = useT();
+  const val = (c: Card) => (c.r === 14 ? p.ace : c.r);
   const [rem, setRem] = useState<Card[]>(() => shuffle(deck()));
-  const [balance, setBalance] = useState(500_000);
   const [logs, setLogs] = useState<RoundLog[]>([]);
-  const [phase, setPhase] = useState<'sd' | 'trade' | 'reveal' | 'pnl' | 'done'>(p.sdq ? 'sd' : 'trade');
-  const [size, setSize] = useState('1');
-  const [ans, setAns] = useState('');
-  const [sdOk, setSdOk] = useState<boolean | null>(null);
-  const [msg, setMsg] = useState<{ text: string; tone: 'good' | 'bad' | 'info' } | null>(null);
+  const [phase, setPhase] = useState<'q1' | 'q2' | 'q3' | 'trade' | 'reveal' | 'pnl' | 'final' | 'done'>('q1');
+  const [size, setSize] = useState('10'); const [ans, setAns] = useState('');
+  const [modal, setModal] = useState<{ title?: string; text: string; next: () => void } | null>(null);
   const [cur, setCur] = useState<RoundLog | null>(null);
+  const [pre, setPre] = useState<{ k: string; ok: boolean; said: number | null; right: number }[]>([]);
+  const [fin, setFin] = useState<{ ok: boolean; said: number | null } | null>(null);
   const reported = useRef(false);
-  const maxSize = 20;
   const roundIdx = logs.length;
-  const sd = productSD(p.cards, p.dice, p.aceHigh);
-
+  const balance = START + logs.reduce((s, l) => s + l.booked, 0);
+  const spreadOf = (ev: number) => Math.max(2, Math.round(ev > 150 ? ev / 20 : ev / 10));
   const market = useMemo(() => {
-    const pool = rem.length < p.cards ? shuffle(deck()) : rem;
-    const vals = pool.map((c) => rankVal(c, p.aceHigh));
-    const fair = expectedCardProduct(vals, p.cards) * 3.5 ** p.dice;
-    const off = chance(0.3) ? (Math.random() - 0.5) * 0.015 : (chance(0.5) ? 1 : -1) * (0.08 + Math.random() * 0.22);
-    const mid = fair * (1 + off);
-    const half = Math.max(1, Math.round(fair * 0.01));
-    return { pool, fair, bid: Math.round(mid) - half, ask: Math.round(mid) + half };
+    let pool = rem; if (pool.length < p.cards) pool = shuffle(deck());
+    const cards = pool.slice(0, p.cards); const dice = Array.from({ length: p.dice }, () => randInt(1, 6));
+    const vals = pool.map(val);
+    const shown = roundIdx === 0 ? 1 : 0;
+    const restVals = shown ? pool.slice(1).map(val) : vals;
+    const fair = (shown ? val(cards[0]) * expectedCardProduct(restVals, p.cards - 1) : expectedCardProduct(vals, p.cards)) * 3.5 ** p.dice;
+    const base = (roundIdx === 0 ? (Math.pow(p.ace === 14 ? 8 : 7, p.cards) * 3.5 ** p.dice) : fair);
+    const sp = spreadOf(base); const mid = base * (0.6 + Math.random() * 0.7);
+    const bid = Math.max(0, Math.round(mid - sp / 2)); const ask = bid + sp;
+    return { pool, cards, dice, fair, bid, ask, shown };
   }, [roundIdx]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sd = productSD(p.cards, p.dice, p.ace === 14);
+  const sd2 = productSD(p.cards, p.dice, p.ace !== 14) - sd;
+  const ev0 = Math.pow(p.ace === 14 ? 8 : 7, p.cards) * 3.5 ** p.dice;
+  const voi = firstCardValue(p.cards, p.dice, p.ace, market.bid, market.ask);
+  const f2 = (x: number) => (Math.round(x * 100) / 100).toFixed(2);
+  const fmtN = (x: number) => Math.round(x).toLocaleString('en-US');
 
-  const answerSD = (skip: boolean) => {
-    if (!skip) {
-      const v = parseNum(ans);
-      const ok = v !== null && Math.abs(v - sd) <= sd * 0.01 + 0.01;
-      setSdOk(ok); ok ? sfx.good() : sfx.bad();
-      setMsg(ok ? { text: t(`Correct: σ ≈ ${fmt(sd, 2)}`, `Doğru: σ ≈ ${fmt(sd, 2)}`), tone: 'good' } : { text: t(`σ ≈ ${fmt(sd, 2)}`, `σ ≈ ${fmt(sd, 2)}`), tone: 'bad' });
-    } else setSdOk(null);
-    setAns(''); setPhase('trade');
+  const answerPre = (k: 'q1' | 'q2' | 'q3', right: number) => {
+    const v = parseNum(ans); const ok = v !== null && Math.abs(v - right) <= 0.011;
+    setPre((l) => [...l, { k, ok, said: v, right }]); setAns(''); ok ? sfx.good() : sfx.bad();
+    setModal({ text: ok ? t('Correct!', 'Doğru!') : t(`Incorrect. The correct answer was ${f2(right)}.`, `Yanlış. Doğru cevap ${f2(right)} idi.`), next: () => { setModal(null); setPhase(k === 'q1' ? 'q2' : k === 'q2' ? 'q3' : 'trade'); } });
   };
-
-  const trade = (side: 'buy' | 'sell' | 'pass') => {
-    const sz = side === 'pass' ? 0 : clamp(Math.round(parseNum(size) ?? 1), 1, maxSize);
-    const cards = market.pool.slice(0, p.cards);
+  const trade = (side: 'buy' | 'sell') => {
+    const sz = Math.max(1, Math.round(parseNum(size) ?? 1));
+    const product = market.cards.reduce((s, c) => s * val(c), 1) * market.dice.reduce((s, d) => s * d, 1);
+    const pnl = side === 'buy' ? (product - market.ask) * sz : (market.bid - product) * sz;
     setRem(market.pool.slice(p.cards));
-    const dice = Array.from({ length: p.dice }, () => randInt(1, 6));
-    const actual = cards.reduce((s, c) => s * rankVal(c, p.aceHigh), 1) * dice.reduce((s, d) => s * d, 1);
-    const pnl = side === 'buy' ? (actual - market.ask) * sz : side === 'sell' ? (market.bid - actual) * sz : 0;
-    setCur({ cards, dice, bid: market.bid, ask: market.ask, fair: market.fair, side, size: sz, actual, pnl, booked: 0, okPnl: null, sdOk });
-    setMsg(null); setPhase('reveal'); sfx.fill();
-    setTimeout(() => setPhase('pnl'), p.revealSec * 1000);
+    setCur({ cards: market.cards, dice: market.dice, bid: market.bid, ask: market.ask, fair: market.fair, side, size: sz, product, pnl, said: null, ok: false, booked: 0 });
+    sfx.fill(); setPhase('reveal'); setTimeout(() => setPhase('pnl'), p.visSec * 1000);
   };
-
-  const book = () => {
+  const submitPnl = () => {
     if (!cur) return;
-    let booked = 0; let okPnl: boolean | null = null;
-    if (cur.side !== 'pass') {
-      const v = parseNum(ans); okPnl = v !== null && Math.abs(v - cur.pnl) < 1e-9;
-      booked = cur.pnl > 0 ? (okPnl ? cur.pnl : 0) : cur.pnl < 0 ? (okPnl ? cur.pnl : 2 * cur.pnl) : 0;
-      okPnl ? sfx.good() : sfx.bad();
-      setMsg(okPnl ? { text: t(`Correct: ${signed(cur.pnl)}`, `Doğru: ${signed(cur.pnl)}`), tone: 'good' } : { text: t(`P&L was ${signed(cur.pnl)} (value ${fmt(cur.actual)}).`, `K/Z ${signed(cur.pnl)} idi (değer ${fmt(cur.actual)}).`), tone: 'bad' });
-    }
-    setLogs((l) => [...l, { ...cur, booked, okPnl }]);
-    setBalance((b) => b + booked);
-    setAns(''); setCur(null); setSdOk(null);
-    setPhase(logs.length + 1 >= p.rounds ? 'done' : p.sdq ? 'sd' : 'trade');
+    const v = parseNum(ans); const ok = v !== null && Math.abs(v - cur.pnl) < 1e-9;
+    const b = cur.pnl >= 0 ? (ok ? cur.pnl : 0) : ok ? cur.pnl : 2 * cur.pnl;
+    const P = Math.abs(cur.pnl); ok ? sfx.good() : sfx.bad();
+    const text = ok ? (cur.pnl >= 0 ? t(`Correct! We will add your profit of ${fmtN(P)} to the total.`, `Doğru! ${fmtN(P)} kârınızı toplama ekliyoruz.`) : t(`Correct! We will subtract your loss of ${fmtN(P)} from the total.`, `Doğru! ${fmtN(P)} zararınızı toplamdan düşüyoruz.`))
+      : cur.pnl >= 0 ? t(`Incorrect. Your profit was ${fmtN(P)}. Nothing is added to your total.`, `Yanlış. Kârınız ${fmtN(P)} idi. Toplamınıza bir şey eklenmez.`) : t(`Incorrect. Your loss was ${fmtN(P)}. Double the loss, ${fmtN(2 * P)}, is subtracted from your total.`, `Yanlış. Zararınız ${fmtN(P)} idi. Zararın iki katı, ${fmtN(2 * P)}, toplamınızdan düşülür.`);
+    const log = { ...cur, said: v, ok, booked: b };
+    setModal({ text, next: () => { setModal(null); setLogs((l) => [...l, log]); setCur(null); setAns(''); setPhase(roundIdx + 1 >= p.rounds ? 'final' : 'trade'); } });
   };
-
+  const submitFinal = () => {
+    const v = parseNum(ans); const ok = v !== null && Math.abs(v - balance) < 0.5; setFin({ ok, said: v }); setAns(''); ok ? sfx.good() : sfx.bad();
+    setModal({ title: ok ? t('Congratulations!', 'Tebrikler!') : t('Result', 'Sonuç'), text: ok ? t('Well done, you correctly calculated your points!', 'Tebrikler, puanınızı doğru hesapladınız!') : t(`Not quite: your final score is ${fmtN(balance)}.`, `Tam değil: final skorunuz ${fmtN(balance)}.`), next: () => { setModal(null); setPhase('done'); } });
+  };
   useEffect(() => {
-    if (phase === 'done' && !reported.current) {
-      reported.current = true;
-      onDone({ score: balance, label: `${p.preset === 'custom' ? `custom ${p.cards}c×${p.dice}d` : p.preset} · ace ${p.aceHigh ? 'high' : 'low'}${p.hint ? ' · hint' : ''}`, detail: `SD ${logs.filter((l) => l.sdOk).length}/${logs.filter((l) => l.sdOk !== null).length} · P&L ${logs.filter((l) => l.okPnl).length}/${logs.filter((l) => l.okPnl !== null).length}` });
-    }
+    if (phase === 'done' && !reported.current) { reported.current = true; onDone({ score: balance, label: `${p.preset}${p.preset === 'custom' ? ` ${p.cards}c${p.dice}d` : ''}${p.hint ? ' · EV hint' : ''}`, detail: `${logs.filter((l) => l.ok).length}/${logs.length} ${t('correct', 'doğru')}` }); }
   }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const rows: TradeRow[] = logs.map((l, i) => ({ when: `R${i + 1}`, market: t('product', 'çarpım'), side: l.side, qty: l.size, px: l.side === 'buy' ? l.ask : l.bid, fair: l.fair, settle: l.actual, bid: l.bid, ask: l.ask }));
+  const title = `${t('Round', 'Tur')}: ${phase.startsWith('q') ? 0 : Math.min(roundIdx + 1, p.rounds)} / ${p.rounds}`;
+  const quote = (ev: number) => t(`The computer quotes: Buy at ${market.bid}, Sell at ${market.ask}.`, `Bilgisayarın kotasyonu: ${market.bid}'den alır, ${market.ask}'den satar.`) + (p.hint ? t(` The expected value is ${+ev.toFixed(2)}.`, ` Beklenen değer ${+ev.toFixed(2)}.`) : '');
+
   if (phase === 'done') {
+    const correct = logs.filter((l) => l.ok).length; const net = balance - START;
     return (
-      <ResultScreen score={fmt(balance)} scoreLabel={t('Final score (start 500,000)', 'Son skor (başlangıç 500.000)')} onAgain={onAgain} onSetup={onSetup}
-        tiles={[{ k: 'P&L', v: signed(balance - 500_000), cls: balance >= 500_000 ? 'up' : 'down' }, { k: t('SD answers', 'SS cevapları'), v: `${logs.filter((l) => l.sdOk).length} / ${logs.filter((l) => l.sdOk !== null).length}` }]}>
-        <div className="panel scroll-x"><table className="t">
-          <thead><tr><th>#</th><th>{t('Cards', 'Kartlar')}</th><th>{t('Dice', 'Zarlar')}</th><th className="r">{t('Market', 'Piyasa')}</th><th className="r">{t('Fair', 'Adil')}</th><th>{t('You', 'Siz')}</th><th className="r">{t('Value', 'Değer')}</th><th className="r">P&L</th><th className="r">{t('Booked', 'Yazılan')}</th></tr></thead>
-          <tbody>{logs.map((l, i) => <tr key={i}><td className="faint">{i + 1}</td><td className="mono">{l.cards.map((c) => rankLabel(c.r)).join(' ') || '—'}</td><td className="mono">{l.dice.join(' ') || '—'}</td><td className="r mono">{fmt(l.bid)}–{fmt(l.ask)}</td><td className="r mono">{fmt(l.fair, 1)}</td><td>{l.side === 'pass' ? t('pass', 'pas') : `${l.side === 'buy' ? t('buy', 'al') : t('sell', 'sat')} ${l.size}`}</td><td className="r mono">{fmt(l.actual)}</td><td className="r mono">{signed(l.pnl)}</td><td className={`r mono ${l.booked >= 0 ? 'up' : 'down'}`}>{signed(l.booked)}</td></tr>)}</tbody>
-        </table></div>
-        <TradeAnalysis rows={rows} d={0} />
-      </ResultScreen>
+      <div className="o-play">
+        <OHead title={title} onRestart={onSetup} />
+        <div className="o-evalwrap">
+          <div className="o-extra"><h3>{t('Extra Information', 'Ek Bilgi')}</h3><p>{t('The interviewer could ask you what you would have been willing to pay for the first card, if you could change the volume of the trade. Some people would say: “A very large sum, because as soon as your new EV is higher or lower than the provided quotes I could make an infinite amount of gains!” However, you need to take into account that there are also possible outcomes where you don’t make money, for example when the total ends up exactly at the quotes, or within the quotes. In this case, you would lose all your money. Therefore, you need to say: “I’m prepared to take more risk, because the odds are higher that the information will lead me to a profitable decision, however I need to limit my risks not to go bankrupt.”',
+            'Mülakatçı, işlemin hacmini değiştirebilseydiniz ilk kart için ne ödemeye razı olacağınızı sorabilir. Bazıları "Çok büyük bir tutar, çünkü yeni beklenen değerim kotasyonların dışına çıktığı anda sınırsız kazanırım!" der. Ancak para kazanamadığınız sonuçlar da var: toplam tam kotasyonlarda ya da arasında biterse bütün paranızı kaybedersiniz. Bu yüzden şöyle demelisiniz: "Daha fazla risk almaya hazırım, çünkü bilginin beni kârlı bir karara götürme olasılığı yüksek; ama iflas etmemek için riskimi sınırlamalıyım."')}</p></div>
+          <OReview tiles={[{ k: t('Final Score', 'Final Skoru'), v: fmtN(balance) }, { k: t('Net P&L', 'Net K/Z'), v: `${net >= 0 ? '+' : ''}${fmtN(net)}`, tone: net >= 0 ? 'up' : 'down' }, { k: t('Correct Answers', 'Doğru Cevaplar'), v: `${correct}/${logs.length}` }, { k: t('Accuracy', 'İsabet'), v: `${logs.length ? Math.round((100 * correct) / logs.length) : 0}%` }]}
+            head={[t('Round', 'Tur'), t('Cards', 'Kartlar'), t('Dice', 'Zarlar'), t('Product', 'Çarpım'), t('Market', 'Piyasa'), t('Action', 'İşlem'), t('Shares', 'Hisse'), t('Your answer', 'Cevabınız'), t('Correct answer', 'Doğru cevap'), t('Result', 'Sonuç'), t('Points change', 'Puan değişimi')]}
+            rows={logs.map((l, i) => [i + 1, l.cards.map((c) => (c.r === 14 ? (p.ace === 14 ? 'A' : 'A') : c.r > 10 ? ['J', 'Q', 'K'][c.r - 11] : c.r)).join(' × '), l.dice.join(' × '), fmtN(l.product), `${l.bid} / ${l.ask}`,
+              <span key="a" className={l.side === 'buy' ? 'o-up' : 'o-down'}>{l.side === 'buy' ? t('Buy', 'Al') : t('Sell', 'Sat')}</span>, l.size, l.said ?? '—', fmtN(l.pnl), <span key="r" className={l.ok ? 'o-up' : 'o-down'}>{l.ok ? '✓' : '✗'}</span>,
+              <span key="p" className={l.booked >= 0 ? 'o-up' : 'o-down'}>{l.booked >= 0 ? '+' : ''}{fmtN(l.booked)}</span>])} />
+          <OReview tiles={[]} head={[t('Pre-game question', 'Oyun öncesi soru'), t('Your answer', 'Cevabınız'), t('Correct answer', 'Doğru cevap'), t('Result', 'Sonuç')]}
+            rows={pre.map((x) => [x.k === 'q1' ? t('Standard deviation', 'Standart sapma') : x.k === 'q2' ? t('Change in standard deviation', 'Standart sapmadaki değişim') : t('Value of the first card', 'İlk kartın değeri'), x.said ?? '—', f2(x.right), <span key="r" className={x.ok ? 'o-up' : 'o-down'}>{x.ok ? '✓' : '✗'}</span>])} />
+          {fin && !fin.ok && <div className="o-box o-bad">{t(`Your final-score answer ${fin.said ?? '—'} was not correct.`, `Final skor cevabınız ${fin.said ?? '—'} doğru değildi.`)}</div>}
+        </div>
+        <div className="o-start"><button className="o-btn o-primary o-lg" data-go="1" onClick={onAgain} autoFocus>{t('Play again', 'Tekrar oyna')}</button></div>
+      </div>
     );
   }
 
-  const showing = phase === 'reveal' && cur;
+  const up = phase === 'reveal';
+  const showCards = phase !== 'final';
   return (
-    <div className="col" style={{ maxWidth: 820 }}>
-      <Tiles items={[{ k: t('Round', 'Tur'), v: `${Math.min(roundIdx + 1, p.rounds)} / ${p.rounds}` }, { k: t('Balance', 'Bakiye'), v: fmt(balance) }, { k: t('Cards left', 'Kalan kart'), v: phase === 'sd' || phase === 'trade' ? market.pool.length : rem.length }]} />
-      {msg && <div className={`banner ${msg.tone}`}>{msg.text}</div>}
-      <div className="felt row" style={{ justifyContent: 'center', minHeight: 110, gap: 14 }}>
-        {Array.from({ length: p.cards }, (_, i) => <PlayingCard key={`c${i}`} card={showing ? cur.cards[i] : undefined} back={!showing} />)}
-        {Array.from({ length: p.dice }, (_, i) => <Die key={`d${i}`} v={showing ? cur.dice[i] : undefined} back={!showing} />)}
-      </div>
-      {phase === 'sd' && (
-        <div className="panel col">
-          <div className="panel-h">{t('Interview question', 'Mülakat sorusu')}</div>
-          <div>{t(`What is the standard deviation of the product of ${p.cards} card(s) and ${p.dice} dice? (Cards uniform on ${p.aceHigh ? '2–14' : '1–13'}, drawn with replacement for this question.)`, `${p.cards} kart ve ${p.dice} zarın çarpımının standart sapması nedir? (Bu soru için kartlar ${p.aceHigh ? '2–14' : '1–13'} arasında eşit olasılıklı, iadeli.)`)}</div>
-          <div className="row"><div className="grow"><NumBox value={ans} onChange={setAns} onEnter={() => answerSD(false)} autoFocus /></div><button className="btn primary" onClick={() => answerSD(false)}>{t('Answer', 'Cevapla')}</button><button className="btn ghost" onClick={() => answerSD(true)}>{t('Skip', 'Geç')}</button></div>
-        </div>
-      )}
-      {phase === 'trade' && (
-        <div className="panel col">
-          <div className="muted">{t('Market on the product of every card and die', 'Tüm kart ve zarların çarpımı üzerine piyasa')}</div>
-          <Quote bid={market.bid} ask={market.ask} />
-          {p.hint && <div className="muted">{t('EV hint', 'BD ipucu')}: <b className="mono">{fmt(market.fair, 2)}</b></div>}
-          <div className="row">
-            <div style={{ width: 110 }}><label className="lbl">{t('Size', 'Miktar')} (1–{maxSize})</label><NumBox value={size} onChange={setSize} /></div>
-            <button className="btn sell lg grow" onClick={() => trade('sell')}>{t('SELL', 'SAT')} {fmt(market.bid)}</button>
-            <button className="btn buy lg grow" onClick={() => trade('buy')}>{t('BUY', 'AL')} {fmt(market.ask)}</button>
-            <button className="btn lg pass" onClick={() => trade('pass')}>{t('Pass', 'Pas')}</button>
-          </div>
-        </div>
-      )}
-      {phase === 'reveal' && <div className="banner info">{t('Memorise them…', 'Ezberleyin…')}</div>}
-      {phase === 'pnl' && cur && (
-        <div className="panel col">
-          {cur.side === 'pass' ? <div className="row"><span>{t('Passed.', 'Pas geçildi.')}</span><button className="btn primary" onClick={book} autoFocus>{t('Next', 'Sonraki')}</button></div> : (
-            <>
-              <div>{t(`You ${cur.side === 'buy' ? `bought ${cur.size} at ${fmt(cur.ask)}` : `sold ${cur.size} at ${fmt(cur.bid)}`}. Your P&L?`, `${cur.side === 'buy' ? `${fmt(cur.ask)}'dan ${cur.size} aldınız` : `${fmt(cur.bid)}'dan ${cur.size} sattınız`}. K/Z?`)}</div>
-              <div className="row"><div className="grow"><NumBox value={ans} onChange={setAns} onEnter={book} autoFocus big /></div><button className="btn primary lg" onClick={book}>{t('Book', 'Yaz')}</button></div>
-            </>
-          )}
-        </div>
-      )}
-      {coach && logs.length > 0 && <div className="panel"><div className="panel-h">{t('Blotter (coach)', 'İşlem defteri (koç)')}</div><Blotter rows={rows} d={0} compact /></div>}
-      <div className="faint" style={{ fontSize: 12 }}>{t('Value = product of all card ranks and dice.', 'Değer = tüm kart değerleri ve zarların çarpımı.')}</div>
+    <div className="o-play">
+      <OHead title={title} onRestart={onSetup} />
+      <OBoard>
+        {showCards && <>
+          <div className="o-cards">{(up && cur ? cur.cards : market.cards).map((c, i) => <OCard key={i} card={c} back={!(up || (phase === 'trade' && i < market.shown))} aceLow={p.ace === 1} />)}</div>
+          <div className="o-dice">{(up && cur ? cur.dice : market.dice).map((d, i) => <ODie key={i} value={d} back={!up} />)}</div>
+        </>}
+        {phase === 'q1' && <><div className="o-q">{t('What is the standard deviation with these settings?', 'Bu ayarlarla standart sapma nedir?')}</div><OAnswer value={ans} onChange={setAns} onSubmit={() => answerPre('q1', sd)} placeholder={t('Your answer (2 decimals)', 'Cevabınız (2 ondalık)')} decimals /></>}
+        {phase === 'q2' && <><div className="o-q">{p.ace === 14 ? t('How much does the standard deviation change if the Ace counts as 1 instead of 14?', 'As 14 yerine 1 sayılırsa standart sapma ne kadar değişir?') : t('How much does the standard deviation change if the Ace counts as 14 instead of 1?', 'As 1 yerine 14 sayılırsa standart sapma ne kadar değişir?')}</div><div className="o-sub">{t('Write a minus (-) sign for a decrease.', 'Azalma için eksi (-) işareti yazın.')}</div><OAnswer value={ans} onChange={setAns} onSubmit={() => answerPre('q2', sd2)} placeholder={t('Your answer (2 decimals)', 'Cevabınız (2 ondalık)')} decimals /></>}
+        {phase === 'q3' && <><OQuote>{t(`Let's say the computer quotes: Buy at ${market.bid}, Sell at ${market.ask}.`, `Diyelim ki bilgisayarın kotasyonu: ${market.bid}'den alır, ${market.ask}'den satar.`)}{p.hint ? t(` The expected value is ${+ev0.toFixed(2)}.`, ` Beklenen değer ${+ev0.toFixed(2)}.`) : ''}</OQuote><div className="o-q">{t('How much would you pay to show the first card?', 'İlk kartı görmek için ne kadar ödersiniz?')}</div><OAnswer value={ans} onChange={setAns} onSubmit={() => answerPre('q3', voi)} placeholder={t('Your offer (2 decimals)', 'Teklifiniz (2 ondalık)')} decimals /></>}
+        {phase === 'trade' && <><OQuote>{quote(market.fair)}</OQuote><OShares value={size} onChange={setSize} /><OTrade onBuy={() => trade('buy')} onSell={() => trade('sell')} /></>}
+        {phase === 'pnl' && <><div className="o-q">{t('What is your profit or loss?', 'Kârınız ya da zararınız ne?')}</div><div className="o-sub">{t('Write a minus (-) sign before the number in case of a loss.', 'Zarar varsa sayının önüne eksi (-) işareti koyun.')}</div><OAnswer value={ans} onChange={setAns} onSubmit={submitPnl} placeholder={t('Profit or Loss (integer)', 'Kâr ya da Zarar (tam sayı)')} /></>}
+        {phase === 'final' && <><div className="o-q">{t('You started with 500,000 points. What is your final score?', '500.000 puanla başladınız. Final skorunuz kaç?')}</div><OAnswer value={ans} onChange={setAns} onSubmit={submitFinal} placeholder={t('Your points (integer)', 'Puanınız (tam sayı)')} /></>}
+      </OBoard>
+      <div className="faint" style={{ fontSize: 12, marginTop: 10 }}>{t('The market is on the product of all cards and dice.', 'Piyasa tüm kartların ve zarların çarpımı üzerinedir.')} {t('Card values', 'Kart değerleri')}: 2–10, J=11, Q=12, K=13, A={p.ace}. {t('Cards are not replaced during the game.', 'Kartlar oyun boyunca desteye geri konmaz.')}</div>
+      {modal && <OModal title={modal.title} onOk={modal.next}>{modal.text}</OModal>}
     </div>
   );
 }

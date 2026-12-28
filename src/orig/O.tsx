@@ -22,7 +22,7 @@ export function OSettings({ preset, onPreset, presets = ['easy', 'medium', 'hard
       </div>
       {preset === 'custom' && <div className="o-note">{note ?? t('Custom settings do not record to leaderboard', 'Özel ayarlar skor tablosuna kaydedilmez')}</div>}
       {groups.map((g) => <div key={g.title} className="o-group"><div className="o-gtitle">{g.title}</div><div className="o-grid">{g.items}</div></div>)}
-      <div className="o-start"><button className="o-btn o-primary o-lg" data-go="1" onClick={onStart}>{startLabel ?? t('Start Game', 'Oyunu Başlat')}</button></div>
+      <div className="o-startbox"><button className="o-btn o-go" data-go="1" onClick={onStart}><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 2.5v11L13 8z" /></svg>{startLabel ?? t('Start Game', 'Oyunu Başlat')}</button></div>
     </div>
   );
 }
@@ -188,4 +188,26 @@ export function OLeader({ scores, current, lower }: { scores: number[]; current:
 export function OEnd({ children, onAgain }: { children: ReactNode; onAgain: () => void }) {
   const t = useT();
   return <div className="o-end">{children}<div className="o-start"><button className="o-btn o-primary o-lg" data-go="1" onClick={onAgain} autoFocus>{t('Play again', 'Tekrar oyna')}</button></div></div>;
+}
+
+/** A die: face down it shows the site's "TI" square, face up the pips. */
+export function ODie({ value, back, size = 'md' }: { value?: number; back?: boolean; size?: 'sm' | 'md' }) {
+  const P: Record<number, [number, number][]> = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[26, 26], [50, 50], [74, 74]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[27, 27], [73, 27], [50, 50], [27, 73], [73, 73]], 6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]] };
+  return (
+    <svg className={`o-die o-${size}`} viewBox="0 0 100 100" role="img" aria-label={back || !value ? 'die face down' : `die showing ${value}`}>
+      <rect x="3" y="3" width="94" height="94" rx="14" fill="#fff" stroke="#d3d7de" strokeWidth="2" />
+      {back || !value ? <text x="50" y="66" textAnchor="middle" fontSize="46" fontWeight="900" fontFamily="Roboto, Arial, sans-serif"><tspan fill="#111">T</tspan><tspan fill="#c8102e">I</tspan></text>
+        : (P[value] ?? []).map(([x, y], i) => <circle key={i} cx={x} cy={y} r="8.5" fill="#1a1a1a" />)}
+    </svg>
+  );
+}
+/** "Game Review": four tiles and a per-round table, as at the end of the dice games. */
+export function OReview({ tiles, head, rows }: { tiles: { k: string; v: ReactNode; tone?: 'up' | 'down' }[]; head: string[]; rows: ReactNode[][] }) {
+  const t = useT();
+  return (
+    <div className="o-review"><h3>{t('Game Review', 'Oyun İncelemesi')}</h3><div className="o-rsub">{t("Here's a breakdown of each round", 'Her turun dökümü')}</div>
+      <div className="o-rtiles">{tiles.map((x) => <div key={x.k}><span>{x.k}</span><b className={x.tone ? `o-${x.tone}` : ''}>{x.v}</b></div>)}</div>
+      <div className="o-rscroll"><table className="o-rtable"><thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, k) => <td key={k}>{c}</td>)}</tr>)}</tbody></table></div>
+    </div>
+  );
 }
