@@ -2478,3 +2478,31 @@ tr.pb-pos td { background: color-mix(in srgb, var(--o-buy) 8%, transparent); } t
 .mo-ft { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; text-align: center; align-items: center; } .mo-ft small { display: block; color: var(--muted); font-size: 12px; } .mo-fts b { font: 700 30px Roboto, sans-serif; } .mo-set { grid-column: 1 / -1; }
 .mo-chart { width: 100%; height: auto; margin-top: 6px; } .mo-brmodal { background: var(--bg); border-radius: 8px; padding: 14px; max-width: 980px; width: 94vw; max-height: 88vh; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
 @media (max-width: 900px) { .mo-grid, .mo-br { grid-template-columns: 1fr; } }
+/* ETF Trading Challenge (original layout) */
+.et-hd { display: flex; gap: 22px; align-items: center; } .et-hd > div { display: flex; flex-direction: column; align-items: flex-end; } .et-hd small { font-size: 11px; color: var(--muted); }
+.et-hd b { font: 700 20px "Roboto Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; } .et-hd b span { font-size: 13px; font-weight: 400; color: var(--muted); }
+.et-news { display: flex; gap: 12px; align-items: flex-start; background: #111827; color: #fbbf24; border-radius: 6px; padding: 9px 14px; margin: 12px 0; font: 500 12.5px "Roboto Mono", ui-monospace, monospace; }
+.et-news > span { font-weight: 700; font-size: 10.5px; letter-spacing: .06em; padding-top: 2px; } .et-news small { color: #9ca3af; } .et-news .faint { color: #9ca3af; }
+.et-grid { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 12px; margin: 12px 0; align-items: start; } .et-grid.done { grid-template-columns: 1fr 1fr; }
+.et-col3 { display: flex; flex-direction: column; gap: 12px; } .et-h { display: block; font-size: 14px; margin-bottom: 4px; }
+.et-grp { border-bottom: 1px solid var(--line); padding: 6px 0 7px; box-sizing: border-box; overflow: hidden; } .et-grp:last-child { border-bottom: 0; }
+.et-gh { display: flex; align-items: baseline; gap: 6px; margin-bottom: 3px; } .et-gh b { font-size: 12px; } .et-gh small { font-size: 10.5px; color: var(--muted); }
+.et-q { display: grid; grid-template-columns: 1fr 60px 1fr; align-items: center; height: 22px; font: 500 12.5px "Roboto Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.et-q .bid { text-align: right; color: #2563eb; padding-right: 10px; } .et-q .ask { color: #dc2626; padding-left: 10px; } .et-q b { text-align: center; font: 700 12px Roboto, sans-serif; }
+.et-q b.up { color: #16a34a; } .et-q b.dn { color: #dc2626; } .et-pad { visibility: hidden; }
+.et-tb { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .et-tb button { border: 0; border-radius: 6px; color: #fff; font: 700 12.5px Roboto, sans-serif; cursor: pointer; height: 40px; }
+.et-tb button:active { transform: translateY(1px); } .et-tb button:hover { filter: brightness(1.08); }
+.et-lb { display: flex; flex-direction: column; gap: 6px; } .et-lr { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 6px; font-size: 12.5px; } .et-lr.me { background: var(--o-soft); }
+.et-lr small { color: var(--muted); font-size: 11px; } .et-lr .grow { flex: 1; } .et-lr > b:last-child { font-variant-numeric: tabular-nums; }
+.et-hist { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; max-height: 520px; overflow: auto; }
+.et-tr { border: 1px solid var(--line); border-left: 3px solid var(--o-buy); border-radius: 5px; } .et-tr.s { border-left-color: var(--o-sell); }
+.et-trh { width: 100%; display: flex; align-items: center; gap: 8px; background: none; border: 0; color: var(--text); padding: 7px 10px; cursor: pointer; font: 12.5px Roboto, sans-serif; text-align: left; }
+.et-trh small { color: var(--muted); font-variant-numeric: tabular-nums; } .et-trh .grow { flex: 1; } .et-trh code { font-family: "Roboto Mono", monospace; }
+.et-side { font: 700 10px Roboto, sans-serif; padding: 2px 6px; border-radius: 3px; color: #fff; } .et-side.b { background: var(--o-buy); } .et-side.s { background: var(--o-sell); }
+.et-nb { font: 700 9.5px Roboto, sans-serif; padding: 2px 5px; border-radius: 3px; background: #fef3c7; color: #92400e; }
+.et-legs { padding: 4px 12px 10px 22px; font-size: 12px; } .et-legs > small { display: block; color: var(--muted); margin-bottom: 4px; }
+.et-legs > div { display: flex; justify-content: space-between; } .et-legs code { font-family: "Roboto Mono", monospace; } .et-tot { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; color: var(--muted); }
+.et-end { max-width: 380px; width: 92vw; } .et-end h3 { margin: 0; text-align: center; font-size: 20px; } .et-end .o-mbody > small { display: block; text-align: center; margin-bottom: 12px; }
+.et-res { display: flex; flex-direction: column; align-items: center; background: var(--o-soft); border-radius: 8px; padding: 12px; margin-bottom: 12px; } .et-res > b:first-of-type { font-size: 26px; } .et-res small { color: var(--muted); font-size: 11px; }
+.et-end .o-mbody > b { display: block; margin-bottom: 6px; font-size: 13px; } .et-rnav small { font-variant-numeric: tabular-nums; color: var(--muted); } .et-state { display: block; text-align: center; color: var(--o-buy); font-size: 11.5px; margin-top: 4px; }
+@media (max-width: 980px) { .et-grid, .et-grid.done { grid-template-columns: 1fr; } }
