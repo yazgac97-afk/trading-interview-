@@ -29,10 +29,17 @@ md.use({
   },
 });
 
+// 3.3.12: a formula is typeset once and reused — a streaming answer re-renders its text many times, and the same
+// formulas appear again and again across cards
+const TEX = new Map<string, string>();
 function texHtml(src: string, display: boolean): string {
   const tex = src.replace(/@@DOLLAR@@/g, '\\$').replace(/\\_/g, '_').replace(/\\\*/g, '*').replace(/\\#/g, '\\#').trim();
-  try { return katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: 'ignore' }); }
+  const k = (display ? 'D' : 'I') + tex; const hit = TEX.get(k); if (hit !== undefined) return hit;
+  let html: string;
+  try { html = katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: 'ignore' }); }
   catch { return esc(src); }
+  if (TEX.size > 4000) TEX.delete(TEX.keys().next().value as string);
+  TEX.set(k, html); return html;
 }
 
 /**
@@ -50,7 +57,8 @@ export function protectMoney(src: string): string {
     const j = src.indexOf('$', i + 1);
     const body = j > 0 && j < end ? src.slice(i + 1, j) : null;
     const digitAfterClose = body !== null && /\d/.test(src[j + 1] ?? '');
-    const money = /\d/.test(src[i + 1] ?? '') && (body === null || digitAfterClose || (/\s/.test(body) && (/(^|[^\\a-zA-Z])[a-zA-Z]{3,}/.test(body.replace(/\\[a-zA-Z]+/g, ' ')) || !/[\\^_=+*/<>×÷]/.test(body))));
+    const numList = body !== null && /,/.test(body) && /^[\d\s,.]+$/.test(body) && /\d$/.test(body); // "$1, 3, 9, 27$": a list of numbers in math
+    const money = !numList && /\d/.test(src[i + 1] ?? '') && (body === null || digitAfterClose || (/\s/.test(body) && (/(^|[^\\a-zA-Z])[a-zA-Z]{3,}/.test(body.replace(/\\[a-zA-Z]+/g, ' ')) || !/[\\^_=+*/<>×÷]/.test(body))));
     if (money) { out += '@@DOLLAR@@'; i++; continue; }
     if (body === null) { out += c; i++; continue; }
     out += src.slice(i, j + 1); i = j + 1; // a formula: copy it whole so its closing "$" is not mistaken for money
@@ -89,3 +97,24 @@ export const Md = memo(function Md({ text, className, nums }: { text: string; cl
   const html = useMemo(() => renderMd(text, nums), [text, nums]);
   return <div className={`md ${className ?? ''}`} dangerouslySetInnerHTML={{ __html: html }} />;
 });
+
+/** Split a growing answer into finished blocks (blank-line separated, never inside a ``` fence or an open $$…$$). */
+export function streamBlocks(text: string): string[] {
+  const parts = text.split(/\n{2,}/); const out: string[] = []; let cur = '';
+  for (const p of parts) {
+    cur = cur ? `${cur}\n\n${p}` : p;
+    const fences = (cur.match(/^\s*```/gm) ?? []).length; const dd = (cur.match(/\$\$/g) ?? []).length;
+    const env = (cur.match(/\\begin\{/g) ?? []).length - (cur.match(/\\end\{/g) ?? []).length;
+    if (fences % 2 === 0 && dd % 2 === 0 && env <= 0) { out.push(cur); cur = ''; }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+/**
+ * 3.3.12 — the same rendering while an answer is still arriving: finished paragraphs are typeset once and kept,
+ * only the last one (the one still growing) renders again, so long answers with many formulas stay smooth.
+ */
+export function StreamMd({ text, className }: { text: string; className?: string }) {
+  const blocks = streamBlocks(text);
+  return <div className={`md md-stream ${className ?? ''}`}>{blocks.map((b, i) => <Md key={i} text={b} className="md-block" />)}</div>;
+}

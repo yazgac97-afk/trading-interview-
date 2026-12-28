@@ -13,6 +13,8 @@ export interface AiCtx { key: string; kind: 'game' | 'library' | 'performance' |
 export interface Built { system: string; sent: string[]; sources: { n: number; ref: SourceRef; title: string; where: string }[]; refused?: string }
 
 const DAY = 86400000;
+/** Search score below which a library match is treated as accidental (calibrated on the bundled library, 3.3.12). */
+export const MIN_SCORE = 6;
 export const DEPTH_RULE: Record<Depth, string> = {
   short: 'Length SHORT: the direct result, the essential explanation and the relevant formula — at most about 120 words.',
   medium: 'Length MEDIUM: a clear explanation with the intermediate steps and one worked example — about 250–400 words.',
@@ -89,7 +91,13 @@ export async function buildContext(ctx: AiCtx, query: string, history: History, 
   // the interviewer gets no library material: it would only add hints to the candidate's screen
   if (opts.mode !== 'interview') try {
     const kinds: SourceRef['kind'][] = ['question', 'lesson', 'article', 'game', 'formula', ...(sh.notes ? ['note' as const] : [])];
-    hits = await retrieve(`${query} ${ctx.kind === 'game' || ctx.kind === 'library' ? ctx.title : ''}`, 5, kinds);
+    // 3.3.12: the same page found twice (one game listed under two kinds) is sent once
+    // and only sources that really match are sent: weak, accidental keyword matches add tokens and pull the answer off topic
+    const seen = new Set<string>();
+    const qtext = `${query} ${ctx.kind === 'game' || ctx.kind === 'library' ? ctx.title : ''}`.trim();
+    const found = qtext ? await retrieve(qtext, 9, kinds) : [];
+    const top = found[0]?.score ?? 0;
+    hits = found.filter((h) => h.score >= MIN_SCORE && h.score >= top * 0.45).filter((h) => { const k = h.doc.title.trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 5);
   } catch { hits = []; }
   const sources = hits.map((h, i) => ({ n: i + 1, ref: h.doc.ref, title: h.doc.title, where: h.doc.where }));
   if (hits.length) { parts.push(`<sources>\n${hits.map((h, i) => `[S${i + 1}] ${h.doc.where} — ${h.doc.title}\n${h.snippet}`).join('\n\n')}\n</sources>`); sent.push(`${hits.length} internal sources`); }

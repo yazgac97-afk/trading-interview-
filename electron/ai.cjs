@@ -67,11 +67,11 @@ function buildRequest(p, req, key) {
 }
 
 /** Parse a server-sent-events stream and hand text deltas to onDelta. */
-async function readStream(p, res, onDelta) {
+async function readStream(p, res, onDelta, onBytes = () => {}) {
   const usage = {}; let buf = ''; let stop = '';
   const dec = new TextDecoder();
   for await (const chunk of res.body) {
-    buf += dec.decode(chunk, { stream: true });
+    onBytes(); buf += dec.decode(chunk, { stream: true });
     let i;
     while ((i = buf.indexOf('\n')) >= 0) {
       const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
@@ -103,7 +103,10 @@ async function stream(sender, id, req) {
   if (!key && p !== 'local' && p !== 'compatible') return sender.send('ti:ai-done', { id, error: 'No API key saved for this provider.', kind: 'no-key' });
   const ac = new AbortController(); running.set(id, ac);
   const timeoutMs = Math.min(600, Math.max(10, Number(req.timeoutSec) || 120)) * 1000;
-  const timer = setTimeout(() => ac.abort('timeout'), timeoutMs);
+  // 3.3.12: the timeout counts silence (no bytes from the provider), not the whole answer: a long answer that keeps
+  // arriving is never cut off, while a stalled connection still ends with a clear "timed out"
+  let timer = setTimeout(() => ac.abort('timeout'), timeoutMs);
+  const alive = () => { clearTimeout(timer); timer = setTimeout(() => ac.abort('timeout'), timeoutMs); };
   let attempt = 0; let gotText = false; const t0 = Date.now();
   try {
     const r = buildRequest(p, req, key);
@@ -127,7 +130,7 @@ async function stream(sender, id, req) {
         }
         throw Object.assign(new Error(msg), { kind, status: res.status });
       }
-      const out = await readStream(p, res, (d) => { gotText = true; sender.send('ti:ai-chunk', { id, delta: d }); });
+      const out = await readStream(p, res, (d) => { gotText = true; sender.send('ti:ai-chunk', { id, delta: d }); }, alive);
       sender.send('ti:ai-done', { id, usage: out.usage, stop: out.stop, ms: Date.now() - t0, attempts: attempt });
       return;
     }

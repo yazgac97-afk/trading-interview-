@@ -2,8 +2,8 @@
 // Modes: Copilot (contextual), Tutor (teaches a topic from the beginning), Interviewer (realistic mock interview).
 // Streaming answers with Stop, Short/Medium/Long/XL depth and reasoning styles, internal sources as clickable
 // links, typed app actions with preview + Apply, Reasoning Map, conversation tabs with search and pins.
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { explainError, keyInfo, providerNeedsKey, saveAi, streamChat, useAi, type Depth, type Msg, type Style } from '../lib/ai';
+import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { cutOff, explainError, keyInfo, providerNeedsKey, saveAi, streamChat, TOKENS_FOR, useAi, type Depth, type Msg, type Style } from '../lib/ai';
 import { apply, check, extractActions, type Checked } from '../lib/aiactions';
 import { buildContext, DEPTHS, STYLES, type AiCtx } from '../lib/aicontext';
 import { examLocked } from '../lib/examlock';
@@ -11,8 +11,8 @@ import { close, parseAnswer, evaluate } from '../lib/evalexpr';
 import { addCards } from '../lib/flashcards';
 import type { SourceRef } from '../lib/knowledge';
 import { loadPrefs, savePrefs, useT, type History } from '../lib/store';
-import { Md } from './Md';
-import { ReasoningMapView, REASONING_PROMPT, parseReasoning } from './ReasoningMap';
+import { Md, StreamMd } from './Md';
+import { ReasoningMapView, REASONING_PROMPT, parseReasoning, reasoningProgress } from './ReasoningMap';
 import { Ico } from './siteIcons';
 import { addImage, getImage, imagesIn, MAX_IMAGES, type AiImage } from '../lib/aiImages';
 import { clearAiSel, removeAiSel, setSnipping, takeAsk, useAiSel } from '../lib/aiSel';
@@ -22,9 +22,39 @@ export type AiMode = 'copilot' | 'tutor' | 'interview';
 type Mode = AiMode;
 interface Src { n: number; ref: SourceRef; title: string; where: string }
 interface QKey { answer: number; tol: number; verified: boolean }
-interface M extends Msg { sel?: string; imgs?: AiImage[]; act?: string; depth?: Depth; sources?: Src[]; sent?: string[]; meta?: string; reasoning?: boolean; check?: { ok: boolean; expected: string; verified: boolean }; qkey?: QKey }
+interface M extends Msg { cut?: boolean; sel?: string; imgs?: AiImage[]; act?: string; depth?: Depth; sources?: Src[]; sent?: string[]; meta?: string; reasoning?: boolean; check?: { ok: boolean; expected: string; verified: boolean }; qkey?: QKey }
 interface Thread { id: string; title: string; mode: Mode; ctxTitle: string; pinned?: boolean; ts: number; msgs: M[]; cfg?: Record<string, unknown> }
 export interface AiHost { openGame: (id: string) => void; openRef: (r: SourceRef) => void; go: (page: string) => void; popOut?: () => void; fullPage?: () => void }
+
+/** 3.3.12: the docked panel's width — dragged at its left edge, saved, kept between the screen's edges. */
+const W_MIN = 340, W_DEF = 440;
+const wMax = () => Math.max(W_MIN, Math.min(1200, window.innerWidth - 360));
+const clampW = (w: number) => Math.round(Math.min(wMax(), Math.max(W_MIN, w)));
+// on a phone-size screen the panel stays full width (no stored width applies)
+const applyW = (w: number) => { if (window.innerWidth <= 760) document.documentElement.style.removeProperty('--ai-w'); else document.documentElement.style.setProperty('--ai-w', `${w}px`); };
+function DockResizer() {
+  const t = useT();
+  const [w, setW] = useState(() => clampW(Number(loadPrefs('ai.width', { w: W_DEF }).w) || W_DEF));
+  useEffect(() => { applyW(w); }, [w]);
+  useEffect(() => { const f = () => setW((x) => { const c = clampW(x); applyW(c); return c; }); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
+  const save = (x: number) => { const c = clampW(x); setW(c); savePrefs('ai.width', { w: c }); };
+  const down = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return; e.preventDefault();
+    const el = e.currentTarget; el.setPointerCapture(e.pointerId); document.body.classList.add('ai-resizing');
+    const move = (ev: PointerEvent) => setW(clampW(window.innerWidth - ev.clientX));
+    const up = (ev: PointerEvent) => { el.releasePointerCapture(ev.pointerId); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); document.body.classList.remove('ai-resizing'); save(window.innerWidth - ev.clientX); };
+    el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  };
+  const key = (e: ReactKeyboardEvent) => {
+    const step = e.shiftKey ? 80 : 24;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); save(w + step); } else if (e.key === 'ArrowRight') { e.preventDefault(); save(w - step); }
+    else if (e.key === 'Home') { e.preventDefault(); save(wMax()); } else if (e.key === 'End') { e.preventDefault(); save(W_MIN); } else if (e.key === 'Enter') { e.preventDefault(); save(W_DEF); }
+  };
+  return <div className="mg-resize" role="separator" aria-orientation="vertical" tabIndex={0} aria-valuenow={w} aria-valuemin={W_MIN} aria-valuemax={wMax()}
+    aria-label={t('Panel width — drag, or use the arrow keys', 'Panel genişliği — sürükle ya da ok tuşlarını kullan')}
+    title={t('Drag to widen or narrow the AI panel · double-click: default width', 'AI panelini genişletmek/daraltmak için sürükle · çift tık: varsayılan genişlik')}
+    onPointerDown={down} onKeyDown={key} onDoubleClick={() => save(W_DEF)}><span /></div>;
+}
 
 const loadThreads = (): Thread[] => loadPrefs('ai.conv', { list: [] as Thread[] }).list;
 const saveThreads = (l: Thread[]) => { const keep = [...l.filter((x) => x.pinned), ...l.filter((x) => !x.pinned).sort((a, b) => b.ts - a.ts).slice(0, 80)]; savePrefs('ai.conv', { list: keep.map((x) => ({ ...x, msgs: x.msgs.slice(-80) })) }); };
@@ -97,6 +127,7 @@ export default function AiPanel({ ctx, history, lang: appLang, onClose, openSett
   const [activeId, setActiveId] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>(initialMode ?? 'copilot');
   useEffect(() => { if (initialMode) { setMode(initialMode); setActiveId(null); } }, [initialMode]);
+  const [started, setStarted] = useState(0);
   const [input, setInput] = useState(''); const [busy, setBusy] = useState(false); const [err, setErr] = useState(''); const [status, setStatus] = useState('');
   const [key, setKey] = useState<{ set: boolean } | null>(null);
   const [filter, setFilter] = useState('');
@@ -124,7 +155,7 @@ export default function AiPanel({ ctx, history, lang: appLang, onClose, openSett
   const [viewImg, setViewImg] = useState<string | null>(null);
   const showImg = (im: AiImage) => { setViewImg(im.thumb); void getImage(im.id).then((u) => { if (u) setViewImg(u); }); };
   // "Explain" / "Solve" from the selection bar: ask as soon as the panel can
-  useEffect(() => { if (!ask || busy || off || locked) return; const a = takeAsk(); if (a) { if (mode !== 'copilot') setMode('copilot'); void send(a.q, { act: a.act, base: mode === 'copilot' ? undefined : null }); } }, [ask, busy]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!ask || busy || off || locked) return; const a = takeAsk(); if (a) { if (mode !== 'copilot') setMode('copilot'); void send(a.q, { act: a.act, base: mode === 'copilot' ? undefined : null, search: '' }); } }, [ask, busy]); // eslint-disable-line react-hooks/exhaustive-deps
   // Ctrl+V of a picture anywhere while the panel is open (not into another text box of the page)
   useEffect(() => { const h = (e: ClipboardEvent) => { const el = e.target as HTMLElement | null; if (el?.closest('input, textarea, [contenteditable="true"]') && !el.closest('.ai-drawer')) return; if (el?.closest('.ai-drawer textarea')) return; const f = imagesIn(e.clipboardData); if (f.length) { e.preventDefault(); void addFiles(f); } }; document.addEventListener('paste', h); return () => document.removeEventListener('paste', h); }); // eslint-disable-line react-hooks/exhaustive-deps
   const startSnip = () => { if (layout === 'dock' && window.innerWidth < 760) onClose?.(); setSnipping(true); };
@@ -164,7 +195,7 @@ At the end (after the last question or when the candidate says finish) give a re
 Follow this sequence over the conversation, one step per message, waiting for the learner each time: 1 assess existing knowledge with 1–2 short questions; 2 detect missing prerequisites (point to internal sources); 3 explain the core concept; 4 a worked example; 5 guided practice; 6 an independent question; 7 analyse the response; 8 adjust the explanation; 9 retrieval practice; 10 propose a later review (add_flashcards action).
 When analysing answers, distinguish lack of conceptual knowledge, slow calculation, repeated procedural errors and difficulty applying a known concept — as an educational interpretation of the observed answers, never a medical or psychological diagnosis.`;
 
-  const send = async (text: string, opts: { reasoning?: boolean; depth?: Depth; base?: Thread | null; act?: string; attach?: { sel?: string; imgs?: AiImage[] } } = {}) => {
+  const send = async (text: string, opts: { reasoning?: boolean; depth?: Depth; base?: Thread | null; act?: string; attach?: { sel?: string; imgs?: AiImage[] }; search?: string } = {}) => {
     const attach = opts.attach ?? { sel: selLive ? selText || undefined : undefined, imgs: [...(selLive ? selImgs : []), ...att].slice(0, MAX_IMAGES) };
     if (!text.trim() && (attach.sel || attach.imgs?.length)) text = attach.imgs?.length && !attach.sel ? t('What is in this picture? Explain it.', 'Bu resimde ne var? Açıkla.') : t('Explain this.', 'Bunu açıkla.');
     if (!text.trim() || busy) return;
@@ -182,9 +213,11 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
     }
     const hist = [...th.msgs, userMsg];
     const pending: Thread = { ...th, ts: Date.now(), msgs: [...hist, { role: 'assistant', content: '' }] };
-    upsert(pending); setActiveId(pending.id); if (!opts.act) setInput(''); if (inputRef.current) inputRef.current.style.height = ''; setBusy(true); setErr(''); setStatus('');
+    upsert(pending); setActiveId(pending.id); if (!opts.act) setInput(''); if (inputRef.current) inputRef.current.style.height = ''; setBusy(true); setStarted(Date.now()); setErr(''); setStatus('');
     const extra = m === 'interview' ? ivSystem((th.cfg as typeof iv) ?? iv) : m === 'tutor' ? tutorSystem((th.cfg as typeof tutor) ?? tutor) : opts.reasoning ? REASONING_PROMPT : undefined;
-    const built = await buildContext(ctx, attach.sel ? `${text}\n${attach.sel.slice(0, 600)}` : text, history, { depth: opts.depth ?? ai.depth, style: ai.style, mode: m === 'interview' ? 'interview' : 'copilot', extra, lang });
+    // 3.3.12: the library is searched with the user's own words (and any selection), not with an app-written prompt
+    const q = opts.search ?? text;
+    const built = await buildContext(ctx, attach.sel ? `${q}\n${attach.sel.slice(0, 600)}` : q, history, { depth: opts.depth ?? ai.depth, style: ai.style, mode: m === 'interview' ? 'interview' : 'copilot', extra, lang });
     if (built.refused) { setBusy(false); setErr(t('AI is paused while a Reference run is in progress.', 'Referans oyunu sürerken AI duraklatılır.')); upsert({ ...th, msgs: hist.slice(0, -1) }); return; }
     // pictures: full size for the last three messages that have any, a note for older ones (keeps requests small)
     const withImgs = hist.map((x, i) => (x.imgs?.length ? i : -1)).filter((i) => i >= 0).slice(-3);
@@ -196,13 +229,13 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
       const images = (await Promise.all(x.imgs.map(async (im) => (await getImage(im.id)) ?? im.thumb))).filter(Boolean) as string[];
       return { role: x.role, content: selTxt + base0, images };
     }));
-    let acc = ''; const t0 = Date.now();
-    const h = streamChat(built.system, wire, (d) => {
-      acc += d;
-      setThreads((l) => l.map((x) => (x.id === pending.id ? { ...x, msgs: [...hist, { role: 'assistant', content: acc, sources: built.sources, sent: built.sent, reasoning: opts.reasoning }] } : x)));
-    }, (s) => setStatus(s));
+    // 3.3.12: the screen is updated at most every 60 ms (not on every word), so long answers with many formulas stream smoothly
+    let acc = ''; const t0 = Date.now(); let tick: ReturnType<typeof setTimeout> | null = null;
+    const flush = () => { tick = null; const snap = acc; setThreads((l) => l.map((x) => (x.id === pending.id ? { ...x, msgs: [...hist, { role: 'assistant', content: snap, sources: built.sources, sent: built.sent, reasoning: opts.reasoning }] } : x))); };
+    const dep = opts.depth ?? ai.depth;
+    const h = streamChat(built.system, wire, (d) => { acc += d; if (!tick) tick = setTimeout(flush, Math.min(160, 60 + acc.length / 100)); }, (s) => setStatus(s), { maxTokens: TOKENS_FOR[dep] + (opts.reasoning ? 2000 : 0) });
     handle.current = h;
-    const r = await h.done; handle.current = null;
+    const r = await h.done; handle.current = null; if (tick) clearTimeout(tick);
     let qkey: QKey | undefined;
     const content = acc.replace(/```ti-q\s*([\s\S]*?)```/g, (_m0, body: string) => {
       try { const j = JSON.parse(body); const ans = Number(j.answer); let verified = false;
@@ -212,19 +245,39 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
       return '';
     }).trim();
     const meta = [`${((r.ms ?? Date.now() - t0) / 1000).toFixed(1)} s`, r.usage?.input !== undefined ? `${r.usage.input} → ${r.usage.output ?? '?'} tokens` : '', `${ai.provider} · ${ai.model}`, r.attempts && r.attempts > 1 ? `${r.attempts} attempts` : ''].filter(Boolean).join(' · ');
-    const final: M = { role: 'assistant', content, sources: built.sources, sent: built.sent, meta, reasoning: opts.reasoning, qkey, depth: opts.depth ?? ai.depth };
+    const final: M = { role: 'assistant', content, sources: built.sources, sent: built.sent, meta, reasoning: opts.reasoning, qkey, depth: opts.depth ?? ai.depth, ...(cutOff(r) ? { cut: true } : {}) };
     if (r.error && !(r.kind === 'cancelled' && acc)) { setErr(explainError(r.kind, r.error, lang === 'tr')); upsert({ ...pending, msgs: acc ? [...hist, final] : hist }); }
     else upsert({ ...pending, msgs: [...hist, final] });
     setBusy(false); setStatus('');
   };
   const stop = () => handle.current?.cancel();
+  /** 3.3.12: an answer that reached the length limit goes on in the same card, from where it stopped. */
+  const resume = async () => {
+    if (!thread || busy) return;
+    const i = thread.msgs.length - 1; const last = thread.msgs[i]; if (!last || last.role !== 'assistant') return;
+    const q = [...thread.msgs].reverse().find((x) => x.role === 'user');
+    const built = await buildContext(ctx, q?.content ?? '', history, { depth: last.depth ?? ai.depth, style: ai.style, mode: thread.mode === 'interview' ? 'interview' : 'copilot', lang });
+    if (built.refused) return;
+    const wire: Msg[] = [...thread.msgs.slice(0, i + 1).map((x) => ({ role: x.role, content: x.sel ? `The user selected this on the page:\n"""\n${x.sel}\n"""\n\n${x.content}` : x.content })),
+      { role: 'user', content: 'Your previous answer stopped at the length limit. Continue exactly where it stopped — do not repeat anything, do not add an introduction, start mid-sentence if needed, keep the same format and LaTeX.' }];
+    const startLen = last.content.length; let acc = ''; let tick: ReturnType<typeof setTimeout> | null = null; const t0 = Date.now();
+    const glue = (a: string) => (!a || /\s$/.test(last.content) || /^[\s.,;:!?)\]}]/.test(a) ? '' : ' ');
+    const put = (txt: string, extra: Partial<M> = {}) => setThreads((l) => l.map((x) => (x.id === thread.id ? { ...x, msgs: [...x.msgs.slice(0, i), { ...last, content: last.content.slice(0, startLen) + glue(txt) + txt, cut: false, ...extra }] } : x)));
+    setBusy(true); setErr(''); setStarted(t0);
+    const h = streamChat(built.system, wire, (d) => { acc += d; if (!tick) tick = setTimeout(() => { tick = null; put(acc); }, 60); }, (st) => setStatus(st), { maxTokens: TOKENS_FOR[last.depth ?? ai.depth] });
+    handle.current = h; const r = await h.done; handle.current = null; if (tick) clearTimeout(tick);
+    const merged = { ...last, content: last.content + glue(acc) + acc, cut: cutOff(r), meta: `${last.meta ?? ''} · +${((r.ms ?? Date.now() - t0) / 1000).toFixed(1)} s` };
+    if (r.error && !(r.kind === 'cancelled' && acc)) setErr(explainError(r.kind, r.error, lang === 'tr'));
+    setThreads((l) => { const n = l.map((x) => (x.id === thread.id ? { ...x, ts: Date.now(), msgs: [...x.msgs.slice(0, i), acc ? merged : last] } : x)); saveThreads(n); return n; });
+    setBusy(false); setStatus('');
+  };
   const regenerate = (d: Depth) => {
     if (!thread || busy) return;
     let i = thread.msgs.length - 1; while (i >= 0 && thread.msgs[i].role !== 'user') i--;
     if (i < 0) return;
     const u = thread.msgs[i]; const base = { ...thread, msgs: thread.msgs.slice(0, i) };
     saveAi({ depth: d });
-    void send(u.content, { depth: d, reasoning: u.reasoning, base, act: u.act, attach: { sel: u.sel, imgs: u.imgs } });
+    void send(u.content, { depth: d, reasoning: u.reasoning, base, act: u.act, attach: { sel: u.sel, imgs: u.imgs }, ...(u.act && !u.reasoning ? { search: '' } : {}) });
   };
   const filtered = threads.filter((x) => !filter || `${x.title} ${x.msgs.map((mm) => mm.content).join(' ')}`.toLowerCase().includes(filter.toLowerCase()));
   const startNew = () => { setActiveId(''); };
@@ -233,8 +286,8 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
   const tiles = qa.filter((x) => x.s).slice(0, 4); const tools = qa.filter((x) => !tiles.includes(x));
   const answers = msgs.map((m, i) => (m.role === 'assistant' ? i : -1)).filter((i) => i >= 0);
   const grow = (el: HTMLTextAreaElement) => { el.style.height = 'auto'; el.style.height = `${Math.min(140, el.scrollHeight)}px`; };
-  const reasoningMap = () => send(input.trim() || t('Build a Reasoning Map for what is on this page.', 'Bu sayfadaki için bir Akıl Yürütme Haritası çıkar.'), { reasoning: true, act: t('Reasoning Map', 'Akıl Yürütme Haritası') });
-  const runAct = (x: QA) => { void send(x.p, { act: x.l }); if (window.innerWidth < 640) setCollapsed(true); };
+  const reasoningMap = () => send(input.trim() || t('Build a Reasoning Map for what is on this page.', 'Bu sayfadaki için bir Akıl Yürütme Haritası çıkar.'), { reasoning: true, act: t('Reasoning Map', 'Akıl Yürütme Haritası'), ...(input.trim() ? {} : { search: '' }) });
+  const runAct = (x: QA) => { void send(x.p, { act: x.l, search: '' }); if (window.innerWidth < 640) setCollapsed(true); };
   const showConsole = !collapsed || !msgs.length;
   const consoleBody = mode === 'copilot' ? <>
     <div className="mg-step"><span className="mg-step-l">1 · {t('Selected', 'Seçili')}</span>
@@ -274,6 +327,7 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
       onDrop={(e) => { const f = imagesIn(e.dataTransfer); setDropping(false); if (f.length) { e.preventDefault(); void addFiles(f); } }}
       // plain keys typed in the copilot never reach a game running behind it; Ctrl/Alt shortcuts and F-keys still work
       onKeyDown={(e) => { if (!e.ctrlKey && !e.altKey && !e.metaKey && !/^F\d+$/.test(e.key)) e.stopPropagation(); }}>
+      {layout === 'dock' && <DockResizer />}
       {layout !== 'page' && <div className="mg-tabs">
         <span className="mg-brand"><Ico k="sparkles" size={15} />AI</span>
         <div className="mg-tablist" role="tablist">{([['copilot', 'Copilot', 'Copilot', 'sparkles'], ['tutor', 'Tutor', 'Öğretmen', 'cap'], ['interview', 'Interviewer', 'Mülakatçı', 'users']] as const).map(([v, en, tr, ic]) => <button key={v} role="tab" aria-selected={mode === v} className={mode === v ? 'on' : ''} onClick={() => { setMode(v); setActiveId(v === 'copilot' ? null : ''); }}><Ico k={ic} size={14} /><span>{t(en, tr)}</span></button>)}</div>
@@ -320,7 +374,7 @@ When analysing answers, distinguish lack of conceptual knowledge, slow calculati
             <div className="mg-chatwrap">
               <div className="ai-msgs mg-chat" aria-live="polite">
                 {!msgs.length && !status && !err && <div className="mg-empty"><Ico k="sparkles" size={22} /><p>{mode === 'copilot' ? t('Pick an action above, or ask a question below.', 'Yukarıdan bir eylem seç ya da aşağıya bir soru yaz.') : mode === 'tutor' ? t('Choose a topic and start the lesson.', 'Bir konu seç ve derse başla.') : t('Set up the interview and start.', 'Mülakatı kur ve başlat.')}</p><small>{t('The AI reads this page, your recent answers in it and the app’s own material.', 'AI bu sayfayı, buradaki son cevaplarını ve uygulamanın kendi içeriğini okur.')}</small></div>}
-                {msgs.map((m, i) => <Message key={i} id={`mg-a-${i}`} m={m} onView={showImg} selNote={m.role === 'assistant' ? (msgs[i - 1]?.sel ? (/^\[2\] /m.test(msgs[i - 1]!.sel!) ? `${(msgs[i - 1]!.sel!.match(/^\[\d+\] /gm) ?? []).length} ${t('selections', 'seçim')}` : `${t('Selection', 'Seçim')} · ${selLabel(msgs[i - 1]!.sel, 50)}`) : msgs[i - 1]?.imgs?.length ? `${msgs[i - 1]!.imgs!.length} ${t('picture(s)', 'resim')}` : undefined) : undefined} n={answers.indexOf(i) + 1} ctxTitle={thread?.ctxTitle === 'Interview' ? t('Interview', 'Mülakat') : thread?.ctxTitle === 'Tutor' ? t('Tutor', 'Öğretmen') : thread?.ctxTitle ?? title} act={m.role === 'assistant' ? msgs[i - 1]?.act : undefined} last={i === msgs.length - 1} busy={busy} host={host} onRegen={regenerate} onChat={() => inputRef.current?.focus()} onReasoning={() => { const q = msgs.slice(0, i).reverse().find((x) => x.role === 'user'); if (q) void send(q.content, { reasoning: true, act: t('Reasoning Map', 'Akıl Yürütme Haritası') }); }} />)}
+                {msgs.map((m, i) => <Message key={i} id={`mg-a-${i}`} m={m} onView={showImg} selNote={m.role === 'assistant' ? (msgs[i - 1]?.sel ? (/^\[2\] /m.test(msgs[i - 1]!.sel!) ? `${(msgs[i - 1]!.sel!.match(/^\[\d+\] /gm) ?? []).length} ${t('selections', 'seçim')}` : `${t('Selection', 'Seçim')} · ${selLabel(msgs[i - 1]!.sel, 50)}`) : msgs[i - 1]?.imgs?.length ? `${msgs[i - 1]!.imgs!.length} ${t('picture(s)', 'resim')}` : undefined) : undefined} n={answers.indexOf(i) + 1} ctxTitle={thread?.ctxTitle === 'Interview' ? t('Interview', 'Mülakat') : thread?.ctxTitle === 'Tutor' ? t('Tutor', 'Öğretmen') : thread?.ctxTitle ?? title} act={m.role === 'assistant' ? msgs[i - 1]?.act : undefined} last={i === msgs.length - 1} busy={busy} since={busy && i === msgs.length - 1 ? started : 0} model={ai.model} host={host} onRegen={regenerate} onResume={() => void resume()} onChat={() => inputRef.current?.focus()} onReasoning={() => { const q = msgs.slice(0, i).reverse().find((x) => x.role === 'user'); if (q) void send(q.content, { reasoning: true, act: t('Reasoning Map', 'Akıl Yürütme Haritası') }); }} />)}
                 {status && <div className="faint">{status}</div>}
                 {err && <div className="banner warn">{err}</div>}
                 <div ref={endRef} />
@@ -376,7 +430,16 @@ function InterviewSetup({ iv, setIv, onStart }: { iv: IvCfg; setIv: (v: IvCfg) =
   );
 }
 
-function Message({ id, m, n, ctxTitle, act, last, busy, host, onRegen, onReasoning, onChat, onView, selNote }: { id: string; m: M; onView: (im: AiImage) => void; selNote?: string; n: number; ctxTitle: string; act?: string; last: boolean; busy: boolean; host: AiHost; onRegen: (d: Depth) => void; onReasoning: () => void; onChat: () => void }) {
+/** 3.3.12: while an answer streams only its own card renders again; older cards (and their formulas) are left alone. */
+const sameCard = (a: CardProps, b: CardProps) => a.m === b.m && a.n === b.n && a.ctxTitle === b.ctxTitle && a.act === b.act && a.last === b.last && a.busy === b.busy && a.selNote === b.selNote && a.since === b.since && a.model === b.model;
+type CardProps = { id: string; m: M; onView: (im: AiImage) => void; selNote?: string; n: number; ctxTitle: string; act?: string; last: boolean; busy: boolean; since: number; model: string; host: AiHost; onRegen: (d: Depth) => void; onReasoning: () => void; onChat: () => void; onResume: () => void };
+/** Seconds since the request left, ticking — so a slow model visibly works instead of showing a frozen "…". */
+function Elapsed({ since }: { since: number }) {
+  const [, tick] = useState(0);
+  useEffect(() => { const id = setInterval(() => tick((x) => x + 1), 1000); return () => clearInterval(id); }, []);
+  return <>{Math.max(0, Math.round((Date.now() - since) / 1000))} s</>;
+}
+const Message = memo(function Message({ id, m, n, ctxTitle, act, last, busy, since, model, host, onRegen, onReasoning, onChat, onView, selNote, onResume }: CardProps) {
   const t = useT();
   const [applied, setApplied] = useState<Record<number, string>>({});
   const [saved, setSaved] = useState('');
@@ -403,7 +466,13 @@ function Message({ id, m, n, ctxTitle, act, last, busy, host, onRegen, onReasoni
       <div className="mg-card-h"><Ico k={selNote ? 'crop' : act ? 'note' : 'message'} size={13} /><span>{selNote ?? ctxTitle}</span><span style={{ flex: 1 }} />
         {!streaming && <button className="mg-icon sm" onClick={() => setShut(!shut)} aria-expanded={!shut} title={shut ? t('Open the answer', 'Cevabı aç') : t('Fold the answer', 'Cevabı katla')}><Ico k={shut ? 'chevD' : 'chevU'} size={14} /></button>}</div>
       {shut ? <div className="mg-card-fold">{head || '…'}</div> : <>
-        {rm ? <ReasoningMapView map={rm} /> : <Md text={clean.replace(/\[S(\d+)\]/g, '⟨S$1⟩') || (streaming ? '…' : '')} />}
+        {streaming && !m.content ? <div className="mg-wait" role="status"><span className="mg-dots" aria-hidden="true"><i /><i /><i /></span>{t('Waiting for the first words', 'İlk kelimeler bekleniyor')} · {since ? <Elapsed since={since} /> : null}<span className="faint"> · {model}</span></div>
+          : streaming && m.reasoning ? <div className="mg-wait" role="status"><span className="mg-dots" aria-hidden="true"><i /><i /><i /></span>{t('Building the map', 'Harita hazırlanıyor')} · {reasoningProgress(m.content)} {t('items', 'madde')} · {since ? <Elapsed since={since} /> : null}</div>
+          : rm ? <ReasoningMapView map={rm} />
+          : m.reasoning && !streaming ? <><div className="rmap-cut">{t('The map could not be read from this answer. Answer again (a longer length helps); the raw text is below.', 'Bu cevaptan harita okunamadı. Yeniden cevaplat (daha uzun bir uzunluk yardımcı olur); ham metin aşağıda.')}</div><Md text={clean.replace(/```[a-zA-Z]*\s*|```/g, '')} /></>
+          : streaming ? <StreamMd text={clean.replace(/\[S(\d+)\]/g, '⟨S$1⟩')} /> : <Md text={clean.replace(/\[S(\d+)\]/g, '⟨S$1⟩')} />}
+        {streaming && m.content && !m.reasoning && since ? <div className="mg-live faint" role="status">{t('Writing', 'Yazıyor')} · {m.content.split(/\s+/).length} {t('words', 'kelime')} · <Elapsed since={since} /></div> : null}
+        {!streaming && m.cut && !m.reasoning && <div className="mg-cut"><span>{t('The answer reached the length limit.', 'Cevap uzunluk sınırına ulaştı.')}</span>{last && <button className="mg-act" onClick={onResume}><Ico k="send" size={13} />{t('Continue', 'Devam et')}</button>}</div>}
         {checked.map((c, i) => (
           <div key={i} className={`ai-action ${c.ok ? '' : 'bad'}`}>
             <span>{c.ok ? t(c.preview[0], c.preview[1]) : `${t('Action rejected', 'Eylem reddedildi')}: ${c.problem}`}</span>
@@ -435,4 +504,4 @@ function Message({ id, m, n, ctxTitle, act, last, busy, host, onRegen, onReasoni
       </>}
     </div>
   );
-}
+}, sameCard);

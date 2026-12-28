@@ -16,5 +16,9 @@ describe('money and formulas in answers', () => {
     expect(m('$x$ and $y$')).toContain('katex');
     expect(plain(m('costs $3 per $x$ unit'))).toContain('$3');
     expect(plain(m('price $\\$1.25$ per share'))).toContain('$1.25');
+    // 3.3.12: a list of numbers between dollars is maths; money lists stay money
+    expect(renderMd('Weights $1, 3, 9, 27$ on both pans')).toContain('katex');
+    expect(plain(renderMd('Weights $1, 3, 9, 27$ on both pans'))).not.toContain('$');
+    expect(plain(renderMd('pay $5, then $7 more'))).toContain('$5, then $7');
   });
 });

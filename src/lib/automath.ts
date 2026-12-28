@@ -51,6 +51,7 @@ export function valueTex(v: string | number): string | null {
   if (!/[0-9xyzn?]/.test(s)) return null;
   if (/^\d+(?: \/ \d+)+$/.test(s)) return null; // counter, not a fraction
   s = s.replace(/(\d):(\d)/g, '$1{:}$2'); // clock times 2:58
+  s = s.replace(/#/g, '\\#'); // 3.3.12: a market or item number ("#1") — '#' is a TeX parameter sign
   s = s.replace(/\$/g, '\\$').replace(/€/g, '\\text{€}').replace(/£/g, '\\pounds ')
     .replace(/±/g, '\\pm ').replace(/∞/g, '\\infty ').replace(/π/g, '\\pi ').replace(/σ/g, '\\sigma ').replace(/μ/g, '\\mu ').replace(/Δ/g, '\\Delta ');
   return spanToTex(s);

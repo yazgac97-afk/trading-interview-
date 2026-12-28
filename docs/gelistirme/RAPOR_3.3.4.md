@@ -64,3 +64,15 @@
 
 - Android uyarlanabilir simge: TI resmi 66 dp güvenli alana sığdırıldı (önce 78 dp idi); yuvarlak ve yuvarlatılmış kare kalıplarda köşelerdeki şimşek/çizgiler kesilmiyor.
 - İmza anahtarı GitHub Secrets'ta yokken APK iş akışı durmak yerine imzasız APK'yı (zipalign kontrollü) taslak sürüme koyuyor. APK dışarıda aynı anahtarla imzalanıp taslağa yükleniyor; "APK — publish a signed build" iş akışı imzayı (sideload sertifikası, v2) kontrol ediyor, Android 14 emülatöründe kurup açıyor ve ancak sonra en son sürüm olarak yayınlıyor.
+
+# 3.3.12 — AI hızı, panel genişliği, matematik denetimi
+
+- Akış: ekran her kelimede değil en çok 60–160 ms'de bir güncelleniyor; eski cevap kartları yeniden çizilmiyor (memo); biten paragraflar bir kez dizilip saklanıyor, yalnızca son paragraf yenileniyor; formüller önbellekte. Electron ölçümü (18 s'lik, 210 formüllü cevap): ana iş parçacığının donma süresi 5,0–7,0 s'den 0,5–1,4 s'ye indi.
+- Zaman aşımı artık sessizliği sayıyor (sağlayıcıdan hiç bayt gelmeyen süre), cevabın toplam süresini değil: uzun/XL cevaplar akarken kesilmiyor. Test: zaman aşımı 10 s, cevaplar 18 s — hepsi tamamlandı. Telefonda (tek parça istek) bekleme en az 360 s.
+- Cevap uzunluğuna göre token payı: Kısa 1500, Orta 3000, Uzun 6000, XL 10000 (Reasoning Map +2000); Ayarlar'daki değer alt sınır olarak kalıyor.
+- Sınıra takılan cevap: "Cevap uzunluk sınırına ulaştı · Devam et" — devam aynı karta ekleniyor.
+- Bekleme göstergesi: "İlk kelimeler bekleniyor · N s · model", yazarken kelime sayısı ve süre; harita hazırlanırken madde sayısı.
+- Reasoning Map: ```json çiti, tek ters eğik çizgili LaTeX (\frac, \sigma…) ve yarıda kesilmiş JSON onarılıyor; kesildiyse gelen kısım gösterilip not düşülüyor; okunamazsa ham metin + açıklama.
+- İç kaynaklar: kütüphane kullanıcının kendi sözleriyle (ve seçimiyle) aranıyor, uygulamanın hazır komut metniyle değil; zayıf eşleşmeler (puan < 6 veya en iyinin %45'inden az) ve aynı başlık iki kez gönderilmiyor.
+- Panel genişliği: sol kenardan sürükle (340 px – ekran−360 px, en çok 1200), ok tuşları ±24 (Shift ±80), Home/End, çift tık/Enter varsayılan 440; genişlik saklanıyor. Telefonda panel tam ekran kalıyor.
+- Matematik denetimi: 158 ekran (her oyun başlatılmış hâliyle) tarandı — 947 formül, ham LaTeX 0. Düzeltilen iki yer: "$1, 3, 9, 27$" gibi sayı listeleri para sanılıyordu; "#1" piyasa numarası KaTeX hatası veriyordu.

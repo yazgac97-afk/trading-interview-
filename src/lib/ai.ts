@@ -70,7 +70,12 @@ export function wireMsg(m: Msg, anth: boolean): { role: string; content: unknown
   if (anth) return { role: 'user', content: [...m.images.map((u) => { const [, mt, data] = /^data:([^;]+);base64,(.*)$/s.exec(u) ?? []; return { type: 'image', source: { type: 'base64', media_type: mt || 'image/png', data: data || '' } }; }), { type: 'text', text: m.content || ' ' }] };
   return { role: 'user', content: [{ type: 'text', text: m.content || ' ' }, ...m.images.map((u) => ({ type: 'image_url', image_url: { url: u } }))] };
 }
-export interface StreamDone { error?: string; kind?: string; usage?: { input?: number; output?: number }; ms?: number; partial?: boolean; attempts?: number }
+export interface StreamDone { error?: string; kind?: string; usage?: { input?: number; output?: number }; ms?: number; partial?: boolean; attempts?: number; stop?: string }
+/** True when the provider stopped because the answer reached the token limit (Anthropic: max_tokens, OpenAI-style: length). */
+export const cutOff = (d: StreamDone) => d.stop === 'max_tokens' || d.stop === 'length';
+/** 3.3.12: the room an answer gets grows with the chosen length, so Long/XL answers and Reasoning Maps are not cut off half way.
+ * The setting in AI providers stays the lower bound. */
+export const TOKENS_FOR: Record<Depth, number> = { short: 1500, medium: 3000, long: 6000, xl: 10000 };
 export interface StreamHandle { cancel: () => void; done: Promise<StreamDone> }
 
 /** Plain-language explanation of a provider error. */
@@ -94,13 +99,13 @@ export function explainError(kind: string | undefined, msg: string, tr: boolean)
 
 let seq = 0;
 /** Stream an answer. Text arrives through onChunk; the promise resolves when the answer is complete, stopped or failed. */
-export function streamChat(system: string, messages: Msg[], onChunk: (d: string) => void, onStatus?: (s: string) => void): StreamHandle {
+export function streamChat(system: string, messages: Msg[], onChunk: (d: string) => void, onStatus?: (s: string) => void, opts: { maxTokens?: number } = {}): StreamHandle {
   const p = loadAi();
   if (!p.enabled) return { cancel: () => {}, done: Promise.resolve({ error: 'AI is switched off in Settings.', kind: 'config' }) };
   // the exam lock sits at the transport, under every caller (panel, workspace, generator, detached window): during a
   // Reference run no request is built and nothing leaves the device, whatever the screen asked for
   if (examLocked()) return { cancel: () => {}, done: Promise.resolve({ error: 'AI is paused during a Reference run.', kind: 'locked' }) };
-  const req = { provider: p.provider, model: p.model, baseUrl: p.baseUrl[p.provider], max_tokens: p.maxTokens, timeoutSec: p.timeoutSec, system, messages };
+  const req = { provider: p.provider, model: p.model, baseUrl: p.baseUrl[p.provider], max_tokens: Math.min(16000, Math.max(p.maxTokens, opts.maxTokens ?? 0)), timeoutSec: p.timeoutSec, system, messages };
   const d = desktop();
   if (d?.aiStream) {
     const id = `s${Date.now()}-${++seq}`;
@@ -140,7 +145,7 @@ async function nativeChat(req: Req, onChunk: (d: string) => void, st: { cancelle
         headers: anth ? { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' } : { 'content-type': 'application/json', ...(key ? { authorization: `Bearer ${key}` } : {}) },
         data: anth ? { model: req.model, max_tokens: req.max_tokens, system: req.system, messages: req.messages.map((m) => wireMsg(m, true)) }
           : { model: req.model, max_tokens: req.max_tokens, messages: [{ role: 'system', content: req.system }, ...req.messages.map((m) => wireMsg(m, false))] },
-        connectTimeout: 20000, readTimeout: req.timeoutSec * 1000, responseType: 'json',
+        connectTimeout: 20000, readTimeout: Math.max(req.timeoutSec, 360) * 1000, responseType: 'json', // one piece: the whole answer must fit in the wait
       });
     } catch (e) {
       const m = (e as Error).message || String(e);
@@ -155,7 +160,7 @@ async function nativeChat(req: Req, onChunk: (d: string) => void, st: { cancelle
       const text = anth ? (j?.content || []).filter((c: { type: string }) => c.type === 'text').map((c: { text: string }) => c.text).join('') : j?.choices?.[0]?.message?.content ?? '';
       if (text) onChunk(text);
       const u = j?.usage || {};
-      return { usage: anth ? { input: u.input_tokens, output: u.output_tokens } : { input: u.prompt_tokens, output: u.completion_tokens }, ms: Date.now() - t0, attempts: attempt };
+      return { usage: anth ? { input: u.input_tokens, output: u.output_tokens } : { input: u.prompt_tokens, output: u.completion_tokens }, ms: Date.now() - t0, attempts: attempt, stop: anth ? j?.stop_reason : j?.choices?.[0]?.finish_reason };
     }
     const msg = (typeof j === 'object' && (j?.error?.message || j?.message)) || `HTTP ${res.status}`;
     const kind = errKind(res.status, msg);
@@ -175,8 +180,10 @@ async function browserStream(req: { provider: Provider; model: string; baseUrl?:
   const key = localStorage.getItem(bkey(req.provider)) || '';
   if (!key && providerNeedsKey(req.provider)) return { error: 'no key', kind: 'no-key' };
   const base = (req.baseUrl || PROVIDERS.find((x) => x.id === req.provider)!.base).replace(/\/+$/, '');
-  const timer = setTimeout(() => ac.abort('timeout'), req.timeoutSec * 1000);
-  const t0 = Date.now(); let got = false;
+  // 3.3.12: the timeout counts silence, not the whole answer — a long answer that keeps arriving is never cut off
+  let timer = setTimeout(() => ac.abort('timeout'), req.timeoutSec * 1000);
+  const alive = () => { clearTimeout(timer); timer = setTimeout(() => ac.abort('timeout'), req.timeoutSec * 1000); };
+  const t0 = Date.now(); let got = false; let stop = '';
   try {
     const anth = req.provider === 'anthropic';
     const res = await fetch(anth ? `${base}/v1/messages` : `${base}/chat/completions`, {
@@ -196,7 +203,7 @@ async function browserStream(req: { provider: Provider; model: string; baseUrl?:
     const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = '';
     for (;;) {
       const { value, done } = await reader.read(); if (done) break;
-      buf += dec.decode(value, { stream: true });
+      alive(); buf += dec.decode(value, { stream: true });
       let i;
       while ((i = buf.indexOf('\n')) >= 0) {
         const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
@@ -206,14 +213,15 @@ async function browserStream(req: { provider: Provider; model: string; baseUrl?:
         if (anth) {
           if (j.type === 'content_block_delta' && j.delta?.text) { got = true; onChunk(j.delta.text); }
           else if (j.type === 'message_start') usage.input = j.message?.usage?.input_tokens;
-          else if (j.type === 'message_delta') usage.output = j.usage?.output_tokens;
+          else if (j.type === 'message_delta') { usage.output = j.usage?.output_tokens; stop = j.delta?.stop_reason || stop; }
         } else {
           const d = j.choices?.[0]?.delta?.content; if (d) { got = true; onChunk(d); }
+          if (j.choices?.[0]?.finish_reason) stop = j.choices[0].finish_reason;
           if (j.usage) { usage.input = j.usage.prompt_tokens; usage.output = j.usage.completion_tokens; }
         }
       }
     }
-    return { usage, ms: Date.now() - t0 };
+    return { usage, ms: Date.now() - t0, stop };
   } catch (e) {
     if (ac.signal.aborted) return { error: 'stopped', kind: ac.signal.reason === 'timeout' ? 'timeout' : 'cancelled', partial: got };
     return { error: (e as Error).message, kind: 'network', partial: got };
