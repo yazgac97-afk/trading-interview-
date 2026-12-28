@@ -99,3 +99,20 @@ describe('dice and cards (checked against the site runs)', () => {
     expect(firstCardValue(1, 2, 14, 62, 72)).toBeCloseTo(531 / 13 - 26, 9);
   });
 });
+
+import { makeQ, skillScore } from '../src/games/NextCard';
+import { deck as fullDeck } from '../src/lib/cards';
+describe('next card betting (checked against the site runs)', () => {
+  it('counts exact probabilities from the cards left (run 04)', () => {
+    const d = fullDeck().filter((c) => c.s < 2); const ten = d.find((c) => c.r === 10 && c.s === 0)!;
+    const q = makeQ('hl', 1, [ten], d.filter((c) => c !== ten), false);
+    expect(q.probs[1]).toBeCloseTo(18 / 25, 9);
+  });
+  it('a Kelly-sized +EV bet scores full decision and sizing; skipping a fair spot is free', () => {
+    const d = fullDeck().filter((c) => c.s < 2); const ten = d.find((c) => c.r === 10 && c.s === 0)!;
+    const q = makeQ('hl', 1, [ten], d.filter((c) => c !== ten), false);
+    const k = Math.round((2 * q.probs[1] - 1) * 1000);
+    const s = skillScore([{ q, side: 1, stake: k, balBefore: 1000, card: d[0], won: true }], 2);
+    expect(s.dq).toBe(3); expect(s.sz).toBeCloseTo(7, 1); expect(s.bonus).toBe(1);
+  });
+});

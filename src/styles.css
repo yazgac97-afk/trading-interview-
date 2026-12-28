@@ -2370,3 +2370,41 @@ body.ai-resizing iframe { pointer-events: none; }
 .fr-tstep { font: 600 11px "Roboto Mono", monospace; color: var(--muted); } .fr-tfoot { gap: 8px; align-items: center; }
 .fr-dots { display: flex; gap: 4px; margin-right: auto; } .fr-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line2); } .fr-dots i.on { background: var(--o-navy); }
 @media (max-width: 900px) { .fr-grid { grid-template-columns: minmax(0, 1fr); } .fr-two { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+/* Next Card Betting (site layout) */
+.nc-seg { display: inline-flex; gap: 4px; } .nc-seg button { border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 5px; padding: 5px 10px; font: 500 12px Roboto, sans-serif; cursor: pointer; } .nc-seg button.on { background: var(--o-soft); border-color: color-mix(in srgb, var(--text) 40%, var(--line)); font-weight: 600; }
+.nc-start { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; } .nc-start small { display: block; font-size: 11px; color: var(--muted); }
+.nc-top { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--o-soft); border-radius: 8px 8px 0 0; font-size: 13px; }
+.nc-table { background: #1f3b31; border-radius: 0 0 8px 8px; padding: 10px 14px 14px; margin-bottom: 12px; color: #9fc9b2; }
+.nc-th { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .08em; font-weight: 700; margin-bottom: 8px; }
+.nc-cards { display: flex; flex-wrap: wrap; gap: 6px; min-height: 66px; align-items: center; }
+.nc-slot { display: inline-flex; align-items: center; gap: 6px; }
+.nc-div { display: inline-block; width: 1px; height: 54px; background: rgba(255,255,255,.35); margin: 0 4px; }
+.nc-c { display: inline-block; border-radius: 6px; padding: 2px; } .nc-c.win { box-shadow: 0 0 0 2px #22c55e; } .nc-c.loss { box-shadow: 0 0 0 2px #ef4444; }
+.nc-c.latest { animation: ncPulse 1.6s ease-in-out infinite; } @keyframes ncPulse { 50% { box-shadow: 0 0 0 3px rgba(255,255,255,.75); } }
+@media (prefers-reduced-motion: reduce) { .nc-c.latest { animation: none; box-shadow: 0 0 0 2px rgba(255,255,255,.7); } }
+.nc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; align-items: start; }
+.nc-q { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; } .nc-q > small { color: var(--muted); font-size: 12px; } .nc-qt { font-size: 15px; }
+.nc-sides { display: flex; gap: 8px; } .nc-sides button { border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 6px; padding: 8px 18px; font: 500 13px Roboto, sans-serif; cursor: pointer; }
+.nc-sides button.on { background: color-mix(in srgb, var(--o-navy) 14%, var(--panel)); border-color: var(--o-navy); font-weight: 700; } .nc-sides button.arm { border-color: var(--o-sell); color: var(--o-sell); }
+.nc-amt { display: flex; justify-content: space-between; width: 100%; font-size: 12px; color: var(--muted); } .nc-amt b { color: var(--text); font-variant-numeric: tabular-nums; } .nc-amt small { color: var(--muted); font-weight: 400; }
+.nc-range { width: 100%; accent-color: var(--o-navy); }
+.nc-quick { display: flex; gap: 6px; } .nc-quick button { border: 1px solid var(--line); background: var(--o-soft); color: var(--text); border-radius: 4px; padding: 3px 9px; font: 500 11px Roboto, sans-serif; cursor: pointer; }
+.nc-betbtn { width: 100%; padding: 12px; }
+.nc-hist { max-height: 430px; overflow-y: auto; } .nc-hist > small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; margin-bottom: 6px; } .nc-hist i { font-size: 11.5px; color: var(--muted); }
+.nc-hc { font-size: 10.5px; color: var(--muted); margin: 8px 0 3px; }
+.nc-hrow { display: flex; gap: 6px; align-items: center; font-size: 11.5px; padding: 4px 6px; border-radius: 4px; margin-bottom: 2px; }
+.nc-hrow.win { background: color-mix(in srgb, var(--o-buy) 12%, transparent); } .nc-hrow.loss { background: color-mix(in srgb, var(--o-sell) 11%, transparent); } .nc-hrow.skip { color: var(--muted); }
+.nc-hrow.win b { color: var(--o-buy); } .nc-hrow.loss b { color: var(--o-sell); }
+.nc-done { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 12px; } .nc-done > div { display: flex; gap: 8px; }
+.nc-skillbox { border: 1px solid var(--line); border-radius: 6px; padding: 12px; background: var(--o-soft); } .nc-skillbox > b { display: block; font-size: 26px; margin: 2px 0 8px; }
+.nc-skillbox > div { display: flex; justify-content: space-between; font-size: 12.5px; padding: 3px 0; } .nc-skillbox small { font-size: 11px; color: var(--muted); }
+.nc-rev { display: flex; flex-direction: column; gap: 12px; } .nc-rhead { display: flex; align-items: center; } .nc-rhead b { font-size: 16px; }
+.nc-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); } .nc-tabs button { background: none; border: 0; padding: 9px; font: 500 12.5px Roboto, sans-serif; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; } .nc-tabs button.on { color: var(--text); border-bottom-color: var(--o-navy); }
+.nc-score { max-width: 520px; margin: 0 auto; width: 100%; } .nc-skill { text-align: center; margin-bottom: 10px; } .nc-skill small { color: var(--muted); font-size: 12px; } .nc-skill b { display: block; font-size: 34px; }
+.nc-chart { width: 100%; height: 180px; background: var(--o-soft); border-radius: 6px; margin-bottom: 12px; }
+.nc-cyc { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; } .nc-cychead { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; } .nc-mini { display: flex; gap: 4px; }
+.nc-qa { border-top: 1px solid var(--line); padding: 10px 0 4px; } .nc-qh { display: flex; font-size: 12.5px; } .nc-qh span { font-size: 11.5px; color: var(--muted); }
+.nc-probs { display: flex; gap: 8px; margin: 6px 0; font-size: 11px; } .nc-probs span { background: var(--o-soft); padding: 2px 7px; border-radius: 4px; color: var(--muted); } .nc-probs span.best { background: color-mix(in srgb, var(--o-buy) 18%, transparent); color: var(--o-buy); font-weight: 600; }
+.nc-bet { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; padding: 8px 10px; border-radius: 5px; font-size: 12px; } .nc-bet b { margin-left: auto; } .nc-bet small { width: 100%; font-size: 11px; color: var(--muted); }
+.nc-bet.win { background: color-mix(in srgb, var(--o-buy) 11%, transparent); } .nc-bet.win b { color: var(--o-buy); } .nc-bet.loss { background: color-mix(in srgb, var(--o-sell) 10%, transparent); } .nc-bet.loss b { color: var(--o-sell); } .nc-bet.skip { background: var(--o-soft); color: var(--muted); }
+@media (max-width: 900px) { .nc-grid { grid-template-columns: minmax(0, 1fr); } }
