@@ -7,6 +7,7 @@ import { THEMES, LangCtx, useLang, addResult, clearHistory, loadHistory, loadSet
 import { setSound, sfx } from './lib/sound';
 import { fmt, fmtAuto, mean } from './lib/util';
 import { Check, GameHistoryCtx, LineChart, M, MathText, Seg, Tex, Tiles } from './ui/kit';
+import { OrigRules, OrigScoring, TopScores, hasSite } from './orig/Overview';
 import { App as CapApp } from '@capacitor/app';
 import { installAiProbe, installKeyboardFix } from './lib/mobile';
 import iconUrl from './assets/icon.png';
@@ -62,7 +63,7 @@ const LIB_PAGES = { iq: 'iq', q: 'iq', plans: 'plans', plan: 'plans', courses: '
 type LibSection = 'iq' | 'plans' | 'courses' | 'read';
 const libSection = (v: View): LibSection | undefined => (LIB_PAGES as Record<string, LibSection>)[v.page];
 
-type Tab = 'play' | 'rules' | 'history';
+type Tab = 'play' | 'rules' | 'scoring' | 'top' | 'history';
 /** index of "Company Preparation Courses" in courses.json (the Practice page links to it) */
 const COMPANY_COURSE = 0;
 const SYS_PAGES = ['settings', 'appearance', 'keys', 'workspaces', 'aiprov', 'backup'];
@@ -293,13 +294,14 @@ export default function App() {
   // detached windows read what module this window is on
   useEffect(() => { const id = setTimeout(() => { try { const sub = (document.querySelector('.main h1')?.textContent ?? '').replace(/[☆★]/g, '').trim(); localStorage.setItem('ti.aiCtx', JSON.stringify({ ...aiCtx, sub })); } catch { /* ignore */ } }, 300); return () => clearTimeout(id); }, [aiCtx]);
   const activeCat = view.page === 'cat' ? view.cat : view.page === 'game' ? gameById(view.id)?.cat : undefined;
-  const openGame = useCallback((id: string, mode?: Mode, tab: Tab = 'play') => { setQuery(''); runStart.current[id] = Date.now(); go({ page: 'game', id, tab, mode }); }, [go]);
-  const libNav: LibNav = useMemo(() => ({ go: (v) => go(v), replace: (v) => replace(v), tab: (v) => switchTab(v), openGame: (id) => go({ page: 'game', id, tab: 'play' }), back }), [go, replace, switchTab, back]);
+  // 3.4.0: like the site, a game opens on its overview (Rules) with Play Now; a chosen mode still opens the board
+  const openGame = useCallback((id: string, mode?: Mode, tab?: Tab) => { setQuery(''); runStart.current[id] = Date.now(); go({ page: 'game', id, tab: tab ?? (!mode && hasSite(id) ? 'rules' : 'play'), mode }); }, [go]);
+  const libNav: LibNav = useMemo(() => ({ go: (v) => go(v), replace: (v) => replace(v), tab: (v) => switchTab(v), openGame: (id) => go({ page: 'game', id, tab: hasSite(id) ? 'rules' : 'play' }), back }), [go, replace, switchTab, back]);
   const sec = libSection(view);
   const libRoot = (v: LibView) => root(v);
   const cycleTab = (d: 1 | -1) => {
     const g = view.page === 'game' ? view : null; if (!g) return;
-    const tabs: Tab[] = ['play', 'rules', 'history']; const i = tabs.indexOf(g.tab);
+    const tabs: Tab[] = ['rules', 'scoring', 'top', 'history', 'play']; const i = tabs.indexOf(g.tab);
     switchTab({ ...g, tab: tabs[(i + d + tabs.length) % tabs.length] });
   };
   const toggleFull = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch { /* not allowed here */ } };
@@ -963,6 +965,12 @@ function CategoryPage({ cat, history, open }: { cat: string; history: History; o
  *  Coach docks the rules and strategy next to the game; Custom uses the game's own setup parameters. */
 /** Games with one way to play (the Trainer is configured on its own setup screen): no mode bar. */
 const NO_MODES = new Set(['iq-trainer']);
+/** 3.4.0: games rebuilt as tradinginterview.com's own screens — their presets replace the Reference / Coach / Custom modes. */
+const ORIG_UI = new Set(['cards']);
+function FocusSwitch() {
+  const t = useT(); const ui = useUi();
+  return <button className={`g-focus ${ui.focus ? 'on' : ''}`} role="switch" aria-checked={ui.focus} onClick={() => setUi((u) => ({ focus: !u.focus }))} title={t('Focus mode hides the menus so you can concentrate on the test (Alt+F)', 'Odak modu menüleri gizler, teste odaklanırsınız (Alt+F)')}><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5" /><path d="M6 2.5v11" /></svg>{t('Focus mode', 'Odak modu')}<span className="g-sw"><i /></span></button>;
+}
 /** the one grey pill next to the time on a game page, as on the site ("Online Assessment") */
 const TYPE_PILL: Record<string, [string, string]> = { prep: ['Trainer', 'Antrenör'], mm: ['Market Making', 'Piyasa yapıcılık'], mental: ['Practice', 'Pratik'], mathtest: ['Online Assessment', 'Online test'], seqprac: ['Practice', 'Pratik'], seqtest: ['Online Assessment', 'Online test'], company: ['Online Assessment', 'Online test'], deriv: ['Exercises', 'Egzersiz'], cog: ['Cognitive Test', 'Bilişsel test'] };
 const MODE_DEDICATED = new Set(['mm-int', 'mm-dec', 'mm-frac', 'mm-full', 'mm-custom', 'mt-akuna', 'mt-ao', 'mt-flow', 'mt-flow-hk', 'seq-easy', 'seq-med', 'seq-hard', 'st-akuna', 'st-ao', 'st-flow',
@@ -1010,7 +1018,7 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
     mo.observe(el, { childList: true, subtree: true });
     return () => mo.disconnect();
   }, [tab, playKey, modeKey]);
-  const focusPlay = running && !chrome;
+  const focusPlay = false && running && !chrome; // 3.4.0: like the site, the page stays as it is while you play
   useEffect(() => { document.body.classList.toggle('playing-generic', focusPlay); return () => document.body.classList.remove('playing-generic'); }, [focusPlay]);
   return (
     <div className={`gamepage ${ui.boardMax ? 'board-max' : ''} ${focusPlay ? 'running' : ''}`}>
@@ -1032,18 +1040,13 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
         <span className="g-time"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 4.5V8l2.5 1.5" /></svg>{t(meta.time[0], meta.time[1])}</span>
         {modeHist.length === 0 ? <span className="g-stats g-stats-empty">{t('Not played yet in this mode', 'Bu modda henüz oynanmadı')}</span> : <span className="g-stats" title={t('Your rounds in this mode', 'Bu moddaki turlarınız')}>{t('Runs', 'Oyun')} <b>{modeHist.length || '–'}</b><i />{t('Best', 'En iyi')} <b className="gold">{best !== null ? fmtAuto(best, 1) : '–'}</b><i />{t('Last', 'Son')} <b>{last ? fmtAuto(last.score, 1) : '–'}</b></span>}
       </div>
-      <div className="g-tabsrow">
-        <div className="g-tabs" role="tablist" aria-label={t('Game sections', 'Oyun bölümleri')}>
-          <button role="tab" aria-selected={tab === 'play'} className={tab === 'play' ? 'on' : ''} onClick={() => setTab('play')} title="Alt+1"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5 3l8 5-8 5z" /></svg>{t('Play', 'Oyna')}</button>
-          <button role="tab" aria-selected={tab === 'rules'} className={tab === 'rules' ? 'on' : ''} onClick={() => setTab('rules')} title="Alt+2"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M2 3.5c2-1 4-1 6 0v10c-2-1-4-1-6 0zM8 3.5c2-1 4-1 6 0v10c-2-1-4-1-6 0z" /></svg>{t('Rules & scoring', 'Kurallar ve puanlama')}</button>
-          <button role="tab" aria-selected={tab === 'history'} className={tab === 'history' ? 'on' : ''} onClick={() => setTab('history')} title="Alt+3"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M2 14h12M4 11V7M8 11V3M12 11V8" /></svg>{t('History & stats', 'Geçmiş ve istatistik')}{history.length ? ` (${history.length})` : ''}</button>
-        </div>
+      {tab === 'play' ? <div className="g-tabsrow g-playbar">
+        <button className="btn g-overview" onClick={() => setTab('rules')}><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" /></svg>{t('Game Overview', 'Oyun Tanıtımı')}</button>
         <span className="grow" />
-        {!NO_MODES.has(meta.id) && <div className="g-modes" role="radiogroup" aria-label={t('Training mode', 'Çalışma modu')}>
+        {!NO_MODES.has(meta.id) && !ORIG_UI.has(meta.id) && <div className="g-modes" role="radiogroup" aria-label={t('Training mode', 'Çalışma modu')}>
           {MODES.map((x) => <button key={x.id} role="radio" aria-checked={mode === x.id} className={`mode-btn m-${x.id} ${mode === x.id ? 'on' : ''}`} onClick={() => setMode(x.id)} title={t(x.desc[0], x.desc[1])}>{t(x.name[0], x.name[1])}</button>)}
         </div>}
-        {RULES[meta.id] && <button className="btn sm ghost" onClick={() => setWatch(true)} title={t('Animated walkthrough of the rules, scoring and strategy — pause, rewind or take control at any time', 'Kuralların, puanlamanın ve stratejinin animasyonlu anlatımı — istediğiniz an durdurun, geri alın veya kontrolü alın')}>{t('Watch and learn', 'İzle ve öğren')}</button>}
-        {tab === 'play' && <details className="view-menu hide-m">
+        <details className="view-menu hide-m">
           <summary className="btn ghost sm">{t('View', 'Görünüm')} ▾</summary>
           <div className="view-menu-pop" role="group" aria-label={t('Table layout', 'Masa düzeni')}>
             {RULES[meta.id] && <label><input type="checkbox" checked={ui.rulesDock} onChange={() => setUi((u) => ({ rulesDock: !u.rulesDock }))} />{t('Rules alongside (Alt+R)', 'Kurallar yanda (Alt+R)')}</label>}
@@ -1051,11 +1054,17 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
             <label><input type="checkbox" checked={ui.blotter} onChange={() => setUi((u) => ({ blotter: !u.blotter }))} />{t('Answer blotter under the board', 'Tahtanın altında cevap defteri')}</label>
             <label><input type="checkbox" checked={ui.boardMax} onChange={() => setUi((u) => ({ boardMax: !u.boardMax }))} />{t('Wide table', 'Geniş masa')}</label>
           </div>
-        </details>}
-        {tab === 'play'
-          ? <button className="btn sm g-restart" onClick={restart}>{t('Restart', 'Yeniden başlat')}</button>
-          : <button className="btn g-play" onClick={() => setTab('play')}><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>{t('Play Now', 'Şimdi oyna')}</button>}
-      </div>
+        </details>
+        <FocusSwitch />
+      </div> : <div className="g-tabsrow">
+        <div className="g-tabs" role="tablist" aria-label={t('Game sections', 'Oyun bölümleri')}>
+          {([['rules', 'Rules', 'Kurallar', 'M3 2.5h10v11H3zM5.5 5.5h5M5.5 8h5M5.5 10.5h3'], ['scoring', 'Scoring', 'Puanlama', 'M5 2.5h6v3a3 3 0 0 1-6 0zM8 8.5v3M5.5 13.5h5M5 3.5H3a2 2 0 0 0 2 2.5M11 3.5h2a2 2 0 0 1-2 2.5'], ['top', 'Top Scores', 'En İyi Skorlar', 'M5 2.5h6v3a3 3 0 0 1-6 0zM8 8.5v3M5.5 13.5h5'], ['history', 'History', 'Geçmiş', 'M3 13V8M7 13V4M11 13V9M2 13.5h12']] as const).map(([id, en, tr, d], i) =>
+            <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)} ><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d={d} /></svg>{t(en, tr)}</button>)}
+        </div>
+        <span className="grow" />
+        {RULES[meta.id] && <button className="btn sm ghost" onClick={() => setWatch(true)} title={t('Animated walkthrough of the rules, scoring and strategy', 'Kuralların, puanlamanın ve stratejinin animasyonlu anlatımı')}>▶ {t('Watch & learn', 'İzle ve öğren')}</button>}
+        <button className="btn g-play" onClick={() => setTab('play')}><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>{t('Play Now', 'Şimdi Oyna')}</button>
+      </div>}
       {generic && tab === 'play' && <div className={`mode-note m-${mode}`} style={{ marginBottom: 10 }}><b>{t(m.name[0], m.name[1])}</b><span>{mode === 'coach'
         ? t('In this game Coach mode keeps the rules, formulas and strategy docked next to the board and adds the decision analysis at the end; the game itself runs with its original rules.', 'Bu oyunda Koç modu kuralları, formülleri ve stratejiyi tahtanın yanında açık tutar ve sonda karar analizini ekler; oyunun kendisi orijinal kurallarıyla çalışır.')
         : t('In this game Custom mode uses every parameter of the game’s own setup screen; results are stored separately from Reference runs.', 'Bu oyunda Özel mod, oyunun kendi ayar ekranındaki tüm parametreleri kullanır; sonuçlar Referans oyunlarından ayrı saklanır.')}</span></div>}
@@ -1079,7 +1088,9 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
       </div>
       {tab === 'play' && ui.blotter && <Blotter gameId={meta.id} since={since} />}
       {watch && RULES[meta.id] && <WatchLearn rules={RULES[meta.id]} gameId={meta.id} onClose={() => setWatch(false)} takeControl={() => setTab('play')} />}
-      {tab === 'rules' && <RulesView id={meta.id} meta={meta} />}
+      {tab === 'rules' && <>{hasSite(meta.id) && <OrigRules id={meta.id} />}<RulesView id={meta.id} meta={meta} /></>}
+      {tab === 'scoring' && (hasSite(meta.id) ? <OrigScoring id={meta.id} /> : <RulesView id={meta.id} meta={meta} />)}
+      {tab === 'top' && <TopScores history={history} lower={meta.higherIsBetter === false} />}
       {tab === 'history' && <><Suspense fallback={null}><Perf.Score gameId={meta.id} history={history} lower={meta.higherIsBetter === false} /></Suspense><HistoryView history={history} onClear={onClear} lower={meta.higherIsBetter === false} /></>}
     </div>
   );

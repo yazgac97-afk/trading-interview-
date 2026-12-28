@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { productSD, expectedCardProduct } from '../src/games/DiceCards';
-import { cardValue, valueOfFirstCard } from '../src/games/CardsMM';
+import { allowed, booked, cardValue, type MktEvent, valueOfFirstCard } from '../src/games/CardsMM';
 import { fruitValue } from '../src/games/Fruit';
 import { mocValue } from '../src/games/MarketOfCards';
 import { deck } from '../src/lib/cards';
@@ -24,15 +24,31 @@ describe('dice and cards', () => {
   });
 });
 
-describe('cards market making', () => {
-  it('values and value of information', () => {
-    const d = deck();
-    const mean = d.reduce((a, c) => a + cardValue(c, true, null), 0) / 52;
-    expect(mean).toBe(8);
-    const v = valueOfFirstCard(d, 3, 23, 25, (c) => cardValue(c, true, null));
-    expect(v).toBeGreaterThan(0);
-    expect(cardValue({ r: 12, s: 0 }, true, { kind: 'blackNeg', en: '', tr: '' })).toBe(-12);
-    expect(cardValue({ r: 12, s: 1 }, true, { kind: 'blackNeg', en: '', tr: '' })).toBe(12);
+describe('cards market making (checked against the site runs)', () => {
+  const full = deck(); const v14 = full.map((c) => cardValue(c, 14, null));
+  it('card values and the first-card question', () => {
+    expect(v14.reduce((a, b) => a + b, 0) / 52).toBe(8);
+    // run 04 (Easy, 3 cards, 18 at 20): 54/13 − 4
+    expect(valueOfFirstCard(v14, 3, 18, 20)).toBeCloseTo(54 / 13 - 4, 9);
+    // run 02 (5 cards, 40 at 42): 30/13
+    expect(valueOfFirstCard(v14, 5, 40, 42)).toBeCloseTo(30 / 13, 9);
+    // run 03 (low cards 2–7, 17 at 19): 0
+    const low = full.filter((c) => c.r <= 7).map((c) => cardValue(c, 14, null));
+    expect(valueOfFirstCard(low, 3, 17, 19)).toBeCloseTo(0, 9);
+  });
+  it('market events reproduce the expected values the site showed', () => {
+    const ev = (e: Partial<MktEvent>, n: number) => { const ok = full.filter((c) => allowed(c, 14, e as MktEvent)); return (n * ok.reduce((s, c) => s + cardValue(c, 14, e as MktEvent), 0)) / ok.length; };
+    expect(ev({ kind: 'min', x: 5 }, 3)).toBeCloseTo(28.5, 9);
+    expect(ev({ kind: 'even' }, 3)).toBeCloseTo(24, 9);
+    expect(ev({ kind: 'noRange', a: 6, b: 10 }, 3)).toBeCloseTo(24, 9);
+    expect(ev({ kind: 'max', x: 10 }, 5)).toBeCloseTo(30, 9);
+    expect(ev({ kind: 'worth', r: 14, v: 7 }, 5)).toBeCloseTo(37.31, 2);
+    expect(ev({ kind: 'blackNeg' }, 5)).toBeCloseTo(20.77, 2);
+    expect(ev({ kind: 'worth', r: 2, v: -10 }, 5)).toBeCloseTo(35.38, 2);
+  });
+  it('scoring: +P, −L, 0, −2L', () => {
+    expect(booked(20, true)).toBe(20); expect(booked(-40, true)).toBe(-40);
+    expect(booked(20, false)).toBe(0); expect(booked(-40, false)).toBe(-80);
   });
 });
 

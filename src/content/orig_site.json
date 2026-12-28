@@ -1,0 +1,2615 @@
+{
+"mmm": {
+"name": "Make Me a Market! – Facts & Guesstimates",
+"label": "Market Making Game",
+"time": "~10 min",
+"url": "https://www.tradinginterview.com/courses/market-making/quizzes/market-making-game/",
+"overview": "The \"Make Me a Market!\" game is the single most common exercise in a trading interview, and this simulator drills it across a library of over 550 facts and guesstimates, organised into topic categories so you can practise exactly what you want. Pick a scenario, such as the height of a landmark or the number of piano tuners in a city, and you are asked to quote a two-sided market: a bid you would buy at and an ask you would sell at, without ever knowing the exact answer. The counterparty then trades against your quote, you take on a position, and you manage it through follow-up rounds and technical questions about your break-even and profit and loss.",
+"example": {
+"title": "Example: quoting the interviewer",
+"lead": "The game runs as a conversation, the way the question is actually asked in an interview. You get a scenario, you post a bid and an ask with the size you are willing to do, and the interviewer trades against whichever side suits them. Then the spread tightens and you quote again.",
+"after": "The first answer is a 95 percent interval; after that you quote real markets. Too wide and nobody trades, too narrow and you get picked off, and each round the maximum spread shrinks."
+},
+"phases": [
+{
+"t": "Pick a scenario",
+"d": "Choose a fact or a guesstimate from a category, and set your preferences: a predefined spread or a fixed 5, 10 or 20 percent, whether to use trader language, and which technical questions to face."
+},
+{
+"t": "Quote your market",
+"d": "Give a two-sided market, a bid and an ask, around where you think the true value sits. You will not know the exact answer, so the width of your market is your protection against being wrong."
+},
+{
+"t": "Trade and manage the position",
+"d": "The counterparty buys your ask or sells your bid, leaving you long or short. Read the information you are given, adjust across follow-up rounds and keep your risk under control."
+},
+{
+"t": "Answer the technicals",
+"d": "Between trades the game tests the maths behind your position with break-even and profit and loss questions, exactly like an interviewer probing whether you understand your own trade."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "1000",
+"t": "Starting balance",
+"d": "Every game begins with a balance of 1000. Your final balance when the clock runs out is your score for that scenario."
+},
+{
+"b": "+P&L",
+"t": "Profitable trades",
+"d": "When the true value settles in your favour, the profit on your position is added to your balance, so a well-priced market that gets filled at good levels pays off."
+},
+{
+"b": "L",
+"t": "Losing trades",
+"d": "When the value moves against your position, the loss is subtracted from your balance, exactly as it would be on a real book."
+},
+{
+"b": "Spread",
+"t": "Market width",
+"d": "A wider market is safer but leaves value on the table; a tight market is rewarded when you are right and punished when you are wrong. Choose a predefined spread or lock it to 5, 10 or 20 percent."
+},
+{
+"b": "Q",
+"t": "Technical questions",
+"d": "Break-even and profit and loss questions check the maths behind your trade. Getting them right keeps you in control of a position you actually understand."
+}
+],
+"note": "Your score is the balance you finish a scenario with, starting from 1000. Because the counterparty trades against your quote, a tight market wins more when you are right and loses more when you are wrong, so the skill is pricing a two-sided market you can defend. During an interview it matters far more how you structure your thinking and manage the position than whether your estimate is exactly correct."
+},
+"group": "Market Making Games",
+"folder": "01_Games/04 Market Making Games/Make Me a Market - Facts and Guesstimates"
+},
+"probbet": {
+"name": "Probability Betting Game",
+"label": "Market Making Game",
+"time": "~5 min",
+"url": "https://www.tradinginterview.com/courses/market-making/quizzes/probability-betting-game/",
+"overview": "Probability Betting is the classic trading interview betting puzzle turned into a game. You start with a balance of 1,000 and each round the house quotes fractional odds on random events from three sources: two dice, two cards dealt from a fresh deck, and three coins. Odds like 6.50:1 are prices, and every price implies a probability. Your job is to compute the true probability of each event, compare it to what the odds imply, bet only where the house is offering more than fair, and size each stake with the Kelly criterion. Two special bets, Insurance and Boost, pay out on whether your regular bets net a loss or a profit, and pairing Insurance with a big favourable bet can lock in a guaranteed profit. It is the same logic you will apply on a trading desk: market odds are option prices, your edge is the gap between those prices and your model, and your bet size is a risk-budgeting decision.",
+"example": {
+"title": "Example: picking the mispriced bets",
+"lead": "Every round offers a handful of events on two dice, two cards and three coins, each with the odds the house will pay. Some are priced above their true probability and some below. You work out the real odds, stake what you like on the good ones, and pass on the rest.",
+"after": "Fair odds on the three backed events are 1.40, 3.25 and 7.00, so the dice and cards bets are priced generously and the three-heads bet is not."
+},
+"phases": [
+{
+"t": "Price every event",
+"d": "Each round shows a menu of events across dice, cards and coins, each with fractional odds. Convert the quote to an implied probability: 3:1 means the house is pricing the event at 25 percent. Then compute the true probability yourself, for example both dice even is one in four and all three coins heads is one in eight."
+},
+{
+"t": "Bet only with an edge",
+"d": "Compare your probability to the implied one. When the quoted odds pay more than fair, for example 3.78:1 on a one in four event, the bet has positive expected value. Skip everything priced at or below fair; passing on a bad bet costs nothing and protects your balance."
+},
+{
+"t": "Size with the Kelly criterion",
+"d": "With variable bets you choose every stake. The Kelly fraction is bp minus q over b, where b is the net odds, p your win probability and q equals 1 minus p. A slightly generous 7.26:1 quote on a one in eight event justifies staking about half a percent of your balance, so favourable does not mean big."
+},
+{
+"t": "Use the special bets",
+"d": "Insurance wins if your regular bets end the round at a net loss, Boost wins if they end at a net profit. When one event carries very high odds, combining it with Insurance can guarantee a profit whichever way the round resolves. Submit to roll the dice, deal the cards and flip the coins, then watch each bet settle."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "Odds",
+"t": "Winning bets pay bet times odds",
+"d": "A winning bet at 6.50:1 returns 6.5 times your stake in profit; a losing bet costs the stake. Your PnL is whatever you finish above or below the 1,000 starting balance."
+},
+{
+"b": "0-7",
+"t": "Decision score rewards taking good odds",
+"d": "The decision part of your skill score grades which bets you took: betting mispriced events earns points scaled by the size of the edge, while betting fairly or unfavourably priced events loses them."
+},
+{
+"b": "0-3",
+"t": "Sizing score grades your Kelly discipline",
+"d": "With variable bets the sizing part measures how close each stake is to the Kelly optimum. In fixed bet mode sizing is out of your hands, so the decision score is rescaled to the full 10 instead."
+},
+{
+"b": "+0.5",
+"t": "Arbitrage bonus for locked-in profit",
+"d": "Pairing Insurance with your regular bets so that you profit whether they win or lose earns a half point skill bonus per round it happens, on top of the risk-free money itself. Variable bet mode only."
+},
+{
+"b": "0",
+"t": "Switching tabs voids the round",
+"d": "Leaving the game tab before you submit a round cancels that round's positive decision points, gives its bets no sizing credit and drops its arbitrage bonus. Your bets still settle, so the money counts but the skill does not."
+},
+{
+"b": "0",
+"t": "Skipping a fair bet is free",
+"d": "When the quoted odds match or undercut the true probability there is no edge, and the correct play is not to bet. Anything priced above fair is worth taking; just scale the stake to the size of the edge."
+}
+],
+"note": "Skill × PnL\n\nThe leaderboard ranks skill times PnL\nYour Top Scores entry is the 0-10 skill score multiplied by your PnL, so profit only counts when the decisions and sizing behind it were sound. A lucky oversized bet with a weak skill score no longer tops the board, and a losing game scores negative.\n\nThe Top Scores board ranks on skill score times PnL (higher is better) and filters by rounds, events per category, ace value and bet type, since those settings change how much PnL a good game can reach. Skill and PnL also show as separate columns, so you can see how each entry earned its score. Longer games add a small round bonus to the maximum skill score."
+},
+"group": "Market Making Games",
+"folder": "01_Games/04 Market Making Games/Probability Betting Game"
+},
+"cards": {
+"name": "Cards Market Making Game",
+"label": "Market Making Game",
+"time": "~6 min",
+"url": "https://www.tradinginterview.com/courses/market-making/quizzes/cards-market-making-game/",
+"overview": "The Cards Market Taking Game turns the classic card expected value interview question into a live trading exercise. Each round deals three cards face down, and the game quotes a market for the sum of their face values, which is not always the fair value. You work out the expected sum, decide whether the quote is too high or too low, and buy or sell accordingly. The cards flash face up for a few seconds before hiding again, so you compute your real profit or loss from memory. You start with 500 points and, because cards are not replaced between rounds, the expected value keeps shifting as the deck depletes. Number ranks are worth their face value, with the King at 13 and the Ace at 14 or 1 depending on your settings.",
+"example": {
+"title": "Example: taking the right side",
+"lead": "Three cards go face down and the market maker quotes you a two-sided market on their total. You work out the expected sum, pick a size, and hit whichever side is wrong. The cards then flash up briefly and turn back over, and you have to work out your own profit or loss from memory.",
+"after": "Cards run 1 to 13 (or 2 to 14, depending on your setting for the ace), so three of them are worth 21 (or 24) on average. A bid of 24 (or 27) is well above that, which makes you buy the offer."
+},
+"phases": [
+{
+"t": "Read the market",
+"d": "Each round the game deals three cards face down and quotes a market for the sum of their values. That quote is not always fair, so it is on you to price the true expected sum."
+},
+{
+"t": "Buy or sell",
+"d": "Compare your expected sum to the quote. Buy if you think the real sum is higher, sell if you think it is lower, and choose how many shares to trade to size your conviction."
+},
+{
+"t": "Watch the reveal",
+"d": "The cards flash face up for a customizable few seconds, then turn back over. Remember them, because you will need the exact values next."
+},
+{
+"t": "Settle your P&L",
+"d": "Compute your actual profit or loss from the revealed cards and submit it. Cards are not replaced, so track how the remaining deck shifts the odds each round."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+P",
+"t": "Correct profit",
+"d": "When you correctly identify a profit, it is added to your total points."
+},
+{
+"b": "L",
+"t": "Correct loss",
+"d": "When you correctly identify a loss, it is subtracted from your total, exactly like the real position."
+},
+{
+"b": "0",
+"t": "Incorrect profit",
+"d": "Misjudging a profit changes nothing; you simply miss the gain you could have booked."
+},
+{
+"b": "2L",
+"t": "Incorrect loss",
+"d": "Getting a loss wrong is punished: double the loss is subtracted from your total, so precision matters most when you are behind."
+},
+{
+"b": "EV",
+"t": "Expected value math",
+"d": "Every decision rewards accurate expected value math over the depleting deck; the closer your estimate, the better you trade."
+}
+],
+"note": "You start with 500 points and your final score is what remains after all rounds. Correct calls bank the profit or loss exactly, while an incorrect loss costs double, so precise expected value math beats guessing. Playing with the EV hint on, or with custom settings, does not record to the leaderboard, which is grouped by difficulty."
+},
+"group": "Market Making Games",
+"folder": "01_Games/04 Market Making Games/Cards Market Making Game"
+},
+"dicecards": {
+"name": "Dice and Cards Market Making Game",
+"label": "Market Making Game",
+"time": "~6 min",
+"url": "https://www.tradinginterview.com/courses/market-making/quizzes/dice-and-cards-market-making-game/",
+"overview": "Cards and dice are a classic trading interview topic, and this game turns them into a live expected value exercise. One or two cards and one or two dice sit face down on the table, and the market quotes a price for the product of all their values. Before each round you answer standard deviation questions about the setup, then you decide whether the quoted market is too high or too low and buy or sell accordingly. The cards and dice flash face up for a few seconds before hiding again, so you compute your true profit or loss from memory. Cards are not replaced between reveals, so the expected value shifts as the game goes on. You start with 500,000 points and trade across several rounds to finish as high as you can.",
+"example": {
+"title": "Example: pricing a product of unknowns",
+"lead": "Cards and dice go face down and the market is quoted on the product of all their values, not the sum, so the distribution is far wider than it looks. The game asks you for the standard deviation on its own screen first, and then quotes, which is the moment below: you take a side at whatever size you want.",
+"after": "Two cards average 7 each and two dice average 3.5 each, so the table is worth about 600. Being offered it at 560 makes you buy the offer."
+},
+"phases": [
+{
+"t": "Answer the pre-game questions",
+"d": "Each round opens with typical interview questions on the standard deviation of the current dice and card setup. Work them out before any trading begins."
+},
+{
+"t": "Read the market",
+"d": "The game quotes a two-sided market for the product of every card and dice value. Compute the expected value of that product and compare it to the quote."
+},
+{
+"t": "Buy or sell",
+"d": "Buy if you think the true value sits above the market, sell if it sits below, and choose how many shares to trade to size your edge."
+},
+{
+"t": "Reveal and settle",
+"d": "The cards and dice flash face up for a few seconds, then hide. Work out your actual profit or loss from what you saw and submit it. Cards are not replaced, so the odds shift each round."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+P",
+"t": "Correct profit",
+"d": "When you correctly identify a profit, it is added to your total points."
+},
+{
+"b": "L",
+"t": "Correct loss",
+"d": "When you correctly identify a loss, it is subtracted from your total, exactly like the real position."
+},
+{
+"b": "0",
+"t": "Incorrect profit",
+"d": "Misjudging a profit changes nothing; you simply miss the gain you could have booked."
+},
+{
+"b": "2L",
+"t": "Incorrect loss",
+"d": "Getting a loss wrong is punished: double the loss is subtracted from your total, so precision matters most when you are behind."
+},
+{
+"b": "SD",
+"t": "Standard deviation questions",
+"d": "The pre-game standard deviation questions train the statistical intuition the trading rounds rely on."
+}
+],
+"note": "You start with 500,000 points and your final score is what remains after all rounds. Correct decisions bank the profit or loss exactly, while an incorrect loss costs double, so disciplined expected value math beats guessing. Playing with the EV hint on, or with custom settings, does not record to the leaderboard, which is grouped by difficulty."
+},
+"group": "Market Making Games",
+"folder": "01_Games/04 Market Making Games/Dice and Cards Market Making Game"
+},
+"fruit": {
+"name": "Fruit Market Making Game",
+"label": "Market Making Game",
+"time": "~4 min",
+"url": "https://www.tradinginterview.com/courses/market-making/quizzes/fruit-market-making-game/",
+"overview": "The Fruit Market Game drills the core market making loop: value fast, compare to the quote, act. Two bags of apples and oranges sit in front of you, and the real value of the market is all apples times all oranges across both bags. The market quotes a bid and an ask around that value. Every 15 seconds the bags update and the prices move, so you recount, recalculate, and decide: buy, sell, or stay out. Your first click matters most, because your profit depends on your speed and accuracy.",
+"example": {
+"title": "Example: pricing the basket",
+"lead": "Two bags of fruit sit on screen and their contents keep changing. The market quotes a bid and an ask on the settlement value, which is total apples times total oranges, and you hit whichever side is wrong. A market event can double or wipe out a fruit at any moment, so the fair value moves under you.",
+"after": "Here Apple Inflation is live, so the nine apples count double and the basket is worth about 162."
+},
+"phases": [
+{
+"t": "Count the bags",
+"d": "Two bags, each with apples and oranges, both visible. Add up the apples across both bags, then the oranges. Those two totals are your raw material for the valuation."
+},
+{
+"t": "Calculate the real value",
+"d": "Real value = total apples x total oranges. The calculation is simple, so speed is your edge. When a market event is active (inflation, deflation, an empty bag, rounding) apply it to the counts before you multiply."
+},
+{
+"t": "Compare to bid and ask",
+"d": "The market pays you the bid and charges you the ask. Value above the ask means buy, value below the bid means sell, and anything in between means no edge, so skip the market."
+},
+{
+"t": "Trade early, then let it decay",
+"d": "Your first correct trade locks in the edge times the share of the market window still left, and every next trade pays 85 percent of the previous one. Wrong-direction trades always cost the full amount, so calculate first, then commit."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "Edge",
+"t": "Correct trades earn the edge",
+"d": "Buying below value or selling above it earns the difference, scaled by how early in the market window your first trade lands. Later duplicate trades decay by 15 percent each."
+},
+{
+"b": "-Full",
+"t": "Wrong direction costs full price",
+"d": "Trading the wrong way always costs the entire difference, with no early-bird discount and no decay."
+},
+{
+"b": "x Acc",
+"t": "First click accuracy multiplies",
+"d": "Your final score is raw profit times your first click accuracy, the share of markets where your very first trade was profitable. 50 profit at 80 percent accuracy scores 40."
+}
+],
+"note": "The Top Scores boards rank on the final score (raw profit times first click accuracy) and group by difficulty preset, so a medium run only competes with other medium runs, and each board holds the top 20. Changing any individual rule, including the duration, switches the game to custom difficulty, which still saves to your personal history but never enters a board."
+},
+"group": "Market Making Games",
+"folder": "01_Games/04 Market Making Games/Fruit Market Making Game"
+},
+"nextcard": {
+"name": "Next Card Betting",
+"label": "Market Making Game",
+"time": "~5 min",
+"url": "https://www.tradinginterview.com/courses/market-making/quizzes/next-card-betting/",
+"overview": "Next Card Betting drills the two skills every bet size decision needs: exact probability and the Kelly criterion. You start with 1,000 chips and a deck of 1 to 4 suits, with the ace low or high. Each cycle deals a reference card and asks you to predict the next one: higher or lower first, then inside or outside the two cards on the table, and with multiple suits whether the next card shows a brand new suit. Every dealt card stays visible, so you can count exactly what is left in the deck, turn that into a precise probability, and stake the Kelly fraction of your balance. Payouts are even money, so even a small edge over 50 percent is worth betting when you size it right.",
+"example": {
+"title": "Example: sizing one bet",
+"lead": "Cards are dealt face up onto the table one at a time, so you always know exactly which cards are gone. Each round asks a question about the next card, you pick a side, and the only real decision is how much of your balance to put behind it.",
+"after": "Every bet pays even money, so the edge comes from betting more when the odds are with you."
+},
+"phases": [
+{
+"t": "Count the deck",
+"d": "Every card dealt stays on the table, grouped by cycle. Subtract what you see from the original deck to know exactly which cards are still in play, then work out the true probability of each side. The fewer cards left, the sharper your math gets."
+},
+{
+"t": "Pick a side",
+"d": "Bet one: is the next card higher or lower than the reference card? Bet two: does it land inside or outside the two dealt cards? With 2 or more suits a third bet asks whether the next card shows a new suit, and a Same option covers exact ties. Skipping any bet costs nothing."
+},
+{
+"t": "Size with the Kelly criterion",
+"d": "At even money the Kelly fraction is 2P minus 1 of your balance, where P is your probability of winning. A 60 percent edge means betting 20 percent of your chips, 70 percent means 40 percent, and a certainty means everything. Drag the slider or use the quick percent buttons to match it."
+},
+{
+"t": "Lock in and learn",
+"d": "Submit to flip the next card. Rounds are untimed unless you switch on Round Timer in the settings, so take the time to count properly. Win and loss rings on the card table show how each bet resolved, and the game runs 4 cycles per suit before your final balance settles."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "1:1",
+"t": "Even money on every bet",
+"d": "A correct prediction wins your stake and a wrong one loses it. Bet 100 chips, win 100 chips. Your final balance starts from 1,000 and is what your bets grow or shrink."
+},
+{
+"b": "f\\*",
+"t": "Kelly sizing is what gets graded",
+"d": "The sizing part of your skill score (0 to 7) measures how close each stake is to the Kelly optimum of 2P minus 1 times your balance, averaged over your bets and scaled by how many good bets you actually took."
+},
+{
+"b": "0-3",
+"t": "Decisions count too",
+"d": "The decision part of your skill score (0 to 3) is the share of positive expected value rounds you bet on. Skipping a bet where the best side beats 50 percent hurts your decision score and caps your sizing score."
+},
+{
+"b": "0",
+"t": "Skipping is free, but only when fair",
+"d": "When the best side is 50 percent or worse there is no edge, and skipping costs nothing. Anything above 50 percent is worth taking at even money; do not wait for certainty, just scale the stake down."
+}
+],
+"note": "Bal × Skill\n\nThe leaderboard ranks balance times skill\nYour Top Scores entry is your final balance multiplied by the 0-10 skill score, divided by 10, so chips only count when the decisions and sizing behind them were sound. A lucky oversized bet with a weak skill score no longer tops the board.\n\nThe Top Scores board ranks on final balance times skill score divided by 10 (higher is better) and filters by number of suits and ace value, since the deck setup changes how much balance a perfect game can reach. Balance and skill also show as separate columns, so you can see how each entry earned its score — a lucky oversized bet shows up as a big balance next to a low skill score and a modest total."
+},
+"group": "Market Making Games",
+"folder": "01_Games/04 Market Making Games/Next Card Betting"
+},
+"moc": {
+"name": "Market of Cards – Group Market Making Game",
+"label": "Market Making Game",
+"time": "~10 min",
+"url": "https://www.tradinginterview.com/courses/market-making/quizzes/market-of-cards-group-market-making-game/",
+"overview": "Market of Cards is the classic group market making game, actually played at some trading firms on their final-round super day, where candidates make markets against each other at the office. In this single-player version you trade against adaptive AI bots. Every card in play, your two private cards, each bot's two private cards and the shared centre cards, adds up to a hidden true value. You and the bots take turns posting a bid and ask that the rest of the table trades against, a centre card is revealed after every round of quotes, and when the last card flips your trades settle against the true total. Your only private information is your own hand, so the game is about estimating the true value better and faster than the bots.",
+"example": {
+"title": "Example: your turn to quote",
+"lead": "You see your own two cards and the centre cards revealed so far. Everything still face down you have to estimate. On your turn you post a two-sided market on the total value of every card on the table, and the other traders decide whether to hit your bid or lift your offer. When they quote, you get the same choice.",
+"after": "Cards are worth ten times their rank, with red picture cards positive and black ones negative."
+},
+"phases": [
+{
+"t": "Value your hand",
+"d": "Number cards 2 to 10 are worth their value times 10 in any suit. Face cards depend on colour: red Jack, Queen and King are +110, +120 and +130 while black ones are negative. The ace follows your setting, always +10 in lowest mode or plus and minus 140 in highest mode. Memorise these, fluent valuation is the whole game."
+},
+{
+"t": "Estimate the true value",
+"d": "Add your two cards to the expected value of every card you cannot see: the bots' hands and the unrevealed centre cards. A quick estimate using the average value per card beats a slow exact calculation, because in trading you rarely have time for the precise number and it barely changes your decision."
+},
+{
+"t": "Quote your market",
+"d": "On your turn you post a bid you will buy at and an ask you will sell at, with a spread of at most 20. Centre it on your estimate of the true value and skew it to manage your position. Quote too close to your own information and you give it away; quote at the table average and you risk trading in the wrong direction. Taking too long costs a 50 point penalty."
+},
+{
+"t": "Trade, reveal, adapt",
+"d": "When a bot quotes, you get first shot: buy at their ask when your value is above it, sell at their bid when it is below, or pass. After everyone has quoted, the next centre card is revealed, so re-estimate before the next round. The AI bots adapt their markets to your quotes and to each other, exactly like opponents in the live group game."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+Edge",
+"t": "Buy below value, sell above",
+"d": "When the final centre card is revealed, the true table value is calculated. Each buy pays the table value minus your price and each sell pays your price minus the table value, so every trade with edge adds to your P&L."
+},
+{
+"b": "-50",
+"t": "Too slow to quote",
+"d": "Missing your quoting deadline costs 50 points. Pre-calculate your fair value before your turn so you can post a market without hesitating."
+},
+{
+"b": "Risk",
+"t": "Trade in both directions",
+"d": "Show that you can trade both ways. Where there is no clear edge, buy low and sell high and keep your position as flat as you can, so you lock in profit instead of piling up one-way risk. Closed cards and the six unknown cards in other hands keep the variance high until the end."
+},
+{
+"b": "Bots",
+"t": "Adaptive AI opponents",
+"d": "Each bot adapts its market to the quotes it has seen, including yours, balancing between hiding its own information and finding profitable trades. Read their quotes for clues about their hands."
+}
+],
+"note": "Your score is your total P&L against the hidden table value at the end of the game. The Top Scores boards rank on P&L and filter by the settings that change what is achievable, so bot count, reaction time, ace value and number of rounds each define their own competition."
+},
+"group": "Market Making Games",
+"folder": "01_Games/04 Market Making Games/Market of Cards - Group Market Making Game"
+},
+"etf": {
+"name": "ETF Challenge",
+"label": "Market Making Game",
+"time": "~10 min",
+"url": "https://www.tradinginterview.com/courses/market-making/quizzes/etf-challenge/",
+"overview": "The ETF Challenge is a real-time arbitrage game. Eight ETFs trade next to their component stocks, and each ETF is fairly priced when it equals the total value of the two to four stocks inside it. Prices update every few seconds, so gaps keep opening: when the ETF drifts away from the sum of its stocks, one click buys the cheap side and sells the expensive side in a single package. You scan all eight ETFs, do the additions fast, and trade before the gap closes. Breaking news, tick size and optional bots change how big the gaps get and how long they survive.",
+"example": {
+"title": "Example: spotting one mispricing",
+"lead": "Eight ETFs sit next to their constituent stocks, each with a live bid and ask. Every row is quoted independently, so the ETF regularly drifts away from the sum of its parts. Your job is to see it before anyone else and take both sides of the package.",
+"after": "Add the bids up yourself: 119.60 plus 129.80 plus 169.50 is 418.90, while CHIP is offered at 416.80. Buy ETF does both legs in one click and banks the 2.10 with no market risk."
+},
+"phases": [
+{
+"t": "Read the board",
+"d": "Stocks are grouped under the ETF they belong to, and every row shows a bid and an ask. The ETF price row is aligned with its stocks so you can compare them side by side. The bid is what the market pays you, the ask is what it charges you."
+},
+{
+"t": "Sum the stocks",
+"d": "An ETF is worth the total value of its component stocks. Add up the stock prices under each ETF and compare the sum to the ETF quote. Arbitrage exists whenever the ETF price differs from that total by more than the spreads."
+},
+{
+"t": "Execute in one click",
+"d": "When the stock bids exceed the ETF ask, buy the ETF and simultaneously sell its stocks. When the ETF bid exceeds the stock asks, do the reverse. One click executes the full package at current prices and locks in the difference."
+},
+{
+"t": "React to news",
+"d": "Breaking news moves both the ETF and its stocks, but one side overreacts randomly. That creates the largest mispricing in the game, and the gap closes gradually as prices adjust, so react to the news before it disappears."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "Edge",
+"t": "Each arbitrage locks in the gap",
+"d": "A correct package trade earns stock bids minus the ETF ask, or the ETF bid minus the stock asks. Small but frequent profits add up fast, so scan all eight ETFs constantly."
+},
+{
+"b": "News",
+"t": "News gaps pay the most",
+"d": "News events knock one side out of line by several percent, the biggest profit opportunity in the game. Speed matters because the gap decays every few seconds."
+},
+{
+"b": "Bots",
+"t": "Bots hunt the same gaps",
+"d": "Optional bots detect the same arbitrage and their trades move the shared prices. More bots and faster reactions mean fewer gaps left for you."
+}
+],
+"note": "-Spread\n\nNo gap means a losing click\nEvery trade executes at live market prices. If the ETF and its stocks are in line, crossing the spreads costs you money, so calculate before you click.\n\nYour score is your total P&L in dollars at the end of the game. Consistency beats one lucky trade: hunt every small arbitrage instead of waiting for the perfect one. The Top Scores boards rank on P&L and filter by the settings that change what is achievable, so duration, tick size, news events and bot count each define their own competition."
+},
+"group": "Market Making Games",
+"folder": "01_Games/04 Market Making Games/ETF Challenge"
+},
+"basketball": {
+"name": "Basketball Market Making Game",
+"label": "Market Making Game",
+"time": "~6 min",
+"url": "https://www.tradinginterview.com/courses/market-making/quizzes/basketball-market-making-game/",
+"overview": "The Basketball Market Making Game combines live sports dynamics with real-time trading. Two teams, the Lions and the Tigers, play a simulated four-quarter game while markets open on outcomes like the game total, quarter and half totals, each team score, the final margin and the biggest lead. Behind the scoreboard runs a full engine: team strength drives ball possession, heavy possession drains fitness faster, and lower fitness cuts shooting accuracy, so the numbers you trade on are always moving. Your job is to read that information flow, price each market, buy when you think the outcome will finish higher and sell when you think it will finish lower, and manage a book of positions across several markets at once for the best final profit.",
+"example": {
+"title": "Example: one market during Q3",
+"lead": "A simulated match runs quarter by quarter while markets open and close around it: quarter totals, final totals, the score difference, the biggest lead. You get each team’s strength, shooting precision and fitness, so you can price the rest of the game better than the quoted market does.",
+"after": "Markets close on a countdown, so the read has to be quick. Positions stay open until the outcome they cover is settled."
+},
+"phases": [
+{
+"t": "Watch the simulation",
+"d": "Follow the live game: the clock, both scores, possession share and each team fitness. Teams average about five points a minute, and tired teams shoot worse, so momentum and fatigue keep moving every market."
+},
+{
+"t": "Read the markets",
+"d": "Markets open throughout the game on totals, team scores, the final margin and the biggest lead. Each one quotes a price for a future outcome and stays open for roughly two game minutes before a new one appears."
+},
+{
+"t": "Take a position",
+"d": "Buy if you think the outcome will finish higher than the quoted price, sell if you think it will finish lower. Every trade is for one unit, and you can hold positions across many markets at the same time."
+},
+{
+"t": "Manage risk and settle",
+"d": "Diversify, hedge correlated markets and size your exposure. Positions settle at the true outcome, and your combined profit and loss across all markets is your score."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "P&L",
+"t": "Profit and loss on every position",
+"d": "Each position settles at the market true outcome. Buy below the settle or sell above it and you profit; get the direction wrong and you lose. Your total profit and loss across all markets is what the leaderboard ranks."
+},
+{
+"b": "Buy",
+"t": "Buy when you expect higher",
+"d": "Buying pays off when the outcome settles above the price you paid. The further above your entry it lands, the bigger the profit per unit."
+},
+{
+"b": "Sell",
+"t": "Sell when you expect lower",
+"d": "Selling pays off when the outcome settles below your price, so it suits markets the price has pushed too high relative to what the game is likely to deliver."
+},
+{
+"b": "Risk",
+"t": "Diversify and hedge",
+"d": "Correlated markets, a team total and the game total for example, let you hedge. Spreading risk across markets protects your book when a single outcome surprises you."
+},
+{
+"b": "Mode",
+"t": "Easy vs Hard",
+"d": "Easy mode shows your live profit and loss and expected values as you trade. Hard mode hides your profit and loss until the final whistle, so you trade on your read alone."
+}
+],
+"note": "Your final score is your combined profit and loss across every market you traded, so a few well sized, well timed positions beat a flurry of random trades. Hard mode hides your running profit and loss during play, so results are grouped by difficulty; compare yourself within the same mode."
+},
+"group": "Market Making Games",
+"folder": "01_Games/04 Market Making Games/Basketball Market Making Game"
+},
+"marble": {
+"name": "The Marble Olympics",
+"label": "Market Making Game",
+"time": "~10 min",
+"url": "https://www.tradinginterview.com/courses/market-making/quizzes/marble-olympics/",
+"overview": "The Marble Olympics is a real-time trading simulation built around a marble football final. Two teams shoot marbles at an orange and a red goal over 90 game minutes, compressed into 10, 20 or 30 real minutes. Team strength is hidden: before kick-off you study the bracket, where both finalists played their earlier rounds with the same accuracies and shot counts, so past scores are your estimator of how good each team really is. Once the match starts you trade a main market that settles at Team A total times Team B total, snipe stale quotes after goals, and pick off mispriced one-shot side bets. Everything settles on the actual final counts.",
+"example": {
+"title": "Example: trading the final live",
+"lead": "Two marble teams fire into an orange and a red goal for 90 minutes and the counts tick up in front of you. The main market settles at one team total times the other, and a set of side bets pays out multiples of counts and differences. Prices keep moving, so you trade in and out as the match unfolds.",
+"after": "Totals are 6 and 7 with 26 minutes left, so the table is worth 42 if it ended now. The quote is near 83 because it prices the full-time product, and the spread is only a point wide."
+},
+"phases": [
+{
+"t": "Study the bracket",
+"d": "Team strength is hidden, but each finalist played its earlier rounds with the same accuracies and shot counts as the final. Estimate each team's expected final total before kick-off, because every price you will see derives from it."
+},
+{
+"t": "Trade the main market",
+"d": "The main market settles at Team A total times Team B total. Buy at the ask or sell at the bid as often as you like, in size 1, 5 or 10. The spread is about one point and drifts over the match."
+},
+{
+"t": "Snipe stale quotes after goals",
+"d": "When a goal lands, fair value jumps instantly but the quote only catches up over about a couple of seconds. The first profitable trade in that window takes advantage of the remaining edge, and it snaps the market back to the new fair value."
+},
+{
+"t": "Pick off the side bets",
+"d": "Side bets on the final marble counts appear in batches, each live for exactly 60 seconds, and can be traded once each. The quotes are close to fair but never exact, and non-linear payouts hide extra value in their corresponding variance."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "PnL",
+"t": "Everything settles at full time",
+"d": "At 90:00 the main market settles at Team A total times Team B total and every side bet pays out on the actual final counts. Your score is your total settled PnL."
+},
+{
+"b": "Rank",
+"t": "Your best match per length counts",
+"d": "The Top Scores board keeps one entry per player per match length, so only your best settled PnL over 10, 20 or 30 minutes is ranked. Every attempt still shows up in your own History chart."
+},
+{
+"b": "Pause",
+"t": "Pause when life interrupts",
+"d": "A match runs 10 to 30 real minutes, so you can pause and resume it. Trading is disabled while paused."
+},
+{
+"b": "Replay",
+"t": "Review every trade afterwards",
+"d": "After full time you can replay the whole match and walk through every quote and every fill to see where the edge was."
+}
+],
+"note": "The Top Scores boards rank on settled PnL (main market plus side bets) and group by match length, so a 10 minute final only competes with other 10 minute finals. Longer matches mean more shots per goal and more side bets, which is more opportunity and more risk."
+},
+"group": "Market Making Games",
+"folder": "01_Games/04 Market Making Games/The Marble Olympics"
+},
+"fermi": {
+"name": "Fermi Questions",
+"label": "Market Making Game",
+"time": "~10 min",
+"url": "https://www.tradinginterview.com/courses/market-making/quizzes/fermi-questions/",
+"overview": "Fermi Questions test your estimation skills with order-of-magnitude questions. As a trader you work with a lot of different numbers, so estimating quickly helps you recognise when something is off. Each round gives you a question with a numeric answer, either a fact (a real, lookup-able number like a population or a distance) or a guesstimate (no single right answer, built up from first principles). You break the problem into pieces you can reason about, enter your best estimate before the timer runs out, and the closer you land on a log scale, the more points you score.",
+"example": {
+"title": "Example: one estimation round",
+"lead": "Each round puts one question on screen with a badge telling you whether it is a fact or a guesstimate. You break it down, type a single number and submit before the clock runs out. The real answer and a short explanation on how you could have estimated it follow on the next screen.",
+"after": "Scoring runs on a log scale, so the order of magnitude matters far more than the leading digit."
+},
+"phases": [
+{
+"t": "Read the question",
+"d": "Each round shows a question with a numeric answer. A badge marks it as a fact (a real, lookup-able number) or a guesstimate (something you estimate from first principles)."
+},
+{
+"t": "Break it down",
+"d": "Do not try to recall the number. Split the problem top-down into pieces you can reason about, then multiply back up. Think in orders of magnitude first, then refine."
+},
+{
+"t": "Estimate before the timer",
+"d": "Type your best positive number and submit to lock it in. Each round has a time limit (60 seconds by default) and you cannot change an answer once it is submitted."
+},
+{
+"t": "Learn from the reveal",
+"d": "The real answer and a short explanation appear after you submit. Compare it to your reasoning to see where your estimate drifted, then close that gap next round."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+10",
+"t": "Closer is better",
+"d": "Points scale by how many times off you are, not the raw difference. Within about 12 percent scores the full 10; within 2x scores 4; anything within 10x still scores at least 1."
+},
+{
+"b": "0",
+"t": "Way off",
+"d": "More than 10x away from the answer scores nothing for that round."
+},
+{
+"b": "-2",
+"t": "No answer",
+"d": "Always submit something. Leaving a round blank costs you 2 points."
+},
+{
+"b": "0",
+"t": "Tab switch",
+"d": "Switching tabs to look things up forfeits the round and scores 0."
+},
+{
+"b": "Factor",
+"t": "Your consistency",
+"d": "Solo play also tracks your average factor off, the typical multiplier your estimates miss by. Lower is better, and 1x is perfect."
+}
+],
+"note": "Your score is the sum of points across every round, so more rounds allow a higher total. Because scoring runs on a log scale, getting the right order of magnitude matters far more than the leading digit. There is no leaderboard for Fermi Questions. Instead your progress is tracked by your average factor off over time, so you can watch your estimates get sharper."
+},
+"group": "Market Making Games",
+"folder": "01_Games/04 Market Making Games/Fermi Questions"
+},
+"mm-int": {
+"name": "Integers Test",
+"label": "Mental Math",
+"time": "~6 min",
+"url": "https://www.tradinginterview.com/courses/mental-arithmetic/quizzes/integers-test/",
+"overview": "Traders are quick when it comes down to mental arithmetic, and the first interview round at most trading firms contains a timed mental math test. The Integers Test is where that training starts: whole-number addition, subtraction, multiplication and division in an endless stream, so you build base speed on round numbers before moving on to decimals and fractions. Answer a question and the next one appears immediately, in open ended or multiple choice format, for as long as your chosen duration runs. Chase the target score for your duration until you consistently beat it.",
+"example": null,
+"phases": [
+{
+"t": "Choose your setup",
+"d": "Pick a duration and decide whether you want to type your answers (open ended) or pick them from the options (multiple choice)."
+},
+{
+"t": "Solve the question",
+"d": "Every question is a whole-number calculation: addition, subtraction, multiplication or division."
+},
+{
+"t": "Answer to advance",
+"d": "There is no skipping: submit your answer and the next question appears instantly. The stream of questions never runs out."
+},
+{
+"t": "Beat the target",
+"d": "Work fast but stay accurate until the timer runs out. No calculator; feel free to use pen and paper."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so accuracy matters as much as speed."
+}
+],
+"note": "Your score is correct minus wrong answers within your chosen duration. Aim for the targets: 30 points in 2 minutes, 90 in 6 minutes and 120 in 8 minutes, roughly the pace real trading assessments demand. Your progress history is tracked per duration and per question type, so compare results within the same setup."
+},
+"group": "Mental Math Practice",
+"folder": "01_Games/05 Mental Math Practice/Integers Test"
+},
+"mm-dec": {
+"name": "Decimals Test",
+"label": "Mental Math",
+"time": "~6 min",
+"url": "https://www.tradinginterview.com/courses/mental-arithmetic/quizzes/decimals-test/",
+"overview": "Once round numbers feel comfortable, decimals are the next step, and plenty of candidates find them the hardest part of a mental math test. The Decimals Test drills addition, subtraction, multiplication and division with decimal numbers in an endless stream: answer a question and the next one appears immediately, in open ended or multiple choice format, for as long as your chosen duration runs. Precision under time pressure is the whole game here, so chase the target score for your duration until you consistently beat it.",
+"example": null,
+"phases": [
+{
+"t": "Choose your setup",
+"d": "Pick a duration and decide whether you want to type your answers (open ended) or pick them from the options (multiple choice)."
+},
+{
+"t": "Solve the question",
+"d": "Every question is a decimal calculation: addition, subtraction, multiplication or division, like 2.7 \\* 60."
+},
+{
+"t": "Answer to advance",
+"d": "There is no skipping: submit your answer and the next question appears instantly. The stream of questions never runs out."
+},
+{
+"t": "Beat the target",
+"d": "Work fast but stay accurate until the timer runs out. No calculator; feel free to use pen and paper."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so accuracy matters as much as speed."
+}
+],
+"note": "Your score is correct minus wrong answers within your chosen duration. Aim for the targets: 10 points in 2 minutes, 30 in 6 minutes and 40 in 8 minutes. Decimal questions take longer than integer ones, so the targets are lower but just as demanding. Your progress history is tracked per duration and per question type, so compare results within the same setup."
+},
+"group": "Mental Math Practice",
+"folder": "01_Games/05 Mental Math Practice/Decimals Test"
+},
+"mm-frac": {
+"name": "Fractions Test",
+"label": "Mental Math",
+"time": "~6 min",
+"url": "https://www.tradinginterview.com/courses/mental-arithmetic/quizzes/fractions-test/",
+"overview": "Fractions are where mental math tests separate the field: real assessments love questions like 3/5 \\* … = 18/15, and multiple choices are sometimes presented in their shortest form, or in a longer form. So when you think the answer is 3/18, the corresponding multiple choice answer can be presented as 1/6 or 6/36. The Fractions Test drills addition, subtraction, multiplication and division with fractions in an endless stream: answer a question and the next one appears immediately, in open ended or multiple choice format, for as long as your chosen duration runs. Chase the target score for your duration until you consistently beat it.",
+"example": null,
+"phases": [
+{
+"t": "Choose your setup",
+"d": "Pick a duration and decide whether you want to type your answers (open ended) or pick them from the options (multiple choice)."
+},
+{
+"t": "Solve the question",
+"d": "Every question is a fraction calculation: addition, subtraction, multiplication or division, including fill-the-gap forms."
+},
+{
+"t": "Answer to advance",
+"d": "There is no skipping: submit your answer and the next question appears instantly. The stream of questions never runs out."
+},
+{
+"t": "Beat the target",
+"d": "Work fast but stay accurate until the timer runs out. No calculator; feel free to use pen and paper."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so accuracy matters as much as speed."
+}
+],
+"note": "Your score is correct minus wrong answers within your chosen duration. Aim for the targets: 10 points in 2 minutes, 30 in 6 minutes and 40 in 8 minutes. Fraction questions demand more thinking per answer, so the targets are lower than the integer ones but just as demanding. Your progress history is tracked per duration and per question type, so compare results within the same setup."
+},
+"group": "Mental Math Practice",
+"folder": "01_Games/05 Mental Math Practice/Fractions Test"
+},
+"mm-full": {
+"name": "Full Math Test",
+"label": "Mental Math",
+"time": "~6 min",
+"url": "https://www.tradinginterview.com/courses/mental-arithmetic/quizzes/full-math-test/",
+"overview": "Real first-round math tests do not sort questions by topic: 80 questions in 7 to 10 minutes can jump from a division to a decimal product to a fraction gap-fill. The Full Math Test simulates exactly that by mixing integers, decimals and fractions in one endless stream: answer a question and the next one appears immediately, in open ended or multiple choice format, for as long as your chosen duration runs. Train the presets first, then use this test to sharpen the switching between question types under time pressure.",
+"example": null,
+"phases": [
+{
+"t": "Choose your setup",
+"d": "Pick a duration and decide whether you want to type your answers (open ended) or pick them from the options (multiple choice)."
+},
+{
+"t": "Solve the question",
+"d": "Questions mix all operations across integers, decimals and fractions, so every question can demand a different technique."
+},
+{
+"t": "Answer to advance",
+"d": "There is no skipping: submit your answer and the next question appears instantly. The stream of questions never runs out."
+},
+{
+"t": "Beat the target",
+"d": "Work fast but stay accurate until the timer runs out. No calculator; feel free to use pen and paper."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so accuracy matters as much as speed."
+}
+],
+"note": "Your score is correct minus wrong answers within your chosen duration. Aim for the targets: 15 points in 2 minutes, 45 in 6 minutes and 60 in 8 minutes. The mix makes every question a context switch, which is exactly what a real assessment feels like. Your progress history is tracked per duration and per question type, so compare results within the same setup."
+},
+"group": "Mental Math Practice",
+"folder": "01_Games/05 Mental Math Practice/Full Math Test"
+},
+"mm-custom": {
+"name": "Mental Math Practice",
+"label": "Mental Math",
+"time": "~6 min",
+"url": "https://www.tradinginterview.com/courses/mental-arithmetic/quizzes/mental-math-practice/",
+"overview": "The preset math tests decide what you practice; this one lets you decide. You are not just the test-taker, you are the test-maker: choose which operators to drill, set the number ranges you are comfortable with, decide how many questions include decimals, mix in fractions, and pick any duration up to 15 minutes. The tool then generates a personal stream of questions to solve before the timer runs out. Use it to isolate exactly the weakness a preset test exposed, whether that is dividing decimals or adding large numbers under time pressure.",
+"example": null,
+"phases": [
+{
+"t": "Build your test",
+"d": "Pick a duration, enable the operators you want to train, and tune the number ranges, decimal share and fractions to your level."
+},
+{
+"t": "Generate and start",
+"d": "The tool generates roughly one question per second of your chosen duration. Press start when you are ready."
+},
+{
+"t": "Solve the stream",
+"d": "Answer a question and the next one appears immediately. Type your answer or use the on-screen keypad on mobile. No calculator; feel free to use pen and paper."
+},
+{
+"t": "Review your results",
+"d": "After the timer ends you see every question with your answer, the correct answer, and your average solving time per operator and question type."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so accuracy matters as much as speed."
+}
+],
+"note": "Your score is correct minus wrong answers within your chosen duration, the same rule the preset math tests use. Because you set the difficulty yourself, scores are personal: compare runs against your own earlier attempts with the same settings, not against a leaderboard. The results screen breaks down your average time per operator and per question type so you can see exactly where to focus next."
+},
+"group": "Mental Math Practice",
+"folder": "01_Games/05 Mental Math Practice/Mental Math Practice (Custom Practice)"
+},
+"mt-akuna": {
+"name": "Akuna Capital Math Test",
+"label": "Online Assessment",
+"time": "~8 min",
+"url": "https://www.tradinginterview.com/courses/mental-arithmetic/quizzes/akuna-capital-math-test/",
+"overview": "This tool trains the mental math test of Akuna Capital's 2026-cycle online assessment (HackerRank): 80 open questions in 8 minutes, the format candidates reported until mid-2026. There are no answer choices: you type in every answer yourself. In the 2027 cycle Junior Trader candidates get the HackerRank Trading Test instead, sequences and probability on one 28-minute clock: practise that format with the Akuna Capital Trading Test. Options 201 applicants also report a mental math test, and the speed you build here pays off in every trading interview. Train for both speed and accuracy.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question shows one mental arithmetic problem. There are no answer choices: you type in your answer yourself."
+},
+{
+"t": "Answer in order",
+"d": "Submit your answer to move on. In this practice, questions come one at a time and you cannot skip or go back."
+},
+{
+"t": "Beat the clock",
+"d": "Work through as many of the 80 questions as you can within 8 minutes."
+},
+{
+"t": "No calculator",
+"d": "This is mental arithmetic, so train without a calculator. Feel free to use pen and paper."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so only commit when you are confident."
+},
+{
+"b": "0",
+"t": "Unanswered",
+"d": "Questions you do not reach score nothing, neither for nor against you."
+}
+],
+"note": "Your score is correct answers minus wrong answers across the 80 questions. Because a wrong answer costs a point, guessing wildly hurts you, so balance speed against accuracy the same way you would in the real assessment. This practice tool uses a target score of 56 points."
+},
+"group": "Math Tests",
+"folder": "01_Games/02 Math Tests/Akuna Capital Math Test"
+},
+"mt-ao": {
+"name": "All Options Math Test",
+"label": "Online Assessment",
+"time": "~8 min",
+"url": "https://www.tradinginterview.com/courses/mental-arithmetic/quizzes/all-options-math-test/",
+"overview": "The All Options online assessment includes a timed mental math test, and this tool mirrors it exactly: the same style of questions and the same scoring you will face on the day. You get 80 questions to answer in 8 minutes, one at a time with no skipping, so train for both speed and accuracy.\n\nThis test is part of the online assessment for All Options, officially hosted by Trading Interview.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question shows one mental arithmetic problem (integers, decimals or fractions) with multiple answer choices."
+},
+{
+"t": "Answer in order",
+"d": "Pick the correct option. Questions come one at a time and you cannot skip or go back."
+},
+{
+"t": "Beat the clock",
+"d": "Work through as many of the 80 questions as you can within 8 minutes."
+},
+{
+"t": "No calculator",
+"d": "You cannot use a calculator in the real test, so train without one. Feel free to use pen and paper."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so only commit when you are confident."
+},
+{
+"b": "0",
+"t": "Unanswered",
+"d": "Questions you do not reach score nothing, neither for nor against you."
+}
+],
+"note": "Your score is correct answers minus wrong answers across the 80 questions. Because a wrong answer costs a point, guessing wildly hurts you, so balance speed against accuracy the same way you would in the real assessment."
+},
+"group": "Math Tests",
+"folder": "01_Games/02 Math Tests/All Options Math Test"
+},
+"mt-flow": {
+"name": "Flow Traders Math Test",
+"label": "Online Assessment",
+"time": "~6 min",
+"url": "https://www.tradinginterview.com/courses/mental-arithmetic/quizzes/flow-traders-math-test/",
+"overview": "The Flow Traders online assessment includes a timed mental math test, and this tool mirrors it exactly: the same style of questions and the same scoring you will face on the day. You get 60 questions to answer in 6 minutes, one at a time with no skipping, so train for both speed and accuracy.\n\nThis test is part of the online assessment for Flow Traders, officially hosted by Trading Interview.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question shows one mental arithmetic problem (integers, decimals or fractions) with multiple answer choices."
+},
+{
+"t": "Answer in order",
+"d": "Pick the correct option. Questions come one at a time and you cannot skip or go back."
+},
+{
+"t": "Beat the clock",
+"d": "Work through as many of the 60 questions as you can within 6 minutes."
+},
+{
+"t": "No calculator",
+"d": "You cannot use a calculator in the real test, so train without one. Feel free to use pen and paper."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so only commit when you are confident."
+},
+{
+"b": "0",
+"t": "Unanswered",
+"d": "Questions you do not reach score nothing, neither for nor against you."
+}
+],
+"note": "Your score is correct answers minus wrong answers across the 60 questions. Because a wrong answer costs a point, guessing wildly hurts you, so balance speed against accuracy the same way you would in the real assessment."
+},
+"group": "Math Tests",
+"folder": "01_Games/02 Math Tests/Flow Traders Math Test"
+},
+"seq-easy": {
+"name": "Easy Sequences",
+"label": "Sequences",
+"time": "~25 min",
+"url": "https://www.tradinginterview.com/courses/sequences/quizzes/quiz-easy-sequences/",
+"overview": "After applying to trading firms, you often face a sequences test, and this Easy level is where your preparation starts. You are shown a series of numbers, and your task is to identify the underlying pattern and predict the next number in the sequence. At this level the patterns are the fundamental ones: constant differences, constant multiples, squares, primes and simple sums of previous terms. Questions come in multiple-choice format with free navigation, in a quick 13-question challenge or a full 26-question challenge. The real tests are considerably harder than this Easy mode, so make sure you can complete these flawlessly before advancing to the Medium and Hard levels.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question shows a series of numbers. Identify the underlying pattern in the sequence."
+},
+{
+"t": "Pick your answer",
+"d": "Choose the next number in the sequence from the multiple answer choices."
+},
+{
+"t": "Navigate freely",
+"d": "You can move through the questions and complete them in any order. Skipping is allowed and scores zero for that question."
+},
+{
+"t": "Beat the clock",
+"d": "Pick the quick challenge (13 questions in 12.5 minutes) or the full one (26 questions in 25 minutes). Feel free to use pen and paper, but leave the calculator alone."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so only commit when you are confident."
+},
+{
+"b": "0",
+"t": "Skipped",
+"d": "Skipped questions score nothing, neither for nor against you."
+}
+],
+"note": "Your score is correct answers minus wrong answers, with skips counting zero. At this level you should be aiming for near perfection: the target is 12 out of 13 on the quick challenge and 24 out of 26 on the full one. Hit those consistently and you are ready to step up to Medium Sequences."
+},
+"group": "Sequences Practice",
+"folder": "01_Games/06 Sequences Practice/Easy Sequences"
+},
+"seq-med": {
+"name": "Medium Sequences",
+"label": "Sequences",
+"time": "~25 min",
+"url": "https://www.tradinginterview.com/courses/sequences/quizzes/quiz-medium-sequences/",
+"overview": "Sequences tests are an often-occurring step in trading interviews, and this Medium level is where the patterns start to bite. You are shown a series of numbers, and your task is to identify the underlying pattern and predict the next number in the sequence. Beyond the basics, expect combinations like quadratic growth, alternating or interleaved patterns and Fibonacci-style relations between terms. Questions come in multiple-choice format with free navigation, in a quick 13-question challenge or a full 26-question challenge. The real tests can be equally or more challenging than this level, so perfect your Medium sequences before progressing to the Hard level.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question shows a series of numbers. Identify the underlying pattern in the sequence."
+},
+{
+"t": "Pick your answer",
+"d": "Choose the next number in the sequence from the multiple answer choices."
+},
+{
+"t": "Navigate freely",
+"d": "You can move through the questions and complete them in any order. Skipping is allowed and scores zero for that question."
+},
+{
+"t": "Beat the clock",
+"d": "Pick the quick challenge (13 questions in 12.5 minutes) or the full one (26 questions in 25 minutes). Feel free to use pen and paper, but leave the calculator alone."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so only commit when you are confident."
+},
+{
+"b": "0",
+"t": "Skipped",
+"d": "Skipped questions score nothing, neither for nor against you."
+}
+],
+"note": "Your score is correct answers minus wrong answers, with skips counting zero. Because a wrong answer costs a point, skipping a sequence you cannot crack beats guessing wildly. The target is 11 out of 13 on the quick challenge and 21 out of 26 on the full one. Hit those consistently and you are ready for Hard Sequences."
+},
+"group": "Sequences Practice",
+"folder": "01_Games/06 Sequences Practice/Medium Sequences"
+},
+"seq-hard": {
+"name": "Hard Sequences",
+"label": "Sequences",
+"time": "~25 min",
+"url": "https://www.tradinginterview.com/courses/sequences/quizzes/quiz-hard-sequences/",
+"overview": "If you have applied to trading firms, sequences tests are a common hurdle, and this Hard level is built to match them. You are shown a series of numbers, and your task is to identify the underlying pattern and predict the next number in the sequence. Expect the trickiest patterns: layered rules, interleaved sequences and less familiar relations such as Lucas or Pell style recurrences. Questions come in multiple-choice format with free navigation, in a quick 13-question challenge or a full 26-question challenge. The difficulty closely mirrors what you can expect in the real tests, so your scores here are a good representation of how well you are prepared.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question shows a series of numbers. Identify the underlying pattern in the sequence."
+},
+{
+"t": "Pick your answer",
+"d": "Choose the next number in the sequence from the multiple answer choices."
+},
+{
+"t": "Navigate freely",
+"d": "You can move through the questions and complete them in any order. Skipping is allowed and scores zero for that question."
+},
+{
+"t": "Beat the clock",
+"d": "Pick the quick challenge (13 questions in 12.5 minutes) or the full one (26 questions in 25 minutes). Feel free to use pen and paper, but leave the calculator alone."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so only commit when you are confident."
+},
+{
+"b": "0",
+"t": "Skipped",
+"d": "Skipped questions score nothing, neither for nor against you."
+}
+],
+"note": "Your score is correct answers minus wrong answers, with skips counting zero. At this difficulty, knowing when to skip is part of the skill: a wrong answer costs a point, so let go of a sequence you cannot crack. The target is 8 out of 13 on the quick challenge and 16 out of 26 on the full one, in line with what a strong candidate scores on the real assessments."
+},
+"group": "Sequences Practice",
+"folder": "01_Games/06 Sequences Practice/Hard Sequences"
+},
+"st-akuna": {
+"name": "Akuna Capital Sequences Test",
+"label": "Online Assessment",
+"time": "~12 min",
+"url": "https://www.tradinginterview.com/courses/sequences/quizzes/akuna-capital-sequences-test/",
+"overview": "This tool trains the sequences test of Akuna Capital's 2026-cycle online assessment, which came next to the mental math test: 24 questions in 12 minutes, the format candidates reported until mid-2026. It is not multiple choice: you type in each answer yourself. Expect more than plain number sequences, as our set also has letter sequences. In the 2027 cycle the sequences are the first half of the HackerRank Trading Test, 30 sequences and then 30 probability questions on one 28-minute clock: practise that format with the Akuna Capital Trading Test, which draws its sequences from the same set.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question shows a sequence. Identify the underlying pattern; it can be made of numbers or of letters."
+},
+{
+"t": "Type your answer",
+"d": "Enter the next element of the sequence in open form. There are no answer options to choose from."
+},
+{
+"t": "Navigate freely",
+"d": "You can move through the questions and complete them in any order. Skipping is allowed and scores zero for that question."
+},
+{
+"t": "Beat the clock",
+"d": "Work through the 24 questions within 12 minutes. Feel free to use pen and paper, but leave the calculator alone."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so only commit when you are confident."
+},
+{
+"b": "0",
+"t": "Skipped",
+"d": "Skipped questions score nothing, neither for nor against you."
+}
+],
+"note": "Your score is correct answers minus wrong answers across the 24 questions, with skips counting zero. Because a wrong answer costs a point, skipping a sequence you cannot crack beats guessing wildly. Aim for at least 14 points to be in good shape for the real assessment."
+},
+"group": "Sequences Tests",
+"folder": "01_Games/03 Sequences Tests/Akuna Capital Sequences Test"
+},
+"st-ao": {
+"name": "All Options Sequences Test",
+"label": "Online Assessment",
+"time": "~25 min",
+"url": "https://www.tradinginterview.com/courses/sequences/quizzes/all-options-sequences-test/",
+"overview": "The All Options online assessment includes a sequences test for every trading and research role, and this tool mirrors it exactly: the same style of questions and the same scoring you will face on the day. You are shown a series of numbers, and your task is to identify the underlying pattern and predict the next number in the sequence. You get 26 questions to answer in 25 minutes, in multiple-choice format with free navigation.\n\nThis test is part of the online assessment for All Options, officially hosted by Trading Interview.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question shows a series of numbers. Identify the underlying pattern in the sequence."
+},
+{
+"t": "Pick your answer",
+"d": "Choose the next number in the sequence from the multiple answer choices."
+},
+{
+"t": "Navigate freely",
+"d": "You can move through the questions and complete them in any order. Skipping is allowed and scores zero for that question."
+},
+{
+"t": "Beat the clock",
+"d": "Work through the 26 questions within 25 minutes. Feel free to use pen and paper, but leave the calculator alone."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so only commit when you are confident."
+},
+{
+"b": "0",
+"t": "Skipped",
+"d": "Skipped questions score nothing, neither for nor against you."
+}
+],
+"note": "Your score is correct answers minus wrong answers across the 26 questions, with skips counting zero. Because a wrong answer costs a point, skipping a sequence you cannot crack beats guessing wildly, so balance speed against accuracy the same way you would in the real assessment."
+},
+"group": "Sequences Tests",
+"folder": "01_Games/03 Sequences Tests/All Options Sequences Test"
+},
+"st-flow": {
+"name": "Flow Traders Sequences Test",
+"label": "Online Assessment",
+"time": "~25 min",
+"url": "https://www.tradinginterview.com/courses/sequences/quizzes/flow-traders-sequences/",
+"overview": "The Flow Traders online assessment includes a sequences test alongside the math test, and this tool mirrors it exactly: the same style of questions and the same scoring you will face on the day. You are shown a series of numbers, and your task is to identify the underlying pattern and predict the next number in the sequence. You get 26 questions to answer in 25 minutes, in multiple-choice format with free navigation. Pass both the math and sequences tests and you advance to the HR round.\n\nThis test is part of the online assessment for Flow Traders, officially hosted by Trading Interview.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question shows a series of numbers. Identify the underlying pattern in the sequence."
+},
+{
+"t": "Pick your answer",
+"d": "Choose the next number in the sequence from the multiple answer choices."
+},
+{
+"t": "Navigate freely",
+"d": "You can move through the questions and complete them in any order. Skipping is allowed and scores zero for that question."
+},
+{
+"t": "Beat the clock",
+"d": "Work through the 26 questions within 25 minutes. Feel free to use pen and paper, but leave the calculator alone."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so only commit when you are confident."
+},
+{
+"b": "0",
+"t": "Skipped",
+"d": "Skipped questions score nothing, neither for nor against you."
+}
+],
+"note": "Your score is correct answers minus wrong answers across the 26 questions, with skips counting zero. Because a wrong answer costs a point, skipping a sequence you cannot crack beats guessing wildly, so balance speed against accuracy the same way you would in the real assessment."
+},
+"group": "Sequences Tests",
+"folder": "01_Games/03 Sequences Tests/Flow Traders Sequences Test"
+},
+"co-akuna-tt": {
+"name": "Round 1 – Trading Test",
+"label": "Online Assessment",
+"time": "~28 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/akuna-capital/topic/round-1-first-online-assessment/quizzes/round-1-trading-test-akuna/",
+"overview": "Akuna Capital's first online test for Junior Trader candidates is the HackerRank Trading Test: 30 sequences first, then 30 probability betting questions, on one 28-minute clock. There is no break between the two parts: the probability questions follow the sequences on the same clock. At about 28 seconds a question, careful work on the sequences leaves little time for the probability half, and one candidate only found the probability questions after finishing all 30 sequences.\nThe probability questions are framed as bets: you win $1 if an event happens, and you enter the price that makes the bet fair. That price is the probability of the event, and for a bet that pays a random amount it is the expected payout. This test gives you short probability and expected-value questions from our question bank instead, with typed answers: the same maths, asked directly.\nTo work on one half on its own, pick Sequences, 30 questions in 13 minutes, or Probability Betting, 30 questions in 15 minutes. Together they make the 28 minutes of the full test: finish the sequences in 13 minutes and 15 are left for the probability questions.",
+"example": null,
+"phases": [
+{
+"t": "Sequences first",
+"d": "Questions 1 to 30 are number and letter sequences. Type the term that comes next."
+},
+{
+"t": "Then probability betting",
+"d": "Questions 31 to 60 are short probability and expected-value questions from our question bank. Type a whole number, a decimal, a fraction such as 5/12 or a percentage, and give a decimal to at least 3 significant figures."
+},
+{
+"t": "One clock, free navigation",
+"d": "Both sections share one 28-minute clock and there is no break between them. Jump to any question with the numbered chips, skip and come back, and submit when you are done."
+},
+{
+"t": "Pace yourself",
+"d": "You have about 28 seconds a question. Skip a sequence you cannot crack quickly, so the probability half gets its share of the time."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point, in both sections. A probability answer counts when it equals the correct one or matches it to the decimals the answer is given in, so 5/7 and 0.7143 both count for 0.714."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so only commit when you are confident."
+},
+{
+"b": "0",
+"t": "Skipped or not answered",
+"d": "Questions you skip or do not reach score nothing, neither for nor against you."
+}
+],
+"note": "Akuna does not publish its scoring. Our practice scores correct answers minus wrong answers across the 60 questions, with skipped and unanswered questions counting zero, so skipping a question you cannot crack beats guessing. The results show each section's score, and the review lists every question with the correct answer, the explanation of each sequence and the full solution of each probability question. This practice tool uses a target score of 30 points for the full test and 15 for each section on its own."
+},
+"group": "Company Assessments",
+"folder": "01_Games/01 Company Assessments/Akuna Capital Trading Test (HackerRank)"
+},
+"co-akuna-abc": {
+"name": "Round 2 – ABC Game",
+"label": "Online Assessment",
+"time": "~13 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/akuna-capital/topic/round-3-vidcruiter-video-interview/quizzes/akuna-assessment/",
+"overview": "Akuna's letter game is the second online test for Junior Trader candidates. In the 2027 cycle it runs on Canditech as the JT ABC Game; until 2026 it ran on VidCruiter. This tool mirrors it. You get a series of 18 questions on the letter grid that mix multiple-choice and open-ended formats, gradually increasing in difficulty: pick the bet with the highest expected payout, work out expected values, and keep track of the grid when letters change or rows move. Every question is individually timed, from 25 to 60 seconds, and runs on its own clock: when the timer ends the question is skipped and you move on, with no way to go back. There are no extra points for answering quickly, so the skill it trains is staying accurate and composed under a per-question countdown.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Questions appear one at a time in either multiple-choice or open-ended format. The set gradually gets harder as you progress."
+},
+{
+"t": "Answer before the clock",
+"d": "Each question has its own timer, between 25 and 60 seconds. You get no extra points for speed, so use the time to answer as accurately as you can."
+},
+{
+"t": "No going back",
+"d": "You cannot navigate back to previous questions. When a timer runs out the question is skipped immediately and scores zero."
+},
+{
+"t": "Finish the set",
+"d": "Work through all 18 questions in one sitting. Feel free to use pen and paper as you go. Candidates report a short video at the end in which you explain your thinking, so practise explaining your choices out loud. On VidCruiter, until 2026, some also got a short behavioural question on camera."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "0",
+"t": "Wrong answer",
+"d": "A wrong answer costs nothing, so there is no penalty for committing to your best guess."
+},
+{
+"b": "0",
+"t": "Time runs out",
+"d": "If the timer runs out the question is skipped immediately and scores zero for that question."
+}
+],
+"note": "Your score is the number of correct answers across the 18 questions, with wrong answers and timeouts scoring zero. Because a wrong answer costs nothing, always lock in your best answer before the timer ends rather than leaving a question blank."
+},
+"group": "Company Assessments",
+"folder": "01_Games/01 Company Assessments/Akuna Capital ABC Game (Canditech formerly VidCruiter)"
+},
+"co-citadel": {
+"name": "Round 1 – Citadel Securities Online Assessment",
+"label": "Online Assessment",
+"time": "~30 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/citadel-securities/topic/citadel-securities-online-assessment/quizzes/citadel-securities-online-assessment/",
+"overview": "The online assessment is the first step for most applicants for quant trading roles at Citadel Securities: probability, expected value, statistics, combinatorics and quick estimation. Citadel Securities does not publish the length; this practice gives you 15 questions in 30 minutes, in multiple-choice format. Train until you can work through the full set comfortably within the limit.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question presents a probability problem, a logical brain teaser or a math question."
+},
+{
+"t": "Pick your answer",
+"d": "Choose your answer from the multiple answer choices."
+},
+{
+"t": "Navigate freely",
+"d": "You can move through the questions and complete them in any order. Skipping is allowed and scores zero for that question."
+},
+{
+"t": "Beat the clock",
+"d": "Work through the 15 questions within 30 minutes. Feel free to use pen and paper, but leave the calculator alone."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so only commit when you are confident."
+},
+{
+"b": "0",
+"t": "Skipped",
+"d": "Skipped questions score nothing, neither for nor against you."
+}
+],
+"note": "Your practice score is correct answers minus wrong answers across the 15 questions, with skips counting zero. The real scoring is not public. Because a wrong answer costs a point here, skipping a question you cannot crack beats guessing wildly, so balance speed against accuracy."
+},
+"group": "Company Assessments",
+"folder": "01_Games/01 Company Assessments/Citadel Securities Online Assessment"
+},
+"co-drw": {
+"name": "DRW Online Assessment",
+"label": "Online Assessment",
+"time": "~45 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/drw/topic/drw-online-assessment/quizzes/drw-online-assessment/",
+"overview": "The online assessment is the first barrier for applicants for the quant trading role at DRW, and this tool prepares you for it: 6 multiple-choice questions to answer in 45 minutes. Like the real test, they are mostly probability, and some are standard while others are hard unless you have seen similar problems before. With 7.5 minutes per question, train until you can reason through each one carefully within the limit.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Most questions are probability problems, such as expected value or conditional probability, with the occasional math question."
+},
+{
+"t": "Pick your answer",
+"d": "Choose your answer from the multiple answer choices."
+},
+{
+"t": "Navigate freely",
+"d": "You can move through the questions and complete them in any order. Skipping is allowed and scores zero for that question."
+},
+{
+"t": "Take your time, but not too much",
+"d": "Work through the 6 questions within 45 minutes. Feel free to use pen and paper."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "0",
+"t": "Wrong answer",
+"d": "Wrong answers cost nothing, so it pays to attempt every question."
+},
+{
+"b": "0",
+"t": "Skipped",
+"d": "Skipped questions score nothing, neither for nor against you."
+}
+],
+"note": "Your score is simply the number of correct answers across the 6 questions. There is no negative marking, so an educated guess is always better than leaving a question blank. With only 6 questions every single one carries real weight, so use the generous time limit to think each answer through."
+},
+"group": "Company Assessments",
+"folder": "01_Games/01 Company Assessments/DRW Online Assessment"
+},
+"co-davinci": {
+"name": "Round 1 – Practice Online Assessment",
+"label": "Online Assessment",
+"time": "~12 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/da-vinci/topic/round-1-da-vinci-online-assessment/quizzes/da-vinci-derivatives-test/",
+"overview": "Da Vinci's numerical quiz for Graduate Trader and Graduate Quant applications has 20 questions in 12 minutes: mental arithmetic, approximations and quick probability, without a calculator. You can take it only once, so practise until you are ready. Summer 2027 interns get a video introduction and an AI trading challenge instead.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question is a probability problem or a short math puzzle from our question bank. Train the mental arithmetic and approximations with Mental Math Practice."
+},
+{
+"t": "Pick your answer",
+"d": "Choose your answer from the multiple answer choices."
+},
+{
+"t": "Navigate freely",
+"d": "You can move through the questions and complete them in any order. Skipping is allowed and scores zero for that question."
+},
+{
+"t": "Beat the clock",
+"d": "Work through the 20 questions within 12 minutes. Feel free to use pen and paper, but leave the calculator alone."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so only commit when you are confident."
+},
+{
+"b": "0",
+"t": "Skipped",
+"d": "Skipped questions score nothing, neither for nor against you."
+}
+],
+"note": "Your score is correct answers minus wrong answers across the 20 questions, with skips counting zero. Because a wrong answer costs a point, a wild guess is worse than skipping, but with only 36 seconds per question on average you cannot afford to hesitate either. Balance speed against accuracy the same way you would in the real assessment."
+},
+"group": "Company Assessments",
+"folder": "01_Games/01 Company Assessments/Da Vinci Online Assessment"
+},
+"co-fiverings": {
+"name": "Five Rings Online Assessment",
+"label": "Online Assessment",
+"time": "~17 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/five-rings/topic/five-rings-online-assessment/quizzes/five-rings-online-assessment/",
+"overview": "Five Rings' online assessment is a HackerRank test of 17 questions with one fixed minute each. The questions are mostly fast mental maths and estimation, such as roots, logarithms, counting with a shortcut and the area or length of a curve, with some probability and expected value. You type every answer and save it with Save and proceed before its minute runs out: an answer you typed but did not save does not count. This practice test runs the same way, with questions from our question bank, and shows the full solution to every question afterwards. You can also practise one part on its own: estimation, exact maths or probability.",
+"example": null,
+"phases": [
+{
+"t": "One minute per question",
+"d": "Each question has its own minute, and time you save on one question does not carry over to the next. When the minute runs out, the next question starts and there is no going back."
+},
+{
+"t": "Type and save your answer",
+"d": "Type a number, a fraction such as 5/12 or a percentage, and click Save and proceed or press Enter. An answer that is still in the field when the minute ends does not count."
+},
+{
+"t": "Estimate and move on",
+"d": "Many questions cannot be worked out exactly within a minute. Look for the shortcut, such as a known constant, a series or a simple bound, and commit to your best estimate."
+},
+{
+"t": "Practise without a calculator",
+"d": "Work in your head or on paper, so the shortcuts become automatic."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "An estimation question says so: any answer within 5% of the true value counts. Every other question needs the correct answer, to the precision it asks for; a fraction such as 4/3 also counts for 1.33."
+},
+{
+"b": "0",
+"t": "Wrong answer",
+"d": "Wrong answers cost nothing in this practice version, so a reasoned estimate always beats an empty field."
+},
+{
+"b": "0",
+"t": "No saved answer",
+"d": "A question you move past without an answer, or whose minute runs out before you save, scores nothing."
+}
+],
+"note": "Your score is the number of correct answers, out of 17 in the full test. Five Rings does not publish how the real test is scored; candidates report that you are not expected to hit the exact value on the estimation questions, only to get close, and that you need a high score to be invited to the interviews. The review shows every question with your answer, the correct answer and a full solution, and for an estimation question how far off your answer was."
+},
+"group": "Company Assessments",
+"folder": "01_Games/01 Company Assessments/Five Rings Online Assessment"
+},
+"co-imc": {
+"name": "IMC HackerRank Test",
+"label": "Online Assessment",
+"time": "~12 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/imc/topic/round-1-online-assessment/quizzes/imc-hackerrank-test/",
+"overview": "For its Amsterdam Quantitative Trader internship, IMC Trading follows its SHL test with a short HackerRank test of logic and mathematics questions: candidates who pass the SHL test get the invitation a few hours later. Candidates for some other European trading roles, such as Graduate Quantitative Trader and Trader Assistant, report a similar test. US internship candidates have not reported this test.\nThe test is four questions, three minutes each, with typed answers: probability questions and maths brainteasers of medium to hard difficulty. There are no options to pick from, and time you don't use on one question does not carry over to the next, so spotting the quick route matters more than advanced theory.\nThe full practice test gives you four questions from our question bank every run, three minutes each, in a random order: one medium or hard maths brainteaser, two short medium probability questions and one longer medium probability question, on expected values, conditional probability, combinatorics and more. Extended practice (10 questions) and Long practice (20 questions) use the same three kinds of question and the same three-minute clock. Every run skips the questions you have already had until you have seen them all. Every answer is marked at the end, with the correct answer and the full solution from the question bank.\nIMC's Interview Conduct Policy says technical assessments can run on a monitored platform that records your screen, so practice in one sitting, without notes. Feel free to use pen and paper.",
+"example": {
+"title": "Example",
+"lead": "The full test, one minute and five seconds into question 2. You type the answer and press Enter or Submit; question 3 opens straight away.",
+"after": "The product of the three dice is odd only when all three dice are odd, which happens with probability (1/2)³ = 1/8. Every other roll gives an even product, so the answer is 1 − 1/8 = 7/8, or 0.875."
+},
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question is a probability problem or a maths brainteaser in a few sentences. Read it once carefully: most lost points come from answering a slightly different question."
+},
+{
+"t": "Work it out",
+"d": "Feel free to use pen and paper. Set up the sample space or the equation first, then do the arithmetic."
+},
+{
+"t": "Type your answer",
+"d": "Type a whole number, a decimal, a fraction such as 5/12 or a percentage. Give a decimal to at least 3 significant figures, or round it the way the question asks. Press Enter or Submit to lock it in and move straight on to the next question."
+},
+{
+"t": "Watch the clock",
+"d": "Each question has its own three-minute clock. Time you save does not carry over, and there is no going back. When the clock runs out, whatever you have typed is submitted."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "A whole number, decimal, fraction or percentage that matches the answer in our question bank: exactly, to the decimals that answer is given in, or rounded correctly to at least 3 significant figures."
+},
+{
+"b": "0",
+"t": "Wrong or unanswered",
+"d": "A wrong answer, or a clock that runs out on an empty field, scores nothing. Nothing is marked during the run."
+},
+{
+"b": "%",
+"t": "Score",
+"d": "Runs are compared on questions correct; the results also show your average time per question and how many questions went unanswered."
+}
+],
+"note": "Your score is the number of correct answers, marked against the answer stored in our question bank. A fraction counts when it has the same value, so 5/7 counts for 0.714. A decimal or percentage counts when it matches that answer to the decimals it is given in (0.7143 or 71.4% for 0.714), or when it has at least 3 significant figures and the answer rounds to it (0.313 for 0.3125). When the clock runs out, an answer in the field is submitted if it can be read; an empty or unreadable field counts as unanswered."
+},
+"group": "Company Assessments",
+"folder": "01_Games/01 Company Assessments/IMC HackerRank Test"
+},
+"co-mako": {
+"name": "Round 1 – Aptitude Test",
+"label": "Online Assessment",
+"time": "~15 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/mako/topic/round-1-online-assessment-mako/quizzes/mako-aptitude-test/",
+"overview": "Mako sends its online test as soon as you apply: quick math and logic questions (algebra, combinatorics, logical reasoning and decoding text) under tight time pressure. This practice gives you 37 questions in 15 minutes, in multiple-choice format, so keep moving and do not get stuck.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question presents a probability problem, a logical brain teaser or a math question."
+},
+{
+"t": "Pick your answer",
+"d": "Choose your answer from the multiple answer choices."
+},
+{
+"t": "Navigate freely",
+"d": "You can move through the questions and complete them in any order. Skipping is allowed and scores zero for that question."
+},
+{
+"t": "Beat the clock",
+"d": "Work through the 37 questions within 15 minutes. Feel free to use pen and paper, but leave the calculator alone."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "0",
+"t": "Wrong answer",
+"d": "Wrong answers cost nothing, so it pays to attempt every question."
+},
+{
+"b": "0",
+"t": "Skipped or unfinished",
+"d": "Questions you skip or do not reach score nothing, neither for nor against you."
+}
+],
+"note": "Your score is simply the number of correct answers across the 37 questions. There is no negative marking, so an educated guess is always better than leaving a question blank. Fifteen minutes for 37 questions leaves under 25 seconds per question, so keep moving and do not get stuck."
+},
+"group": "Company Assessments",
+"folder": "01_Games/01 Company Assessments/Mako Aptitude Test"
+},
+"co-maven": {
+"name": "Round 1 – Maven Securities Numerical Test",
+"label": "Online Assessment",
+"time": "~22 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/maven-securities/topic/round-1-online-assessment-maven-securities/quizzes/round-1-numerical-test-maven/",
+"overview": "Maven Securities' numerical test is one online test in timed sections: probability, speed maths and sequences, then a confidence-interval estimate as the last question. This test runs it as candidates reported it for the 2027 cycle, each section on its own clock. The directions ban pen and paper, a calculator and any other help for every section. Questions come one at a time and there is no going back. Each section ends when its last question is answered or its time runs out, and you start the next one yourself, so you can take a short break. To work on one part, pick a section on its own: it runs with the same clock and rules.",
+"example": null,
+"phases": [
+{
+"t": "Probability",
+"d": "20 questions in 10 minutes, multiple choice. At about 30 seconds a question there is no time to work problems out, so you need to recognise standard problems and know their answers: skip a question you cannot place quickly."
+},
+{
+"t": "Speed Maths",
+"d": "50 questions in 5 minutes: 4-digit additions and subtractions, 2-digit multiplications, percentages and a few divisions. Type each answer and press Enter. There is no skipping."
+},
+{
+"t": "Sequences",
+"d": "30 basic number and letter sequences in 6 minutes, multiple choice: steady steps, doubling, squares, primes, letter patterns. Pick the term that comes next."
+},
+{
+"t": "Confidence Interval",
+"d": "The last question: estimate a quantity, such as the height of a mountain or the number of Airbnb listings worldwide, with a lower and an upper bound. Candidates have not reported the confidence level, so here you give a range you are 90% sure holds the true value. Type 2.5k, 40m or 1.2bn for thousands, millions or billions."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point, in every section. A confidence interval is correct when the true value lies inside it and the upper bound is at most 10 times the lower bound: a range that holds anything does not count. Some quantities have a looked-up value; the others are estimation questions, scored against our best estimate."
+},
+{
+"b": "-1",
+"t": "Wrong multiple-choice answer",
+"d": "A wrong answer in probability or sequences costs a point, so skip when you are not sure."
+},
+{
+"b": "0",
+"t": "Wrong speed maths answer or interval, skipped or not reached",
+"d": "A wrong speed maths answer or confidence interval costs nothing, and neither does a skipped question or one the clock did not let you reach."
+}
+],
+"note": "Your score is the sections added up: correct minus wrong answers in the multiple-choice sections, plus correct speed maths answers and a correct interval. The maximum is 101. The results show each section's score, and the review lists every question with the correct answer, the full solution for the probability questions, and for the interval the sources of the value or a worked estimate."
+},
+"group": "Company Assessments",
+"folder": "01_Games/01 Company Assessments/Maven Securities Numerical Test"
+},
+"co-sig": {
+"name": "Round 1 – SIG Problem Solving Assessment",
+"label": "Online Assessment",
+"time": "~60 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/sig/topic/round-1-online-assessment-sig/quizzes/sig-problem-solving-assessment/",
+"overview": "SIG's online assessment for Quantitative Trading and Quantitative Research roles has 17 questions in 60 minutes: mostly probability and expected value, plus brain teasers and logic puzzles. You can answer them in any order, they get harder towards the end, and a calculator, pen and paper are allowed. This practice gives you 17 questions in 60 minutes, so the emphasis is on careful, correct problem-solving rather than speed.",
+"example": null,
+"phases": [
+{
+"t": "Read the question",
+"d": "Each question is a puzzle or a probability problem, in the style of the real Problem Solving Assessment."
+},
+{
+"t": "Pick your answer",
+"d": "Choose the correct option from the multiple answer choices."
+},
+{
+"t": "Navigate freely",
+"d": "You can move through the questions and complete them in any order. Skipping is allowed and scores zero for that question."
+},
+{
+"t": "Beat the clock",
+"d": "Work through the 17 questions within 60 minutes. A calculator, pen and paper are allowed."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct answer",
+"d": "Each correct answer adds one point."
+},
+{
+"b": "-1",
+"t": "Wrong answer",
+"d": "Each wrong answer subtracts one point, so only commit when you are confident."
+},
+{
+"b": "0",
+"t": "Skipped",
+"d": "Skipped questions score nothing, neither for nor against you."
+}
+],
+"note": "Your practice score is correct answers minus wrong answers across the 17 questions, with skips counting zero. SIG does not publish how the real assessment is scored. Because a wrong answer costs a point here, skipping a puzzle you cannot crack beats guessing wildly. You have plenty of time per question, so use it: careful, correct reasoning wins this assessment."
+},
+"group": "Company Assessments",
+"folder": "01_Games/01 Company Assessments/SIG Problem Solving Assessment"
+},
+"dv-etf": {
+"name": "ETF Market Making Exercises",
+"label": "Market Making Trainer",
+"time": "~10 min",
+"url": "https://www.tradinginterview.com/courses/derivatives-theory/lessons/etf-pricing-and-how-to-trade-on-price-inefficiencies/quizzes/etf-market-making-exercises/",
+"overview": "The ETF Market Making Exercises train the arithmetic an ETF desk runs all day. Every stock has a market cap (price times shares), a basket is the sum of those market caps, and an ETF is worth that basket divided by its index ratio. From that one identity follow the three skills the exercises isolate: pricing (push a market cap shock through the ratio), hedging (size the stock, sub-ETF and total-ETF legs that flatten a position) and arbitrage spotting (compare the market bid and offer with fair value and take the edge). Each exercise is ten random questions with instant feedback and a worked solution. The scenario run strings the same moves into one timed session: build the baskets, price two ETFs, reprice on news, quote, get lifted, hedge, hunt the arbitrage, size to the thinnest leg and settle.\n\nWhat's Covered\n\n1\n\nPrice calculation\nMarket cap = price × shares. Fair value = basket market cap / index ratio. A stock shock moves the ETF by its market cap change divided by the ratio.\n\n2\n\nHedging\nOne ETF share carries shares / index ratio of every component. Size stock hedges from that, and hedge one ETF with another on the same basket through the ratio of their index ratios.\n\n3\n\nArbitrage spotting\nBuy when the offer sits below fair value, sell when the bid sits above it, make no trade when fair value is inside the market. The edge is the distance to fair value.\n\n4\n\nScenario run\nOne evolving ETF book run against the clock. Nothing is graded until the end; then every step comes back with your answer, the right one and the working.",
+"example": null,
+"phases": [],
+"scoring": {
+"items": [
+{
+"b": "10",
+"t": "Exercise score",
+"d": "Ten questions per run, one point each. Type the number and, where asked, pick the side. Every answer is followed by the worked solution."
+},
+{
+"b": "%",
+"t": "Scenario score",
+"d": "Every part of every step counts once. Blanks count as wrong, and the clock ends the run where it stands."
+},
+{
+"b": "Best",
+"t": "Progress per exercise",
+"d": "Your best run, run count and last ten scores are kept per exercise. Nothing is ranked against other players."
+}
+],
+"note": "There is no leaderboard for the exercises: the target is a clean ten out of ten on each exercise and a full-marks scenario run, not a rank. Numbers are randomised on every run, so re-running never repeats a question."
+},
+"group": "Derivatives Exercises",
+"folder": "01_Games/07 Derivatives Exercises/ETF Market Making Exercises"
+},
+"dv-fut": {
+"name": "Futures & Basis Exercises",
+"label": "Market Making Trainer",
+"time": "~10 min",
+"url": "https://www.tradinginterview.com/courses/derivatives-theory/lessons/futures-pricing-cost-of-carry-basis-and-cash-and-carry-arbitrage/quizzes/futures-basis-exercises/",
+"overview": "The Futures & Basis Exercises train pricing a future from its spot. With simple interest the fair future is spot times one plus net carry times time, where net carry is financing minus the income the asset pays. The basis is future minus spot and shrinks to zero at delivery. The exercises isolate fair value and basis (including how the basis converges), carry and the curve (net carry, contango and backwardation, the commodity case with storage and convenience yield) and cash-and-carry arbitrage (rich or cheap against fair value, which legs lock it, profit per unit and per contract). The scenario run follows one index future from carry to settlement: fair value, the arbitrage, the ETF route into the basket, quoting, hedging a fill, basis decay halfway to delivery, a dividend shock and the final P&L.\n\nWhat's Covered\n\n1\n\nFair value & basis\nF = S × (1 + (r − q) × T). Basis = F − S, and it decays in proportion to time left.\n\n2\n\nCarry & the curve\nNet carry = financing − income (plus storage, minus convenience yield for commodities). Positive carry means contango, negative means backwardation.\n\n3\n\nCash-and-carry arb\nFuture rich: buy spot, sell the future, carry to delivery. Future cheap: the reverse. Profit per unit is the gap to fair value, per contract times the multiplier.\n\n4\n\nScenario run\nOne index future taken from carry to settlement against the clock. You price it, spot the arb, route through the ETF, quote, hedge a fill, watch the basis decay, absorb a dividend change and book the P&L, with the working shown at the end.",
+"example": null,
+"phases": [],
+"scoring": {
+"items": [
+{
+"b": "10",
+"t": "Exercise score",
+"d": "Ten questions per run, one point each. Type the number and, where asked, pick the side. Every answer is followed by the worked solution."
+},
+{
+"b": "%",
+"t": "Scenario score",
+"d": "Every part of every step counts once. Blanks count as wrong, and the clock ends the run where it stands."
+},
+{
+"b": "Best",
+"t": "Progress per exercise",
+"d": "Your best run, run count and last ten scores are kept per exercise. Nothing is ranked against other players."
+}
+],
+"note": "There is no leaderboard for the exercises: the target is a clean ten out of ten on each exercise and a full-marks scenario run, not a rank. Numbers are randomised on every run, so re-running never repeats a question."
+},
+"group": "Derivatives Exercises",
+"folder": "01_Games/07 Derivatives Exercises/Futures and Basis Exercises"
+},
+"dv-be": {
+"name": "Options Breakeven Calculations",
+"label": "Market Making Trainer",
+"time": "~8 min",
+"url": "https://www.tradinginterview.com/courses/derivatives-theory/lessons/hedging-options/quizzes/options-breakeven-calculations/",
+"overview": "A classic trading interview question: you buy a block of calls or puts, hedge them to delta neutral in shares, and are asked where the stock has to trade at expiration for the whole position to break even. The trap is that the hedge does not disappear. On the option's side the option goes to a delta of one against your shares, so only the net delta works for you; on the other side the option expires worthless and only the hedge earns the premium back. Every run has different scenarios. You can expect questions about different topics, like the delta, how to hedge the delta-exposure, breakeven calculations on both sides and the worst-case loss. Pick calls, puts or a mix, and read the worked solution after every answer to learn from them.",
+"example": null,
+"phases": [
+{
+"t": "Pick your options",
+"d": "Choose calls, puts or a mix. That sets which side of the market the scenarios are built on, and which way the hedge goes."
+},
+{
+"t": "Three scenarios",
+"d": "Each scenario is a stock, a strike, a premium and a block of options, with a short chain of technical questions: delta, the share hedge, the worst-case loss and the breakeven on both sides. A worked solution follows every answer."
+},
+{
+"t": "Review",
+"d": "The run closes with a question-by-question review: your answer next to the right one, the scenario it belonged to and the full working, so you can see where a calculation went wrong."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Per question",
+"d": "Type the price, delta or dollar amount, and pick buy or sell where asked. Prices to the cent, shares to the whole share."
+},
+{
+"b": "%",
+"t": "Run score",
+"d": "Three scenarios of three or four questions, so a run is nine to twelve questions. The score is the share you got right."
+},
+{
+"b": "Best",
+"t": "Progress per mode",
+"d": "Your best run, run count and last ten scores are kept per mode. Nothing is ranked against other players."
+}
+],
+"note": "There is no leaderboard: the target is a 100% run in every mode. Stock prices, strikes, premiums, deltas and position sizes are randomised on every run, so re-running never repeats a scenario."
+},
+"group": "Derivatives Exercises",
+"folder": "01_Games/07 Derivatives Exercises/Options Breakeven Calculations"
+},
+"dv-omm": {
+"name": "Options Market Making Exercises",
+"label": "Market Making Trainer",
+"time": "~10 min",
+"url": "https://www.tradinginterview.com/courses/derivatives-theory/lessons/options-on-the-desk-quick-pricing-parity-trades-and-hedging-in-shares/quizzes/options-market-making-exercises/",
+"overview": "The Options Market Making Exercises cover the mental arithmetic behind quoting options. Fast pricing uses the desk rule of thumb for an at-the-money straddle, 0.8 × S × σ × √T, and splits any premium into intrinsic and time value. Put-call parity, with rates and dividends set to zero so it stays mental, prices the missing call or put and exposes a rich or cheap combo that a conversion or reversal locks in. Greeks & hedging asks for the delta of in, at and out-of-the-money options, the sign of each Greek for long and short positions, and the net delta of a book of contracts in shares. The scenario run takes one book from pricing the straddle through quoting, getting lifted, hedging, re-hedging after a move, reading the Greeks, theta and settlement.\n\nWhat's Covered\n\n1\n\nFast pricing\nStraddle ≈ 0.8 × S × σ × √T, the ATM call or put is half of it. Intrinsic value is what exercise pays now; time value is the rest of the premium.\n\n2\n\nPut-call parity\nC − P = S − K with zero rates and no dividends. When the market combo differs from S − K, the conversion or reversal collects the difference.\n\n3\n\nGreeks & hedging\nDeltas run 0 to 1 for calls and 0 to −1 for puts. Long options are long gamma and vega, short theta. Net delta in shares = Σ sign × contracts × delta × 100.\n\n4\n\nScenario run\nOne book of calls run against the clock. You price the straddle, quote, get lifted, hedge, re-hedge after a move, sign the Greeks, count theta and settle, with the working shown at the end.",
+"example": null,
+"phases": [],
+"scoring": {
+"items": [
+{
+"b": "10",
+"t": "Exercise score",
+"d": "Ten questions per run, one point each. Type the number and, where asked, pick the side. Every answer is followed by the worked solution."
+},
+{
+"b": "%",
+"t": "Scenario score",
+"d": "Every part of every step counts once. Blanks count as wrong, and the clock ends the run where it stands."
+},
+{
+"b": "Best",
+"t": "Progress per exercise",
+"d": "Your best run, run count and last ten scores are kept per exercise. Nothing is ranked against other players."
+}
+],
+"note": "There is no leaderboard for the exercises: the target is a clean ten out of ten on each exercise and a full-marks scenario run, not a rank. Numbers are randomised on every run, so re-running never repeats a question."
+},
+"group": "Derivatives Exercises",
+"folder": "01_Games/07 Derivatives Exercises/Options Market Making Exercises"
+},
+"cg-multi": {
+"name": "Round 1 – Multitasking Test",
+"label": "Cognitive",
+"time": "~6 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/all-options/topic/round-1-online-assessment-ao/quizzes/all-options-multitasking-test/",
+"overview": "Traders often need to handle several streams of information at once while maintaining accuracy under pressure. The Multitasking Test measures your ability to process multiple tasks simultaneously and prioritize effectively. You work on two tasks in parallel: cross out duplicate numbers in the lists on the left while answering questions in the bottom right grid. Some questions require you to look up information in your phonebook or agenda, and some must be answered exactly on time, so you have to keep an eye on the clock while working through the lists.",
+"example": {
+"title": "Example: two tasks at the same time",
+"lead": "The number lists run down the screen and you click every number that appears twice in the same row. While you do that, a question is read out to you and you answer it in the grid below by clicking one of fifteen options, which are shared by all the questions in that block. Some questions send you into the phonebook or agenda first.",
+"after": "The real duplicate numbers grid runs 10 rows deep and the running score stays hidden while you play."
+},
+"phases": [
+{
+"t": "Cross out duplicates",
+"d": "Work through the number lists on the left and click every number that appears twice."
+},
+{
+"t": "Answer questions",
+"d": "Questions appear alongside the lists. Answer them by clicking the correct option in the bottom right grid."
+},
+{
+"t": "Look things up",
+"d": "Some questions require information from your phonebook or agenda. Open them, find the answer, and get back to the lists."
+},
+{
+"t": "Watch the clock",
+"d": "Some answers must be given precisely on time. Keep an eye on the timer while you balance both tasks for the highest score."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+12",
+"t": "Number lists",
+"d": "Each completed list is worth up to 12 points based on how far you get, with a 3 point bonus for a perfect list."
+},
+{
+"b": "-2",
+"t": "Missed duplicate pair",
+"d": "Every duplicate pair you leave uncrossed in a completed list costs 2 points."
+},
+{
+"b": "-2",
+"t": "Wrong selection",
+"d": "Every number you click that is not part of a duplicate pair costs 2 points, and a list with a wrong selection does not earn the perfect bonus."
+}
+],
+"note": "+4 to +8\n\nTimed questions\nQuestions that must be answered on time pay 4 to 8 points depending on how precisely you hit the target moment.\n\n+1 / -1\n\nRegular questions\nA correct answer adds a point; a wrong, missed, or late answer costs one.\n\nYour final score combines list progress and question accuracy, so neither task can be ignored. Hard mode uses tougher questions and lists than Easy mode. Longer sessions allow higher scores, so compare your results within the same duration and difficulty; your progress history is grouped by both."
+},
+"group": "Cognitive Tests",
+"folder": "01_Games/08 Cognitive Tests/All Options Multitasking Test"
+},
+"cg-reaction": {
+"name": "Round 1 – Reaction Test",
+"label": "Cognitive",
+"time": "~5 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/all-options/topic/round-1-online-assessment-ao/quizzes/all-options-reaction-test/",
+"overview": "Traders need to make split-second decisions and quickly spot anomalies on the screen, so the Reaction Test measures cognitive decision-making under time pressure. You are shown four figures at the top and one figure at the bottom, and you must quickly decide whether the bottom figure appears among the four above.",
+"example": {
+"title": "Example: does the target match?",
+"lead": "Four reference figures appear at the top and one target below. Press M if the target is identical to one of the four, same shape *and* the same rotation, or Z if it matches none of them. Here the second reference is that exact figure, so the answer is Match. Watch the fourth reference: same shape family, turned a quarter, which does not count.",
+"after": "You get 2.5 seconds per figure. Hesitate and the question is skipped."
+},
+"phases": [
+{
+"t": "Compare",
+"d": "Look at the single figure at the bottom and the four figures above it."
+},
+{
+"t": "Decide",
+"d": "Press M (Match) if the bottom figure appears among the four above; press Z (No Match) if it does not."
+},
+{
+"t": "Beat the clock",
+"d": "Answer within 2.5 seconds. Hesitate and the question is skipped, so accuracy and speed both count."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct decision",
+"d": "Each correct match / no-match answer adds one point."
+},
+{
+"b": "0",
+"t": "Skipped",
+"d": "No points if you do not answer within 2.5 seconds."
+},
+{
+"b": "Target",
+"t": "Hit your target",
+"d": "Each duration has a target score to beat, so aim for it, then beat your own best."
+}
+],
+"note": "Your final score is the number of correct decisions you make within the time limit. Longer sessions allow higher scores, so compare your results within the same duration. The target scores below are a benchmark for a strong performance."
+},
+"group": "Cognitive Tests",
+"folder": "01_Games/08 Cognitive Tests/All Options Reaction Test"
+},
+"cg-arrow": {
+"name": "Arctic Shores – Arrow Game",
+"label": "Online Assessment",
+"time": "~3 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/maven-securities/topic/maven-securities-arctic-shores-assessment/quizzes/arctic-shores-arrow-game/",
+"overview": "The Arrows game is a flanker task: three rows of five symbols appear for 1.5 seconds and only the middle arrow of the middle row matters. Press left or right for the direction it points, and press nothing at all when the grid is made of crosses. The surrounding symbols are there to distract you, sometimes pointing the same way, sometimes the opposite way, sometimes replaced by dashes. Eighty rounds run back to back in two minutes with no feedback until the end, so this trains the same thing the real assessment measures: holding attention on one cue while ignoring everything around it, and not reacting on reflex.",
+"example": {
+"title": "Example: a mixed-flanker grid",
+"lead": "Round 24 of 80. The middle arrow points left while every flanker points right, so the correct press is Left (Q). The loop serves six grids at 1.5 seconds each: flankers agreeing, disagreeing, dashes and a grid of crosses where the right answer is no press at all.",
+"after": "Only the centre of the middle row counts. The Correct counter moves after each grid, including the cross grid, where holding still is the right answer."
+},
+"phases": [
+{
+"t": "Read the middle arrow",
+"d": "A 3 by 5 grid appears. The arrow in the centre of the middle row is the only one that counts."
+},
+{
+"t": "Respond, or hold",
+"d": "Press Left (or Q) or Right (or P) to match it. If the grid is made of crosses, do not press anything: the correct response is no response."
+},
+{
+"t": "Keep the pace",
+"d": "Each round lasts 1.5 seconds. The grid dims when you answer and the next one follows straight after. Eighty rounds fit in two minutes; there is no feedback mid-run."
+},
+{
+"t": "Review the run",
+"d": "At the end you see accuracy, average response time and a round-by-round review of the ones you got wrong."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct response",
+"d": "Right direction on an arrow grid, or no press on a cross grid."
+},
+{
+"b": "0",
+"t": "Wrong or missed",
+"d": "Wrong direction, a press on a cross grid, or an arrow grid left unanswered."
+}
+],
+"note": "x speed\n\nScore\nThe final score weighs accuracy by how quickly you answered: fast and accurate beats fast and sloppy.\n\nScore = (1500 ms minus your average response time divided by accuracy) times accuracy, floored at zero. A perfect run at 400 ms scores 1100; random pressing scores close to zero. Only your best run is remembered."
+},
+"group": "Cognitive Tests",
+"folder": "01_Games/08 Cognitive Tests/Arctic Shores Arrow Game"
+},
+"cg-balloon": {
+"name": "Arctic Shores – Balloon Game",
+"label": "Online Assessment",
+"time": "~8 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/maven-securities/topic/maven-securities-arctic-shores-assessment/quizzes/arctic-shores-balloon-game/",
+"overview": "The Balloon game is a version of the Balloon Analogue Risk Task. Every pump adds five dollars to the balloon; collect at any time to bank it, or keep pumping and risk a burst that wipes the balloon. Bursts are not random. Balloons come in three colours, each with its own burst range, and they arrive in groups of five where the burst point drifts by at most one pump. Over 45 balloons the task measures how you balance risk and reward and, more importantly, whether you learn the pattern from experience instead of pumping on feel.",
+"example": {
+"title": "Example: pumping a yellow balloon",
+"lead": "Balloon 12 of 45, the second balloon of a yellow group. Each press of Space adds five dollars and inflates the balloon; Enter banks it. The loop pumps eight times and collects $40.",
+"after": "Yellow balloons burst between 9 and 12 pumps, and the first yellow one of this group burst at 10, so collecting at eight is the calibrated stop: $40 banked, nothing risked on the burst point."
+},
+"phases": [
+{
+"t": "Pump",
+"d": "Press Space (or the Pump button) to add five dollars to the balloon on screen."
+},
+{
+"t": "Collect or keep going",
+"d": "Press Enter to bank the balloon and move on. If the balloon bursts first, its money is gone and the next balloon appears."
+},
+{
+"t": "Learn the colours",
+"d": "The first five balloons are always green. After that each group of five is one colour, and bursts inside a group stay within one pump of each other."
+},
+{
+"t": "Read the reveal",
+"d": "At the end a chart shows every burst point next to how far you pumped, so you can see how well you calibrated to each colour."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+\\$5",
+"t": "Per pump, when collected",
+"d": "Each pump you bank is worth five dollars."
+},
+{
+"b": "lose",
+"t": "Burst",
+"d": "A burst loses everything in that balloon; money already banked is safe."
+},
+{
+"b": "total",
+"t": "Score",
+"d": "Your score is the total banked across 45 balloons."
+}
+],
+"note": "Green balloons burst between 5 and 7 pumps, yellow between 9 and 12, red between 14 and 17. The optimal play is to learn each colour from the first balloon of its group and collect one pump below the burst point you expect. The results screen shows your banked total against the maximum possible for the run."
+},
+"group": "Cognitive Tests",
+"folder": "01_Games/08 Cognitive Tests/Arctic Shores Balloon Game"
+},
+"cg-expr": {
+"name": "Arctic Shores – Expressions Game",
+"label": "Online Assessment",
+"time": "~4 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/maven-securities/topic/maven-securities-arctic-shores-assessment/quizzes/arctic-shores-expressions-game/",
+"overview": "The Expressions game shows you faces one at a time and asks which of seven emotions each one shows: happy, sad, angry, fearful, surprised, disgusted or neutral. Fifty faces in three minutes leaves about three and a half seconds each. The difficulty is subtlety: later faces show the emotion at lower intensity, and some pairs (fear and surprise, sadness and disgust, anger and disgust) share features. This tool draws its faces from the facial cues each emotion is known for, so the results screen can tell you which cue you missed, not just that you missed it.",
+"example": {
+"title": "Example: reading a face",
+"lead": "Face 18 of 50 with 1:52 on the clock. Seven emotions to choose from, by click or the keys 1 to 7. The loop answers Surprised, then the next face appears at once: there is no feedback mid-run.",
+"after": "Both faces are drawn by the game’s own renderer. Brows arched high, eyes wide and a mouth dropped open and rounded is surprise; fear would pull the brows together and stretch the mouth sideways instead."
+},
+"phases": [
+{
+"t": "Look at the whole face",
+"d": "Brows, eyes, nose and mouth together. Surprise and fear both widen the eyes; only fear pulls the brows together and stretches the mouth sideways."
+},
+{
+"t": "Pick the emotion",
+"d": "Click one of the seven options or press 1 to 7. The next face appears immediately; there is no feedback mid-run."
+},
+{
+"t": "Expect it to get subtler",
+"d": "The first faces show clear expressions. From the middle of the run the intensity drops, which is where most mistakes happen."
+},
+{
+"t": "Study the misses",
+"d": "The results list every face you misread with the correct answer and the cue that gives it away."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct emotion",
+"d": "Each face read correctly counts one."
+},
+{
+"b": "0",
+"t": "Wrong emotion",
+"d": "A wrong pick scores nothing but is kept for the review, with the cue you missed."
+},
+{
+"b": "%",
+"t": "Score",
+"d": "Runs are compared on accuracy. Average time per face is shown so you can check you keep the pace of the full run, about 3.6 seconds per face."
+}
+],
+"note": "Accuracy over the faces you answered before the three minutes ran out. The seven emotions appear equally often in a shuffled order, so a per-emotion breakdown at the end shows exactly which expression costs you points."
+},
+"group": "Cognitive Tests",
+"folder": "01_Games/08 Cognitive Tests/Arctic Shores Expressions Game"
+},
+"cg-order": {
+"name": "Arctic Shores – Order Game",
+"label": "Online Assessment",
+"time": "~15 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/maven-securities/topic/maven-securities-arctic-shores-assessment/quizzes/arctic-shores-order-game/",
+"overview": "The Order game shows three frames, each a card with a few coloured shapes, and asks you to build the fourth. There is nothing to pick from: you drag a circle, square or triangle into the empty frame, then give it the right colour, size, position and direction with the toolbar. Every shape follows its own rule across the frames (its colour steps along the palette, it grows or shrinks, it moves a step, it turns) or no rule at all, in which case it still has to be copied exactly. Early items have one shape and one rule; later ones have three or four shapes with a rule each, so a frame with a single attribute wrong scores nothing. You have a minute per item and fifteen minutes for the run, and half the difficulty is the interface: a rule you spotted in ten seconds is worthless if the toolbar eats the other fifty.",
+"example": {
+"title": "Example: a two-rule item",
+"lead": "Item 6 of 15. Three frames, a dashed fourth to build in, and the toolbar: three shapes to drag, five colours, then bigger, smaller, rotate and remove. Two shapes follow a rule here and one never moves.",
+"after": "The circle grows one size each frame and stays put, the square moves one step up and right each frame, and the small orange triangle never changes. The fourth frame is therefore an extra-large circle top-left, the square one more step up and right, and the triangle copied exactly."
+},
+"phases": [
+{
+"t": "Read the frames",
+"d": "Three frames are shown. Go shape by shape: which ones sit unchanged in all three? For each of the others, name what changes from frame 1 to 2 (colour, size, position or direction) and confirm it from 2 to 3."
+},
+{
+"t": "Build the fourth",
+"d": "Drag a shape from the palette into the dashed frame (or click it, or press 1, 2, 3). Click a placed shape to select it, then use the colour dots, the bigger and smaller buttons and the rotate button, and drag it to where it belongs. Remove a mistake with the cross."
+},
+{
+"t": "Check every attribute",
+"d": "Before you submit, run down each shape once more: colour, size, spot, direction. Shapes that never changed must be there too, exactly as shown. Press Enter or Next to submit."
+},
+{
+"t": "Watch the clock",
+"d": "Sixty seconds per item; when it runs out the frame is submitted as it stands. There is no feedback until the end, where the review shows your frame beside the expected one and names every attribute that was off."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct frame",
+"d": "Every shape present with the right colour, size, position and direction, and nothing extra."
+},
+{
+"b": "0",
+"t": "Wrong or timed out",
+"d": "One attribute off, a shape missing, an extra shape, or the clock submitting an unfinished frame: all score nothing, and all are kept for the review with every rule named."
+},
+{
+"b": "%",
+"t": "Score",
+"d": "Runs are compared on items correct, with accuracy per rule family (colour, size, position, direction) and for unchanged shapes in the results."
+}
+],
+"note": "Items correct out of fifteen. Rules are drawn from four families (colour, size, position, direction) and never repeat a family within an item, so a four-rule item changes four different attributes at once, usually on different shapes. Direction rules only ever apply to a triangle; a square turned a quarter turn looks the same, so it counts as the same. Position is judged by the nearest spot on the frame's four-by-four layout, so a shape dropped roughly where it belongs is right."
+},
+"group": "Cognitive Tests",
+"folder": "01_Games/08 Cognitive Tests/Arctic Shores Order Game"
+},
+"cg-door": {
+"name": "Arctic Shores – Security Door",
+"label": "Online Assessment",
+"time": "~5 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/maven-securities/topic/maven-securities-arctic-shores-assessment/quizzes/arctic-shores-security-door/",
+"overview": "The Security Door game puts a ten-number dial in front of you with a segment sweeping around it. Press Space when the segment covers the highlighted number to enter one digit of the passcode. Five digits open a lock; four locks open the door. Each lock is harder than the last: the segment shrinks from a third of the dial to a tenth, and the movement changes from a steady sweep to stop-and-go, bursts, swings around the target and fast-then-slow laps. A miss resets the lock you are on, which is what the real assessment is watching: do you stay patient and precise, or start guessing.",
+"example": {
+"title": "Example: lock B, third digit",
+"lead": "Lock A is open and lock B has two digits entered. The blue segment sweeps the dial; press Space when it covers the highlighted 7. The loop stops it on target once, lighting the third digit, then sweeps on for the fourth.",
+"after": "Lock B’s segment is 54 degrees, one and a half numbers wide, on a steady sweep. A miss here would reset lock B to zero digits; lock A stays open."
+},
+"phases": [
+{
+"t": "Find the target",
+"d": "One number on the dial is highlighted. The blue segment is moving; watch its pattern for a moment before you commit."
+},
+{
+"t": "Stop the segment",
+"d": "Press Space (or the button) when the segment covers the target. A hit enters a digit; five hits open the lock."
+},
+{
+"t": "Survive the miss",
+"d": "A miss resets the current lock to zero digits and the dial restarts, with the timer still running."
+},
+{
+"t": "Open all four",
+"d": "Locks A to D get narrower segments and less predictable movement. The run ends when the door opens."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "hit",
+"t": "Digit entered",
+"d": "Stopping the segment on the target adds one digit to the current lock."
+},
+{
+"b": "reset",
+"t": "Miss",
+"d": "Stopping it anywhere else resets the lock you are on; earlier locks stay open."
+},
+{
+"b": "time",
+"t": "Score",
+"d": "Runs are compared on total time to open the door; lower is better. Accuracy and best streak are shown alongside."
+}
+],
+"note": "There is no time limit, so the timer is only there to compare runs. Segment widths: lock A 108 degrees, lock B 72 narrowing to 54, locks C and D 36 degrees (exactly one number). Because a miss costs the whole lock, the best strategy is to wait for a readable moment in the pattern rather than pressing early."
+},
+"group": "Cognitive Tests",
+"folder": "01_Games/08 Cognitive Tests/Arctic Shores Security Door"
+},
+"cg-memory": {
+"name": "Memory Grid Test",
+"label": "Cognitive",
+"time": "~5 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/imc/topic/round-1-online-assessment/quizzes/imc-memory-grid-test/",
+"overview": "The first NeurOlympics game measures working memory: how much you can take in at a glance and hold. The Memory Grid Test recreates it on a 5 by 5 grid of thin lines, in two parts.\n\nPart 1: blue cells\nBlue dots flash in the grid for 0.7 seconds, the grid blanks, and you click where they were, in any order. One wrong cell ends the round. Part 1 comes in four variants, and in each you click back only the blue dots: the blue dots alone, yellow dots flashing together with the blue ones, yellow dots flashing after the blue ones have gone, or the dots appearing one at a time with a yellow one in between now and then. A click on a yellow cell is a wrong cell.\n\nPart 2: orientation\nBlue triangles flash, each pointing to a corner. The grid blanks for a second, then they come back with exactly one of them turned: click the cell that turned. Part 2 comes in two variants: the blue triangles alone, or yellow triangles flashing after the blue ones have gone. Ignore the yellow ones, only a blue triangle turns.\n\nNine exercises\nBlue cells, Yellow mixed in, Yellow after and One by one (part 1, one variant each), Orientation and Orientation, yellow after (part 2), the Full run (both parts, 24 rounds, mixing all the variants), the Long run (60 rounds, about ten minutes, for stamina) and the Challenge (the Full run on repeat until your first mistake, with a leaderboard).\n\nEasy, Medium or Hard\nThe presets set how long the flash lasts (a full second, 0.7 or half a second), how many items you start with and how fast the run ramps. The load adapts to you: a perfect round adds an item, anything less takes one away, up to thirteen dots on Medium and fifteen on Hard.",
+"example": {
+"title": "Example: from part 1 into part 2",
+"lead": "The last round of part 1 in a Full run on Medium, then the first round of part 2. Eight blue dots flash for half a second, the grid blanks, and the player clicks all eight back (+1,200). Then six triangles flash, the grid blanks for a second, they come back with one of them turned, and the player clicks that one (+300).",
+"after": "Recalled cells get a green frame; a wrong cell is framed red and ends the round."
+},
+"phases": [
+{
+"t": "Flash",
+"d": "The blue cells (part 1) or triangles (part 2) are on screen for 0.7 seconds at the start of a part, and by the last round only half a second. Take in the whole pattern, not one cell at a time."
+},
+{
+"t": "Hold",
+"d": "The grid blanks. In part 2 the triangles then come back with one of them turned, and stay on screen until you click."
+},
+{
+"t": "Click",
+"d": "Part 1: click the cells where the blue ones were, in any order, whatever yellow cells came with them or after them. A wrong cell (a yellow one included) ends the round; finding them all ends it too. Part 2: one click, the cell whose triangle turned."
+},
+{
+"t": "Adapt",
+"d": "Twelve rounds per part (thirty in the Long run). A perfect round adds one item to the next grid, anything less removes one, and in runs that mix the variants each variant keeps its own load. On Medium the minimum load rises by one every three rounds (every four in One by one, every two in part 2, which starts at six triangles and goes up to twelve) while the flash shortens and the blank grows longer. Your peak load is the largest set of blue cells you recalled in full."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+100",
+"t": "Per blue cell recalled",
+"d": "Part 1, in every variant (blue cells alone, yellow mixed in, yellow after, one by one): 100 points for every blue cell you click back before the round ends. Yellow cells are worth nothing and a click on one ends the round. Recall the whole set and a bonus of 50 per cell comes on top, so a perfect five (where Medium starts) is 750 points and a perfect thirteen is 1,950."
+},
+{
+"b": "+50",
+"t": "Per blue triangle on screen",
+"d": "Part 2: find the triangle that turned and you score 50 points for every blue triangle that was on screen, so a right answer among twelve is 600. Yellow triangles, in the rounds where they flash after the blue ones, count for nothing. A wrong cell scores nothing."
+},
+{
+"b": "Peak",
+"t": "Peak load",
+"d": "Part 1: the largest set of blue cells you recalled in full, whichever variant it came in. Part 2: the most triangles on screen in a round where you found the turned one. Your best points, run count and last ten scores are kept per exercise and difficulty."
+},
+{
+"b": "Level",
+"t": "Same points on every difficulty",
+"d": "Easy, Medium and Hard pay the same per cell and per triangle. Harder settings flash for less time but start with more items and go higher, so a strong run on Hard scores more than the same run on Easy. Compare your scores within one difficulty."
+},
+{
+"b": "Top",
+"t": "Challenge leaderboard",
+"d": "The Challenge plays the Full run, with all the yellow variants mixed in, lap after lap until your first round that is not perfect. Each lap starts again from the starting load, so the points come from how many rounds you clear. It is always played on Medium, so everyone competes on the same setting, and its points go on the Top Scores board, which keeps each player's best run."
+}
+],
+"note": "Accuracy is the share of the points on offer. A run with both parts shows it for part 1 and part 2 separately, on the results screen and on the History tab. Only the Challenge has a leaderboard: in the other exercises the aim is more points run after run, which means a higher peak load with fewer broken rounds. Because the load adapts, a run full of perfect rounds means it never found your ceiling, so play it again. The review shows every round as a small grid with your clicks on it, and Replay plays that round again at its real timing. Finish early ends a run and shows the results so far; those runs are logged but never count as your best. Your best is kept per exercise and difficulty. Before the assessment, do each exercise a few times on Medium or Hard, then read the instructions in the test itself carefully: the exact number of cells and the timing can differ from ours."
+},
+"group": "Cognitive Tests",
+"folder": "01_Games/08 Cognitive Tests/Memory Grid Test (NeurOlympics 1)"
+},
+"cg-cannon": {
+"name": "Cannon Interception Test",
+"label": "Cognitive",
+"time": "~6 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/imc/topic/round-1-online-assessment/quizzes/imc-cannon-interception-test/",
+"overview": "The second NeurOlympics game measures visual anticipation: predicting where something will be, not where it is, and committing at the right moment.\nBalls appear at six spouts along the top of the screen, hold there for about a second, then fall at a speed you read off their colour: blue slowest, yellow one and a half times as fast, red twice as fast. A new ball arrives every 3.6 seconds on a fixed clock, whether you have dealt with the last one or not.\nYou have four cannons, two in each bottom corner: a horizontal one, whose shot flies level just above the ground and stops short of the centre, and a diagonal one, whose shot climbs at a shallow angle and reaches five of the six spouts. You fire them from the keyboard, middle fingers on 1 and 0 for the horizontal cannons, index fingers on Q and O for the diagonal ones.\nThe further from its cannon a shot meets a ball, and so the higher up the screen, the more the hit is worth; a shot that hits nothing costs you points and leaves that cannon reloading for a moment, while a shot that connects frees it straight away. That is the whole game: choose a cannon while the ball is still sitting at its spout, rather than firing at everything.\nThe exercises work up in that order: a round with the diagonal cannons alone, a round with the horizontal ones alone, then the Full game with all four. You pick how long a run lasts, 25, 50 or 75 balls, and 25 is about a minute and a half. The Challenge is the exception: it runs until the first ball reaches the ground, and it is the only exercise with a leaderboard.",
+"example": {
+"title": "Example: meeting the ball far from the cannon",
+"lead": "The Full game, part 1. A yellow ball drops from the third spout and the player fires the right diagonal (O): it meets the ball three spouts from its corner, +400. Then a red ball, the fastest colour, at the second spout: the player fires O a quarter of a second before it even drops, and meets it at the top of the diagonal’s reach, +500.",
+"after": "Hit: a green burst with the points, and the cannon is loaded again at once. Its light only stays grey while a shot is still in the air or after one that hit nothing. A shot that hits nothing costs 50; a ball that reaches the ground scores nothing."
+},
+"phases": [
+{
+"t": "Read the ball",
+"d": "A ball appears at a spout and holds there for about a second. Its colour tells you how fast it will fall: blue takes 4.3 seconds to reach the ground, yellow 2.9, red 2.2. That second at the spout is your time to choose a cannon."
+},
+{
+"t": "Pick the far diagonal",
+"d": "A diagonal shot meets each lane at one height only, higher the further the lane is from its cannon. So the diagonal from the far corner meets a ball high up and scores most: 100 more for every spout further out, up to 500. It has to leave early, sometimes before the ball drops. The cannon beside the ball is the opposite case: its shot crosses low and gets there almost at once, so you wait; fire it too soon and the shot passes under the ball."
+},
+{
+"t": "Only a wasted shot costs you the cannon",
+"d": "A shot that hits nothing leaves its cannon reloading for about 1.5 seconds (1 second in part 2) and its light turns grey until it is ready. A shot that hits frees the cannon the moment it lands, so a good hit never keeps you from the next ball. The horizontal cannons (always 100 a hit) are the quick answer for a ball that is already low on their own side."
+},
+{
+"t": "Build up",
+"d": "The first two exercises hand you one pair of cannons at a time: the diagonals only (Q and O), then the horizontals only (1 and 0), one ball at a time so you can take the timing apart. All three colours fall from the first exercise on, so reading the speed is part of it throughout. After that the Full game gives you all four, with the reload after a wasted shot dropping from 1.5 to 1 second for the last 40% of the balls. Every one of them runs at the length you pick: 25 balls, about a minute and a half, or 50 or 75 when you want a longer sitting. The results show points, balls hit per colour, average points per hit, diagonal share and missed shots."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "−50",
+"t": "Missed shot",
+"d": "A shot that hits nothing costs you 50 points, so fire once you have picked a ball rather than on reflex. A ball that reaches the ground scores nothing, but it costs you nothing either."
+},
+{
+"b": "Reload",
+"t": "Only after a miss",
+"d": "A hit loads the cannon again the moment the shot lands, so you are never held back by good play. A shot that hits nothing is the one that costs you the cannon: about 1.5 seconds in part 1 and 1 second in part 2, with its light grey until it is ready. The other three cannons stay available throughout, so while one reloads, look for the ball that suits another corner. Your best score, run count and last ten scores are kept per exercise."
+},
+{
+"b": "Top",
+"t": "Challenge leaderboard",
+"d": "The Challenge mixes all three colours on a clock that tightens from 3.6 to 2.2 seconds, until the first ball reaches the ground. Same points as every other exercise, missed shots included, and its points go on the Top Scores board, which keeps each player's best run."
+}
+],
+"note": "100–500\n\nPoints per hit\nA horizontal hit is always 100. A diagonal hit is worth 100 for a ball next to its own cannon and 100 more for every spout further out, up to 500 at the far end of its reach, so the balls you take early, across the field, are the ones that pay.\n\nOnly the Challenge has a leaderboard. In the other exercises the target is every ball hit, a high diagonal share and no missed shots; an average above 300 points a hit means your diagonals are meeting the balls far from their corner. Your results break the run down per colour, per cannon, per lane and first half against second, so you can see which corner you are neglecting. If you lean on the horizontal cannons and let a ball fall past the height where a diagonal could have met it, a Watch out card pauses play until you press a key, once per part at most. Finish early ends a run and shows the results for the balls so far; those runs are logged but never count as your best. A 25-ball run takes about a minute and a half; 50 and 75 are there for stamina. Your best score is kept per exercise and per length."
+},
+"group": "Cognitive Tests",
+"folder": "01_Games/08 Cognitive Tests/Cannon Interception Test (NeurOlympics 2)"
+},
+"cg-connect": {
+"name": "Connect Test",
+"label": "Cognitive",
+"time": "~4 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/imc/topic/round-1-online-assessment/quizzes/imc-connect-test/",
+"overview": "The third NeurOlympics game measures cognitive control: reacting fast, resisting the impulse to react before you should, and adapting when the situation changes. The Connect Test trains that with one rule and two keys.\nTwo balls appear, one on the left and one on the right, one blue and one red. A fifth of a second later the central ball appears above them. You press 1 if the left ball has the central ball's colour, 0 if the right ball has it. A line connects the two, a ring shows the points for that ball, and the next one follows.\nEvery ball is worth (1000 minus your reaction time in milliseconds) divided by 3, counted from the moment the central ball appears, so about 233 points for a 300 ms answer. A wrong key scores nothing, and so does a key pressed before the central ball is there. Speed counts more than accuracy: hesitating costs points on every ball, a wrong key costs one ball.\nA run is 64 balls in about ninety seconds, with each colour combination equally often. Two exercises: the Full run, at the length you pick on the setup screen (64 balls, or 128 or 192 for stamina), and the Challenge (balls until your first mistake, with a leaderboard).",
+"example": {
+"title": "Example: press the side with the central ball's colour",
+"lead": "The left ball is blue, the right ball is red, and the central ball has just appeared: blue. The player presses 1 (left) after 280 ms. The line connects the left ball to the central ball and the ring shows the points kept, +240. Then two more balls at the same pace: a right match (+223) and a slower one, 560 ms, whose ring turns yellow (+147). Pressing 0 would have scored nothing: “That’s not right”.",
+"after": "Correct: a green line and the points in the ring. Wrong side, too early or too slow: zero."
+},
+"phases": [
+{
+"t": "Fingers on the keys",
+"d": "Index fingers on 1 and 0 and they stay there for the whole game. 1 is the left ball, 0 is the right ball. Do not look at the keyboard."
+},
+{
+"t": "Two balls, then the central one",
+"d": "The left and right balls appear first, one blue and one red. A fifth of a second later the central ball appears above them. Nothing to do until it is there: a key pressed before that is a prediction and scores nothing."
+},
+{
+"t": "Press the matching side",
+"d": "The central ball's colour picks the finger: same colour on the left is 1, on the right is 0. A line connects the two balls and the ring shows your points: (1000 minus your time in ms) / 3. About 233 for a 300 ms reaction, 183 for 450 ms, nothing from 1000 ms. The ring is green when fast, yellow, then orange when slow."
+},
+{
+"t": "Keep the pace",
+"d": "A ball every 1.4 s or so: 64, 128 or 192 in the Full run, whichever length you pick. Every correct key is a ball connected; the results total your points and break the run into blocks so you can see whether speed and accuracy held to the end."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Ball connected",
+"d": "The key of the side whose ball has the central ball's colour, pressed after the central ball appeared and within 1.5 s. The Full run plays 64, 128 or 192 balls, whichever length you pick."
+},
+{
+"b": "333",
+"t": "Points per ball",
+"d": "A connected ball earns (1000 minus the reaction time in milliseconds) / 3, counted from the central ball: 200 ms keeps 267, 300 ms keeps 233, 450 ms keeps 183, 1000 ms or more keeps nothing. Wrong side, early or late presses earn nothing."
+},
+{
+"b": "ms",
+"t": "Time and errors",
+"d": "Median reaction time, how often you pressed the wrong side (impulsivity) and how often you pressed before the central ball was there (prediction). Best score, run count and last ten scores are kept per exercise and run length."
+},
+{
+"b": "Top",
+"t": "Challenge leaderboard",
+"d": "The Challenge runs ball after ball until the first one you do not connect: the wrong key, a key before the central ball, or no key within 1.5 s. It scores points rather than balls, so fast keys count as much as a long run, and its points go on the Top Scores board, which keeps each player's best run."
+}
+],
+"note": "Only the Challenge has a leaderboard. In the other exercises the target is every ball connected, a median around 300 ms and zero early presses. About 190 points a ball, a 430 ms average, is the bar: roughly 12,000 over 64 balls. Bests are kept per run length. The block-by-block review shows every ball of the run as a small field with its line, and the time under it, so you can see where the wrong side caught you or where you slowed down. Finish early ends a run and shows the results for the balls so far; those runs are logged but never count as your best. Before the assessment, do the Full run at 64 balls a few times; and read the instructions in the test itself carefully, because the exact rules and the points scale can differ from ours."
+},
+"group": "Cognitive Tests",
+"folder": "01_Games/08 Cognitive Tests/Connect Test (NeurOlympics 3)"
+},
+"cg-attention": {
+"name": "Attention Test",
+"label": "Cognitive",
+"time": "~5 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/imc/topic/round-1-online-assessment/quizzes/imc-attention-test/",
+"overview": "The fourth NeurOlympics game measures attention: sustained focus, fast shifts of focus and precise processing at speed. The Attention Test trains that with one rule: five arrows appear, and only the middle one counts.\nA grey ball sits in the middle of the field. A row of five arrows appears above or below it, and you answer the direction of the middle one: 1 for left, 0 for right. The four outer arrows often point the other way, and reading past them is the whole task. Speed counts more than accuracy: a wrong key costs little, a slow answer costs points on every row.\nBefore every row a red cue flashes for an eighth of a second: either the ball itself, or a red ball at the spot where the row is about to appear, and that spot is always right. The row follows 0.4 seconds later. The cue is a warning, not the signal to press.\nEvery row is worth (1000 minus your reaction time in milliseconds) divided by 3, so about 233 points for a 300 ms answer. A run is 32 rows in two parts of 16, with every combination of position, direction, outer arrows and cue appearing once per part. Part 1 sets your average speed as the benchmark, part 2 asks you to beat it, and the end card shows both speeds and the difference.\nFour exercises: Direction (no cues), Red cues, the Full run (two parts with the benchmark card between them) and the Challenge (rows until your first lost one, with a leaderboard). The first three run at the length you pick on the setup screen: 32 rows, or 64 or 96 for stamina.",
+"example": {
+"title": "Example: a row above the ball",
+"lead": "The row has appeared above the ball. The middle arrow points left while the four outer arrows point right, so the answer is 1, and the faster it comes the more points: (1000 minus the milliseconds) / 3, about 223 for this 330 ms answer. Before the next row a red ball flashes below the grey one, exactly where that row then appears; before the third, the grey ball itself flashes red.",
+"after": "After the key: the outer arrows dim, the middle one lights up with a trail to the edge of the field, and a ring around the ball shows the points that row earned, while the line under the field counts the run total. A wrong key: an empty ring with 0. No key inside a second: the ring turns red and reads -999, the points it costs, then “TOO LATE”."
+},
+"phases": [
+{
+"t": "Fingers on 1 and 0",
+"d": "Index fingers on the 1 and 0 keys, and they stay there for the whole run. Keep your eyes on the ball in the middle of the field between rows; the next row appears above or below it."
+},
+{
+"t": "Answer the middle arrow",
+"d": "1 if the middle arrow points left, 0 if it points right (or the buttons). Read only the middle one: the outer four are there to distract you. You get one second per row: answer later than that and the row is lost, the ring around the ball turns red and reads -999 for the points it costs you, and a TOO LATE banner follows."
+},
+{
+"t": "Wait out the red cue",
+"d": "Before every row the ball flashes red, or a red ball flashes where the row will appear. The row comes 0.4 s later. Nothing counts until the five arrows are on the field: a key before that is \"too early\", the row is lost and the banner stays two seconds."
+},
+{
+"t": "Beat your benchmark",
+"d": "After part 1 a card shows your average speed: that is the benchmark for part 2, so be faster than it. The results show both speeds, the difference, your median reaction and the flanker cost, block by block."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct row",
+"d": "The right key for the middle arrow, after the row appeared, inside a second. Direction, Red cues and the Full run play 32, 64 or 96 rows, whichever length you pick."
+},
+{
+"b": "333",
+"t": "Points per row",
+"d": "A correct row earns (1000 minus the reaction time in milliseconds) / 3: 200 ms keeps 267, 300 ms keeps 233, 450 ms keeps 183, nothing from 1000 ms. A wrong key earns 0, a key before the row earns 0 and loses the row."
+},
+{
+"b": "-999",
+"t": "Too late",
+"d": "No key inside a second costs 999 points. Median reaction, flanker cost (outer arrows against minus with) and the part 1 vs part 2 speeds are reported. Best score, run count and last ten scores are kept per exercise and run length."
+},
+{
+"b": "Top",
+"t": "Challenge leaderboard",
+"d": "The Challenge runs rows with the red cues until the first row you lose: the wrong key, a key before the row, or no key within a second. That row scores 0 and ends the run (no 999 on top: it already cost you the run). It scores points rather than rows, and its points go on the Top Scores board, which keeps each player's best run."
+}
+],
+"note": "Only the Challenge has a leaderboard. In the other exercises the target is a clean run with a median reaction under 400 ms, a flanker cost under 100 ms, no rows lost early or late, and a part 2 faster than part 1. The block-by-block review shows every row of the run, small, with the reaction time under it, so you can see whether errors sit on the rows where the outer arrows point the other way, follow a red flash, or cluster late in the run. The Full run shows accuracy for part 1 and part 2 separately, on the results screen and on the History tab. Finish early ends a run and shows the results for the rows so far; those runs are logged but never count as your best. Before the assessment, do each exercise a few times, then the full run; and read the instructions in the test itself carefully, because the exact symbols and the points scale can differ from ours."
+},
+"group": "Cognitive Tests",
+"folder": "01_Games/08 Cognitive Tests/Attention Test (NeurOlympics 4)"
+},
+"cg-full": {
+"name": "NeurOlympics Full Run",
+"label": "Cognitive",
+"time": "~10 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/imc/topic/round-1-online-assessment/quizzes/imc-neurolympics-full-run/",
+"overview": "The Full Run plays our four practice games back to back in one sitting: Memory Grid (game 1, working memory), Cannon Interception (game 2, anticipation), Connect (game 3, cognitive control) and Attention (game 4, attention), each in its full version. Every game opens with an instruction card and starts when you press the button.\nAt the end you get each game's points, their total, and every game's results and block-by-block review in one place. About ten minutes; mouse or touch for game 1, keyboard for games 2, 3 and 4. The Long run plays each game at its longest instead, about twenty-five minutes: stamina training.",
+"example": null,
+"phases": [
+{
+"t": "Game 1: Memory Grid",
+"d": "Blue cells flash for 0.7 seconds; click them back, a wrong cell ends the round. Then spot the one triangle that turned. 24 rounds."
+},
+{
+"t": "Game 2: Cannon Interception",
+"d": "Coloured balls hold at a spout, then fall at their colour's speed, a new one every 3.6 seconds. The diagonal cannons score most when they meet a ball far from their corner; a missed shot costs 50. 25 balls."
+},
+{
+"t": "Game 3: Connect",
+"d": "Two balls left and right, the central ball a moment later: press 1 if the left ball has its colour, 0 if the right ball has it, as fast as you can. 64 balls."
+},
+{
+"t": "Game 4: Attention",
+"d": "A red cue, then a row of five arrows above or below the ball: answer the direction of the middle one, fast. Part 1 sets your speed, part 2 has to beat it. 16 + 16 rows."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "Pts",
+"t": "Points per game",
+"d": "Each game is scored exactly as on its own page, in points, and keeps its own results: the points scale, the part 1 against part 2 speeds, the block-by-block table."
+},
+{
+"b": "Σ",
+"t": "Total",
+"d": "The four games' points added up. Compare it with earlier runs of the same length, not across games: each game scores on its own scale, so there is no skill profile."
+},
+{
+"b": "Top",
+"t": "Leaderboard",
+"d": "Every finished run posts its total to the Top Scores board, with the four games' points beside it. The Full run and the Long run each have their own board, and each keeps a player's best run."
+},
+{
+"b": "Best",
+"t": "Progress",
+"d": "Your best total, run count and last ten runs are kept, separately for the Full run and the Long run. Quit run ends the whole run, not just the current game, and a quit run is not scored."
+}
+],
+"note": "The leaderboard ranks whole runs only: a quit run is not scored, so it never reaches the board. Use the Full Run the way you would a mock exam: once the four games feel automatic on their own pages, play them back to back a few times so the switch from one kind of demand to the next, memory to timing to control to attention, stops costing you the first trials of each game. On the day, the instruction screens in the assessment itself are the ones to read carefully."
+},
+"group": "Cognitive Tests",
+"folder": "01_Games/08 Cognitive Tests/NeurOlympics Full Run"
+},
+"cg-shl": {
+"name": "SHL Inductive Reasoning Test",
+"label": "Online Assessment",
+"time": "~18 min",
+"url": "https://www.tradinginterview.com/courses/company-preparations-course/lessons/imc/topic/round-1-online-assessment/quizzes/shl-inductive-reasoning-test/",
+"overview": "Since the 2027 recruiting cycle, IMC Trading's first online test is an SHL assessment in two parts: a personality questionnaire with no time limit, where you keep choosing which statements describe you best, and SHL's inductive reasoning test. The questionnaire needs no practice. The reasoning test does: failing it ends your application.\nThe inductive reasoning test is all shapes and patterns, with no mental maths, number sequences or probability. SHL's interactive version gives you 15 items in 18 minutes in one sitting. It is adaptive, so the difficulty follows your answers, and you cannot go back to an earlier item. Nothing is multiple choice: you answer every item by editing what is on the screen.\nThis game trains it with three item types, all answered by interacting. Every item hides one to three rules at the same time, and an answer that gets all but one of them right still scores nothing.\nThe Full test is 15 items on one 18-minute clock, the three types mixed. It starts at two rules per item; a correct item adds a rule to the next one, up to three, and a wrong item takes one away. The three other exercises give you ten items of one type with no clock, on Easy (one rule), Medium (two rules) or Hard (three rules).\nLearn every rule type in the one-type exercises, then run the Full test until you finish all 15 items with time to spare. Once that feels routine, take SHL's free interactive sample test once, so its screens look familiar on the day.\n\nShape segments\nFour frames show a shape cut into segments, each segment empty, solid or striped. Frame 5 starts empty: pick a paint (solid, striped or the eraser) and tap segments until it continues the sequence. A marker alternates between two moves or moves one place further each frame; a run grows at its two ends in turn; a segment cycles through solid, striped and empty, or is there for two frames and gone for two; and a marker or run can swap paint every second frame. Repeating the change from frame 3 to frame 4 never gives the answer.\n\nLabel chains\nEight to ten labels of three or four characters sit on a canvas, and three of them are joined by arrows. Tap the label that comes next. Letters move along the alphabet, digits count up or down, a character alternates, an X moves through a row of Os, or the label rotates by one character.\n\nArrow paths\nFour 5 by 5 dot grids, columns A to E and rows 1 to 5, each show one arrow. Draw the arrow for frame 5 on the big grid by tapping its start dot, then its end dot. The arrow turns a quarter or an eighth of a turn about one end; each end moves in a straight line, alternates between two moves or walks round a square; each new arrow can start where the last one ended, turning or spiralling outwards; and the arrowhead can swap ends every frame or every second frame. Repeating the change from frame 3 to frame 4 never gives the answer.",
+"example": {
+"title": "Example: a two-rule shape segments item",
+"lead": "Item 6 of the Full test. Frames 1 to 4 show a circle cut into eight segments, and frame 5 is yours to paint. The solid segment is already in place and the striped paint is picked for the second one.",
+"after": "The solid segment moves one place clockwise each frame, from the top round to the lower right, and the striped segment on the left is there in frames 1 and 3 and gone in frames 2 and 4. Frame 5 therefore has the solid segment at the bottom and the striped segment back on the left."
+},
+"phases": [
+{
+"t": "Find the rules",
+"d": "Compare frame 1 with frame 2, then check what you saw from frame 2 to 3 and from 3 to 4. Name each change on its own: what moves, what alternates, what grows. An item can hide three rules at once, and a wrong answer usually gets one of them wrong."
+},
+{
+"t": "Answer by interacting",
+"d": "Paint the segments of frame 5 (keys 1, 2 and 3 pick solid, striped and the eraser), tap the label that continues the chain, or tap the start dot and then the end dot of the next arrow. Change your answer as often as you like before you submit it."
+},
+{
+"t": "Submit and move on",
+"d": "Press Enter or Next to submit. You cannot go back to an earlier item. In the Full test a correct item makes the next one a rule harder and a wrong item makes it a rule easier, and an item you submit empty counts as wrong."
+},
+{
+"t": "Watch the clock",
+"d": "The Full test runs on one 18-minute clock for all 15 items, with no clock per item: 72 seconds an item on average. Items you have not reached when the clock runs out count as wrong, so keep moving."
+}
+],
+"scoring": {
+"items": [
+{
+"b": "+1",
+"t": "Correct item",
+"d": "Every segment of frame 5 in the right state, the one label that keeps every rule, or the arrow with exactly the right start and end."
+},
+{
+"b": "0",
+"t": "Wrong, empty or not reached",
+"d": "An answer that gets one rule wrong scores nothing, and so does an item you submit empty or never reach before the 18-minute clock runs out. Nothing is deducted."
+},
+{
+"b": "±1",
+"t": "Adaptive difficulty",
+"d": "The Full test starts at two rules per item. A correct item adds a rule to the next one, up to three, and a wrong item takes one away, down to one."
+},
+{
+"b": "%",
+"t": "Results",
+"d": "Your score, accuracy per item type (per rule in the one-type exercises), average time per item, the empty and not-reached count, and every item with your answer next to the correct one and its rules in words."
+}
+],
+"note": "Your score is the number of correct items: out of 15 in the Full test and out of 10 in the one-type exercises. An item is right or wrong as a whole, so a frame with one segment off, the label next to the right one, or an arrow pointing the wrong way all score nothing. Because the Full test adapts, compare runs on the score together with the level you finished on. Best scores are kept per exercise, and per difficulty in the one-type exercises."
+},
+"group": "Cognitive Tests",
+"folder": "01_Games/08 Cognitive Tests/SHL Inductive Reasoning Test"
+}
+}
