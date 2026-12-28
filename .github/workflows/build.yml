@@ -49,29 +49,51 @@ jobs:
           test -d "$ANDROID_HOME" || { echo "::error::No Android SDK on the runner"; exit 1; }
           echo "sdk.dir=$ANDROID_HOME" > android/local.properties
       - name: Signing key from the repository secrets
+        id: key
         env: { SD_KEYSTORE_B64: "${{ secrets.SD_KEYSTORE_B64 }}" }
         run: |
-          test -n "$SD_KEYSTORE_B64" || { echo "::error::Signing key missing: add SD_KEYSTORE_B64, SD_STORE_PASSWORD and SD_KEY_PASSWORD under Settings > Secrets and variables > Actions"; exit 1; }
-          printf '%s' "$SD_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/sd.keystore"
-          echo "SD_KEYSTORE_PATH=$RUNNER_TEMP/sd.keystore" >> "$GITHUB_ENV"
-      - name: Build signed APK
+          if [ -z "$SD_KEYSTORE_B64" ]; then
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No signing key in the repository secrets: building an unsigned APK into a draft release, to be signed outside GitHub and published with the 'APK — publish a signed build' workflow"
+          else
+            printf '%s' "$SD_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/sd.keystore"
+            echo "SD_KEYSTORE_PATH=$RUNNER_TEMP/sd.keystore" >> "$GITHUB_ENV"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build APK
         working-directory: android
         env: { SD_STORE_PASSWORD: "${{ secrets.SD_STORE_PASSWORD }}", SD_KEY_PASSWORD: "${{ secrets.SD_KEY_PASSWORD }}" }
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
       - name: Same signature as the installed app (otherwise it would not update in place)
+        if: steps.key.outputs.signed == 'true'
         run: |
           SIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
           "$SIGNER" verify --print-certs android/app/build/outputs/apk/release/app-release.apk | tee certs.txt
           grep -qi "SHA-256 digest: 91c057903296bc37f2abf983b682369ef9557486d0493d62e1c81bf0c69dd297" certs.txt || { echo "::error::APK is not signed with the sideload key"; exit 1; }
           rm -f "$RUNNER_TEMP/sd.keystore"
-      - run: cp android/app/build/outputs/apk/release/app-release.apk "TradingInterview-${VERSION}.apk"
-      - uses: actions/upload-artifact@v4
+      - if: steps.key.outputs.signed == 'true'
+        run: cp android/app/build/outputs/apk/release/app-release.apk "TradingInterview-${VERSION}.apk"
+      - if: steps.key.outputs.signed == 'true'
+        uses: actions/upload-artifact@v4
         with: { name: apk, path: "TradingInterview-*.apk", retention-days: 30 }
+      - name: Unsigned APK into a draft release (signing happens outside GitHub)
+        if: steps.key.outputs.signed != 'true'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          SDK_BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          IN=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          "$SDK_BT/zipalign" -c -p 4 "$IN" && echo aligned || { "$SDK_BT/zipalign" -f -p 4 "$IN" aligned.apk && mv aligned.apk "$IN"; }
+          cp "$IN" "TradingInterview-${VERSION}-unsigned.apk"
+          gh release create "apk-unsigned-v${VERSION}-${{ github.run_number }}" "TradingInterview-${VERSION}-unsigned.apk" -R "${{ github.repository }}" --target "${{ github.sha }}" --draft \
+            --title "Trading Interview ${VERSION} (Android, unsigned — to be signed)" --notes "Draft: not for installing. Signed outside GitHub, then tested and published by the 'APK — publish a signed build' workflow."
+    outputs:
+      signed: ${{ steps.key.outputs.signed }}
 
   emulator-test:
     needs: android
+    if: needs.android.outputs.signed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

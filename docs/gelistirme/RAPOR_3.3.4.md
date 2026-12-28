@@ -59,3 +59,8 @@
 - Panelde her seçim ayrı çip (numara, küçük resim, ×), "Hepsini kaldır"; hepsi bir sonraki mesajla birlikte numaralı gider ([1] [2] …, resimler aynı sırada) ve gönderilince temizlenir; kart başlığı "3 seçim".
 - AI cevaplarında "$1,000", "$1 staked", "$12.50" gibi para tutarları artık formül sanılmıyor; ekranda "@@DOLLAR@@" çıkmıyor. Gerçek formüller ($X:1$, $7:1$, $0.4 \times 12.5 - 5 = 0$) yine formül. Test: tests/md-money.test.ts.
 - Test: birim testleri 143/143; çoklu seçim (2 alan, kaydırma, 3. alan, geri al, Enter → 3 çip, birini kaldır, metin ekle, gönder → istekte [1][2][3], çipler temizlendi, cevapta @@ yok); önceki seçim, resim ve AI paneli akışları, gezinme geçti.
+
+# 3.3.11 — APK simgesi, imzasız APK yolu
+
+- Android uyarlanabilir simge: TI resmi 66 dp güvenli alana sığdırıldı (önce 78 dp idi); yuvarlak ve yuvarlatılmış kare kalıplarda köşelerdeki şimşek/çizgiler kesilmiyor.
+- İmza anahtarı GitHub Secrets'ta yokken APK iş akışı durmak yerine imzasız APK'yı (zipalign kontrollü) taslak sürüme koyuyor. APK dışarıda aynı anahtarla imzalanıp taslağa yükleniyor; "APK — publish a signed build" iş akışı imzayı (sideload sertifikası, v2) kontrol ediyor, Android 14 emülatöründe kurup açıyor ve ancak sonra en son sürüm olarak yayınlıyor.

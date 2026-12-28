@@ -1,0 +1,78 @@
+# Publishes an APK that was signed outside GitHub (when the signing key is not in the repository secrets):
+# the signed file is uploaded to the draft release made by the APK workflow; this checks it carries the sideload
+# certificate (so it updates the installed app in place), installs and starts it on an Android 14 emulator, and only
+# then publishes it as the latest release.
+name: APK — publish a signed build
+
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: 'Draft release tag holding TradingInterview-<version>.apk (signed)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Get the signed APK from the draft
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download "${{ inputs.draft }}" -R "${{ github.repository }}" -p 'TradingInterview-*.apk' -D dl
+          ls -l dl; rm -f dl/*-unsigned.apk
+          test "$(ls dl/*.apk | wc -l)" = 1 || { echo "::error::Expected exactly one signed TradingInterview-<version>.apk in the draft"; exit 1; }
+          cp dl/*.apk .
+      - name: Signature check (sideload certificate, v2 scheme)
+        run: |
+          SIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$SIGNER" verify -v --print-certs TradingInterview-*.apk | tee certs.txt
+          grep -qi "SHA-256 digest: 91c057903296bc37f2abf983b682369ef9557486d0493d62e1c81bf0c69dd297" certs.txt || { echo "::error::APK is not signed with the sideload key"; exit 1; }
+          grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" certs.txt || { echo "::error::No valid v2 signature"; exit 1; }
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); "$BT/zipalign" -c -p 4 TradingInterview-*.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: "TradingInterview-*.apk", retention-days: 30 }
+
+  emulator-test:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install and run on emulator (Android 14)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash scripts/emulator-smoke.sh "$(ls TradingInterview-*.apk | head -1)"
+
+  release:
+    needs: emulator-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: echo "VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - name: Publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=$(ls TradingInterview-*.apk | sed -E 's/TradingInterview-(.*)\.apk/\1/')
+          gh release create "trading-interview-v${V}-s${{ github.run_number }}" TradingInterview-*.apk -R "${{ github.repository }}" --target "${{ github.sha }}" --latest \
+            --title "Trading Interview ${V} (Android)" \
+            --notes "Open the .apk on the phone and allow installing unknown apps if asked. Updates install over the previous version and keep your progress. Signed with the sideload key (checked), installed and started on an Android 14 emulator before publishing."
+          gh release delete "${{ inputs.draft }}" -R "${{ github.repository }}" --yes || true
