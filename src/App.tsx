@@ -966,7 +966,7 @@ function CategoryPage({ cat, history, open }: { cat: string; history: History; o
 /** Games with one way to play (the Trainer is configured on its own setup screen): no mode bar. */
 const NO_MODES = new Set(['iq-trainer']);
 /** 3.4.0: games rebuilt as tradinginterview.com's own screens — their presets replace the Reference / Coach / Custom modes. */
-const ORIG_UI = new Set(['cards', 'dicecards', 'fruit', 'nextcard', 'probbet', 'marble', 'etf', 'basketball']);
+const ORIG_UI = new Set(['cards', 'dicecards', 'fruit', 'nextcard', 'probbet', 'marble', 'etf', 'basketball', 'moc']);
 function FocusSwitch() {
   const t = useT(); const ui = useUi();
   return <button className={`g-focus ${ui.focus ? 'on' : ''}`} role="switch" aria-checked={ui.focus} onClick={() => setUi((u) => ({ focus: !u.focus }))} title={t('Focus mode hides the menus so you can concentrate on the test (Alt+F)', 'Odak modu menüleri gizler, teste odaklanırsınız (Alt+F)')}><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5" /><path d="M6 2.5v11" /></svg>{t('Focus mode', 'Odak modu')}<span className="g-sw"><i /></span></button>;
