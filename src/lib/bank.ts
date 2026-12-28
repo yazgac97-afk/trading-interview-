@@ -18,17 +18,13 @@ export function safeHtml(s: string): string {
 }
 
 /** Points on a log scale: ≤12% off = 10, 2× off = 4, 10× off = 1, beyond = 0. */
+/** The site's log-scale points: within ~12% = 10, ~26% = 8, 1.4x = 6, 2x = 4, 3.2x = 2, 10x = 1, more = 0. */
 export function fermiPoints(guess: number, truth: number): { pts: number; factor: number } {
   if (!(guess > 0) || !(truth > 0)) return { pts: 0, factor: Infinity };
   const factor = Math.max(guess / truth, truth / guess);
-  const x = Math.log(factor);
-  const x1 = Math.log(1.12), x2 = Math.log(2), x3 = Math.log(10);
-  let pts: number;
-  if (x <= x1) pts = 10;
-  else if (x <= x2) pts = 10 - (6 * (x - x1)) / (x2 - x1);
-  else if (x <= x3) pts = 4 - (3 * (x - x2)) / (x3 - x2);
-  else pts = 0;
-  return { pts: Math.round(pts * 10) / 10, factor };
+  const steps: [number, number][] = [[1.12, 10], [1.26, 8], [1.4, 6], [2, 4], [3.2, 2], [10, 1]];
+  const hit = steps.find(([f]) => factor <= f * (1 + 1e-9));
+  return { pts: hit ? hit[1] : 0, factor };
 }
 
 export function compact(x: number): string {
