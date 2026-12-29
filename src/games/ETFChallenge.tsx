@@ -54,6 +54,8 @@ const NEWS: Record<string, [string, string][]> = {
 interface Player { name: string; bot: boolean; pnl: number; trades: number; news: number; normal: number; wins: number; curve: { s: number; v: number }[] }
 interface Trade { at: number; who: string; etf: string; dir: 'buyETF' | 'sellETF'; px: number; legs: { tk: string; px: number }[]; total: number; pnl: number; news: boolean }
 type Board = { tk: string; name: string; bid: number; ask: number; stocks: { tk: string; bid: number; ask: number; mv: number }[]; mv: number }[];
+/** Phone and folded screens: one card per ETF (its stocks, its own quote, Sell / Buy) instead of three columns. */
+function useNarrow(q = '(max-width: 980px)') { const [n, setN] = useState(() => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(q).matches); useEffect(() => { if (!window.matchMedia) return; const m = window.matchMedia(q); const f = () => setN(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, [q]); return n; }
 const fmt2 = (x: number) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const usd = (x: number) => `${x < 0 ? '-' : '+'}$${fmt2(Math.abs(x))}`;
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -128,6 +130,7 @@ function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['on
   const history = useRef<{ s: number; b: Board }[]>([{ s: 0, b: board }]);
   const start = useRef(Date.now()); const reported = useRef(false);
   const [replay, setReplay] = useState<number | null>(null); const [playing, setPlaying] = useState(false);
+  const narrow = useNarrow();
 
   function snap(es: Etf[], prev: Board | null): Board {
     return es.map((e, i) => { const qq = quotes(e, tick); const pe = prev?.[i]; return { tk: e.tk, name: e.name, bid: qq.bid, ask: qq.ask, mv: pe ? Math.sign(qq.bid - pe.bid) : 0, stocks: qq.stocks.map((s, j) => ({ ...s, mv: pe ? Math.sign(s.bid - pe.stocks[j].bid) : 0 })) }; });
@@ -211,6 +214,10 @@ function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['on
           <div className="fr-rnav et-rnav"><button className="o-btn fr-ghost sm" onClick={() => { setPlaying(false); setReplay(0); }} aria-label={t('Rewind', 'Başa sar')}>«</button><button className="o-btn o-primary sm" onClick={() => { if ((replay ?? total) >= total) setReplay(0); setPlaying(!playing); }} aria-label={playing ? t('Pause', 'Duraklat') : t('Play', 'Oynat')}>{playing ? '❚❚' : '▷'}</button><button className="o-btn fr-ghost sm" onClick={() => { setPlaying(false); setReplay(total); }} aria-label={t('End', 'Sona git')}>»</button><small>{mmss(replay ?? total)}</small><input type="range" min={0} max={total} step={1} value={replay ?? total} onChange={(e) => { setPlaying(false); setReplay(+e.target.value); }} aria-label={t('Replay time', 'Tekrar zamanı')} /><small>{mmss(total)}</small></div>
           <small className="et-state">● {(replay ?? total) >= total ? t('Showing final state', 'Son durum gösteriliyor') : t(`Replaying ${mmss(replay ?? 0)}`, `${mmss(replay ?? 0)} oynatılıyor`)}</small></div>
       </>}
+      {narrow && !over ? <div className="et-phone">{shown.map((e, i) => <div key={e.tk} className="fr-card et-pc"><div className="et-gh"><b>{e.tk}</b><small>{e.name}</small></div>
+        {e.stocks.map((s) => <div key={s.tk} className="et-q"><span className="bid">{fmt2(s.bid)}</span><b className={lineCls(s.mv)}>{s.tk}</b><span className="ask">{fmt2(s.ask)}</span></div>)}
+        <div className="et-q et-eq"><span className="bid">{fmt2(e.bid)}</span><b className={lineCls(e.mv)}>{e.tk}</b><span className="ask">{fmt2(e.ask)}</span></div>
+        <div className="et-tb"><button className="fr-sell" onClick={() => trade(i, 'sellETF')}>{flash[`${e.tk}:sellETF`] ? t('Sold!', 'Satıldı!') : t('Sell ETF', 'ETF Sat')}</button><button className="fr-buy" onClick={() => trade(i, 'buyETF')}>{flash[`${e.tk}:buyETF`] ? t('Bought!', 'Alındı!') : t('Buy ETF', 'ETF Al')}</button></div></div>)}{Leader}</div> :
       <div className={`et-grid ${over ? 'done' : ''}`}>
         <div className="fr-card et-col"><b className="et-h">{t('Stocks by ETF', 'ETF\'e Göre Hisseler')}</b>{shown.map((e) => <div key={e.tk} className="et-grp" style={gh(e)}><div className="et-gh"><b>{e.tk}</b><small>{e.name}</small></div>{e.stocks.map((s) => <div key={s.tk} className="et-q"><span className="bid">{fmt2(s.bid)}</span><b className={lineCls(s.mv)}>{s.tk}</b><span className="ask">{fmt2(s.ask)}</span></div>)}</div>)}</div>
         <div className="fr-card et-col"><b className="et-h">{t('ETF Prices', 'ETF Fiyatları')}</b>{shown.map((e) => <div key={e.tk} className="et-grp" style={gh(e)}><div className="et-gh"><b>{e.tk}</b><small>{e.name}</small></div><div className="et-q"><span className="bid">{fmt2(e.bid)}</span><b className={lineCls(e.mv)}>{e.tk}</b><span className="ask">{fmt2(e.ask)}</span></div></div>)}</div>
@@ -218,7 +225,7 @@ function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['on
           <div className="fr-card et-col"><b className="et-h">{t('Trading Panel', 'İşlem Paneli')}</b>{shown.map((e, i) => <div key={e.tk} className="et-grp" style={gh(e)}><div className="et-gh"><b>{e.tk}</b><small>{e.name}</small></div><div className="et-tb"><button className="fr-sell" onClick={() => trade(i, 'sellETF')}>{flash[`${e.tk}:sellETF`] ? t('Sold!', 'Satıldı!') : t('Sell ETF', 'ETF Sat')}</button><button className="fr-buy" onClick={() => trade(i, 'buyETF')}>{flash[`${e.tk}:buyETF`] ? t('Bought!', 'Alındı!') : t('Buy ETF', 'ETF Al')}</button></div></div>)}</div>
           {Leader}
         </div>}
-      </div>
+      </div>}
       <div className="fr-card"><b>{t('Trade History', 'İşlem Geçmişi')}</b> <small className="faint">({histRows.length} {t('trades', 'işlem')})</small>
         {histRows.length === 0 ? <p className="faint" style={{ fontSize: 12 }}>{t('No trades yet — find a gap and click Buy ETF or Sell ETF.', 'Henüz işlem yok — bir fark bulun ve ETF Al ya da ETF Sat\'a tıklayın.')}</p> :
           <div className="et-hist">{histRows.slice(0, 300).map((x, k) => <div key={k} className={`et-tr ${x.dir === 'buyETF' ? 'b' : 's'}`}>
