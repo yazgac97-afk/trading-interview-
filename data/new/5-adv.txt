@@ -1,0 +1,342 @@
+@book adv kind=c after=dyn
+T Quantum Mechanics III: Methods and Fields ¦ Kuantum Mekaniği III: Yöntemler ve Alanlar
+D1 Almost no problem can be solved exactly. Here are the methods physicists really use, from small pushes to scattering. ¦ Neredeyse hiçbir problem tam çözülemez. İşte küçük dürtmelerden saçılmaya, fizikçilerin gerçekten kullandığı yöntemler.
+D2 Every method comes with its limits and with a problem from nature that it solved for the first time. ¦ Her yöntem, sınırlarıyla ve doğada ilk kez çözdüğü bir problemle birlikte gelir.
+@sec
+T Small pushes ¦ Küçük dürtmeler
+S Start from a solved problem, add a little, and ask how the levels answer. ¦ Çözülmüş bir problemden başla, biraz ekle ve düzeylerin nasıl cevap verdiğini sor.
+@lesson adv-1.1
+T A small push: perturbation theory ¦ Küçük bir dürtme: pertürbasyon kuramı
+S To first order a level shifts by the average of the push. It is the most used line of quantum physics. ¦ Birinci mertebede düzey, dürtmenin ortalaması kadar kayar. Kuantum fiziğinin en çok kullanılan satırıdır.
+< math-6.2 A function near a point: value, slope, bend. ¦ Bir noktanın yakınında fonksiyon: değer, eğim, bükülme.
+< qm-4.3 The average of a quantity in a state. ¦ Bir büyüklüğün bir durumdaki ortalaması.
+P A piano tuner puts a speck of wax on a string. The note sinks a little. How much? That depends on where the wax sits: at a quiet point it does nothing, at a belly it does most. You already know the whole idea. ¦ Piyano akortçusu telin üstüne bir zerre balmumu koyar. Nota biraz pesleşir. Ne kadar? Balmumunun yerine bağlıdır: düğüm noktasında hiç, karın noktasında en çok. Bütün fikri zaten biliyorsun.
+F
+M E_n\approx E_n^{(0)}+\langle n|\hat V|n\rangle+\sum_{k\ne n}\frac{|\langle k|\hat V|n\rangle|^2}{E_n^{(0)}-E_k^{(0)}}
+Y New level: old level, plus the average of the push, plus a small correction because the other levels mix in. ¦ Yeni düzey: eski düzey, artı dürtmenin ortalaması, artı öteki düzeylerin karışmasından gelen küçük düzeltme.
+W \hat V ; the small push ¦ küçük dürtme ; eV
+W \langle n|\hat V|n\rangle ; its average in the old state ¦ eski durumdaki ortalaması ; eV
+W E_n^{(0)}-E_k^{(0)} ; distance to the other levels ¦ öteki düzeylere uzaklık ; eV
+G E_n | \approx | E_n^{(0)} | + | \langle n|\hat V|n\rangle
+L tank land=bowl k=1 v=5
+R First order in four lines ¦ Dört satırda birinci mertebe
+- (\hat H_0+\epsilon\hat V)(\psi_0+\epsilon\psi_1+\dots)=(E_0+\epsilon E_1+\dots)(\psi_0+\epsilon\psi_1+\dots) ## Write everything as a series in the small number $\epsilon$. ¦ Her şeyi küçük sayı $\epsilon$’nun serisi olarak yaz.
+- \hat H_0\psi_1+\hat V\psi_0=E_0\psi_1+E_1\psi_0 ## Collect what has exactly one $\epsilon$. ¦ Tam bir tane $\epsilon$ içerenleri topla.
+- \langle\psi_0|\hat H_0|\psi_1\rangle+\langle\psi_0|\hat V|\psi_0\rangle=E_0\langle\psi_0|\psi_1\rangle+E_1 ## Take the shadow on the old state. ¦ Eski durum üzerindeki gölgeyi al.
+- E_1=\langle\psi_0|\hat V|\psi_0\rangle ## The first terms on both sides are equal, because $\hat H_0$ may act to the left. ¦ $\hat H_0$ sola da etki edebildiği için iki yanın ilk terimleri eşittir.
+E A tilted box ¦ Eğik kutu
+- The floor rises evenly from 0 to 0.1 eV along the box. The average place is the middle, so every level rises by $\ans{0.05}$ eV. ¦ Taban kutu boyunca 0’dan 0,1 eV’ye düzgün yükselir. Ortalama yer ortasıdır; her düzey $\ans{0.05}$ eV yükselir.
+- A speck of strength 0.02 eV·nm in the middle of a 1 nm box: $\frac2L\sin^2\frac\pi2=2$ per nm, so level 1 rises by $\ans{0.04}$ eV. Level 2 has a quiet point there and does not move. ¦ 1 nm’lik kutunun ortasında 0,02 eV·nm’lik bir zerre: $\frac2L\sin^2\frac\pi2=2$ 1/nm; 1. düzey $\ans{0.04}$ eV yükselir. 2. düzeyin orada düğümü vardır, kıpırdamaz.
+Ki <b>Wax on a string</b>: strength of the push times how much of the wave is there. ¦ <b>Tele balmumu</b>: dürtmenin gücü çarpı orada ne kadar dalga olduğu.
+Kl Second order: levels <b>push each other away</b>. The ground level always sinks. ¦ İkinci mertebe: düzeyler <b>birbirini iter</b>. Taban düzeyi hep alçalır.
+I New energy is old energy plus the average of the push, as long as the push is small against the gaps. ¦ Yeni enerji, eski enerji artı dürtmenin ortalamasıdır; dürtme aralıklara göre küçük kaldıkça.
+X Small means small against the distance of the levels, not small in everyday units. ¦ Küçük, düzeylerin aralığına göre küçük demektir, gündelik ölçüye göre değil.
+> adv-1.2 And if two levels have no distance at all? ¦ Ya iki düzeyin arasında hiç uzaklık yoksa?
+Q1 A push of constant 0.3 eV everywhere. How much does level 5 shift, in eV? ¦ Her yerde sabit 0,3 eV’lik dürtme. 5. düzey kaç eV kayar? => 0.3 => The average of a constant. ¦ Sabitin ortalaması.
+Q2 Two levels 2 eV apart, coupled by 0.1 eV. How far does the lower one sink in second order, in eV? ¦ 2 eV aralıklı iki düzey 0,1 eV ile bağlı. Alttaki ikinci mertebede kaç eV alçalır? => 0.005 => $0.01/2$. ¦ $0.01/2$.
+Q3 The push covers 10% of the box at one end where $|\psi_1|^2$ holds only 0.65% of the chance. Strength 1 eV. Shift in eV? ¦ Dürtme kutunun ucundaki %10’u kaplıyor; orada olasılığın yalnız %0,65’i var. Güç 1 eV. Kayma kaç eV? => 0.0065 => Strength times share. ¦ Güç çarpı pay.
+V Where does a speck in the box shift level 2 the most? ¦ Kutudaki bir zerre 2. düzeyi en çok nerede kaydırır? => at a quarter and at three quarters ¦ dörtte birde ve dörtte üçte // in the middle ¦ ortada // at the walls ¦ duvarlarda => There stand the two bellies of the wave. ¦ Dalganın iki karnı oradadır.
+V In second order the ground level ¦ İkinci mertebede taban düzeyi => always sinks ¦ hep alçalır // always rises ¦ hep yükselir // stays ¦ aynı kalır => All other levels lie above and push it down. ¦ Öteki bütün düzeyler yukarıdadır ve onu aşağı iter.
+N First-order shift by an odd push $V=x$ in a symmetric state? ¦ Simetrik bir durumda tek fonksiyon $V=x$’in birinci mertebe kayması? => 0 => Left and right cancel. ¦ Sol ve sağ götürülür.
+@lesson adv-1.2
+T When levels touch ¦ Düzeyler değince
+S Twins cannot be pushed one by one. First find the mixture that the push likes. ¦ İkizler tek tek dürtülemez. Önce dürtmenin sevdiği karışımı bul.
+< adv-1.1 The formula divides by the distance of levels. ¦ Formül düzeylerin aralığına böler.
+< dyn-3.1 Levels that share one energy. ¦ Aynı enerjiyi paylaşan düzeyler.
+P Two equal pendulums hang on one rod. Alone, each swings with the same beat. Join them with a weak spring, and there are suddenly two beats: together and against each other. The spring was tiny, the change of the pattern was total. ¦ İki eşit sarkaç aynı çubukta asılı. Tek başına ikisi de aynı tempoda salınır. Zayıf bir yayla bağla; birden iki tempo olur: birlikte ve karşılıklı. Yay küçücüktü, desenin değişimi tamdı.
+F
+M \begin{pmatrix}V_{11}&V_{12}\\V_{21}&V_{22}\end{pmatrix}\begin{pmatrix}c_1\\c_2\end{pmatrix}=E_1\begin{pmatrix}c_1\\c_2\end{pmatrix},\qquad E_\pm=V\pm|V_{12}|
+Y Inside the group of equal levels, solve the push exactly. For two twins the split is twice the coupling. ¦ Eşit düzeyler grubunun içinde dürtmeyi tam çöz. İki ikizde ayrılma, bağın iki katıdır.
+W V_{12} ; how strongly the push joins the twins ¦ dürtmenin ikizleri ne kadar güçlü bağladığı ; eV
+W c_1,c_2 ; the mixture that keeps its form ¦ biçimini koruyan karışım
+L box2 n=2 m=1 r=1 mix=1
+R Hydrogen in an electric field ¦ Elektrik alanında hidrojen
+- \hat V=eFz ## A field along z pushes the electron one way. ¦ z yönündeki alan elektronu bir yana iter.
+- \langle2s|z|2s\rangle=\langle2p|z|2p\rangle=0 ## Each state alone is balanced: no shift. ¦ Her durum tek başına dengelidir: kayma yok.
+- \langle2s|z|2p_0\rangle=-3a_0 ## But the two are joined. In the matrix only the corners are filled. ¦ Ama ikisi bağlıdır. Matriste yalnız köşeler doludur.
+- E_\pm=\pm3eFa_0,\quad\psi_\pm=\tfrac{1}{\sqrt2}(2s\mp2p_0) ## The right mixtures are lopsided: the cloud sits on one side. This is the linear Stark effect. ¦ Doğru karışımlar dengesizdir: bulut bir yanda durur. Bu, doğrusal Stark etkisidir.
+E How large? ¦ Ne kadar büyük?
+- $F=10^7$ V/m: $3\times10^7\times0.0529\times10^{-9}=\ans{0.00159}$ eV up and down. ¦ $F=10^7$ V/m: yukarı ve aşağı $3\times10^7\times0.0529\times10^{-9}=\ans{0.00159}$ eV.
+- The four states of $n=2$ split into $\ans{3}$ levels, because $2p_{\pm1}$ do not move. ¦ $n=2$’nin dört durumu $\ans{3}$ düzeye ayrılır; $2p_{\pm1}$ kıpırdamaz.
+Ki <b>Twins on a seesaw</b>: any push, however small, tells them apart. ¦ <b>Tahterevallide ikizler</b>: ne kadar küçük olursa olsun her dürtme onları ayırır.
+Kr Zero on the diagonal, V in the corners: levels $\pm V$, mixtures half and half. ¦ Köşegende sıfır, köşelerde V: düzeyler $\pm V$, karışımlar yarı yarıya.
+I Among equal levels use the full matrix first. Its eigenvectors are the true states. ¦ Eşit düzeyler arasında önce tam matrisi kullan. Özvektörleri gerçek durumlardır.
+X Do not put degenerate levels into the second-order formula. You would divide by zero. ¦ Dejenere düzeyleri ikinci mertebe formülüne koyma. Sıfıra bölersin.
+> atom-2.1 Two protons, two equal levels, one bond. ¦ İki proton, iki eşit düzey, bir bağ.
+> adv-1.4 The same with a magnetic field. ¦ Aynısı manyetik alanla.
+Q1 Twins coupled by 0.2 eV. How far apart are they afterwards, in eV? ¦ 0,2 eV ile bağlı ikizler. Sonra aralık kaç eV? => 0.4 => $2|V_{12}|$. ¦ $2|V_{12}|$.
+Q2 Matrix $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ (meV). The lower shift? ¦ Matris $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ (meV). Alttaki kayma? => -1 => $1-2$. ¦ $1-2$.
+Q3 Three equal levels, all coupled to each other with V. The largest eigenvalue in V? ¦ Birbirine V ile bağlı üç eşit düzey. En büyük özdeğer kaç V? => 2 => For (1,1,1): $V+V$. ¦ (1,1,1) için: $V+V$.
+V Why does the ground state of hydrogen show no linear Stark effect? ¦ Hidrojenin taban durumu neden doğrusal Stark etkisi göstermez? => it has no twin to mix with ¦ karışacağı ikizi yoktur // it is too strong ¦ çok güçlüdür // it has no charge ¦ yükü yoktur => Its shift grows with the square of the field. ¦ Kayması alanın karesiyle büyür.
+V The right mixtures are chosen by ¦ Doğru karışımları kim seçer? => the push ¦ dürtme // the experimenter’s taste ¦ deneycinin zevki // the size of the box ¦ kutunun boyu => Before the push every mixture was as good as any other. ¦ Dürtmeden önce her karışım ötekiler kadar iyiydi.
+N Twins with $V_{12}=0$, $V_{11}=V_{22}=0.5$. The split? ¦ İkizlerde $V_{12}=0$, $V_{11}=V_{22}=0.5$. Ayrılma? => 0 => Both move together. ¦ İkisi birlikte kayar.
+@lesson adv-1.3
+T The fine print of hydrogen ¦ Hidrojenin küçük harfleri
+S Look closely and each line is several. Relativity and spin write them, with one number: 1/137. ¦ Yakından bakınca her çizgi birkaç çizgidir. Onları tek bir sayıyla, 1/137 ile görelilik ve spin yazar.
+< adv-1.1 First-order shifts. ¦ Birinci mertebe kaymalar.
+< dyn-2.4 Spin and orbit add up. ¦ Spin ile yörünge toplanır.
+P In 1887 Michelson and Morley looked at the red line of hydrogen with their best instrument. It was double. Nobody could say why. The answer needed spin and Einstein, and it took forty years. ¦ 1887’de Michelson ve Morley hidrojenin kırmızı çizgisine en iyi aletleriyle baktı. Çizgi çiftti. Nedenini kimse söyleyemedi. Cevap spini ve Einstein’ı gerektiriyordu ve kırk yıl sürdü.
+F
+M \Delta E_{n,j}=-\frac{13.6\text{ eV}}{n^2}\,\frac{\alpha^2}{n^2}\left(\frac{n}{j+\frac12}-\frac34\right),\qquad\alpha\approx\frac1{137}
+Y The correction is alpha squared times smaller than the level itself, and it depends only on n and j. ¦ Düzeltme düzeyin kendisinden alfa kare kat küçüktür ve yalnız n ile j’ye bağlıdır.
+W \alpha ; the fine-structure constant: speed of the electron over the speed of light ¦ ince yapı sabiti: elektronun hızı bölü ışık hızı
+W j ; spin and orbit together ¦ spin ile yörüngenin toplamı
+L cone j=1.5 i=0
+R Two causes ¦ İki neden
+- \sqrt{p^2c^2+m^2c^4}-mc^2\approx\frac{p^2}{2m}-\frac{p^4}{8m^3c^2} ## Einstein’s energy, one piece further than Newton. The second piece is a small push. ¦ Einstein’ın enerjisi, Newton’dan bir parça ileri. İkinci parça küçük bir dürtmedir.
+- \hat V_{LS}=\frac{k_ee^2}{2m^2c^2r^3}\,\vec L\cdot\vec S ## Seen from the electron, the proton circles and makes a magnetic field. The spin feels it. ¦ Elektrondan bakınca proton döner ve manyetik alan yapar. Spin bunu hisseder.
+- 2\vec L\cdot\vec S=J^2-L^2-S^2 ## From $J=L+S$, squared. So only j, l and s are needed. ¦ $J=L+S$’nin karesinden. Demek ki yalnız j, l ve s gerekir.
+- \text{sum: only }n\text{ and }j\text{ remain} ## The two causes conspire, and l drops out. Dirac’s equation says why. ¦ İki neden iş birliği yapar ve l düşer. Nedenini Dirac denklemi söyler.
+E The gap in n = 2 ¦ n = 2’deki aralık
+- $\alpha^2=5.33\times10^{-5}$. For $j=\tfrac12$ the bracket is $2-0.75=\ans{1.25}$, for $j=\tfrac32$ it is $1-0.75=0.25$. ¦ $\alpha^2=5.33\times10^{-5}$. $j=\tfrac12$ için parantez $2-0.75=\ans{1.25}$, $j=\tfrac32$ için $1-0.75=0.25$.
+- The gap: $\frac{13.6}{16}\times5.33\times10^{-5}\times1=\ans{4.53}\times10^{-5}$ eV, about 11 GHz. ¦ Aralık: $\frac{13.6}{16}\times5.33\times10^{-5}\times1=\ans{4.53}\times10^{-5}$ eV, yaklaşık 11 GHz.
+Ki <b>Every electron is a small magnet riding on a small clock.</b> ¦ <b>Her elektron, küçük bir saatin üstünde giden küçük bir mıknatıstır.</b>
+Kl Gross $\alpha^2mc^2$, fine $\alpha^4mc^2$. Each floor is 20,000 times finer. ¦ Kaba $\alpha^2mc^2$, ince $\alpha^4mc^2$. Her kat yaklaşık 20.000 kat incedir.
+I The electron in hydrogen moves at 1/137 of the speed of light. The square of this ratio is the size of the fine structure. ¦ Hidrojendeki elektron ışık hızının 1/137’siyle hareket eder. Bu oranın karesi ince yapının büyüklüğüdür.
+X 2s and 2p with $j=\tfrac12$ agree here, but not in nature. The last gap, the Lamb shift, comes from the quantized field. ¦ $j=\tfrac12$’li 2s ile 2p burada aynıdır, doğada değil. Son aralık olan Lamb kayması kuantumlanmış alandan gelir.
+= The yellow light of sodium lamps is double for the same reason: 589.0 and 589.6 nm. ¦ Sodyum lambasının sarı ışığı aynı nedenle çifttir: 589,0 ve 589,6 nm.
+> force-4.2 The equation that contains all of this at once. ¦ Bunların hepsini bir anda içeren denklem.
+> force-4.6 The Lamb shift. ¦ Lamb kayması.
+Q1 $l=1$, $s=\tfrac12$, $j=\tfrac32$. What is $2\vec L\cdot\vec S$ in $\hbar^2$? ¦ $l=1$, $s=\tfrac12$, $j=\tfrac32$. $2\vec L\cdot\vec S$ kaç $\hbar^2$? => 1 => $3.75-2-0.75$. ¦ $3.75-2-0.75$.
+Q2 The same for $j=\tfrac12$? ¦ $j=\tfrac12$ için? => -2 => $0.75-2-0.75$. ¦ $0.75-2-0.75$.
+Q3 The electron in an ion with $Z=50$ moves with about $Z\alpha$. Which share of c? ¦ $Z=50$’li bir iyonda elektron yaklaşık $Z\alpha$ ile gider. c’nin ne kadarı? => 0.365 => $50/137$. Relativity is no longer small. ¦ $50/137$. Görelilik artık küçük değildir.
+V Why does the spin feel a field at all in hydrogen? ¦ Hidrojende spin neden bir alan hisseder? => seen from the moving electron, the proton is a current ¦ hareketli elektrondan bakınca proton bir akımdır // the proton is a bar magnet ¦ proton bir çubuk mıknatıstır // because of the Earth’s field ¦ Dünya’nın alanı yüzünden => Moving charge makes a magnetic field. ¦ Hareketli yük manyetik alan yapar.
+V Why is gold yellow and not silvery? ¦ Altın neden gümüşi değil, sarıdır? => its inner electrons are so fast that relativity shifts the levels ¦ elektronları o kadar hızlıdır ki görelilik düzeyleri kaydırır // it contains sulphur ¦ kükürt içerir // it is very heavy to polish ¦ parlatması zordur => $Z\alpha$ is 0.58 for gold. ¦ Altında $Z\alpha$ 0,58’dir.
+N s-electrons have $l=0$. How large is $\vec L\cdot\vec S$? ¦ s elektronlarında $l=0$. $\vec L\cdot\vec S$ kaçtır? => 0 => No orbit, no coupling. ¦ Yörünge yoksa bağ yoktur.
+@lesson adv-1.4
+T Atoms in a magnet: Zeeman ¦ Mıknatısta atomlar: Zeeman
+S A magnet tells left turning from right turning. One line becomes three, and we can weigh the fields of stars. ¦ Mıknatıs sola dönmeyi sağa dönmeden ayırır. Tek çizgi üç olur ve yıldızların alanını ölçebiliriz.
+< qm-6.5 Waves that wind left and right. ¦ Sola ve sağa sarılan dalgalar.
+< qm-5.1 Spin is a small magnet. ¦ Spin küçük bir mıknatıstır.
+P Pieter Zeeman held a flame between the poles of a magnet in 1896 and saw the yellow line of sodium get broader. Today the same effect tells astronomers how strong the magnets in sunspots are, from 150 million kilometres away. ¦ Pieter Zeeman 1896’da bir alevi mıknatısın kutupları arasına tuttu ve sodyumun sarı çizgisinin kalınlaştığını gördü. Bugün aynı etki gökbilimcilere, 150 milyon kilometre öteden, güneş lekelerindeki mıknatısların gücünü söyler.
+F
+M \Delta E=\mu_BB\,(m_l+2m_s),\qquad\mu_B=\frac{e\hbar}{2m_e}=57.9\ \tfrac{\mu\text{eV}}{\text{T}}
+Y The shift is the Bohr magneton times the field times the height of the arrow. Spin counts double. ¦ Kayma, Bohr manyetonu çarpı alan çarpı okun yüksekliğidir. Spin iki kat sayılır.
+W \mu_B ; the magnet of one electron with one portion of turning ¦ bir porsiyon dönen tek elektronun mıknatısı ; eV/T
+W m_l,m_s ; heights of orbit and spin along the field ¦ yörünge ve spinin alan yönündeki yükseklikleri
+G \Delta E | = | \mu_B | B | (m_l | + | 2m_s)
+L gyro m=1.5 w=10
+R A current loop ¦ Bir akım halkası
+- I=\frac{ev}{2\pi r},\quad\mu=I\,\pi r^2=\frac{evr}{2} ## A circling charge is a current. Current times area is the strength of a magnet. ¦ Dolanan yük bir akımdır. Akım çarpı alan, mıknatısın gücüdür.
+- \mu=\frac{e}{2m_e}L ## With $L=m_evr$ the radius and the speed are gone. ¦ $L=m_evr$ ile yarıçap ve hız kaybolur.
+- L_z=m_l\hbar\ \Rightarrow\ \mu_z=-m_l\,\mu_B ## Angular momentum comes in steps, and so does the magnet. The minus is the charge. ¦ Açısal momentum basamaklıdır, mıknatıs da. Eksi, yükten gelir.
+- E=-\vec\mu\cdot\vec B=m_l\mu_BB ## Energy of a magnet in a field. ¦ Mıknatısın alandaki enerjisi.
+E One tesla ¦ Bir tesla
+- For $m_l=1$: $57.9$ µeV. In frequency $57.9\times10^{-6}/4.136\times10^{-15}=\ans{14}$ GHz. ¦ $m_l=1$ için $57.9$ µeV. Frekans olarak $57.9\times10^{-6}/4.136\times10^{-15}=\ans{14}$ GHz.
+- Spin up against spin down differ by $2\mu_BB=\ans{115.8}$ µeV. ¦ Yukarı ve aşağı spin arasındaki fark $2\mu_BB=\ans{115.8}$ µeV.
+Ki <b>A field is a pair of glasses</b> that lets you see m. ¦ <b>Alan, m’yi görmeni sağlayan bir gözlüktür.</b>
+Kr Spin counts double: $g=2.0023$. The 2 comes from Dirac, the .0023 from the field. ¦ Spin iki kat sayılır: $g=2.0023$. 2 Dirac’tan, .0023 alandan gelir.
+I A magnetic field splits a level into its heights m, in equal steps of $\mu_BB$. ¦ Manyetik alan bir düzeyi m yüksekliklerine, $\mu_BB$’lik eşit basamaklarla ayırır.
+X In weak fields spin and orbit are locked together first, and the steps get odd sizes. The simple formula holds for strong fields. ¦ Zayıf alanda spin ile yörünge önce birbirine kilitlidir ve basamaklar tuhaf boylar alır. Basit formül güçlü alanlar içindir.
+> adv-4.1 Free electrons in a field: Landau levels. ¦ Alanda serbest elektronlar: Landau düzeyleri.
+Q1 $l=2$ in a field, without spin. Into how many levels does it split? ¦ $l=2$ alanda, spinsiz. Kaç düzeye ayrılır? => 5 => $2l+1$. ¦ $2l+1$.
+Q2 The spin splitting in 3 T, in µeV? ¦ 3 T’de spin ayrılması kaç µeV? => 347.4 => $3\times115.8$. ¦ $3\times115.8$.
+Q3 A line of a sunspot is split by 4.2 GHz per step ($14$ GHz per tesla). The field in tesla? ¦ Güneş lekesindeki bir çizgi basamak başına 4,2 GHz ayrılmış ($14$ GHz/tesla). Alan kaç tesla? => 0.3 => $4.2/14$. ¦ $4.2/14$.
+V Why does one line become exactly three? ¦ Neden tek çizgi tam üç olur? => a photon can change m only by −1, 0 or 1 ¦ foton m’yi yalnız −1, 0 ya da 1 değiştirebilir // there are three colours ¦ üç renk vardır // the magnet has three poles ¦ mıknatısın üç kutbu vardır => The photon carries one portion of turning. ¦ Foton bir porsiyon dönme taşır.
+V An s-electron in a field ¦ Alandaki bir s elektronu => splits in two, because of its spin ¦ spini yüzünden ikiye ayrılır // does not split ¦ ayrılmaz // splits in three ¦ üçe ayrılır => $m_s=\pm\tfrac12$. ¦ $m_s=\pm\tfrac12$.
+N $m_l=-1$, $m_s=\tfrac12$. The shift in $\mu_BB$? ¦ $m_l=-1$, $m_s=\tfrac12$. Kayma kaç $\mu_BB$? => 0 => $-1+1$. ¦ $-1+1$.
+@sec
+T Good guesses ¦ İyi tahminler
+S When no small push helps: guess a shape, or count the area on the map. ¦ Küçük dürtme işe yaramıyorsa: bir biçim tahmin et ya da haritadaki alanı say.
+@lesson adv-2.1
+T A guess that can only be too high ¦ Yalnızca yüksek çıkabilen tahmin
+S Any wave you invent has an average energy above the true ground level. So the lowest guess wins. ¦ Uydurduğun her dalganın ortalama enerjisi gerçek taban düzeyinin üstündedir. En düşük tahmin kazanır.
+< qm-4.3 The average over many results. ¦ Birçok sonucun ortalaması.
+< dyn-3.2 Helium: no exact solution exists. ¦ Helyum: tam çözümü yoktur.
+P You want to know how deep a lake is and you have only a rope with a stone. Every throw gives a depth that is at most the true one. So throw often and keep the deepest. With energies it is the same, turned upside down. ¦ Bir gölün derinliğini merak ediyorsun, elinde yalnız ucunda taş olan bir ip var. Her atış en çok gerçek derinlik kadar çıkar. O hâlde çok at ve en derini tut. Enerjilerde de böyledir, yalnızca tersine.
+F
+M E_0\le\frac{\langle\psi|\hat H|\psi\rangle}{\langle\psi|\psi\rangle}\qquad\text{for every }\psi
+Y The true ground energy is never above the average energy of any guess. ¦ Gerçek taban enerjisi, hiçbir tahminin ortalama enerjisinin üstünde değildir.
+W \psi ; your guess, with knobs to turn ¦ ayar düğmeleri olan tahminin
+W E_0 ; the true lowest energy ¦ gerçek en düşük enerji ; eV
+G E_0 | \le | \langle\psi|\hat H|\psi\rangle
+L molecule R=2 s=1
+R Why no guess can go below ¦ Neden hiçbir tahmin altına inemez
+- \psi=\sum_nc_n\phi_n ## Take your guess apart into the true states, even if you do not know them. ¦ Bilmesen bile tahminini gerçek durumlara ayır.
+- \langle H\rangle=\sum_n|c_n|^2E_n ## The average is a weighted mean of the true levels. ¦ Ortalama, gerçek düzeylerin ağırlıklı ortalamasıdır.
+- \ge\sum_n|c_n|^2E_0=E_0 ## Replace each level by the lowest one: the sum can only fall. ¦ Her düzeyin yerine en düşüğünü koy: toplam yalnız azalabilir.
+E Helium with one knob ¦ Tek düğmeyle helyum
+- Guess: each electron sees a charge $z$ instead of 2, because the other one hides part of it. $E(z)=27.2\,(z^2-4z+\tfrac58z)$ eV. Slope zero at $z=\ans{1.6875}$. ¦ Tahmin: öteki elektron bir kısmını örttüğü için her elektron 2 yerine $z$ yükünü görür. $E(z)=27.2\,(z^2-4z+\tfrac58z)$ eV. Eğim $z=\ans{1.6875}$’de sıfır.
+- $E=-27.2\,z^2=\ans{-77.5}$ eV. Measured: $-79.0$. One knob, 2% off. ¦ $E=-27.2\,z^2=\ans{-77.5}$ eV. Ölçülen: $-79.0$. Tek düğme, %2 sapma.
+Ki <b>Stone on a rope.</b> Each guess touches the ground from above, never below. ¦ <b>İpteki taş.</b> Her tahmin gerçeğe yukarıdan dokunur, asla altına inmez.
+Kl Guess → average → turn the knobs → take the lowest. ¦ Tahmin et → ortalamasını al → düğmeleri çevir → en düşüğünü al.
+I A poor shape still gives a good energy: the error of the energy is the square of the error of the shape. ¦ Kötü bir biçim bile iyi enerji verir: enerjinin hatası, biçimin hatasının karesidir.
+X A good energy does not prove a good wave. Other quantities from the same guess may be far off. ¦ İyi enerji, iyi dalga demek değildir. Aynı tahminden çıkan öteki büyüklükler çok sapabilir.
+= Nearly all of chemistry on computers, and the first uses of quantum computers, rest on this one inequality. ¦ Bilgisayardaki kimyanın neredeyse tamamı ve kuantum bilgisayarların ilk kullanımları bu tek eşitsizliğe dayanır.
+> atom-2.1 The bond of two protons is such a guess. ¦ İki protonun bağı böyle bir tahmindir.
+Q1 Three guesses give −4.1, −4.6 and −4.4 eV. Which is nearest to the truth? ¦ Üç tahmin −4,1, −4,6 ve −4,4 eV veriyor. Gerçeğe en yakını? => -4.6 => The lowest. ¦ En düşüğü.
+Q2 A guess is 0.99 of the true ground state and the rest ($1-0.98$) lies 10 eV higher. The error in eV? ¦ Tahminin genliği 0,99 taban durumu; kalan ($1-0.98$) 10 eV yukarıda. Hata kaç eV? => 0.2 => $0.02\times10$. ¦ $0.02\times10$.
+Q3 $E(a)=a^2+\frac{16}{a}$. For which a is it smallest? ¦ $E(a)=a^2+\frac{16}{a}$. Hangi a’da en küçük? => 2 => $2a=16/a^2$, $a^3=8$. ¦ $2a=16/a^2$, $a^3=8$.
+V You add a second knob to the guess. The best energy ¦ Tahmine ikinci bir düğme eklersen en iyi enerji => falls or stays ¦ azalır ya da aynı kalır // rises ¦ yükselir // gets exact ¦ tam olur => The old guess is still among the new ones. ¦ Eski tahmin yenilerin arasında hâlâ vardır.
+V How do you get the first excited level this way? ¦ Bu yolla ilk uyarılmış düzey nasıl bulunur? => use guesses at a right angle to the ground state ¦ taban durumuna dik tahminler kullanarak // take the highest guess ¦ en yüksek tahmini alarak // it is impossible ¦ imkânsızdır => An odd guess in an even well does it at once. ¦ Çift bir kuyuda tek bir tahmin bunu hemen sağlar.
+N The true level is −13.6 eV. Can a correct guess give −14? (1 yes, 0 no) ¦ Gerçek düzey −13,6 eV. Doğru hesaplanmış bir tahmin −14 verebilir mi? (1 evet, 0 hayır) => 0 => Never below. ¦ Asla altına inmez.
+@lesson adv-2.2
+T Count the area: WKB ¦ Alanı say: WKB
+S Where the wave is short against the landscape, it only needs local rules. Then levels are areas and tunnels are exponents. ¦ Dalga araziye göre kısaysa yalnız yerel kurallar yeter. O zaman düzeyler alan, tüneller üs olur.
+< phys-3.2 Every motion is a curve on the map of x and p. ¦ Her hareket x ve p haritasında bir eğridir.
+< qm-3.5 Fading in a flat wall. ¦ Düz bir duvarda sönme.
+P Walk over hills in the fog. You see only the next few steps, but if the hills change slowly, this is enough to keep your pace right. A short wave walks like that: at every place it has the wavelength that the energy there allows. ¦ Siste tepelerin üzerinde yürü. Yalnız birkaç adım önünü görürsün, ama tepeler yavaş değişiyorsa tempoyu tutturmak için bu yeter. Kısa bir dalga da böyle yürür: her yerde, oradaki enerjinin izin verdiği dalga boyuna sahiptir.
+F
+M \oint p\,dx=\left(n+\tfrac12\right)h,\qquad T\approx e^{-2\int\kappa\,dx},\quad\kappa=\frac{\sqrt{2m(V-E)}}{\hbar}
+Y The area of a bound motion on the map is n plus one half times h. The chance to tunnel is e to minus twice the area of kappa. ¦ Bağlı bir hareketin haritadaki alanı (n artı yarım) çarpı h’dir. Tünelleme olasılığı, e üzeri eksi iki kere kapa alanıdır.
+W \oint p\,dx ; area inside the curve on the map ¦ haritadaki eğrinin içindeki alan ; J·s
+W \int\kappa\,dx ; total fading inside the wall ¦ duvarın içindeki toplam sönme
+L tank land=post k=2.2 v=4
+R Where the rules come from ¦ Kurallar nereden gelir
+- \psi\approx\frac{A}{\sqrt{p(x)}}\,e^{\frac{i}{\hbar}\int p\,dx} ## The phase runs with the local momentum. The size shrinks where the particle is fast: it spends less time there. ¦ Faz yerel momentumla ilerler. Parçacık hızlıyken büyüklük azalır: orada az zaman geçirir.
+- \frac1\hbar\oint p\,dx=2\pi n+\pi ## After one round the phase must fit. Each of the two soft turning points costs a quarter turn. ¦ Bir turdan sonra faz uymalıdır. İki yumuşak dönüş noktasının her biri çeyrek dönüşe mal olur.
+- p\to i\hbar\kappa ## Inside a wall the momentum is imaginary: swinging becomes fading. ¦ Duvarın içinde momentum sanaldır: salınma sönmeye döner.
+E Spring and wall ¦ Yay ve duvar
+- Spring: the ellipse has the area $2\pi E/\omega$. Set equal to $(n+\tfrac12)h$: for $n=0$, $E=\ans{0.5}$ $\hbar\omega$. Exact! ¦ Yay: elipsin alanı $2\pi E/\omega$. $(n+\tfrac12)h$’ye eşitle: $n=0$ için $E=\ans{0.5}$ $\hbar\omega$. Tam doğru!
+- A triangular wall: $\int\kappa dx=\tfrac23\kappa_0L$. With $\kappa_0=5$ per nm and $L=0.6$ nm: $T=e^{-4}=\ans{0.0183}$. ¦ Üçgen duvar: $\int\kappa dx=\tfrac23\kappa_0L$. $\kappa_0=5$ 1/nm, $L=0.6$ nm: $T=e^{-4}=\ans{0.0183}$.
+Ki <b>Tiles on the map</b>: each state covers one tile of size h. ¦ <b>Haritada karolar</b>: her durum h boyunda bir karo kaplar.
+Kr Hard walls: n. Soft turning points: $n+\tfrac12$. ¦ Sert duvarlar: n. Yumuşak dönüş noktaları: $n+\tfrac12$.
+I Short waves follow the classical path. What is left of quantum mechanics is a count of areas. ¦ Kısa dalgalar klasik yolu izler. Kuantum mekaniğinden geriye bir alan sayımı kalır.
+X At the turning point itself the formula fails, because the wave gets long there. One has to build a bridge across it. ¦ Dönüş noktasının kendisinde formül bozulur, çünkü dalga orada uzar. Üzerine bir köprü kurmak gerekir.
+= Gamow explained with this in 1928 why one nucleus lives microseconds and another billions of years. ¦ Gamow 1928’de bununla, bir çekirdeğin neden mikrosaniyeler, ötekinin neden milyarlarca yıl yaşadığını açıkladı.
+> part-1.3 The decay of nuclei. ¦ Çekirdeklerin bozunması.
+Q1 A motion covers 5.5 h on the map (soft turning points). What is n? ¦ Bir hareket haritada 5,5 h kaplar (yumuşak dönüş). n kaçtır? => 5 => $n+\tfrac12$. ¦ $n+\tfrac12$.
+Q2 $\int\kappa\,dx=1.5$. What is T? ¦ $\int\kappa\,dx=1.5$. T kaçtır? => 0.0498 => $e^{-3}$. ¦ $e^{-3}$.
+Q3 Two nuclei differ in $\int\kappa\,dx$: 30 and 35. By which power of ten do their lifetimes differ ($10/2.303$)? ¦ İki çekirdekte $\int\kappa\,dx$ 30 ve 35. Ömürleri 10’un hangi kuvveti kadar farklıdır ($10/2.303$)? => 4.34 => $e^{10}=10^{4.34}$. ¦ $e^{10}=10^{4.34}$.
+V When is WKB good? ¦ WKB ne zaman iyidir? => when the landscape hardly changes over one wavelength ¦ arazi bir dalga boyu içinde az değişiyorsa // when n is zero ¦ n sıfırken // in very narrow wells ¦ çok dar kuyularda => High levels, heavy particles, wide walls. ¦ Yüksek düzeyler, ağır parçacıklar, geniş duvarlar.
+V Where is a swinging particle found most often? ¦ Salınan parçacık en çok nerede bulunur? => near the turning points, where it is slow ¦ yavaş olduğu dönüş noktalarında // in the middle ¦ ortada // everywhere equally ¦ her yerde eşit => $|\psi|^2\propto1/p$. ¦ $|\psi|^2\propto1/p$.
+N A pendulum with an action area of $10^{31}h$: how large is one step of n in comparison, as a power of ten? ¦ Eylem alanı $10^{31}h$ olan bir sarkaç: bir n basamağı buna göre 10’un kaçıncı kuvvetidir? => -31 => Nobody will ever see it. ¦ Kimse göremez.
+@sec
+T Pushes in time ¦ Zamanla değişen dürtmeler
+S How atoms get rid of energy, and what a slow journey leaves behind. ¦ Atomlar enerjiden nasıl kurtulur ve yavaş bir yolculuk geride ne bırakır.
+@lesson adv-3.1
+T The golden rule ¦ Altın kural
+S A state next to a crowd of other states leaks away at a steady rate. This rate runs radioactivity, light and chemistry. ¦ Bir durum, başka durumlardan oluşan bir kalabalığın yanındaysa sabit hızla sızar. Radyoaktiflik, ışık ve kimya bu hızla işler.
+< dyn-1.2 One upper level: up and down again. ¦ Tek üst düzey: çıkış ve yeniden iniş.
+< part-1.3 Decay: the same share every second. ¦ Bozunma: her saniye aynı pay.
+P A guest in a room with one door goes out and comes back. Put him in a hall with a million doors, each a little different, and he will never find the way back. That is why atoms shine and do not swallow their light again. ¦ Tek kapılı bir odadaki misafir çıkar ve geri gelir. Her biri biraz farklı bir milyon kapılı bir salona koy; dönüş yolunu asla bulamaz. Atomlar bu yüzden parlar ve ışıklarını geri yutmaz.
+F
+M \Gamma=\frac{2\pi}{\hbar}\,|\langle f|\hat V|i\rangle|^2\,\rho(E)
+Y The rate is two pi over h-bar times the coupling squared times the number of final states per energy. ¦ Hız, iki pi bölü h çizgi çarpı bağın karesi çarpı enerji başına son durum sayısıdır.
+W \Gamma ; chance per second to leave ¦ saniyede ayrılma olasılığı ; 1/s
+W \langle f|\hat V|i\rangle ; how strongly start and end are joined ¦ başlangıç ile sonun ne kadar güçlü bağlandığı ; J
+W \rho(E) ; how many final states there are per energy ¦ enerji başına kaç son durum olduğu ; 1/J
+G \Gamma | = | \frac{2\pi}{\hbar} | |\langle f|\hat V|i\rangle|^2 | \rho(E)
+L orbital a=0 b=2 in=70
+R From many doors to a steady rate ¦ Çok kapıdan sabit hıza
+- c_f(t)=-\frac{i}{\hbar}V_{fi}\int_0^te^{i\omega t'}dt' ## First order: the arrow of state f grows, but turns if the energies do not fit. ¦ Birinci mertebe: f durumunun oku büyür, ama enerjiler uymuyorsa döner.
+- |c_f|^2=\frac{|V_{fi}|^2}{\hbar^2}\,\frac{\sin^2(\omega t/2)}{(\omega/2)^2} ## Square it: a peak at $\omega=0$, height $t^2$, width $1/t$. ¦ Karesini al: $\omega=0$’da bir tepe, yüksekliği $t^2$, genişliği $1/t$.
+- \sum_f\to\int\rho\,dE:\quad P=\frac{2\pi}{\hbar}|V|^2\rho\;t ## Area of the peak: height times width goes with t. So the chance grows evenly in time. ¦ Tepenin alanı: yükseklik çarpı genişlik t ile gider. Olasılık zamanla düzgün artar.
+E How long does an atom shine? ¦ Atom ne kadar parlar?
+- 2p of hydrogen: $\Gamma=6.27\times10^8$ per second. Lifetime $1/\Gamma=\ans{1.6}$ ns. ¦ Hidrojenin 2p’si: $\Gamma=6.27\times10^8$ 1/s. Ömür $1/\Gamma=\ans{1.6}$ ns.
+- A short life blurs the energy: $\hbar\Gamma=0.658\times10^{-15}\times6.27\times10^8=\ans{4.13}\times10^{-7}$ eV. This is the width of the line. ¦ Kısa ömür enerjiyi bulanıklaştırır: $\hbar\Gamma=0.658\times10^{-15}\times6.27\times10^8=\ans{4.13}\times10^{-7}$ eV. Çizginin genişliği budur.
+Ki <b>A hall with a million doors</b>: leaving is easy, returning is not. ¦ <b>Milyon kapılı salon</b>: çıkmak kolay, dönmek değil.
+Kf Rate = <b>coupling squared × doors</b>. ¦ Hız = <b>bağın karesi × kapılar</b>.
+I Steady decay needs many final states. With one final state there is only a swing back and forth. ¦ Düzenli bozunma çok sayıda son durum ister. Tek son durumda yalnız gidip gelme vardır.
+X The atom does not count down. A two-year-old excited atom would be as fresh as a new one. ¦ Atom geri sayım yapmaz. İki yıllık uyarılmış bir atom, yenisi kadar tazedir.
+= Laser builders fight for $\rho(E)$: a small mirror box leaves the atom only one door. ¦ Lazer yapanlar $\rho(E)$ için uğraşır: küçük bir ayna kutusu atoma tek kapı bırakır.
+> force-4.4 The same rule for colliding particles. ¦ Aynı kural çarpışan parçacıklar için.
+Q1 The coupling is doubled. By which factor does the rate grow? ¦ Bağ iki katına çıkarsa hız kaç kat artar? => 4 => Squared. ¦ Karesi.
+Q2 A state lives 10 ns. What is $\Gamma$ in $10^8$ per second? ¦ Bir durum 10 ns yaşar. $\Gamma$ kaç $10^8$ 1/s? => 1 => $1/10^{-8}$. ¦ $1/10^{-8}$.
+Q3 Two ways to decay with rates 3 and 1 (per µs). Which share takes the first? ¦ 3 ve 1 (1/µs) hızlı iki bozunma yolu. İlk yolu ne kadarı seçer? => 0.75 => $3/4$. ¦ $3/4$.
+V The matrix element is zero. The jump is ¦ Matris elemanı sıfırsa sıçrama => forbidden in first order ¦ birinci mertebede yasaktır // very fast ¦ çok hızlıdır // possible only at night ¦ yalnız gece olur => This gives the selection rules, such as $\Delta l=\pm1$. ¦ $\Delta l=\pm1$ gibi seçim kuralları buradan gelir.
+V A very short-lived particle has ¦ Çok kısa ömürlü bir parçacığın => a blurred mass ¦ kütlesi bulanıktır // a sharp mass ¦ kütlesi keskindir // no mass ¦ kütlesi yoktur => $\Delta E\approx\hbar\Gamma$. ¦ $\Delta E\approx\hbar\Gamma$.
+N After one lifetime, which share is still excited? ¦ Bir ömür sonra ne kadarı hâlâ uyarılmıştır? => 0.368 => $e^{-1}$. ¦ $e^{-1}$.
+@lesson adv-3.2
+T Slow journeys leave a mark ¦ Yavaş yolculuklar iz bırakır
+S Change the world slowly and a state follows faithfully. Bring it home, and its phase knows which way it went. ¦ Dünyayı yavaş değiştir; durum sadakatle izler. Eve getir; fazı hangi yoldan gittiğini bilir.
+< dyn-1.1 Each state collects phase by its energy. ¦ Her durum enerjisiyle faz toplar.
+< qm-5.2 States as places on a globe. ¦ Kürenin noktaları olarak durumlar.
+P Hold your arm straight out in front, thumb up. Swing it to the side, then up over your head, then down to the front, and never twist it. Your thumb now points sideways. Nothing turned it. The way did. ¦ Kolunu düz öne uzat, başparmak yukarı. Yana aç, sonra başının üstüne kaldır, sonra öne indir ve hiç burma. Başparmağın artık yana bakıyor. Onu hiçbir şey çevirmedi. Yol çevirdi.
+F
+M \gamma=i\oint\langle\psi|\nabla_{\!R}\,\psi\rangle\cdot d\vec R,\qquad\text{spin }\tfrac12:\ \gamma=-\tfrac12\,\Omega_{\text{solid}}
+Y Berry’s phase depends only on the loop. For a spin it is half of the solid angle that the field has drawn. ¦ Berry fazı yalnız halkaya bağlıdır. Spin için alanın çizdiği katı açının yarısıdır.
+W \gamma ; the phase left by the way ¦ yolun bıraktığı faz
+W \Omega_{\text{solid}} ; size of the loop on the globe; whole globe $4\pi$ ¦ halkanın küredeki büyüklüğü; bütün küre $4\pi$
+L bloch th=60 ph=0
+R Follow slowly ¦ Yavaşça izle
+- \frac{\hbar}{\text{gap}}\ll\text{time of the change} ## Slow means: many swings of the gap fit into the change. Then no jump happens. ¦ Yavaş demek: değişimin içine aralığın çok sayıda salınımı sığar. O zaman sıçrama olmaz.
+- \psi(t)=e^{i\gamma(t)}e^{-\frac i\hbar\int E\,dt}\,|n(R(t))\rangle ## The state stays number n. Apart from the usual phase allow one more. ¦ Durum n numara olarak kalır. Bildiğin fazın yanında bir faz daha tanı.
+- \dot\gamma=i\langle n|\nabla_Rn\rangle\cdot\dot R ## Put it into Schrödinger. The speed appears only as $dR$, so only the way counts. ¦ Schrödinger’e koy. Hız yalnız $dR$ olarak geçer; yalnız yol sayılır.
+E Round the globe ¦ Kürenin çevresinde
+- The field goes once around the equator. The solid angle is half the globe: $2\pi$, so $|\gamma|=\ans{180}$ degrees. ¦ Alan ekvatoru bir kez dolaşır. Katı açı yarım küredir: $2\pi$; $|\gamma|=\ans{180}$ derece.
+- That is a factor $\ans{-1}$. In an interferometer light turns to dark. ¦ Bu $\ans{-1}$ çarpanıdır. Girişimölçerde aydınlık karanlığa döner.
+Ki <b>The thumb that turned by itself.</b> The way home remembers. ¦ <b>Kendi kendine dönen başparmak.</b> Eve dönüş yolu hatırlar.
+I Slow change keeps the number of the state and adds a phase that only knows the shape of the loop. ¦ Yavaş değişim durumun numarasını korur ve yalnız halkanın biçimini bilen bir faz ekler.
+X The phase of a single state cannot be seen. You need a second one that took another way. ¦ Tek bir durumun fazı görülmez. Başka yoldan giden ikinci bir durum gerekir.
+= Berry’s phase decides which materials conduct only at their edge: the topological ones. ¦ Hangi malzemenin yalnız kenarında ilettiğine Berry fazı karar verir: topolojik malzemeler.
+> atom-3.6 Matter that counts its loops. ¦ Halkalarını sayan madde.
+> adv-4.1 A loop around a magnet that is never touched. ¦ Hiç dokunulmayan bir mıknatısın çevresinde halka.
+Q1 A loop covers 1/8 of the globe. $|\gamma|$ for spin one half, in degrees? ¦ Halka kürenin 1/8’ini kaplar. Yarım spin için $|\gamma|$ kaç derece? => 45 => $4\pi/8=\pi/2$, half of it. ¦ $4\pi/8=\pi/2$, bunun yarısı.
+Q2 The field goes out and back on the same line. The phase? ¦ Alan aynı çizgide gidip döner. Faz? => 0 => No area. ¦ Alan yoktur.
+Q3 A gap of 1 meV. How many ps is $h/\text{gap}$, one swing? ¦ 1 meV’lik aralık. $h/$aralık, bir salınım, kaç ps? => 4.14 => $4.136\times10^{-15}/10^{-3}$ s. ¦ $4.136\times10^{-15}/10^{-3}$ s.
+V You make a box suddenly twice as long. The electron ¦ Kutuyu birden iki kat uzatırsan elektron => is now in a mixture of new levels ¦ artık yeni düzeylerin karışımındadır // stays in the ground state ¦ taban durumunda kalır // escapes ¦ kaçar => The wave has no time to adapt. ¦ Dalganın uyacak zamanı yoktur.
+V And if you lengthen it very slowly? ¦ Peki çok yavaş uzatırsan? => it stays in level 1 of the new box ¦ yeni kutunun 1. düzeyinde kalır // it climbs to level 2 ¦ 2. düzeye çıkar // nothing changes at all ¦ hiçbir şey değişmez => And it has given energy away: it pushed the wall. ¦ Üstelik enerji vermiştir: duvarı itmiştir.
+N The solid angle of the whole globe, in units of π? ¦ Bütün kürenin katı açısı kaç π’dir? => 4 => $4\pi$. ¦ $4\pi$.
+@sec
+T Fields and scattering ¦ Alanlar ve saçılma
+S Circles in magnets, a field you never touch, and how to see what is too small to see. ¦ Mıknatıstaki çemberler, hiç dokunmadığın bir alan ve görülemeyecek kadar küçük olanı görmek.
+@lesson adv-4.1
+T Circles in a field, and a ghost ¦ Alanda çemberler ve bir hayalet
+S A magnet turns free electrons into a ladder. And it changes them even where there is no field at all. ¦ Mıknatıs serbest elektronları bir merdivene dizer. Üstelik alanın hiç olmadığı yerde bile onları değiştirir.
+< qm-3.6 The ladder of a spring. ¦ Yayın merdiveni.
+< phys-2.3 A magnet bends the way of a charge. ¦ Mıknatıs yükün yolunu büker.
+P Send electrons left and right around a thin, perfectly closed magnet. Outside there is no field, so no force. Yet switch the magnet on, and the stripes on the screen move. Aharonov and Bohm predicted this ghost in 1959. ¦ Elektronları ince ve kusursuz kapalı bir mıknatısın sağından solundan geçir. Dışarıda alan yok, demek ki kuvvet de yok. Yine de mıknatısı aç; ekrandaki çizgiler kayar. Aharonov ve Bohm bu hayaleti 1959’da öngördü.
+F
+M E_n=\hbar\omega_c\left(n+\tfrac12\right),\ \omega_c=\frac{eB}{m},\qquad\Delta\varphi=\frac{e\Phi}{\hbar}
+Y In a field the levels are those of a spring. And a loop around a flux collects a phase, even where the field is zero. ¦ Alanda düzeyler bir yayınkilerdir. Bir akının çevresindeki halka, alan sıfır olsa da faz toplar.
+W \omega_c ; how fast the electron circles ¦ elektronun dolanma hızı ; 1/s
+W \Phi ; flux: field times area inside the loop ¦ akı: halkanın içindeki alan şiddeti çarpı yüzey ; T·m²
+W \Delta\varphi ; phase between the two ways ¦ iki yol arasındaki faz
+G \Delta\varphi | = | \frac{e}{\hbar} | \Phi
+L landau B=6 n=0 N=30
+R Why it is a spring ¦ Neden bir yay
+- \hat H=\frac{(\hat p-q\vec A)^2}{2m} ## A magnet enters not by its field but by the vector potential $\vec A$, with $\vec B=\nabla\times\vec A$. ¦ Mıknatıs alanıyla değil, vektör potansiyeli $\vec A$ ile girer; $\vec B=\nabla\times\vec A$.
+- \vec A=(0,Bx,0):\quad\hat H=\frac{p_x^2}{2m}+\frac{(p_y-qBx)^2}{2m} ## The momentum along y is conserved, just a number. ¦ y yönündeki momentum korunur, yalnızca bir sayıdır.
+- =\frac{p_x^2}{2m}+\tfrac12m\omega_c^2(x-x_0)^2 ## A spring around the place $x_0=p_y/qB$. All places have the same energy. ¦ $x_0=p_y/qB$ çevresinde bir yay. Bütün yerlerin enerjisi aynıdır.
+- N=\frac{B\,A}{h/e} ## Count the places that fit into the sheet: one seat per flux quantum. ¦ Levhaya sığan yerleri say: akı kuantumu başına bir koltuk.
+E Numbers ¦ Sayılar
+- $B=10$ T: $\hbar\omega_c=0.1158\times10=\ans{1.158}$ meV. So this needs cold: $k_BT$ in a room is 25 meV. ¦ $B=10$ T: $\hbar\omega_c=0.1158\times10=\ans{1.158}$ meV. Soğuk gerekir: odada $k_BT$ 25 meV’dir.
+- The stripes are back at the old place after one flux quantum $h/e=\ans{4.136}\times10^{-15}$ T·m². ¦ Çizgiler bir akı kuantumundan sonra eski yerine döner: $h/e=\ans{4.136}\times10^{-15}$ T·m².
+Ki <b>Seats in a theatre</b>: the field decides how many seats each row has. ¦ <b>Tiyatro koltukları</b>: her sırada kaç koltuk olacağına alan karar verir.
+Kr Ghost: no force, no field on the way, only a loop. ¦ Hayalet: kuvvet yok, yolda alan yok, yalnız bir halka var.
+I The potential $\vec A$ is more than a tool. Around a loop it leaves a phase that can be seen. ¦ $\vec A$ potansiyeli yalnızca bir araç değildir. Halka boyunca görülebilen bir faz bırakır.
+X The electrons do not bend in the Aharonov-Bohm experiment. Only the stripes inside the same broad patch move. ¦ Aharonov-Bohm deneyinde elektronlar sapmaz. Yalnız aynı geniş lekenin içindeki çizgiler kayar.
+= Full rows of seats give the quantum Hall effect, the most exact electrical measurement there is. ¦ Dolu sıralar kuantum Hall etkisini verir; var olan en kesin elektrik ölçümünü.
+> atom-3.6 Full rows and conducting edges. ¦ Dolu sıralar ve ileten kenarlar.
+> force-4.5 Phase and potential: the root of all forces. ¦ Faz ve potansiyel: bütün kuvvetlerin kökü.
+Q1 The step in 5 T, in meV? ¦ 5 T’de basamak kaç meV? => 0.579 => $0.1158\times5$. ¦ $0.1158\times5$.
+Q2 1 µm² in 4 T. How many seats per level ($/4.136\times10^{-15}$)? ¦ 4 T’de 1 µm². Düzey başına kaç koltuk ($/4.136\times10^{-15}$)? => 967 => $4\times10^{-12}/4.136\times10^{-15}$. ¦ $4\times10^{-12}/4.136\times10^{-15}$.
+Q3 The flux is a quarter of $h/e$. The phase in degrees? ¦ Akı, $h/e$’nin dörtte biri. Faz kaç derece? => 90 => A quarter turn. ¦ Çeyrek dönüş.
+V The energy of a Landau level does not depend on ¦ Landau düzeyinin enerjisi neye bağlı değildir? => where in the sheet the circle sits ¦ çemberin levhadaki yerine // the field ¦ alana // the mass ¦ kütleye => That is why so many seats share it. ¦ Bu kadar çok koltuk bu yüzden aynı düzeyi paylaşır.
+V What does the ghost experiment show? ¦ Hayalet deneyi ne gösterir? => phases feel the potential even where the field is zero ¦ fazlar, alan sıfırken bile potansiyeli hisseder // hidden fields leak out ¦ gizli alanlar dışarı sızar // electrons have no charge ¦ elektronların yükü yoktur => Only the closed loop matters. ¦ Yalnız kapalı halka önemlidir.
+N The lowest Landau energy in units of $\hbar\omega_c$? ¦ En düşük Landau enerjisi kaç $\hbar\omega_c$? => 0.5 => As for every spring. ¦ Her yayda olduğu gibi.
+@lesson adv-4.2
+T Seeing by throwing: scattering ¦ Fırlatarak görmek: saçılma
+S From how waves fly apart we read the shape of what they hit. All we know about quarks comes this way. ¦ Dalgaların nasıl dağıldığından, çarptıkları şeyin biçimini okuruz. Kuarklar hakkında bildiğimiz her şey böyle geldi.
+< qm-6.9 Reflection in one dimension. ¦ Tek boyutta yansıma.
+< dyn-2.2 Waves sorted by angular momentum. ¦ Açısal momentuma göre ayrılmış dalgalar.
+P You sit in the dark next to an unknown thing and throw tennis balls at it. From where they come back you slowly learn its shape. This is no emergency method. It is how you see right now: light is thrown at the page and scattered into your eye. ¦ Karanlıkta bilinmeyen bir şeyin yanındasın ve ona tenis topları atıyorsun. Nereye sektiklerinden biçimini yavaş yavaş öğrenirsin. Bu bir acil durum yöntemi değildir. Şu an böyle görüyorsun: ışık sayfaya atılır ve gözüne saçılır.
+F
+M \psi\to e^{ikz}+f(\theta)\frac{e^{ikr}}{r},\qquad\frac{d\sigma}{d\Omega}=|f(\theta)|^2,\quad\sigma=\frac{4\pi}{k^2}\sum_l(2l+1)\sin^2\delta_l
+Y Far away: the wave that came plus a round wave with strength f. The cross section is the size the target seems to have. ¦ Uzakta: gelen dalga artı şiddeti f olan yuvarlak dalga. Tesir kesiti, hedefin sahipmiş gibi göründüğü büyüklüktür.
+W f(\theta) ; strength of the round wave in each direction ¦ yuvarlak dalganın her yöndeki şiddeti ; m
+W \sigma ; apparent size of the target ¦ hedefin görünen büyüklüğü ; m²
+W \delta_l ; how much the wave with angular momentum l is shifted ¦ l açısal momentumlu dalganın ne kadar kaydığı
+G \frac{d\sigma}{d\Omega} | = | |f(\theta)|^2
+L scatter k=2.5 v=20
+R One shift for each l ¦ Her l için bir kayma
+- e^{ikz}=\sum_l(2l+1)\,i^l\,j_l(kr)\,P_l(\cos\theta) ## A straight wave is a sum of round ones, sorted by l. ¦ Düz bir dalga, l’ye göre sıralanmış yuvarlak dalgaların toplamıdır.
+- \sin\left(kr-\tfrac{l\pi}2\right)\to\sin\left(kr-\tfrac{l\pi}2+\delta_l\right) ## The target can do only one thing to each of them: shift it. Nothing gets lost. ¦ Hedef her birine tek bir şey yapabilir: kaydırmak. Hiçbir şey kaybolmaz.
+- f(\theta)=\frac1k\sum_l(2l+1)e^{i\delta_l}\sin\delta_l\,P_l(\cos\theta) ## What is new compared with the wave without target. ¦ Hedefsiz dalgaya göre yeni olan kısım.
+- \delta_l\approx0\text{ for }l>ka ## Waves with a large l pass by outside the target of size a. For slow particles only $l=0$ is left. ¦ Büyük l’li dalgalar a boyutundaki hedefin dışından geçer. Yavaş parçacıkta yalnız $l=0$ kalır.
+E Slow balls on a hard ball ¦ Sert topa yavaş toplar
+- $\delta_0=-ka$, so $\sigma=\frac{4\pi}{k^2}\sin^2ka\to4\pi a^2$. Against the shadow $\pi a^2$ this is $\ans{4}$ times as much. ¦ $\delta_0=-ka$, $\sigma=\frac{4\pi}{k^2}\sin^2ka\to4\pi a^2$. Gölge $\pi a^2$’ye göre $\ans{4}$ katı.
+- The most that one l can do is $\frac{4\pi}{k^2}(2l+1)$, at $\delta_l=\ans{90}$ degrees: a resonance. ¦ Tek bir l’nin yapabileceğinin en fazlası $\frac{4\pi}{k^2}(2l+1)$’dir, $\delta_l=\ans{90}$ derecede: rezonans.
+Ki <b>A stone in the river</b>: from the ripples behind it you know the stone. ¦ <b>Nehirdeki taş</b>: arkasındaki dalgacıklardan taşı tanırsın.
+Kr Weak target (Born): $f$ is the Fourier transform of V. Wide angles see small details. ¦ Zayıf hedef (Born): $f$, V’nin Fourier dönüşümüdür. Geniş açılar küçük ayrıntıları görür.
+I Every collision is a list of phase shifts. A shift that runs through 90° is a short-lived state. ¦ Her çarpışma bir faz kayması listesidir. 90°’den geçen bir kayma, kısa ömürlü bir durumdur.
+X The cross section is not the true size. It depends on the speed and can be larger or smaller by far. ¦ Tesir kesiti gerçek boy değildir. Hıza bağlıdır ve çok daha büyük ya da küçük olabilir.
+= Rutherford found the nucleus so, Hofstadter the size of the proton, and SLAC the quarks inside it. ¦ Rutherford çekirdeği, Hofstadter protonun boyunu, SLAC da içindeki kuarkları böyle buldu.
+> part-2.2 What the wide angles showed inside the proton. ¦ Geniş açıların protonun içinde gösterdikleri.
+Q1 $\sigma=2$ barn and a foil with $10^{24}$ atoms per m² ($1$ barn $=10^{-28}$ m²). Which share is scattered? ¦ $\sigma=2$ barn, levhada m² başına $10^{24}$ atom ($1$ barn $=10^{-28}$ m²). Ne kadarı saçılır? => 0.0002 => $2\times10^{-28}\times10^{24}$. ¦ $2\times10^{-28}\times10^{24}$.
+Q2 $k=1$, only $\delta_0=30^\circ$. What is $\sigma/4\pi$? ¦ $k=1$, yalnız $\delta_0=30^\circ$. $\sigma/4\pi$ kaçtır? => 0.25 => $\sin^230^\circ$. ¦ $\sin^230^\circ$.
+Q3 Details of 1 fm need $k\approx1$ per fm. Which momentum in MeV/c ($\hbar c=197$)? ¦ 1 fm’lik ayrıntı $k\approx1$ 1/fm ister. Momentum kaç MeV/c ($\hbar c=197$)? => 197 => $\hbar k$. ¦ $\hbar k$.
+V Why do slow particles scatter evenly in all directions? ¦ Yavaş parçacıklar neden her yöne eşit saçılır? => only the round wave with $l=0$ touches the target ¦ hedefe yalnız $l=0$’lı yuvarlak dalga değer // they are lazy ¦ tembeldirler // the target turns ¦ hedef döner => A long wave cannot see any shape. ¦ Uzun dalga biçim göremez.
+V How do you see something smaller? ¦ Daha küçük bir şeyi nasıl görürsün? => with particles of higher momentum ¦ daha büyük momentumlu parçacıklarla // with slower particles ¦ daha yavaş parçacıklarla // with more patience only ¦ yalnız daha çok sabırla => Shorter waves show finer details. ¦ Kısa dalgalar ince ayrıntıyı gösterir.
+N All $\delta_l=0$. How large is σ? ¦ Bütün $\delta_l=0$. σ kaçtır? => 0 => The target is invisible. ¦ Hedef görünmezdir.

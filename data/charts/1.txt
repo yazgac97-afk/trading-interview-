@@ -1,0 +1,767 @@
+@math-1.1#0
+Teraziyi dengede tut
+Kuvvet F
+Kütle m
+kg
+İvme a
+# kg’lık bir kütleyle teraziyi dengele.
+F, a’nın # katı olmalı.
+Kütleyi iki katına, # kg’a çıkar ve aynı # N’luk kuvvetle teraziyi yeniden dengele.
+İki kat kütle, yarı ivme.
+Sol kefe: F
+Sağ kefe: m·a
+Terazi
+eğik
+Sol yan daha ağır. Arabaya daha çok kütle ya da daha çok ivme ver.
+Sağ yan daha ağır. Daha güçlü it ya da daha az ivme iste.
+dengede
+İki yan aynı ağırlıkta. “=” yalnızca bunu söyler.
+@math-1.2#0
+Her şeyin cetveli
+Üs
+Bir protonun boyuna git.
+Bir femtometre.
+Bir atomla Güneş arasında kaç basamak var? Güneş’e git.
+Güneş yaklaşık bir milyar metre genişliğindedir.
+Uzunluk
+Sana göre
+senin boyun
+Yaklaşık boyu
+sen
+Basamaklar eşit görünür, ama her biri onla çarpar. Böyle bir cetvele logaritmik denir.
+sağa her adım: on kat büyük
+#^# kat küçük
+Planck uzunluğu
+En yakın şey
+LHC’nin görebildiğinin sınırı
+bir proton
+ağır bir çekirdek
+bir atom
+bir şeker molekülü
+bir virüs, bir ışık dalgası
+bir bakteri
+bir kum tanesi
+bir tırnak
+#^# kat büyük
+bir futbol sahası
+Everest Dağı
+Dünya
+Güneş
+Güneş’e uzaklık
+Neptün’ün yörüngesi
+bir ışık yılı
+en yakın yıldızlar
+Samanyolu
+Andromeda’ya uzaklık
+bir galaksi üstkümesi
+görünür evren
+@math-1.3#0
+Bir birim kur
+Kur
+hız, m/s
+ivme, m/s²
+kuvvet, newton
+enerji, joule
+momentum
+açısal momentum, J·s
+güç, watt
+Kilogram
+Metre
+Saniye
+Kuvvetin birimini kur.
+Kuvvet = kütle × ivme.
+Planck sabitinin birimini kur; açısal momentumunkiyle aynıdır.
+Joule × saniye.
+Kurduğun
+İstenen
+hız
+Uyuyor mu
+henüz değil
+Çizginin üstü: çarpılır. Altı: bölünür.
+ivme
+kuvvet
+enerji
+açısal momentum
+güç
+kg^# · m
+kg · m
+# (birimsiz)
+evet
+Doğru. Birimleri bilen formülü yeniden kurabilir.
+kg^# · m^# · s^#
+kg^# · m^#
+kg · m^# · s^#
+kg^# · s^#
+kg^# · m^# · s
+kg^# · m · s^#
+kg · m^# · s
+kg · m · s^#
+kg^# · s
+kg · m^#
+kg · s^#
+kg^#
+kg · m · s
+kg^# · m · s
+kg · s
+@math-1.4#0
+Ömür boyu bilinecek beş biçim
+Biçim
+x iki katına çıkınca geriye dörtte birin kaldığı biçimi bul.
+Yerçekimi ve elektrik böyle davranır.
+f(#) değeri #’in altında olan, sönen bir üstel yap.
+a eksi olmalı.
+x iki katına çıkınca çarpan
+Son sayıyı izle. Doğru: ×#. Parabol: ×#. Ters kare: ×¼.
+@math-1.5#0
+Harfi soy
+Serbest bırak
+Adım
+Enerji E
+Hız v
+v’yi tamamen serbest bırak.
+#. adıma git.
+# J enerjisi ve # m/s hızı olan kütle hangisi? m’yi serbest bırak ve oku.
+m’yi seç, E = # v = #.
+Bilinen
+E = # J, m = # kg
+Değer her adımda aynı kalır. Yalnız kılığı değişir.
+v’nin çevresinde üç kat var: bir kare, bir m ve bir yarım.
+# kg
+m’nin çevresinde: bir yarım ve bir v².
+# ile çarpmak yarımı kaldırır.
+m’ye bölmek m’yi kaldırır.
+Kök kareyi kaldırır. v serbest.
+v²’ye bölmek m’yi serbest bırakır.
+Bir adım önce bitti.
+@math-2.1#0
+Dalga çizen ok
+Açı θ
+Oku tam sola çevir.
+#°, yani π radyan.
+cos ile sin’in eşit olduğu bir açı bul.
+Sağ ile yukarının tam ortası.
+cos θ, yerdeki gölge
+sin θ, yükseklik
+cos² + sin²
+Radyan olarak
+Oynat’a bas. Ok düzgün döner; yüksekliği sinüsü çizer.
+cos: mavi, sin: turuncu
+@math-2.2#0
+Bir dalga ve bir mantar
+Dalga boyu λ
+Frekans f
+Hz
+Zaman
+# m/s ile giden bir dalga yap.
+λ çarpı f, # olmalı.
+Hızı # m/s’de tut ve başlangıçtaki dalga boyunu yarıya indir.
+Frekans iki katına çıkmalı.
+Hız v = f·λ
+Periyot T
+Dalga sayısı k
+Turuncu mantarı izle: hiç yol almaz.
+mantar iner çıkar, desen ilerler
+@math-2.3#0
+İki dalga, tek yer
+Faz farkı φ
+İkinci dalganın yüksekliği
+Toplamı tamamen yok et.
+Eşit yükseklik, zıt faz.
+Fazı # olmadan toplamı tek dalganın iki katı yap.
+Tam tur, hiç dönmemekle aynıdır.
+Toplamın yüksekliği
+Uyum içinde
+kısmen
+Turuncu, her yerde öteki ikisinin toplamıdır.
+yer
+yükseklik
+tam
+@math-2.3#1
+İki ucu bağlı tel
+Yarım dalga n
+Uzunluk L
+En pes notayı bul.
+Tek bir karın.
+Uçlar arasında tam üç düğümü olan bir dalga bul.
+n karnın uçlar arasında n − # düğümü vardır.
+Uçlar arasına sığıyor mu
+hayır
+Dalga boyu λ = #L/n
+Sağ uçtaki yükseklik
+Yalnız tam sayılar sığar. Kutudaki elektron için bu resmi aklında tut.
+bu dalga duvarda bitmiyor: yasak
+@math-3.1#0
+Adımı küçült
+Eğri
+sin x
+Nokta x
+Adım Δx
+Gerçek eğime # kadar yaklaş.
+Adımı çok küçült.
+sin x’in düz olduğu bir yer bul.
+Bir tepenin üstünde, # yakınında.
+Noktalar arasındaki eğim
+Noktadaki gerçek eğim
+Fark
+Δx’i küçült. Turuncu çizgi, kesikli olan teğete dönüşür.
+@math-3.2#0
+Gülümseme mi, asık surat mı?
+Komşuların uzaklığı
+x³ − #x üzerinde bir asık surat bul.
+Sol yanda.
+sin x’in en az büküldüğü yeri bul.
+Sıfırı kestiği yer.
+Komşuların ortalaması
+Noktanın kendisi
+İkinci türev
+gülümseme
+Yeşil siyahın üstünde: nokta komşularının altında sarkıyor, bükülme artı.
+ortalama
+asık surat
+düz
+@math-3.3#0
+e sayısı avı
+Taban b
+Eğimi değerine eşit olan tabanı bul.
+# ile # arasında.
+Değer bˣ
+Oradaki eğim
+Eğim ÷ değer
+Oran x’e bağlı değildir. x’i kaydır ve gör. Tek bir tabanda tam # olur.
+değer # eğim #
+b üzeri x
+değer #, eğim #
+@math-3.3#1
+Büyüme ve sönme
+Yarı ömür
+Tam on altıda bir bırak.
+Dört yarı ömür.
+Kalan
+Geçen yarı ömür
+Ömür τ
+Her yarı ömür, olanın yarısını alır; asla aynı miktarı değil.
+yarısı
+çeyreği
+zaman (sa)
+kalan %
+@math-3.4#0
+İnce şeritler
+Şerit sayısı
+Üst uç
+× tam
+x² altındaki alanı # kadar yakın bul.
+Çok şerit kullan.
+Eğri sıfır olmadığı hâlde sin x altındaki alanın sıfır olduğu yeri bul.
+Tam bir turda artı ile eksi götürülür.
+Şeritlerin toplamı
+Kesin alan
+Hata
+Daha çok şerit, daha az hata. Sınırda toplam integral olur.
+@math-3.5#0
+Sonraki adımın kuralı
+Kural
+kendine karşı bükülür: f″ = −k²f
+uzağa bükülür: f″ = +k²f
+Başlangıç değeri
+Başlangıç eğimi
+“Uzağa bükülür” kuralını sıfıra söndür.
+Başlangıç eğimi, −k çarpı başlangıç değeri olmalı.
+# noktasında ve yine π’de sıfır olan bir dalga yap.
+Başlangıç değeri # ve k için bir tam sayı.
+x = π’deki değer
+Dalga boyu
+Davranış
+bir dalga
+Başlangıç ve eğim yalnız hangi dalga olduğunu seçer.
+e kat sönme ya da büyüme uzunluğu
+fırlayıp gider
+Neredeyse her başlangıç fırlar. Yalnız tek bir eğim onu söndürür. Doğa enerjileri böyle seçer.
+söner
+@math-4.1#0
+i ile çarp
+Gerçek kısım
+Sanal kısım
+i ile kaç kez çarpılsın?
+# + i’yi # − i yap.
+Yarım dönüş iki kez i’dir.
+En az bir adımdan sonra eve dön.
+Dört çeyrek dönüş.
+Başlangıç
+i ile # çarpımdan sonra
+Dönme
+i ile her çarpım sola çeyrek dönüştür. Uzunluk kalır.
+gerçek
+sanal
+@math-4.2#0
+İki ok: döndür, ger, topla
+Yap
+çarp
+topla
+A’nın uzunluğu
+A’nın fazı
+B’nin uzunluğu
+B’nin fazı
+# uzunluğunda iki oku hiçbir şey kalmayacak gibi topla.
+Zıt yönlere bakmalılar.
+# uzunluğunda iki oku, uzunluğun karesi tam # olacak gibi topla.
+Aralarında dik açı.
+Sonucun uzunluğu
+Faz
+Uzunluğun karesi
+Uzunluklar çarpılır, fazlar toplanır.
+Uç uca. Toplamın uzunluğu aralarındaki açıya bağlıdır: girişim.
+@math-4.3#0
+Çember ve tirbuşon
+Çizgi boyunca tur
+# noktasına ulaş.
+Yarım tur: θ = π.
+−i’ye ulaş.
+Turun dörtte üçü.
+π biriminde θ
+Yandan bakınca tirbuşon bir kosinüstür. Uzunluğu her yerde aynıdır.
+tek yerdeki ok
+bir çizgi boyunca eⁱᵏˣ: bir tirbuşon
+yandan görünüş
+@math-5.1#0
+Uyuşma ölçer
+Aralarındaki açı
+a’nın uzunluğu
+b’nin uzunluğu
+Onları yabancı yap: skaler çarpım sıfır.
+Dik açı.
+# ve # uzunluklarıyla en büyük anlaşmazlığa ulaş.
+Zıt yönler.
+cos θ
+b’nin a boyunca payı
+Kalın şerit, b’nin a üstündeki gölgesidir. Yeşil: uyuşuyorlar. Kırmızı: uyuşmuyorlar.
+@math-5.2#0
+Izgarayı bük
+Makine
+#° döndür
+ger
+X: değiştir
+Z: çevir
+makasla
+kendi matrisin
+Düzlemi bir çizgiye ezen bir makine kur.
+İki sütunu aynı yöne baktır, örneğin # # # #.
+Sola çeyrek dönüşü kur; i gibi davranan matrisi.
+→, ↑ üstüne; ↑, ← üstüne düşmeli.
+İlk sütun: → nereye düşer
+İkinci sütun: ↑ nereye düşer
+Alan çarpanı
+Kaydırıcılar için “kendi matrisin”i seç.
+a, b, c, d kaydırıcıların kullanılıyor.
+@math-5.3#0
+Yönünü koruyan bir ok bul
+v’nin yönü
+(# # / # #) için özdeğeri # olan özvektörü bul.
+İki parça eşit: #°.
+X’in özdeğeri # olanını bul.
+Değiştirmek onu çevirmeli: #°.
+A·v, v’nin çizgisinde mi
+Sapma
+Sonuç kendi çizgisine düşene dek v’yi çevir.
+Özdeğer λ
+@math-5.4#0
+Bir atış ve on bin atış
++# olasılığı
+Ölçüm sayısı
+Yeniden ölç
+Yayılmayı sıfır yap.
+Hiç şans yok: hep aynı sonuç.
+# ölçümle, ortalamanın yaklaşık # olduğu olasılığı bul.
+İki sonuç eşit olasılıkta.
+Ölçülen ortalama
+Beklenen ⟨x⟩
+Yayılma σ
+Tek ölçümde +# ya da # görürsün. On binde ortalamayı görürsün.
+sonuç #
+sonuç +#
+@math-5.5#0
+Burada ne kadar tereyağı var?
+Orta μ
+a’dan
+b’ye
+Alanın yaklaşık %#’ini yakala.
+Her yana iki yayılma.
+Bir yerde yoğunluğu #’in üstüne çıkar.
+Yayılmayı küçült.
+a ile b arasındaki olasılık
+En yüksek yoğunluk
+Bütün alan
+Dar, yüksek demektir: aynı tereyağı, daha az ekmek.
+yoğunluk ρ
+@phys-1.1#0
+Harita, hız göstergesi, pedal
+Başlangıç hızı v₀
+İvme sıfır değilken bir an dur.
+Hızlı başla ve frenle: v₀ + a·t = #.
+# s sonra başlangıca dön.
+v₀, a’nın # katı olmalı.
+Konum x
+Hız v
+Mavi çizgi, turuncu eğrinin eğimidir. Hız budur.
+zaman, # ile # s; turuncu: konum, mavi: eğimi, yani hız
+@phys-1.2#0
+İki araba, tek itiş
+Turuncu arabanın kütlesi
+Mavi arabanın kütlesi
+# N ile mavi arabayı turuncunun tam yarısı kadar hızlandır.
+İki kat kütle.
+Turuncu arabaya # m/s² ivme ver.
+F, m’nin beş katı olmalı.
+Turuncu: a = F/m
+Mavi: a = F/m
+Turuncunun hızı
+İkisinde de aynı kırmızı itiş. Gri kutular kilogramdır.
+@phys-1.3#0
+Çarpışma: hiçbir şey kaybolmaz
+Kütle #
+Hız #
+Cisimler
+sekiyor
+yapışıyor
+İki cismi yapıştır ve durdur.
+Önceki toplam momentum sıfır olmalı.
+Sekmeyle #. cismi olduğu yerde durdur.
+Eşit kütleler ve #. cisim duruyor.
+Önceki momentum
+Sonraki momentum
+Sonra: hızlar
+# ve # m/s
+Hareket enerjisi
+Momentum önce ve sonra hep aynıdır. Hareket enerjisi yalnız kusursuz sekerlerse aynıdır.
+önce
+sonra
+hiç buluşmazlar
+@phys-1.4#0
+Arazi ve enerji çizgisi
+Toplam enerji E
+Topa tepeyi aşacak kadar enerji ver (en çok # J fazla).
+Çizgiyi zirvenin biraz üstüne çıkar.
+Yer enerjisi V
+Toplam
+Tepeyi aşar mı
+Çizgi ile zemin arasındaki boşluk hareket enerjisidir.
+yer x
+enerji (J)
+@phys-1.5#0
+İleri geri
+Sertlik k
+Çekme A
+A’yı değiştir ve bak: bir salınımın süresi değişiyor mu? # m çek.
+Değişmez.
+Bir salınımı başlangıçtakinin iki katı uzat.
+Dört kat yumuşak ya da dört kat ağır.
+Bir salınımın süresi
+Depolanan / hareket enerjisi
+Kırmızı ok kuvvettir: hep ortaya geri.
+durgun yer
+zaman, # ile # s
+@phys-1.6#0
+Kollar içeri, kollar dışarı
+Kol uzunluğu r
+Ellerin hızını üç katına çıkar.
+Kol uzunluğunun üçte biri.
+Açısal momentum L
+Ellerin hızı
+Saniyedeki tur
+Bir elin enerjisi
+L hep # kalır. Kısa kol yalnız daha çok hız demek olabilir.
+yukarıdan görünüş
+@phys-2.1#0
+İki yük
+Yük #
+Uzaklık r
+nm
+# ve # yüklerini birbirini iter yap.
+Eşit işaretler.
++# ve # ile kuvveti # nm’dekinin dört katı yap.
+Yarı uzaklık.
+Kuvvet
+# nN
+çekiyor
+İki kat uzaklıkta
+Kırmızı artı, mavi eksidir. Turuncu oklar hep eşit uzunluktadır: etki ve tepki.
+r = # nm
+itiyor
+etkilenmiyor
+@phys-2.2#0
+Bir protonun çevresindeki huni
+Toplam enerji
+eV
+Yer enerjisinin # eV olduğu yerde dur.
+Bohr yarıçapında, # nm.
+Elektronu serbest bırak.
+Toplam enerji sıfırın üstünde olmalı.
+# eV
+Harekete kalan
+yok: klasik bir elektron burada olamaz
+Dönüş noktası
+# nm
+Sıfırın altı yakalanmış demektir. Çıkmak için ödemelisin.
+E = # eV
+protona uzaklık (nm)
+enerji (eV)
+yok, serbest
+@phys-2.3#0
+Momentumu kıvrımdan oku
+Momentum
+Manyetik alan B
+Yük
+Başlangıçtaki yarıçapı iki katına çıkar.
+İki kat momentum ya da yarı alan.
+Alanın görmezden geldiği parçacığı bul.
+Yük yok.
+Yarıçap r = p/(qB)
+Hız
+değişmez
+Kıvrılma
+bir yana
+Alan sayfadan dışarı bakar (noktalar). Hafif kıvrım büyük momentum demektir. Dedektörler böyle çalışır.
+öbür yana
+dosdoğru
+hiç
+@phys-2.4#0
+Radyodan gamaya
+Dalga boyu: # üzeri
+Görünen ışığı bul.
+# ile # nm arasında.
+Bir röntgen cihazının dalgalarını bul.
+Yaklaşık bir atomun boyunda.
+# mm
+Frekans
+#×#^# Hz
+Tür
+mikrodalga
+Bir fotonun enerjisi
+#×#^# eV
+Kaydırıcı logaritmiktir: sola bir adım dalgayı on kat kısaltır.
+gama
+X ışını
+UV
+kızılötesi
+mikro
+radyo
+gözünün gördüğü yalnız bu dar gökkuşağı
+# pm
+gama ışını
+morötesi
+görünen ışık
+@phys-2.4#1
+İki yarık
+Yarık aralığı d
+mm
+Ekrana uzaklık D
+Şeritleri tam # mm aralıklı yap.
+Örneğin # nm, # mm, # m.
+Şerit aralığı
+Renk
+kırmızı
+Yakın yarıklar deseni açar. Heisenberg’le tanışınca tanıdık gelecek.
+ekrandaki yer, # ile # mm
+mor
+mavi
+yeşil
+sarı
+turuncu
+@phys-2.5#0
+Kimin gücü neye yeter?
+Sıcaklık
+Bir basamağın yüksekliği
+#. basamağı #. basamağın yarısı kadar olası yap (%# içinde).
+Basamak # çarpı k·T olmalı.
+Oda sıcaklığında (# K) neredeyse herkesin dipte oturduğu durumu bul: olasılık #^#’in altında.
+Basamağı yükselt.
+Harçlık k·T
+Basamak ÷ harçlık
+Olasılık: #. basamağın #. basamağa oranı
+Isı yaklaşık k·T dağıtır. Çok daha pahalı basamaklar boş kalır.
+@qm-1.1#0
+Parlayan fırın
+Eski kuram
+gizle
+göster
+En çok Güneş’in renginde, # nm’de (±#) parlayana dek ısıt.
+# K’ye yakın.
+Tepeyi görünen bölgeden çıkarıp morötesine taşı.
+# K’den sıcak.
+En parlak dalga boyu
+Orada bir porsiyon
+# K’ye göre parlaklık
+Kesikli eğri eski kuramdır: solda sonsuza kaçar.
+dalga boyu (nm)
+parlaklık
+@qm-1.2#0
+Fotoelektrik tezgâhı
+Metal
+sodyum
+çinko
+bakır
+platin
+Parlaklık
+Bakırdan elektron sök.
+# nm’den kısa.
+Sodyumun sınırını bul: elektronlar # eV’den az enerjiyle çıksın.
+# nm’nin hemen altı.
+Sodyuma çok parlak kırmızı ışık yolla. Ne olur?
+Parlaklık # dalga boyu # nm’nin üstünde.
+Bir foton taşır
+Çıkış ücreti W
+Elektronun ayrıldığı enerji
+çıkamaz
+Saniyedeki elektron
+Ne kadar çok olurlarsa olsunlar fotonlar fazla zayıf.
+lamba
+# (göreli)
+Mavi noktalar: elektronlar. Parlaklığı aç: sayıları artar, hızları artmaz.
+@qm-1.3#0
+Hidrojenin merdiveni
+Çıkış basamağı
+Varış basamağı
+Hidrojenin # nm’lik kırmızı çizgisini yap.
+#. basamaktan #. basamağa.
+#. basamakta biten en enerjik atlamayı bul.
+Olabildiğince yukarıdan.
+Atlamanın yüksekliği
+Gördüğün
+hiçbir şey: morötesi
+Seri
+Lyman
+Aşağı doğru: bu dalga boyunda bir foton uçup gider.
+serbest
+Balmer
+hiçbir şey, aynı basamak
+Paschen
+Yukarı doğru: bu dalga boyunda bir foton yutulur.
+hiçbir şey: kızılötesi
+mor-mavi
+mavi-yeşil
+@qm-1.4#0
+Her şeyin bir dalga boyu vardır
+Parçacık
+elektron
+proton
+C₆₀ molekülü
+toz tanesi, #⁻¹² kg
+Hız: # üzeri
+Bir elektrona bir atomun dalga boyunu ver, yaklaşık #^# m (%# içinde).
+# milyon m/s’ye yakın bir hız.
+Dalga boyunun umutsuzca küçük olduğu bir ayar bul.
+Toz tanesini seç.
+Momentum p
+#×#^# kg·m/s
+Dalga boyu λ = h/p
+Bu
+bir atomdan büyük
+Hızlı kısadır, ağır da kısadır.
+Planck
+atom
+bakteri
+çekirdek ile atom arasında
+bir protondan küçük: dalga görülmez
+bir virüsten büyük
+@qm-1.4#1
+Dalga kapanıyor mu?
+Turdaki dalga sayısı
+Üç kez sığan bir dalga yap.
+Tam # dalga.
+Bir turdan sonra kendisiyle buluşması
+uyumsuz
+Açısal momentum
+yasak
+İkinci tur (gri) ilkinin üstüne oturmuyor. Tur tur kendini siler.
+uyumlu
+Sığıyor. Bohr’un kuralı budur, m·v·r = n·ħ.
+@qm-1.5#0
+Her seferinde bir elektron
+Şimdiye dek elektron
+Yarıklarda dedektör
+kapalı
+açık
+Yarık aralığı
+Dedektör kapalıyken # elektron yolla.
+Oynat’a bas ve bekle.
+Şimdi en az # elektronla dedektörü aç.
+Şeritler kaybolur.
+Ekrandaki nokta
+Yol biliniyor mu
+Desen
+söylemek için erken
+Her nokta tam bir elektrondur. Şeritler şanstan doğar.
+ekrandaki yer
+şeritler
+Dedektör açıkken, kimse okumasa bile şeritler gider.
+sade bir yığın
+@qm-2.1#0
+Her yerde bir ok
+Dalga sayısı k (momentum)
+/nm
+fs
+Sola giden bir dalga yap.
+Eksi momentum.
+Dalga boyunu yaklaşık # nm yap.
+#π bölü #.
+Momentum p = ħk
+# ħ/nm
+Enerji
+Her okun uzunluğu
+aynı
+Çizgi boyunca oklar döner: momentum. Zamanda da dönerler: enerji.
+mavi: gerçek kısım, yeşil: sanal kısım
+bir çizginin # nm’si
+sonsuz
+@qm-2.2#0
+Onu nerede bulurum?
+Durum n
+Başlangıç
+Bitiş
+Kutunun yarısı olan ama %#’ten çoğunu tutan bir aralık bul.
+#. durum, ortadaki yarı.
+Hangi durumda ortadaki beşte bir (# ile #) neredeyse boştur? %#’un altına in.
+Ortasında düğüm olan bir durum.
+Orada bulma olasılığı
+Kutudaki payı
+Mavi: ψ (küçültülmüş). Turuncu: |ψ|². Olasılık boyalı alandır.
+kutudaki yer (L biriminde)
+ψ ve |ψ|²
+@qm-2.3#0
+İki durumu karıştır ve izle
+#. durumun payı
+Hiç kıpırdamayan bir karışım bul.
+Karışım yok: saf durum.
+Ortalama yeri sağa, # nm’nin ötesine getir.
+Yarı yarıya, doğru anda.
+E₁ ölçme olasılığı
+E₂ ölçme olasılığı
+Ortalama enerji
+Ortalama yer
+Tek saf durum durur. Karışım çalkalanır: bütün hareket böyle yapılır.
+# nm’lik kutudaki yer
+@qm-2.4#0
+Buradan sıkarsın, oradan şişer
+Yerin yayılması Δx
+Elektronu # nm’ye kilitle. Neye mal olur?
+Yaklaşık atomlardaki bağlanma enerjileri kadar.
+Hapsedilmenin bedelini # eV’nin altına indir.
+Ona yer ver.
+Hapsedilme enerjisi
+İki eğri eşit yükseklikte çizilir. Genişliklere bak: biri dar, öteki geniş.
+yer (# ile # nm)
+momentum (# ile # ħ/nm)
+@qm-3.1#0
+Toplam = hareket + yer
+Sağdaki arazi V
+Dalgayı sağda söndür.
+V, E’den yüksek.
+Sağdaki dalgayı soldakinin tam iki katı uzun yap.
+Enerjinin dörtte biri kalır: E = # V = #.
+Solda hareket
+Sağda hareket: E − V
+Dalga boyu sol / sağ
+# / # nm
+Harekete daha az enerji kalır: daha yumuşak bükülme, daha uzun dalga.
+yer (nm)
+# / yok, söner
+Harekete hiçbir şey kalmadı. Dalga salınmayı bırakır ve söner.

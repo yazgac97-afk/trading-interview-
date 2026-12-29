@@ -1,0 +1,199 @@
+@add atom
+@sec
+T Solids and devices ¦ Katılar ve aygıtlar
+S From the sea of electrons in a wire to the transistor, the LED and matter that conducts only at its edge. ¦ Teldeki elektron denizinden transistöre, LED’e ve yalnız kenarında ileten maddeye.
+@lesson atom-3.1
+T The sea of electrons ¦ Elektron denizi
+S In a metal the electrons fill all states up to a sharp edge. Even at absolute zero they race. ¦ Metalde elektronlar bütün durumları keskin bir kenara kadar doldurur. Mutlak sıfırda bile koşarlar.
+< qm-5.5 No two electrons in one state. ¦ Bir durumda iki elektron olmaz.
+< phys-3.6 How heat fills states. ¦ Isı durumları nasıl doldurur.
+P Pour water into a glass and it fills from below. Pour electrons into a box and they do the same, two on each level. The surface of this sea is called the Fermi energy, and only the waves on its surface make the metal conduct. ¦ Bardağa su dökersen alttan dolar. Kutuya elektron dökersen aynısı olur, her düzeye iki tane. Bu denizin yüzeyine Fermi enerjisi denir ve metali ileten yalnızca yüzeyindeki dalgalardır.
+F
+M E_F=\frac{\hbar^2}{2m}\left(3\pi^2n\right)^{2/3},\qquad f(E)=\frac{1}{e^{(E-E_F)/k_BT}+1}
+Y The Fermi energy depends only on how densely the electrons sit. The share of filled states drops from one to zero at this edge. ¦ Fermi enerjisi yalnız elektronların ne kadar sık durduğuna bağlıdır. Dolu durumların payı bu kenarda birden sıfıra iner.
+W n ; electrons per volume ¦ hacim başına elektron ; 1/m³
+W E_F ; surface of the sea ¦ denizin yüzeyi ; eV
+W f(E) ; share of filled states ¦ dolu durumların payı
+L box2 n=3 m=2
+R Fill a box in three directions ¦ Üç yönde bir kutuyu doldur
+- E=\frac{\hbar^2k^2}{2m},\quad k_i=\frac{\pi n_i}{L} ## Each state is one point of a grid. ¦ Her durum bir ızgaranın bir noktasıdır.
+- N=2\cdot\frac18\cdot\frac{4\pi}{3}\left(\frac{k_FL}{\pi}\right)^3 ## Count the points in one eighth of a ball. Two spins on each. ¦ Bir kürenin sekizde birindeki noktaları say. Her birinde iki spin.
+- k_F=(3\pi^2n)^{1/3} ## Free $k_F$: the size of the box is gone, only the density is left. ¦ $k_F$’yi yalnız bırak: kutunun boyu gider, yalnız yoğunluk kalır.
+E Copper ¦ Bakır
+- $n=8.5\times10^{28}$ per m³ gives $k_F=13.6$ per nm and $E_F=0.0381\times13.6^2=\ans{7.05}$ eV. ¦ $n=8.5\times10^{28}$ 1/m³: $k_F=13.6$ 1/nm ve $E_F=0.0381\times13.6^2=\ans{7.05}$ eV.
+- As a temperature: $7.05/8.62\times10^{-5}=\ans{81800}$ K. A room is cold for electrons. ¦ Sıcaklık olarak: $7.05/8.62\times10^{-5}=\ans{81800}$ K. Oda, elektronlar için soğuktur.
+Ki <b>A full theatre</b>: only the people in the last rows can stand up and walk. ¦ <b>Dolu bir tiyatro</b>: yalnız en arka sıradakiler kalkıp yürüyebilir.
+Kr At $E=E_F$ the share is always one half. ¦ $E=E_F$’de pay her zaman yarımdır.
+I The exclusion rule stacks the electrons. Heat and voltage reach only a thin skin at the top. ¦ Dışlama kuralı elektronları üst üste dizer. Isı ve gerilim yalnız en üstteki ince deriye ulaşır.
+X The electrons in a wire do not creep because they are slow. They race at 1% of the speed of light. Only their average drift is slow. ¦ Teldeki elektronlar yavaş olduğu için sürünmez. Işık hızının %1’iyle koşarlar. Yavaş olan yalnızca ortalama sürüklenmedir.
+= White dwarfs and neutron stars are held up by this very pressure. ¦ Beyaz cüceleri ve nötron yıldızlarını tam bu basınç ayakta tutar.
+> atom-3.2 Now add the lattice of atoms. ¦ Şimdi atomların örgüsünü ekle.
+Q1 The density grows by a factor 8. By which factor does $E_F$ grow? ¦ Yoğunluk 8 kat artarsa $E_F$ kaç kat artar? => 4 => $8^{2/3}$. ¦ $8^{2/3}$.
+Q2 $E-E_F=k_BT$. Which share is filled? ¦ $E-E_F=k_BT$. Ne kadarı dolu? => 0.269 => $1/(e+1)$. ¦ $1/(e+1)$.
+Q3 The average energy is $\tfrac35E_F$. For $E_F=7$ eV, in eV? ¦ Ortalama enerji $\tfrac35E_F$. $E_F=7$ eV için kaç eV? => 4.2 => High, even at absolute zero. ¦ Mutlak sıfırda bile yüksek.
+V Why do electrons add so little to the heat a metal can hold? ¦ Elektronlar metalin ısı kapasitesine neden bu kadar az katkı yapar? => only those near the surface find an empty state above ¦ yalnız yüzeye yakın olanlar üstte boş durum bulur // they are too light ¦ çok hafiftirler // they are frozen ¦ donmuşlardır => About one in a hundred at room temperature. ¦ Oda sıcaklığında yaklaşık yüzde biri.
+V What happens to the Fermi edge when the metal warms? ¦ Metal ısınınca Fermi kenarına ne olur? => it gets soft over a few $k_BT$ ¦ birkaç $k_BT$ kadar yumuşar // it rises a lot ¦ çok yükselir // it vanishes ¦ kaybolur => 0.1 eV against 7 eV. ¦ 7 eV’nin yanında 0,1 eV.
+N At absolute zero: which share is filled just below $E_F$? ¦ Mutlak sıfırda $E_F$’nin hemen altında ne kadarı doludur? => 1 => And zero just above. ¦ Hemen üstünde sıfır.
+@lesson atom-3.2
+T Waves in a crystal ¦ Kristalde dalgalar
+S An electron slips through a perfect row of atoms as if it were not there, except at certain wavelengths. ¦ Elektron, kusursuz bir atom sırasından yokmuş gibi geçer; belli dalga boyları dışında.
+< atom-2.2 From levels to bands. ¦ Düzeylerden banda.
+< qm-6.9 Many small mirrors can cancel or add. ¦ Çok sayıda küçük ayna birbirini silebilir ya da güçlendirebilir.
+P If atoms were simply in the way, an electron in copper would get about one atom far. In fact it flies past hundreds. Felix Bloch understood in 1928: a regular row is no obstacle for a wave. Only disorder is. ¦ Atomlar düpedüz engel olsaydı bakırdaki elektron yaklaşık bir atom ilerlerdi. Oysa yüzlercesini geçer. Felix Bloch 1928’de anladı: düzenli bir sıra dalgaya engel değildir. Engel olan düzensizliktir.
+F
+M \psi_k(x)=e^{ikx}\,u_k(x),\quad u_k(x+a)=u_k(x);\qquad E(k)=E_0-2t\cos(ka)
+Y A plain wave times a pattern that repeats from atom to atom. For a simple row the energy is a cosine of k. ¦ Düz bir dalga çarpı atomdan atoma tekrarlanan bir desen. Basit bir sırada enerji, k’nin kosinüsüdür.
+W a ; distance of the atoms ¦ atomların aralığı ; m
+W t ; how easily the electron hops to its neighbour ¦ elektronun komşuya ne kadar kolay sıçradığı ; eV
+W k ; how the phase grows from atom to atom ¦ fazın atomdan atoma nasıl arttığı ; 1/m
+G E(k) | = | E_0 | - | 2t | \cos(ka)
+L bands N=30 d=1.1 g=0 j=4
+R The cosine ¦ Kosinüs
+- E\,c_n=E_0c_n-t\,(c_{n-1}+c_{n+1}) ## The arrow at atom n is fed by its two neighbours. ¦ n. atomdaki oku iki komşusu besler.
+- c_n=e^{ikna} ## In a regular row nothing distinguishes the atoms. Only the phase may grow evenly. ¦ Düzenli bir sırada atomları ayıran bir şey yoktur. Yalnız faz düzgün artabilir.
+- E=E_0-t\left(e^{-ika}+e^{ika}\right)=E_0-2t\cos ka ## Put it in and divide. The band is $4t$ wide. ¦ Yerine koy ve böl. Bant $4t$ genişliğindedir.
+E Mass from the bend ¦ Bükülmeden kütle
+- Near the bottom $E\approx E_0-2t+ta^2k^2$. Compare with $\hbar^2k^2/2m^*$: $m^*=\frac{\hbar^2}{2ta^2}$. With $t=1$ eV, $a=0.3$ nm: $0.0762/(2\times0.09)=0.423$ in units where the free electron is 1. So $m^*=\ans{0.423}$ $m_e$. ¦ Dibe yakın $E\approx E_0-2t+ta^2k^2$. $\hbar^2k^2/2m^*$ ile karşılaştır: $m^*=\frac{\hbar^2}{2ta^2}$. $t=1$ eV, $a=0.3$ nm: $0.0762/(2\times0.09)=0.423$; serbest elektron 1 sayılırsa $m^*=\ans{0.423}$ $m_e$.
+- The band width is $4t=\ans{4}$ eV. ¦ Bant genişliği $4t=\ans{4}$ eV.
+Ki <b>A marching band</b> passes a row of pillars in step. ¦ <b>Uygun adım yürüyen bir bando</b>, sütunların arasından rahatça geçer.
+Kr At $k=\pi/a$ the small echoes of all atoms add up: standing wave, speed zero, gap. ¦ $k=\pi/a$’da bütün atomların küçük yankıları toplanır: duran dalga, hız sıfır, boşluk.
+I In a perfect crystal electrons have no friction. The bend of the band acts like their mass. ¦ Kusursuz kristalde elektronların sürtünmesi yoktur. Bandın bükülmesi kütle gibi davranır.
+X $\hbar k$ in a crystal is not the true momentum. The lattice can take away portions of $h/a$. ¦ Kristalde $\hbar k$ gerçek momentum değildir. Örgü, $h/a$ porsiyonları alabilir.
+> atom-3.3 Two bands, a gap, and a few foreign atoms. ¦ İki bant, bir boşluk ve birkaç yabancı atom.
+Q1 $t=0.5$ eV. How wide is the band, in eV? ¦ $t=0.5$ eV. Bant kaç eV genişliğindedir? => 2 => $4t$. ¦ $4t$.
+Q2 The speed is $\frac{2ta}{\hbar}\sin ka$. At which $ka$ in degrees is it largest? ¦ Hız $\frac{2ta}{\hbar}\sin ka$. Hangi $ka$’da (derece) en büyüktür? => 90 => In the middle of the band. ¦ Bandın ortasında.
+Q3 A crystal of 1000 atoms, one level each. How many electrons does the band hold? ¦ 1000 atomlu kristal, atom başına bir düzey. Bant kaç elektron alır? => 2000 => Two spins. ¦ İki spin.
+V Where does the resistance of a wire come from? ¦ Telin direnci nereden gelir? => from trembling atoms and from faults in the lattice ¦ titreyen atomlardan ve örgüdeki kusurlardan // from the atoms themselves ¦ atomların kendisinden // from the skin of the wire ¦ telin kabuğundan => Regular atoms do not hinder. ¦ Düzenli atomlar engellemez.
+V Near the top of a band the mass is negative. Such a gap in the crowd behaves like ¦ Bandın tepesine yakın kütle eksidir. Kalabalıktaki böyle bir boşluk ne gibi davranır? => a positive charge, a “hole” ¦ artı bir yük, bir “delik” gibi // a heavy electron ¦ ağır bir elektron gibi // a photon ¦ foton gibi => Easier to follow the empty seat than all the others. ¦ Boş koltuğu izlemek, ötekilerin hepsini izlemekten kolaydır.
+N At which $ka$ in units of π does the band end? ¦ Bant hangi $ka$’da biter (π biriminde)? => 1 => $\cos\pi=-1$. ¦ $\cos\pi=-1$.
+@lesson atom-3.3
+T One way only: the diode ¦ Tek yön: diyot
+S A few foreign atoms make silicon rich or poor in electrons. Put both kinds together and you get a valve. ¦ Birkaç yabancı atom silisyumu elektronca zengin ya da fakir yapar. İkisini birleştir, bir vana elde edersin.
+< atom-2.2 Insulators and their gap. ¦ Yalıtkanlar ve boşlukları.
+< phys-3.6 The factor $e^{-E/k_BT}$. ¦ $e^{-E/k_BT}$ çarpanı.
+P Pure silicon hardly conducts. Swap one atom in a million for phosphorus, and it conducts a thousand times better. No other property of matter can be changed so much by so little. All electronics lives on this. ¦ Saf silisyum pek iletmez. Milyonda bir atomu fosforla değiştir; bin kat iyi iletir. Maddenin başka hiçbir özelliği bu kadar azla bu kadar çok değiştirilemez. Bütün elektronik bundan yaşar.
+F
+M I=I_0\left(e^{eU/k_BT}-1\right)
+Y The current grows exponentially with the voltage in one direction and stops in the other. ¦ Akım bir yönde gerilimle üstel büyür, öteki yönde durur.
+W U ; voltage; plus on the p side ¦ gerilim; artı uç p tarafında ; V
+W I_0 ; the tiny leak backwards ¦ geriye doğru minik sızıntı ; A
+W k_BT/e ; 25.9 mV in a room ¦ odada 25,9 mV ; V
+G I | = | I_0 | (e^{eU/k_BT} | - | 1)
+L pn V=0 g=2
+R The step at the border ¦ Sınırdaki basamak
+- \text{n: spare electrons},\quad\text{p: free seats} ## Phosphorus brings one electron too many, boron one too few. ¦ Fosfor bir fazla elektron, bor bir eksik getirir.
+- \text{at the border they cross and leave charges} ## Until the field of these charges stops the crossing: an energy step. ¦ Bu yüklerin alanı geçişi durdurana kadar: bir enerji basamağı.
+- \text{share that climbs}\propto e^{-(E_s-eU)/k_BT} ## Voltage lowers the step. The climbing electrons grow exponentially, the falling ones stay the same: that is the −1. ¦ Gerilim basamağı alçaltır. Tırmanan elektronlar üstel artar, düşenler aynı kalır: −1 budur.
+E How steep? ¦ Ne kadar dik?
+- Ten times more current needs $25.9\times\ln10=\ans{59.6}$ mV more. ¦ On kat akım için $25.9\times\ln10=\ans{59.6}$ mV fazlası yeter.
+- $I_0=10^{-12}$ A at 0.6 V: $e^{23.2}=1.2\times10^{10}$, so $I=\ans{0.012}$ A. ¦ $I_0=10^{-12}$ A, 0,6 V: $e^{23.2}=1.2\times10^{10}$; $I=\ans{0.012}$ A.
+Ki <b>A turnstile with a hill</b>: voltage flattens the hill or makes it higher. ¦ <b>Tepeli bir turnike</b>: gerilim tepeyi düzler ya da yükseltir.
+Kl <b>n</b> negative, electrons. <b>p</b> positive, holes. ¦ <b>n</b> negatif, elektronlar. <b>p</b> pozitif, delikler.
+I Doping sets who carries the current, and the step at the border sets the direction. ¦ Akımı kimin taşıyacağını katkılama, yönünü sınırdaki basamak belirler.
+X n-type silicon is not negatively charged. Each spare electron came with its own extra proton. ¦ n tipi silisyum eksi yüklü değildir. Her fazla elektron kendi fazla protonuyla gelmiştir.
+= A solar cell is this very border: light makes pairs, and the step sorts them. ¦ Güneş pili tam bu sınırdır: ışık çiftler yapar, basamak onları ayırır.
+> atom-3.4 Switches and lamps from such borders. ¦ Böyle sınırlardan anahtarlar ve lambalar.
+Q1 $U=k_BT/e$. How large is $I/I_0$? ¦ $U=k_BT/e$. $I/I_0$ kaçtır? => 1.718 => $e-1$. ¦ $e-1$.
+Q2 One phosphorus per million, $5\times10^{28}$ silicon atoms per m³. How many spare electrons per m³, in $10^{22}$? ¦ Milyonda bir fosfor, m³ başına $5\times10^{28}$ silisyum. m³ başına kaç $10^{22}$ fazla elektron? => 5 => $5\times10^{28}/10^6$. ¦ $5\times10^{28}/10^6$.
+Q3 The current shall grow by a factor 1000. How many mV more? ¦ Akım 1000 kat artsın. Kaç mV fazla? => 179 => $3\times59.6$. ¦ $3\times59.6$.
+V Backward voltage of 5 V. The current is ¦ 5 V ters gerilim. Akım ne olur? => about $-I_0$, nearly nothing ¦ yaklaşık $-I_0$, neredeyse hiç // large ¦ büyük // exactly zero ¦ tam sıfır => $e^{-193}$ vanishes, the −1 is left. ¦ $e^{-193}$ kaybolur, geriye −1 kalır.
+V Which element makes silicon p-type? ¦ Silisyumu p tipi yapan element? => one with three outer electrons ¦ üç dış elektronu olan // one with five ¦ beş dış elektronu olan // one with four ¦ dört dış elektronu olan => One bond stays open: a hole. ¦ Bir bağ açık kalır: delik.
+N $25.9$ mV at 300 K. How much at 600 K? ¦ 300 K’de $25.9$ mV. 600 K’de kaç mV? => 51.8 => It grows with T. ¦ T ile artar.
+@lesson atom-3.4
+T Switches and lamps ¦ Anahtarlar ve lambalar
+S A field opens a channel, and an electron that falls into a hole gives light. Computers and LEDs in one lesson. ¦ Bir alan kanalı açar; deliğe düşen elektron ışık verir. Tek derste bilgisayar ve LED.
+< atom-3.3 The border of p and n. ¦ p ile n sınırı.
+< atom-1.5 Atoms swallow and give light. ¦ Atomlar ışık yutar ve verir.
+P In your pocket are more than ten billion switches. None has a moving part. A small plate above the silicon gets a voltage, and below it a river of electrons appears or dries up. That is all a computer is made of. ¦ Cebinde on milyardan fazla anahtar var. Hiçbirinin hareketli parçası yok. Silisyumun üstündeki küçük bir levhaya gerilim verilir; altında bir elektron nehri belirir ya da kurur. Bilgisayar yalnızca bundan yapılmıştır.
+F
+M h f\approx E_g,\qquad\lambda=\frac{1240\text{ eV·nm}}{E_g}
+Y The colour of an LED is the gap of its crystal. ¦ LED’in rengi, kristalinin boşluğudur.
+W E_g ; the energy gap ¦ enerji boşluğu ; eV
+W \lambda ; wavelength of the light ¦ ışığın dalga boyu ; nm
+G \lambda | = | \frac{hc}{E_g}
+L pn V=2.4 g=2
+R How a field makes a switch ¦ Alan nasıl anahtar olur
+- \text{p-silicon between two n-islands} ## Two borders back to back: whatever the voltage, one of them blocks. Off. ¦ Arka arkaya iki sınır: gerilim ne olursa olsun biri kapatır. Kapalı.
+- U_{\text{gate}}>0 ## A plate above, separated by a thin insulator, pulls electrons to the surface. ¦ Üstte, ince bir yalıtkanla ayrılmış levha elektronları yüzeye çeker.
+- \text{the surface turns to n}:\ \text{on} ## A bridge between the islands. No current flows through the gate itself, so switching costs little. ¦ Adalar arasında köprü. Geçidin kendisinden akım geçmez; anahtarlamak ucuzdur.
+P The gate insulator is now only a few atoms thick. Electrons begin to tunnel through it, even if it is switched off. Quantum mechanics made the transistor possible, and it also sets its end. ¦ Geçidin yalıtkanı artık yalnız birkaç atom kalınlığındadır. Elektronlar kapalıyken bile içinden tünellemeye başlar. Transistörü kuantum mekaniği mümkün kıldı, sınırını da o çiziyor.
+E Colours ¦ Renkler
+- Blue at 450 nm needs a gap of $1240/450=\ans{2.76}$ eV. ¦ 450 nm’de mavi, $1240/450=\ans{2.76}$ eV boşluk ister.
+- Silicon has 1.12 eV: $\ans{1107}$ nm, invisible. And it shines badly, because its electrons must lose momentum too. ¦ Silisyumda 1,12 eV: $\ans{1107}$ nm, görünmez. Üstelik kötü parlar, çünkü elektronları momentum da kaybetmelidir.
+Ki <b>A tap without a hand</b>: the field turns it from outside. ¦ <b>Elsiz bir musluk</b>: alan onu dışarıdan çevirir.
+Kl White LED: blue light plus a yellow powder. ¦ Beyaz LED: mavi ışık artı sarı bir toz.
+I Transistor: a field makes or removes carriers. LED: electron plus hole gives one photon with the energy of the gap. ¦ Transistör: alan taşıyıcı yapar ya da giderir. LED: elektron artı delik, boşluk enerjisinde bir foton verir.
+X An LED is no hot wire. It would shine just as well in liquid nitrogen, even better. ¦ LED kızgın bir tel değildir. Sıvı azotta da parlar, hatta daha iyi.
+= A laser diode is an LED between two mirrors: each photon calls out a twin. ¦ Lazer diyot, iki ayna arasında bir LED’dir: her foton bir ikizini çağırır.
+> info-3.2 The same silicon as a home for qubits. ¦ Aynı silisyum, kübitlere ev olarak.
+Q1 A gap of 1.9 eV. Which wavelength in nm? ¦ 1,9 eV boşluk. Dalga boyu kaç nm? => 653 => Red. ¦ Kırmızı.
+Q2 One electron per photon: 20 mA. How many photons per second, in $10^{17}$? ¦ Elektron başına bir foton: 20 mA. Saniyede kaç $10^{17}$ foton? => 1.25 => $0.02/1.6\times10^{-19}$. ¦ $0.02/1.6\times10^{-19}$.
+Q3 A wall lets 1% through at 1 nm. What at 2 nm, in percent? ¦ Bir duvar 1 nm’de %1 geçirir. 2 nm’de yüzde kaç? => 0.01 => The square. ¦ Karesi.
+V Why was the blue LED so hard to make? ¦ Mavi LED’i yapmak neden bu kadar zordu? => it needs a crystal with a large gap and few faults ¦ büyük boşluklu ve az kusurlu bir kristal ister // blue is rare ¦ mavi nadirdir // it gets too cold ¦ çok soğur => Gallium nitride. It brought the Nobel Prize of 2014. ¦ Galyum nitrür. 2014 Nobel ödülünü getirdi.
+V What flows through the gate of a field transistor while it is on? ¦ Alan etkili transistör açıkken geçidinden ne akar? => nearly nothing ¦ neredeyse hiçbir şey // the whole current ¦ bütün akım // light ¦ ışık => It works by its field. ¦ Alanıyla çalışır.
+N Infrared at 1550 nm in glass fibres: which gap in eV? ¦ Cam liflerdeki 1550 nm kızılötesi: boşluk kaç eV? => 0.8 => $1240/1550$. ¦ $1240/1550$.
+@lesson atom-3.5
+T Pairs without friction ¦ Sürtünmesiz çiftler
+S Cold electrons can join in pairs, and all pairs share one wave. It flows for ever and throws magnets out. ¦ Soğuk elektronlar çift olabilir ve bütün çiftler tek bir dalgayı paylaşır. Sonsuza dek akar ve mıknatısları dışarı atar.
+< atom-2.3 Cool until waves meet. ¦ Dalgalar buluşana kadar soğut.
+< adv-4.1 Flux in portions, and phase around a loop. ¦ Porsiyonlu akı ve halka boyunca faz.
+P In 1911 Kamerlingh Onnes cooled mercury with liquid helium. At 4.2 kelvin its resistance did not get small. It was gone. A current started in such a ring is still flowing years later. ¦ Kamerlingh Onnes 1911’de cıvayı sıvı helyumla soğuttu. 4,2 kelvinde direnci küçülmedi, yok oldu. Böyle bir halkada başlatılan akım yıllar sonra hâlâ akar.
+F
+M I=I_c\sin\delta,\qquad\frac{d\delta}{dt}=\frac{2eU}{\hbar},\qquad\Phi=n\,\frac{h}{2e}
+Y A current runs without voltage, driven by a phase. With a voltage it swings. And flux through a ring comes in portions of h over two e. ¦ Akım gerilimsiz akar, onu faz sürer. Gerilim varsa salınır. Halkadan geçen akı, h bölü iki e porsiyonlarıyla gelir.
+W \delta ; difference of the phase on both sides of a thin gap ¦ ince bir aralığın iki yanındaki faz farkı
+W 2e ; charge of a pair ¦ bir çiftin yükü ; C
+W \Phi ; flux through a ring ¦ halkadan geçen akı ; T·m²
+L sc T=77
+R Two waves with a thin wall between them ¦ Aralarında ince duvar olan iki dalga
+- i\hbar\dot\psi_1=E_1\psi_1+K\psi_2,\quad i\hbar\dot\psi_2=E_2\psi_2+K\psi_1 ## Each side is one big wave. They touch a little by tunnelling. ¦ Her yan tek büyük dalgadır. Tünellemeyle birbirine biraz dokunurlar.
+- \psi=\sqrt n\,e^{i\theta}:\quad\dot n_1=\frac{2K}{\hbar}n\sin(\theta_2-\theta_1) ## Separate size and phase. The change of the number is the current. ¦ Büyüklük ile fazı ayır. Sayının değişimi akımdır.
+- \dot\delta=\frac{E_1-E_2}{\hbar}=\frac{2eU}{\hbar} ## The phases turn by the energy difference of one pair. ¦ Fazlar tek bir çiftin enerji farkıyla döner.
+E Volts as a frequency ¦ Frekans olarak volt
+- $U=1$ µV: $f=\frac{2eU}{h}=\ans{483.6}$ MHz. This number is so exact that the volt is made with it. ¦ $U=1$ µV: $f=\frac{2eU}{h}=\ans{483.6}$ MHz. Bu sayı o kadar kesindir ki volt bununla yapılır.
+- One portion of flux: $\ans{2.07}\times10^{-15}$ T·m². ¦ Bir porsiyon akı: $\ans{2.07}\times10^{-15}$ T·m².
+P Why do electrons pair at all, although they repel? One electron pulls the heavy ions a little together as it passes. The dent lasts for a moment, and a second electron is drawn to it. It is as if two sleepers in a soft bed roll towards the same hollow. ¦ İttikleri hâlde elektronlar neden çift olur? Biri geçerken ağır iyonları biraz bir araya çeker. Çukur bir an kalır ve ikinci bir elektronu çeker. Yumuşak yatakta iki kişinin aynı çukura yuvarlanması gibi.
+Ki <b>A dance hall in step</b>: to stop one pair you would have to stop them all. ¦ <b>Uyum içindeki dans salonu</b>: bir çifti durdurmak için hepsini durdurman gerekir.
+I Pairs form one common wave. Its phase is real and can be used: for zero resistance, for magnets, for qubits. ¦ Çiftler tek ortak dalga oluşturur. Fazı gerçektir ve kullanılır: sıfır direnç, mıknatıs ve kübit için.
+X A superconductor is more than a perfect conductor. It also expels a field that was there before. ¦ Üstün iletken, kusursuz iletkenden fazlasıdır. Önceden var olan alanı da dışarı atar.
+= MRI magnets, the LHC and the most sensitive magnetic sensors, the SQUIDs. ¦ MR mıknatısları, LHC ve en duyarlı manyetik algılayıcılar olan SQUID’ler.
+> info-3.2 The Josephson contact as a qubit. ¦ Kübit olarak Josephson eklemi.
+> part-2.6 The same trick gives particles their mass. ¦ Aynı numara parçacıklara kütle verir.
+Q1 $I_c=10$ µA, $\delta=30^\circ$. The current in µA? ¦ $I_c=10$ µA, $\delta=30^\circ$. Akım kaç µA? => 5 => $\sin30^\circ$. ¦ $\sin30^\circ$.
+Q2 At which voltage in µV does the contact send 4.836 GHz? ¦ Eklem hangi gerilimde (µV) 4,836 GHz yayar? => 10 => 483.6 MHz per µV. ¦ µV başına 483,6 MHz.
+Q3 A ring of 1 mm² with one flux portion. The field in $10^{-9}$ T? ¦ 1 mm²’lik halkada bir akı porsiyonu. Alan kaç $10^{-9}$ T? => 2.07 => $2.07\times10^{-15}/10^{-6}$. ¦ $2.07\times10^{-15}/10^{-6}$.
+V How was the pairing seen in the flux? ¦ Çiftleşme akıda nasıl görüldü? => the portions are $h/2e$, not $h/e$ ¦ porsiyonlar $h/e$ değil, $h/2e$ // the flux is negative ¦ akı eksi // there is no flux ¦ akı yok => The charge that goes round is two. ¦ Dolanan yük ikidir.
+V Why may many pairs share one state, though electrons may not? ¦ Elektronlar paylaşamazken çiftler neden aynı durumu paylaşabilir? => two halves of spin make a whole: a pair acts like a boson ¦ iki yarım spin tam eder: çift bozon gibi davranır // pairs are heavier ¦ çiftler daha ağırdır // it is cold ¦ soğuktur => Swapping two pairs brings two minus signs, that is plus. ¦ İki çifti değiştirmek iki eksi, yani artı getirir.
+N The resistance of mercury at 3 K, in ohm? ¦ Cıvanın 3 K’deki direnci kaç ohm? => 0 => Below 4.2 K. ¦ 4,2 K’in altında.
+@lesson atom-3.6
+T Matter that counts loops ¦ Halkaları sayan madde
+S Some materials insulate inside and conduct at the edge, and nothing small can destroy it: it is a whole number. ¦ Bazı malzemeler içte yalıtır, kenarda iletir ve küçük hiçbir şey bunu bozamaz: çünkü bir tam sayıdır.
+< adv-3.2 Phases that depend only on the loop. ¦ Yalnız halkaya bağlı fazlar.
+< adv-4.1 Landau levels and their seats. ¦ Landau düzeyleri ve koltukları.
+P A cup and a doughnut are the same to a mathematician: both have one hole. You can press and pull, the number of holes stays whole. In 1980 Klaus von Klitzing measured such a whole number in a transistor, exact to parts in a billion, in a dirty sample. ¦ Bir matematikçi için kulplu fincan ile simit aynıdır: ikisinin de bir deliği vardır. Bastır, çek; delik sayısı tam kalır. Klaus von Klitzing 1980’de böyle bir tam sayıyı bir transistörde ölçtü; kirli bir numunede, milyarda birler kesinliğinde.
+F
+M \sigma_{xy}=\nu\,\frac{e^2}{h},\qquad\nu=\frac{1}{2\pi}\oint\!\!\oint\mathcal F\,dk_x\,dk_y\in\{0,1,2,\dots\}
+Y The sideways conductance is a whole number times e squared over h. The number counts how often the states wind. ¦ Yana iletkenlik, bir tam sayı çarpı e kare bölü h’dir. Sayı, durumların kaç kez sarıldığını sayar.
+W \sigma_{xy} ; current sideways per voltage ¦ gerilim başına yana akım ; 1/Ω
+W \nu ; the winding number (Chern number) ¦ sarım sayısı (Chern sayısı)
+W \mathcal F ; Berry’s curvature: phase per small loop ¦ Berry eğriliği: küçük halka başına faz
+L landau B=10 n=1 N=60
+R Why it is so exact ¦ Neden bu kadar kesin
+- N=\nu\,\frac{eBA}{h} ## $\nu$ full rows of seats, one seat for each flux portion. ¦ $\nu$ tane dolu sıra, akı porsiyonu başına bir koltuk.
+- v=\frac{E}{B} ## Across a voltage all circles drift sideways with the same speed. ¦ Gerilim altında bütün çemberler aynı hızla yana kayar.
+- j=\frac{N}{A}\,e\,v=\nu\frac{e^2}{h}E ## Density times charge times speed. The field B cancels, only constants of nature are left. ¦ Yoğunluk çarpı yük çarpı hız. B sadeleşir, yalnız doğa sabitleri kalır.
+P At the edge a circle cannot close. The electron skips along the wall, always in the same direction. It has no way back, so dirt cannot stop it. In topological insulators spin does the job of the magnet, and no field is needed. ¦ Kenarda çember kapanamaz. Elektron duvar boyunca hep aynı yönde seker. Geri yolu yoktur; kir onu durduramaz. Topolojik yalıtkanlarda mıknatısın işini spin görür, alan gerekmez.
+E The unit of resistance ¦ Direncin birimi
+- $h/e^2=\ans{25813}$ ohm. Every laboratory on earth finds the same. ¦ $h/e^2=\ans{25813}$ ohm. Yeryüzündeki her laboratuvar aynısını bulur.
+- For $\nu=4$: $\ans{6453}$ ohm. ¦ $\nu=4$ için $\ans{6453}$ ohm.
+Ki <b>Half a hole does not exist.</b> So the number cannot drift. ¦ <b>Yarım delik olmaz.</b> Bu yüzden sayı kayamaz.
+I A whole number cannot change a little. What rests on it is protected against all small faults. ¦ Tam sayı azıcık değişemez. Ona dayanan şey bütün küçük kusurlara karşı korunur.
+X The edge does not conduct because its surface is dirty or metallic. It must conduct, because the inside winds and the outside does not. ¦ Kenar, yüzeyi kirli ya da metalik olduğu için iletmez. İçerisi sarımlı, dışarısı sarımsız olduğu için iletmek zorundadır.
+= Some groups try to store qubits in such windings, so that noise cannot reach them. ¦ Bazı gruplar, gürültü ulaşamasın diye kübitleri böyle sarımlarda saklamaya çalışıyor.
+> info-3.1 Protection by whole patterns. ¦ Bütün desenlerle koruma.
+Q1 $\nu=2$. The resistance $h/(\nu e^2)$ in ohm? ¦ $\nu=2$. Direnç $h/(\nu e^2)$ kaç ohm? => 12906 => $25813/2$. ¦ $25813/2$.
+Q2 The field is doubled at the same number of electrons. ν was 4. What is it now? ¦ Elektron sayısı aynıyken alan iki katına çıkıyor. ν 4’tü. Şimdi kaç? => 2 => Twice the seats per row. ¦ Sıra başına iki kat koltuk.
+Q3 How many edge channels has a sheet with $\nu=3$ on each edge? ¦ $\nu=3$ olan levhanın her kenarında kaç kanal vardır? => 3 => One for each full row. ¦ Her dolu sıra için bir.
+V Why does dirt not disturb the measurement? ¦ Kir ölçümü neden bozmaz? => a whole number cannot change a little ¦ tam sayı azıcık değişemez // the sample was cleaned ¦ numune temizlenmişti // dirt conducts better ¦ kir daha iyi iletir => Only a change so strong that the gap closes could do it. ¦ Bunu ancak boşluğu kapatacak kadar güçlü bir değişim yapabilir.
+V A material with ν = 1 touches one with ν = 0. At the border ¦ ν = 1 olan malzeme ν = 0 olana değerse sınırda => a conducting line must appear ¦ ileten bir çizgi belirmek zorundadır // nothing happens ¦ bir şey olmaz // ν becomes one half ¦ ν yarım olur => To change the number, the gap has to close somewhere. ¦ Sayının değişmesi için boşluk bir yerde kapanmalıdır.
+N How many holes has a cup with one handle? ¦ Tek kulplu fincanın kaç deliği vardır? => 1 => The handle. ¦ Kulp.

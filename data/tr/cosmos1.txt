@@ -1,0 +1,393 @@
+# cosmos-1.1
+Işık hızı herkes için aynıdır
+Bir ışık ışınının ardından istediğin kadar hızlı koş. Senden hep aynı hızla uzaklaşır.
+Maxwell §1’yi iki sabitten elde etti. Neye göre olduğunu söylemedi.
+Düzgün hareket hissedilemez.
+100 km/sa ile giden bir trendesin ve öne doğru 20 ile bir top atıyorsun. Perondaki biri 120 ölçer. Hızlar toplanır. Bunu herkes bilir.
+Şimdi bir el feneri yak. Işık öne §1 ile gider. Perondaki §2 km/sa ölçmeliydi. §3 ölçer. <i>Tam</i> §4. Michelson ve Morley 1887’de Dünya’nın uzaydaki hareketinin ışık hızını ne kadar değiştirdiğini ölçmek istedi. Buldukları: hiç.
+Herkes ışığa bir mazeret aradı. 26 yaşında, patent dairesinde memur olan Einstein sordu: <i>ya düpedüz doğruysa?</i>
+İki ilke
+Herkese aynı yasalar ve herkese tek ışık hızı.
+299.792.458 m/s. Bugün metre onunla <i>tanımlanır</i>
+İlk kırılan: “aynı anda”
+Trenin tam ortası senin önünden geçerken iki ucuna yıldırım düşüyor. İki çakmayı birden görüyor ve diyorsun ki: <i>aynı anda</i>. Ortadaki bir yolcu öndeki çakmaya doğru gider, arkadakinden kaçar. Öndekini önce görür. Işığın hızı onun için de §1 olduğundan der ki: öndeki önce <b>oldu</b>.
+İkiniz de haklısınız. <b>Bütün evren için geçerli bir “şimdi” yoktur.</b>
+Hızlar gerçekte nasıl toplanır
+Hızların toplamı, bölü bir artı çarpımlarının c kareye oranı.
+topun trende ölçülen hızı
+trenin peronda ölçülen hızı
+topun peronda ölçülen hızı
+Formülü iki uçta sına
+Yavaş: §1. O zaman §2 ve §3.
+Gündelik hayatta eski kural çıkmalıdır. Her yeni kuram bu sınavı geçmek zorundadır.
+Işık: §1. O zaman §2.
+Pay ile paydayı §1 ile çarp, görürsün: §2. Tren ne yaparsa yapsın ışık §3 kalır.
+§1’nin altındaki iki hız hep §2’nin altında bir hız verir.
+Demek ki §1 yalnızca yüksek bir hız değildir. Sınırdır.
+Örnek: İki uzay gemisi
+Bir gemi yanından §1 ile geçiyor ve öne §2 ile bir sonda atıyor. Eski kural §3 verirdi. Payda §4.
+Hız: §1 §2. Hâlâ ışığın altında.
+100 km/sa’lik tren ve 20’lik top: §1 düzeltmesi §2. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> Kimsenin fark etmemesine şaşmamalı.
+§1 bir <b>kuyruklu yıldızdır</b>. Ona hiç kimse yetişemez.
+Işık bir <b>ufuktur</b>: ne kadar yürürsen yürü aynı uzaklıkta kalır.
+Sınama: §1 koy. Sonuç §2 olmalıdır.
+Işığın hızı herkes için aynıdır. Bu yüzden “aynı anda”, kimin sorduğuna bağlıdır.
+“Her şey görelidir” yanlıştır. Burada tam bir şey mutlaktır: ışık hızı.
+Hız sabitse başka bir şeyin esnemesi gerekir: zamanın.
+İki gemi, her biri §1 ile birbirine doğru uçuyor. Biri ötekinin geldiğini §2 biriminde ne hızla görür?
+Işığa 30,48 cm (0,3048 m) için kaç nanosaniye gerekir?
+§1 s, yani 1,017 ns.
+§1 ile uçuyorsun ve farını yakıyorsun. Işığı <i>senden</i> ne hızla uzaklaşır?
+§1 ile
+§1 ile
+§1 ile
+kıpırdamaz
+Sana göre sen duruyorsun. Işığın hızı da sana göre §1’dir.
+İki olay sana göre aynı anda oluyor. Uçup geçen birine göre
+genellikle aynı anda değildir
+kesinlikle yine aynı andadır
+geçmiştedir
+imkânsızdır
+“Aynı anda” mutlak değildir; ikisi aynı yerde olduğunda hariç.
+§1, §2. §3, §4 biriminde kaçtır?
+# cosmos-1.2
+Zaman genişlemesi ve kısalan uzunluklar
+Hareketli saatler yavaş işler, hareketli cetveller kısadır. Yanılsama değil, ölçülmüş bir gerçek.
+Işık herkes için eşit hızlıdır. Ondan bir saat yap.
+Bütün ihtiyacın Pisagor.
+Müonlar yukarıda, yaklaşık 15 km’de havada yapılır. 2,2 mikrosaniye yaşarlar. Neredeyse ışık hızında bile ancak 660 metre gidebilirler. <b>Oysa yere sürüyle varırlar</b>; her saniye onlarcası bedeninden geçer. Bunu nasıl yaparlar?
+Saatleri yavaş işler. Bize göre daha uzun yaşarlar.
+Zaman genişlemesi
+Ölçtüğümüz süre, gama çarpı hareketli saatin süresidir.
+birlikte giden saatteki süre (<b>öz zamanı</b>)
+uçup geçmesini izleyen bizim ölçtüğümüz süre
+gama: hareketli saatin kaç kat yavaş işlediği. Dururken 1, §1’de sonsuz
+saf sayı
+Işıktan yapılmış bir saat ve tek bir üçgen
+İki ayna, aralarında inip çıkan bir ışık çakması. Dururken bir tik: §1.
+Var olan en basit saat. Yalnız kesin bildiğimizi kullanır: ışık hızını.
+Saat yanından uçup geçiyor. Sana göre ışık zikzak çizer.
+O yukarı çıkarken ayna ilerler. Eğik yol daha uzundur.
+Pisagor: eğik yol, yükseklik ve saatin aldığı yol bir dik üçgen kurar. Belirleyici nokta şimdi geliyor: eğik yolda ışık <b>daha hızlı değildir</b>, sana göre de §1’dir.
+§1’yi çek. Daha uzun yol, aynı hız: daha çok zaman. Zaman genişlemesinin tamamı gerilmiş bir üçgendir.
+Ya uzunluklar? Müona göre kendi saati sağlamdır. Yalnız 2,2 μs’si vardır. Demek ki hava onun için <b>daha kısa</b> olmalıdır: §1. İkisi aynı hikâyeyi anlatır ve aynı sonuca varır: ulaşır.
+Örnek: Müon ulaşıyor
+§1 ile giden bir müon: §2.
+Bize göre §1 μs yaşar.
+Bu sürede §1 m, yani §2 km gider. Yeter.
+Kendi görüşünde 15 km’lik hava yalnız §1 km kalınlıktadır.
+§1 bir <b>yol çatalıdır</b>: senin zamanınla benimki ayrı yollara gider.
+“<b>Hareketli saat yavaş, hareketli çubuk kısa.</b>” Tekerleme gibi söyle.
+§1 1 vermeli, §2 patlamalı. §3 ikisini de yapar.
+Yanından geçen saat γ kat yavaş işler, cetvel γ kat kısadır. Müonlar bunu her saniye gösterir.
+Kendi saatin sana göre asla yavaş işlemez. Zaman genişlemesini kimse “hissetmez”. Ancak saatler karşılaştırılınca ortaya çıkar.
+Yerçekimi de saatleri yavaşlatır.
+§2’de §1 kaçtır?
+Bir gemi 4 ışık yılı uzaktaki yıldıza §1 ile uçuyor. Giderken gemide kaç yıl geçer?
+Bize göre §1 yıl. §2, demek ki gemide §3 yıl.
+İkizlerden biri neredeyse ışık hızında bir yıldıza gidip dönüyor. Döndüğünde
+kardeşinden yaşlıdır
+tam aynı yaştadır
+kimin sorduğuna bağlıdır
+kardeşinden gençtir
+Yalnız o geri döndü. Uzay ve zamandaki yolu başkaydı ve zamanca daha kısaydı.
+§1 hangi hızda 1’dir?
+ışık hızının yarısında
+dururken
+ışık hızında
+hiçbir zaman
+§1’de hareketli saat 3 s gösterirken bizim için kaç saniye geçer?
+§1, demek ki §2 s.
+# cosmos-1.3
+E = mc²
+Kütle, yerinde oturan enerjidir. Bütün formüllerin en ünlüsü ve gerçekte ne dediği.
+§1 yine beliriyor, bu kez enerjide.
+§1 özel hâl olarak çıkmalıdır.
+Bir fincan çay ısıtıyorsun. Ağırlaşır. Bir saati kur: ağırlaşır. Minicik miktarlar; çayda miligramın yaklaşık milyonda biri. Ama oradadır. <b>Kütle “ne kadar madde”nin ölçüsü değildir. Bir şeyin dururken ne kadar enerji içerdiğinin ölçüsüdür.</b>
+Enerji, momentum ve kütle
+Enerji gama m c karedir. Ayrıca: enerjinin karesi, p c kare artı m c karenin karesidir.
+toplam enerji
+J, MeV
+kütle. Dururken §1 ve yalnız §2 kalır
+kg, MeV/§1
+momentum
+kg·m/s, MeV/§1
+Newton içindedir
+Küçük §1 için. Sına: §2’de kesin değer 1,00504, yaklaşık değer 1,00500.
+§1 ile çarp. İşte eski hareket enerjisi! Önünde de Newton’un hiç fark etmediği, çünkü gündelik hayatta hiç değişmeyen, uçsuz bucaksız bir miktar.
+İkinci formüle sıfır koy. Kütlesiz bir parçacığın enerjisi ve momentumu olabilir. Bu ışıktır. §1 ile birlikte §2 çıkar; de Broglie buradan başladı.
+İkinci formül bir kez daha <b>Pisagor’dur</b>: kenarları §1 ve §2 olan bir dik üçgen. Yavaş şeylerde §3 kenarı neredeyse her şeydir. LHC’deki parçacıklarda neredeyse hiçbir şey.
+Örnek: Bir kesme şekerde ne kadar var?
+Herhangi bir şeyin 4 g’ı: §1 J. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Güneş §1 W ile parlar. Saniyede §2 kg kaybeder. Her saniye dört milyon ton. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+80 derece ısıtılan bir litre su 335.000 J alır ve §1 kg ağırlaşır. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+§1: <b>kartal</b>, <b>kuyruklu yıldızın karesiyle</b> çarpılmış bir <b>dağdır</b>: kocaman bir kuşa küçük bir dağ yeter.
+Kütle <b>dondurulmuş hesaptaki paradır</b>. Onu yalnız çekirdek tepkimeleri ve karşı madde çözer.
+Birimler: kg × (m/s)² = J. Neden kare? Çünkü §1’de de vardır.
+Kütle durgun enerjidir. Hızlı parçacıklarda momentum da eklenir, Pisagor’la. Kütlesiz: §1.
+§1, maddenin kolayca enerjiye çevrilebileceğini söylemez. Yükün, baryon sayısının korunumu bunu önler; ne mutlu sana.
+Çekirdeğin eksik kütlesi.
+§1 ve §2 (GeV) olan bir parçacık. Enerjisi kaç GeV’dir?
+§1 GeV.
+Bir elektronda (0,511 MeV) §1. Toplam enerjisi kaç MeV’dir?
+§1 MeV.
+Kütlesi olan hiçbir şey neden ışık hızına ulaşamaz?
+oraya varmadan uzunluğu sıfıra inerdi
+§1 enerjisi sonsuz olurdu
+önündeki ışık onu geri iterdi
+yasayla yasaklanmıştır
+§2, §3’ye yaklaşırken §1 sınırsız büyür.
+Sıcak bir ütü, aynı ütünün soğuğuna göre
+daha az kütlelidir
+tam aynı kütlededir
+kütlesizdir
+azıcık daha kütlelidir
+Isı enerjidir, dururkenki enerji de kütledir.
+Bir fotonda §1 eV. Enerjisi kaç eV’dir?
+Kütlesizken §1 eV.
+# cosmos-2.1
+Newton’un yerçekimi ve yörüngeler
+Ay durmadan Dünya’ya düşer. Yalnızca hep ıskalar.
+Yüklerdeki ters karenin aynısı, ama tek işaretli.
+Gezegenleri açısal momentum yürütür.
+Newton’un düşüncesi: çok yüksek bir dağa bir top koy. Zayıf bir atış bir kilometre sonra düşer. Güçlüsü bin kilometre sonra. Daha da güçlüsü aynı hızla düşer, <i>ama altındaki Dünya da aynı hızla kıvrılıp uzaklaşır</i>. Asla yere inmez. <b>Yörünge budur: düşmek ve ıskalamak.</b> Demek ki Ay ile elma aynı şeyi yapar.
+Newton’un yerçekimi yasası
+Kuvvet, G çarpı iki kütle bölü uzaklığın karesidir.
+yerçekimi sabiti, §1: minicik
+N·m²/kg²
+iki kütle
+kg
+<b>merkezlerinin</b> uzaklığı
+kütlesi ne olursa olsun her şeyin orada ne kadar hızlı düştüğü
+Yörünge ve kaçış
+Yörünge hızı, G M bölü r’nin köküdür. Kaçış hızı kök iki kat büyüktür. Periyodun karesi uzaklığın küpüyle gider.
+merkezdeki cismin kütlesi
+kg
+bir turun süresi
+Dünya’yı Ay’la tart
+Çemberde kalmak için merkeze doğru bir çekim gerekir. Yerçekimi sağlar. Uydunun §1 kütlesi sadeleşir: bir tüy ile bir uzay istasyonu aynı yörüngede uçar.
+§1’yi çek. Yakın, hızlı demektir.
+Bir tur §1’dir. Kepler bunu 1619’da sayı tablolarından, nedenini bilmeden bulmuştu.
+Ters çevir. Bir uydunun ne kadar uzakta olduğunu ve ne kadar sürdüğünü bilirsen gezegenin kütlesini bilirsin. Dünya, Güneş ve Samanyolu’ndaki kara delik böyle tartılır.
+Örnek: Dünya’yı tart
+Ay §1 m uzaktadır ve turu 27,3 gün, yani §2 s sürer. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+§1 kg. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> Kesin değer §2.
+Dünya’dan kaçış hızı: §1 m/s.
+§1 bir <b>devin</b> elidir, ama zayıf sıkan bir el.
+Coulomb gibi, yalnız balon yerine <b>dağlarla</b>: <b>iki dağ bölü iki ip</b>.
+§1: “<b>zamana iki, uzaklığa üç</b>”: ne kadar uzaksa o kadar uzun, hem de orantıdan fazla.
+Bütün kütleler birbirini §1 ile çeker. Yörünge, hiç çarpmayan bir düşüştür.
+Astronotlar, yukarıda yerçekimi olmadığı için ağırlıksız değildir. 400 km’de hâlâ yerdekinin %89’udur. Durmadan düştükleri için süzülürler.
+Newton yasası harika işler; Güneş’in boş uzayın üzerinden <i>nasıl</i> çekebildiğini ise hiç bilmiyordu.
+Merkezinden iki Dünya yarıçapı uzakta §1 kaç m/s²’dir? (Yerde: 9,82.)
+Bir gezegen yıldızına, Dünya’nın Güneş’e uzaklığının 4 katı uzakta (aynı yıldız). Bir yılı kaç yıl sürer?
+§1, demek ki §2 yıl.
+Ay neden aşağı düşmez?
+düşer, ama yana doğru Dünya’yı hep ıskalayacak kadar hızlı gider
+Dünya’nın çekimi Ay’a varmadan biter, onu düşüren bir şey yoktur
+Güneş’in çekimi ile Dünya’nın çekimi tam Ay’ın yerinde birbirini götürür
+kütlesi fazla küçüktür
+Düşmese düz bir çizgide uçup giderdi.
+İki gezegenin arası iki katına çıkıyor. Aralarındaki kuvvet
+yarıya iner
+iki katına çıkar
+dörtte bire iner
+aynı kalır
+Ters kare.
+Yerin hemen üstünde (havayı göz ardı ederek) bir uydu kaç km/s ile gider?
+§1 km/s: bir tur 84 dakika.
+# cosmos-2.2
+Eğri uzay-zaman
+Yerçekimi bir kuvvet değildir. Serbestçe düşen şeyler dosdoğru gider; bükülmüş bir uzay ve zamanda.
+Çekiçle tüy eşit hızla düşer. Newton bunu rastlantı saydı.
+Zaman uzaya aittir. Artık ikisi de bükülebilir.
+1907’de Einstein Bern’deki patent dairesinde oturuyordu ve hayatının en mutlu düşüncesi dediği şey aklına geldi: <b>damdan düşen bir adam ağırlığını hissetmez.</b> Çevresindeki her şey onunla birlikte düşer. Onun için yerçekimi yoktur.
+Tersi de doğrudur: her yıldızdan uzakta §1 ile hızlanan bir rokette ayakların zemine basar, bıraktığın elma “düşer”. İçerideki hiçbir deney Dünya’da mı durduğunu yoksa hızlandırıldığını mı söyleyemez. Buna <b>eşdeğerlik ilkesi</b> denir.
+Eğri bir yüzeyde dosdoğru
+İki karınca ekvatorda yan yana başlıyor, ikisi de tam kuzeye. Hiçbiri dönmüyor. Yine de giderek yaklaşıyor ve kutupta buluşuyorlar. Bir karınca derdi ki: “bir kuvvet bizi birbirimize çekiyor!” Kuvvet yoktur. <b>Yüzey eğridir.</b>
+Dünya ile Güneş’te de böyledir. Dünya dosdoğru, olabildiğince düz uçar. Ama Güneş çevresindeki uzayı ve zamanı bükmüştür; oradaki en düz yol bir yörüngedir.
+Einstein’ın alan denklemi
+G mü nü, sekiz pi G bölü c üzeri dört çarpı T mü nüdür: eğrilik eşittir enerji.
+uzay ile zamanın burada nasıl büküldüğü. 4 × 4 elemanlı bir tablo
+burada ne kadar enerji, momentum ve basınç olduğu. O da 4 × 4 bir tablo
+§1: uzay-zamanın ne kadar sert olduğu. Aşırı sert
+zamanı ve uzayın üç yönünü gezer
+John Wheeler tek cümleye sığdırdı: <i>uzay-zaman maddeye nasıl hareket edeceğini, madde uzay-zamana nasıl büküleceğini söyler.</i>
+Nasıl tahmin edilebilirdi
+Newton: potansiyelin bükülmesi kütle yoğunluğuna eşittir, §1.
+Diferansiyel denklem olarak yazılmış eski yasa. Solda şimdiden bir tür eğrilik vardır. (§1, üç yöndeki ikinci türevleri toplar.)
+Kütle enerjidir, enerji de hareket eden herkes için farklı görünür.
+Görelilik, enerjiyi, momentumu ve basıncı birlikte içeren bir sağ yan ister: §1 tablosu.
+Enerji korunduğu için sol yan korunan bir eğrilik olmalıdır.
+Böyle pratikte tek bir ifade vardır. Einstein onu sekiz yıl aradı ve Kasım 1915’te buldu.
+§1 çarpanı, zayıf yerçekiminde Newton’un çıkmasını istemekten gelir.
+Yeni bir doğa sayısı gerekmez. Sonuç: ışık Güneş’in yanında sapar; 1919’da ölçüldü.
+Örnek: Güneş’in kenarında ışık
+Sapma §1’dir. §2 kg ve §3 m ile: §4 radyan. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Yay saniyesi olarak (çarpı 206.265): §1. Üç kilometreden bir madeni paranın genişliği. 1919 güneş tutulmasında ölçüldü ve Einstein’ı bir gecede dünyaca ünlü yaptı.
+<b>Elmanın üstünde karıncalar</b>: herkes dosdoğru gider, gerisini elma yapar.
+“<b>Sol büker, sağ tartar</b>”: §1 (geometri) = sertlik × §2 (içerik).
+Çarpan minicik olmalı, çünkü uzay-zaman serttir: §1 altta.
+Kütle ve enerji uzayı ve zamanı büker. Serbest düşen şeyler onda dosdoğru gider; bize bu yerçekimi gibi görünür.
+Toplu lastik örtü bir koltuk değneğidir: yerçekimini yerçekimiyle açıklar ve en önemli kısmı atlar. Gündelik yerçekiminde asıl sayılan <b>zamanın</b> bükülmesidir.
+Yeterince güçlü bük, bir delik belirir.
+Aynı uzaklıkta iki kat kütle: ışığın sapması kaç kat değişir?
+§1, §2 ile birlikte büyür: 2.
+Tam Dünya’daki kadar ağır hissetmen için bir roket kaç m/s² ile hızlanmalıdır?
+§1 m/s² ile.
+Kapalı bir kabinde süzülüyorsun. Ne biliyorsun?
+kesinlikle boş uzaydasın, her yıldızdan uzakta, çünkü yerçekimini hissederdin
+bulunduğun yerde yerçekimi yok, yoksa zemine bastırılırdın
+ya bütün kütlelerden uzaktasın ya da serbest düşüyorsun. Hangisi, söyleyemezsin
+hareketsizsin
+Eşdeğerlik ilkesi budur.
+Kütlesi olmadığı hâlde ışık Güneş’in yanında neden bükülür?
+bükülmüş bir uzay-zamanda dosdoğru gider
+ısı onu çeker
+fotonların Güneş’in çektiği küçük bir kütlesi vardır
+Güneş’in çevresindeki sıcak hava onu mercek gibi saptırır
+Yerçekimi kütleye değil, enerjisi olan her şeye, geometri yoluyla etkir.
+Uzay-zamanın kaç boyutu vardır?
+Uzayın üç, zamanın bir: 4.
+# cosmos-2.3
+Yerçekimi zamanı yavaşlatır
+Başın ayaklarından hızlı yaşlanır. Bu düzeltme olmasa navigasyonun birkaç dakikada şaşardı.
+Gündelik hayatta en önemlisi bükülmüş <i>zamandır</i>.
+Fotonun enerjisi §1’dir. Tırmandır onu.
+Yukarı bir top at: yavaşlar. Yukarı bir ışık çakması yolla: yavaşlayamaz. Ama tırmanışın bedelini o da ödemelidir. Nasıl? Frekans kaybeder. Azıcık kızarır.
+Şimdi ışığı bir saat gibi düşün: her tepe bir tiktir. Aşağıdan bir milyar tik yollanır. Yukarıya <i>saniyede daha azı</i> varır. Yolda hiçbiri kaybolmadı. Tek açıklaması vardır: <b>yukarıda saniyenin uzunluğu başkadır. Zaman yukarıda daha hızlı akar.</b>
+Yüksekteki saatler
+Göreli fark, g h bölü c karedir.
+§1 yüksekliğindeki bir saatin ne oranda hızlı işlediği
+saf sayı
+yerçekimi
+yükseklik farkı (Dünya’ya göre küçük)
+İki satırda
+Fotonun enerjisi §1, demek ki “kütlesi” §2’dir.
+Enerjinin ağırlığı vardır. Öbür yandan okunan §1 buydu.
+Tırmanmak ona §1’ye mal olur.
+Bir taştaki gibi: ağırlık çarpı yükseklik. (Bu satırda §1 Planck sabiti değil, yüksekliktir.)
+Enerji sadeleşir, demek ki her ışık ve her saat için geçerlidir. Tam kuram da aynısını verir.
+Telefonunun Einstein’a neden ihtiyacı var
+GPS uyduları 20.200 km’de uçar. Yukarıda yerçekimi daha zayıftır: saatleri günde yaklaşık <b>45 mikrosaniye</b> ileri gider. Aynı zamanda hızlıdırlar: bu onlara yaklaşık <b>7 mikrosaniyeye</b> mal olur. Birlikte 38 mikrosaniye kazanırlar. Hiç gibi gelir. Ama ışık bir mikrosaniyede yaklaşık 300 metre gider. Düzeltme olmasa konumun <b>günde 11 kilometre</b> kayardı.
+Örnek: Birbirine karşı iki etki
+Uzaklık hatası: günde §1 m.
+Bir kat yukarısı (3 m): §1. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> Bugünün en iyi saatleri bunu kolayca ölçer.
+80 yıllık bir ömürde (§1 s) orada yaşayan §2 s fazla yaşlanır. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> Taşınmak için bir neden değil.
+“<b>Yukarısı hızlıdır</b>”: dağda saatler acele eder, vadide oyalanır.
+§1: <b>kuyruklu yıldızın karesiyle</b> ölçülen yükseklik farkı.
+Tırmanan ışık kızarır, yani daha az tikle varır. Aşağıdaki saat yukarıdan yavaş görünür.
+Yerçekimi alanının derininde zaman daha yavaş akar. GPS günde 38 mikrosaniye düzeltmek zorundadır.
+İki ayrı etki: hız saatleri yavaşlatır, yükseklik hızlandırır. GPS uydularında yükseklik, uzay istasyonunda hız kazanır.
+Bir kara delikte bu etki sonsuz olur.
+1000 m yükseklikte bir saat hangi oranda hızlı işler?
+Günde kaç nanosaniye kazanır?
+§1 s, yani 9,4 ns.
+Biri bodrumda, biri çatı katında iki atom saati. Bir yıl sonra
+bodrumdaki ileridedir
+ikisi aynı gösterir
+ikisi de durmuştur
+çatıdaki ileridedir
+Alanda daha az derin, daha hızlı zaman.
+Işık bir yıldızdan tırmanıp çıkıyor. Vardığında
+azıcık mavileşmiştir
+azıcık kızarmıştır
+yavaşlamıştır
+yok olmuştur
+Tırmanışı enerjiyle ödedi, enerji de frekanstır.
+GPS uyduları: yerçekiminden +45 μs, hızdan −7 μs. Toplam günde kaç μs’dir?
+# cosmos-2.4
+Kara delikler
+Işığın bile geri gelmediği bir yer. Kenarı bir yüzey değil, dönüşü olmayan bir noktadır.
+Aynı kütle daha az yere sıkışınca kaçış hızı büyür. §1’ye ne zaman ulaşır?
+Yerçekiminde zaman yavaşlar. Burada, dışarıdan bakınca, durur.
+Einstein’ın denklemlerinden birkaç ay sonra, 1916’da, Karl Schwarzschild onları Birinci Dünya Savaşı’nda cephede çözdü. Çözümünde, bir şeyin sonsuza gittiği tuhaf bir uzaklık vardı. Onlarca yıl hesaptaki bir kusur sayıldı. Bir öngörüydü.
+Schwarzschild yarıçapı
+r s, iki G M bölü c karedir.
+kenarın, yani <b>olay ufkunun</b> yarıçapı
+içindeki kütle
+kg
+Akıllı bir kestirme
+Newton’un kaçış hızı. Soruyoruz: ışığın bile kaçamaması için bir kütle ne kadar küçük olmalı?
+§1 koy ve çöz. Fikir 1783’ten, din adamı John Michell’dendir.
+Sonuç doğru, akıl yürütme yanlıştır.
+Şans eseri tam kuram aynı sayıyı verir. Ama ışık çıkıp geri düşmez. <b>İçeride uzayın kendisi o kadar bükülmüştür ki geleceğe giden her yol daha içeri götürür.</b> “Dışarı” orada artık bir yön değildir; “dün”ün senin için bir yön olmaması gibi.
+Ne görürdün
+Birinin içine düşüşünü izle. Saati giderek yavaş tıklar, ışığı giderek kızarır, kenarda donar ve solup gider. Ona göre büyük bir deliğin ufkunda <i>hiçbir</i> özel şey olmaz. Düpedüz içinden düşer. İkisi de doğrudur.
+Sönmüş yıldızlardan kalan, birkaç ile onlarca Güneş kütlesi arasında küçükleri, bir de galaksilerin merkezindeki devler vardır. Olay Ufku Teleskobu 2019’da ilk resmi gösterdi: M87’deki delik, 6,5 milyar Güneş kütlesi. 2022’de bizimki geldi, Samanyolu’nun ortasında: 4 milyon Güneş kütlesi, 27.000 ışık yılı uzakta.
+Örnek: Boylar
+Kara delik olarak Güneş: §1 m.
+Dünya: §1 mm. Bütün dağları ve okyanuslarıyla hepsi bir bilyede.
+Samanyolu’ndaki: §1 km, §2 milyon km. Güneş’in on yedi katı; o kadar uzak ki Ay’daki bir simit gibi görünür.
+Bir <b>şelale</b>: kenarın üstünde hâlâ yüzüp uzaklaşabilirsin. Ötesinde suyun kendisi her yüzücüden hızlı gider.
+~“<b>2</b> <b>G</b>üçlü <b>M</b>asa, <b>c</b> karenin üstünde”. Ya da ezberden: <b>Güneş başına 3 km</b>.
+Kaçış hızından, §1 ile.
+Bir kütle §1 içine sıkıştırılırsa içinden hiçbir şeyin dönmediği bir ufuk oluşur: her Güneş kütlesi için 3 km.
+Kara delikler elektrik süpürgesi değildir. Güneş kara delik olsaydı Dünya yörüngesinde sakince sürerdi. Yalnızca karanlık olurdu.
+Bir kara delik parlamalıdır. Yerçekimi ile kuantum mekaniği ilk kez orada buluşur.
+10 Güneş kütlesindeki bir deliğin Schwarzschild yarıçapı kaç km’dir (Güneş kütlesi başına 2,95 km)?
+§1 km.
+Merkezden §1 uzaklıkta bir saat §2 kat yavaş işler. §3’de kaç kattır?
+§1: yarı hızda.
+Bir kara deliğin kütlesi iki katına çıkıyor. Yarıçapı
+§1 kat büyür
+iki katına çıkar
+dört kat büyür
+aynı kalır
+§1. Büyük delikler bu yüzden şaşırtıcı biçimde “seyrektir”: M87’dekinin ortalama yoğunluğu havanınkinden azdır.
+Dev bir kara deliğin ufkunu geçen birine ne olur?
+deliğin sert yüzeyine çarpar ve hemen ezilir
+zamanın durduğunu görür ve asla içeri giremez
+öbür yandan uçup çıkar
+önce özel bir şey olmaz, ama geri dönüş yoktur
+Ufuk bir nesne değildir. Yerçekimi farkları her şeyi ancak sonra, merkeze yakınken parçalar.
+§1 km. Bu kaç Güneş kütlesidir (her biri 2,95 km)?
+# cosmos-2.5
+Kütleçekim dalgaları
+İki kara delik çarpışır ve bir milyar yıldan çok sonra Dünya bir protondan az titrer.
+Sallanan yükler ışık yollar. Sallanan kütleler uzay dalgaları yollar.
+Var olan en güçlü sallanma: birbirinin çevresinde dönen iki kara delik.
+Uzay-zaman bükülebiliyorsa titreyebilir de. Einstein bunu 1916’da hesapladı ve kimsenin asla ölçemeyeceğini düşündü. Yüz yıl yanıldı: <b>14 Eylül 2015’te</b> ABD’de iki dedektör, saniyenin binde yedisi arayla titredi. Sinyal saniyenin beşte biri sürdü. 1,3 milyar yıldır yoldaydı.
+Bir dalga ne yapar
+Gerinim h, bir uzunluğun değişimi bölü uzunluktur.
+gerinim. Burada Planck değil! İlk sinyalde en çok §1
+saf sayı
+dedektör kolunun uzunluğu, 4 km
+ne kadar değiştiği
+ışınlanıp giden kütle
+kg
+Protonun binde biri nasıl ölçülür
+Dik iki kol boyunca lazer ışığı yolla, yansıt, bir araya getir.
+Kütleçekim dalgası bir yönü gererken ötekini sıkıştırır. Öyleyse ikisini karşılaştır.
+İki yol eşit uzunluktaysa dalgalar birbirini siler ve karanlık olur.
+Tepe vadiye. Makine biçiminde çift yarık.
+Kollardan biri dalga boyunun minik bir kesri kadar değişirse biraz ışık belirir.
+Girişim uzunluğu parlaklığa çevirir. Işığı yüzlerce kez ileri geri yollayan aynalarla, devasa lazer gücüyle ve yılların sabrıyla §1 m’ye inilir.
+Sesine <b>cıvıltı</b> denir: iki delik giderek hızlı döner, ses incelir, birleşirler, sessizlik. Sesten kütleler okunur: önce 36 ve 29 Güneş, sonra 62. §1. <b>Üç Güneş eksik.</b> Saniyenin bir kesrinde dalga oldular. O an için olay, görünür evrendeki bütün yıldızların toplamından parlaktı.
+Örnek: İlk sinyalin enerjisi
+§1 Güneş kütlesi: §2 J. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Kolun değişimi: §1 m. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Protona oranla (yarıçapı §1 m): §2. Protonun yüzde yarımı.
+Uzay bir <b>göldür</b>, iki kara delik giderek daralan çemberlerde birbirini kovalayan <b>iki ördektir</b>.
+~Burada §1 bir <b>saç teli</b> genişliğidir: minik, göreli bir değişim.
+Bir oran olmalı, çünkü dalga her şeyi aynı <i>oranda</i> gerer.
+Hızlanan kütleler ışık hızında uzay-zaman dalgaları yollar. Uzunlukları yaklaşık §1’de bir oranında gerer ve sıkıştırırlar.
+Burada hiçbir şey “uzayın içinden uçmaz”. Uzayın kendisi gerilir. Delikler de toplar gibi değmez: iki ufuk bir olur.
+Bu dalgaya ait bir parçacık, graviton var mıdır?
+§2’de, buradan Güneş’e uzanan bir cetvel (§1 m) kaç m değişirdi?
+§1 m: bir atomun genişliği.
+30 ve 25 Güneş kütleli iki kara delik birleşip 52 oluyor. Kaç Güneş kütlesi ışınlandı?
+Neden birbirinden uzak iki (ya da daha çok) dedektör var?
+yerel sarsıntıları elemek ve yönü bulmak için
+tek dedektör bu kadar uzun bir dalgayı kollarında tutamayacak kadar küçük olduğu için
+biri dalgayı yollasın, öteki alsın diye
+biri uyursa diye
+Yoldan geçen kamyon yalnız birini sallar. Varış zamanı farkı da nereden geldiğini gösterir.
+Cıvıltıda sesin incelmesi nedir?
+kara delikler bize doğru uçar, ses sirendeki gibi incelir
+bize doğru uçarlar
+iki cisim yaklaştıkça giderek hızlı döner
+dalga aynalarından geçerken dedektör ısınır
+Dalgalarla enerji kaybeder, yaklaşırlar; yakın yörüngeler daha hızlıdır.
+§1 m ve §2 m. §3, §4 biriminde kaçtır?
+§1, demek ki 5.

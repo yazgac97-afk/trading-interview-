@@ -1,0 +1,559 @@
+# qm-4.1
+Ketler ve bralar
+Durum bir oktur ve §1 diye yazılır. Başka bir durumla skaler çarpımı şu soruyu cevaplar: bende senden ne kadar var?
+Vektörler, bazlar ve skaler çarpım. Yalnız kıyafetler yeni.
+§1: yapı taşlarından kurulmuş bir durum.
+Paul Dirac az konuşan bir adamdı. Meslektaşlarının yazdığı integrallere ve sütunlara bakıp düşündü: fazla mürekkep. Sonra bir parantezi (İngilizcesi bracket) ikiye böldü.
+§1’ye <b>ket</b> denir: durum, bir ok. İçinde duran yalnızca bir addır, istediğini yazabilirsin: §2, §3, §4, hatta §5.
+§1’ye <b>bra</b> denir: bir duruma sorulan soru, “sende ne kadar §2 var?”
+Birleştir, <b>bra-c-ket</b>; bir cevap, bir sayı çıkar.
+Parantez
+Phi ile psi’nin örtüşmesi. Uzunluğunun karesi, psi durumunu phi olarak bulma olasılığıdır.
+ket: durum
+bir ok
+bra: aynı türden ok, aynalanmış (§1) ve soru olarak kullanılan
+bir ok
+örtüşme, bir skaler çarpım: aynı durum için 1, ortak yanı olmayan durumlar için 0
+karmaşık sayı
+İntegral neden skaler çarpımdır
+Skaler çarpım parça parça çarpar ve toplar. Onu iki ya da üç parçadan biliyorsun.
+Dalga fonksiyonu da bir listedir: her §1 yeri için bir sayı.
+§1 Sonsuz parçalı bir ok. Aritmetikte buna itiraz eden bir şey yok.
+Parça parça çarp, topla, adımları küçült. Bu bir integraldir. Yıldız, durumun kendisiyle örtüşmesinin bir uzunluk olmasını sağlar: §1.
+Bir durum nasıl parçalara ayrılır
+Bir uzunluğunda, hepsi birbirine dik §1 yapı taşlarını seç. O zaman
+Vektör dersindeki hamlenin aynısı: <i>bir durumda bir şeyden ne kadar olduğunu öğrenmek için onunla skaler çarp.</i>
+Örnek: Elle örtüşme
+§1 ve §2. Örtüşme §3.
+§1’yi §2 olarak bulma olasılığı: §3.
+§1 ile: §2. İkisi birlikte 1 verir, çünkü §3 ile §4 birbirine diktir.
+<b>Ket</b> §1 bir <b>ok ucudur</b>: bir yeri gösterir. <b>Bra</b> §2 soru soran <b>açık bir ağızdır</b>.
+<b>Bra + ket = parantez.</b> Ağız oku ısırır ve bir sayı söyler.
+Soru solda, durum sağda: §1. Olasılık, cevabın karesidir.
+§1, ok olarak durumdur. §2, §3’yi §4 olarak bulma olasılığıdır.
+§1, §2 değildir. İçerideki sayılar addır, kapı numaraları gibi.
+Kuantum biti tam bu dille §1 diye yazılır.
+§1. §2’yi §3 olarak bulma olasılığı kaçtır?
+§1 normlanmış. §2 kaçtır?
+§1 ne demektir?
+bir ölçüm iki durumu kesinlikle ayırt edebilir
+durumlardan biri yoktur
+iki durum aynı durumdur, iki adla yazılmıştır
+iki durumun da enerjisi sıfırdır, hiçbir şey ölçülemez
+Dik açı: birinin hiçbir parçası ötekinde yoktur.
+Normlanmış bir durum için §1 kaçtır?
+faza bağlıdır
+Toplam olasılıktır, %100.
+§1. 2. durumu bulma olasılığı kaçtır?
+# qm-4.2
+İşlemciler: her soruya bir şapka
+Ölçülebilen her büyüklük bir makinedir. Özdeğerleri mümkün cevaplardır.
+§1. Germe çarpanları artık ölçüm sonuçlarıdır.
+Orada iki şapkayı zaten kullandın: bir türev enerjiyi ve momentumu soruyordu.
+Günlük hayatta “momentum kaç?” sorusunun cevabı bir sayıdır. Kuantum mekaniğinde <i>sorunun kendisi</i> bir nesnedir. Şapka takar: §1. Bir duruma etki ettirir, durumun ne dediğine bakarsın.
+Üç büyük soru
+Konum şapkası x ile çarpar. Momentum şapkası eksi i h-bar d bölü d x’tir. Enerji şapkası p şapka kare bölü iki m artı V’dir.
+“nerede?” diye sorar: §1 ile çarp
+“hangi momentum?” diye sorar: oklar §1 boyunca ne kadar hızlı dönüyor
+kg·m/s
+“hangi enerji?” diye sorar: hareket artı yer
+eV
+Momentum neden bir türevdir
+Bu dalganın momentumunu de Broglie’den biliyoruz. Onu okuyacak bir makine arıyoruz.
+Eğim §1 çıkarır. Bize §2 gerekir.
+§1 ile çarp: §2, bitti. Makine dalgayı momentumuyla çarpılmış olarak geri verir. Bir özdeğer denklemi.
+Ölçümün üç kuralı
+<b>Hangi sonuçlar mümkün?</b> Yalnız şapkanın §1 özdeğerleri.
+<b>Her biri ne kadar olası?</b> §1, özdurumla örtüşmenin karesi.
+<b>Sonra durum nedir?</b> Sonuca ait olan §1 özdurumu.
+Kuantum mekaniğinin şapkaları özel türdendir, <b>Hermit</b> denir. Bu kelime iki söz verir: özdeğerleri gerçek sayılardır (bir alette asla §1 okumazsın) ve özdurumları birbirine diktir.
+Örnek: Bir duruma momentumunu sor
+§1 (her dalga normlanmış), nm başına §2. Momentum şapkası §3 ya da §4 bulur. §5 olasılığı §6.
+§1 için §2.
+Ortalama momentum: §1 çarpı §2. Tek bir ölçüm bunu asla göstermez.
+<b>Şapka</b> §1 bir harfi <b>makineye</b>, silindir şapkalı bir sihirbaza çevirir. İçine bir dalga koyarsın, o sorusunu sorar.
+§1: “<b>eksi, buz gibi bir kemer, x boyunca bakıyor</b>”: §2, §3, §4.
+§1’i §2’e çevirmelidir. Eğim §3 verir; onarmak için §4 gerekir.
+Ölçülebilen büyüklük, şapkalı bir makinedir. İzin verdiği cevaplar özdeğerleridir.
+Bir şapkayı duruma etki ettirmek ölçmekle aynı şey değildir. §1 yalnız bir hesaptır. Ölçüm <i>tek</i> bir özdeğer verir ve durumu değiştirir.
+İki şapka geçinemezse ne olur?
+§1, §3 nm cinsinden, §2’e etki ediyor. Momentum nm başına §4 biriminde kaçtır?
+Eğim §1 çıkarır, §2 ile çarpınca §3 verir: 7.
+§1, enerjileri 1 eV ve 5 eV olan §2’dir. 5 eV sonucunun olasılığı kaçtır?
+Bu şapkaların özdeğerleri neden gerçek sayı olmalıdır?
+çünkü dalga fonksiyonunun kendisi hep gerçek bir sayıdır
+çünkü dalgalar gerçektir
+çünkü ölçüm sonuçları gerçek sayılardır
+çünkü §1 gerçek bir sayı ve ortak bir çarpandır
+Hiçbir aletin ibresi sanal bir değer göstermez.
+§1. Bu durumda §2’yı ölçüyorsun. Sonuç
+kesinlikle 3’tür
+bir olasılıkla 3’tür
+herhangi bir şeydir
+§1 bir özdurumdur. Cevap zaten bellidir.
+Bir şapkanın özdeğerleri −1, 0 ve 1. Tek bir ölçüm kaç farklı sonuç gösterebilir?
+Yalnız özdeğerler çıkabilir, onlar da 3 tanedir.
+# qm-4.3
+Beklenen değerler: ortalama cevap
+Bir ölçüm seni şaşırtır. On bini şaşırtmaz. Kalabalığın ne diyeceği nasıl hesaplanır.
+§1 ve yayılma §2.
+Şapkalar ve özdeğerleri.
+Bir kumarhane sıradaki konuğun ne kazanacağını bilmez. Gecenin ne getireceğini çok iyi bilir. Kuantum mekaniği kumarhanenin tarafındadır.
+Beklenen değer
+A’nın ortalaması sandviçtir: psi, A şapka, psi.
+çok sayıda eş deneyin ortalaması
+§1’nın birimi
+mümkün sonuçlar
+§1’nın birimi
+olasılıkları
+0 ile 1 arası
+Sandviç neden ortalamayı verir
+Durumu özdurumlara ayır. Her biri kendi sonucuyla çarpılır, çünkü özdurumlar bunu yapar.
+Sandviçi soldan kapat. Farklı özdurumlar birbirine diktir; yalnız eşit çiftler sağ kalır.
+Olasılık çarpı değer, toplanmış. Zar dersindeki sıradan ortalama. Sandviç yalnızca özdurumları aramadan onu hızla hesaplamanın yoludur.
+Örnek: Kutudaki elektron
+Genişliği §1 nm olan kutunun taban durumunda elektron ortalama nerededir? Simetriden ortada: §2 nm.
+Ortalama momentumu: sola ve sağa eşit sıklıkta gider, §1.
+Ama §1’nin ortalaması sıfır değildir: hareket enerjisi §2 eV.
+Konumun yayılması §1 nm, momentumunki §2. Çarpım: §3 §4. Heisenberg’in ½’sinin biraz üstünde.
+Bir <b>sandviç</b>: ekmek §1, içi §2, ekmek §3. Isır, ortalamanın tadını alırsın.
+Özdurumda özdeğeri vermelidir: §1. Veriyor.
+§1 sandviçi, sıradaki sonucu değil, çok sayıda ölçümün ortalamasını verir.
+§1, hiçbir şey kıpırdamıyor demek değildir. Hareketi sana §2 söyler.
+İki sorunun §1 ve §2 yayılmaları birbirine bağlıdır.
+2 ve 10 sonuçlarının olasılıkları 0,75 ve 0,25. Beklenen değer kaçtır?
+§1 ve §2. §3 kaçtır?
+Enerjinin beklenen değeri 2,5 eV. Düzeyler 1, 4 ve 9 eV. Tek bir ölçüm ne gösterebilir?
+2,5 eV
+1 ile 9 eV arasında herhangi bir şey
+yalnız 1 eV
+1, 4 ya da 9 eV
+Ortalamaların mümkün sonuç olması gerekmez.
+§1 yayılması hangi durumlarda sıfırdır?
+bütün durumlarda
+§1’nın özdurumlarında
+hiçbirinde
+§1 olan durumlarda
+O zaman her ölçüm aynı değeri gösterir.
+1 eV ile §1, 4 eV ile §2. §3 kaç eV’dir?
+§1 eV.
+# qm-4.4
+Komütatörler: sıra önemli olunca
+Önce konum sonra momentum, önce momentum sonra konum değildir. Fark §1’dır ve bütün belirsizliğin köküdür.
+§1. Bunu bir çekmeceye koymuştun. Şimdi aç.
+Heisenberg bağıntısı; orada dalgalardan, burada cebirden.
+Çorabını giy, sonra ayakkabını. Şimdi ters sırayı dene. Bazı işlerde sıra önemsizdir, bazılarında her şeyi belirler. Haziran 1925’te Helgoland adasında, saman nezlesinden kıvranan Heisenberg yeni büyüklüklerinin ikinci türden olduğunu fark etti. O kadar heyecanlandı ki bir kayaya tırmanıp gün doğumunu bekledi.
+Komütatör
+A ile B’nin komütatörü A B eksi B A’dır. Konum ve momentum için i h-bar’dır.
+sıranın ne kadar önemli olduğu. Sıfır: hiç
+§1 birimi × §2 birimi
+yer ve momentum için sıranın bedeli
+Hesapla
+Önce momentum (eğim), sonra konum (çarpı §1). §2’nin yanındaki şapka ilk etki eder. Makineye hep çiğneyecek bir şey ver; burada bir dalga, §3.
+Şimdi önce çarpı §1, sonra eğim. Çarpımın eğiminin iki parçası vardır: birinin eğimi çarpı öteki ve tersi. Fazladan bir terim çıkar.
+Çıkar. §1 parçaları götürülür, fazladan terim kalır. <b>Hiçbir dalgada asla yok olmaz.</b>
+Bundan ne çıkar
+A’nın yayılması çarpı B’nin yayılması, en az komütatörlerinin büyüklüğünün yarısıdır.
+iki sonucun yayılmaları
+§1 ve §2 birimleri
+§1 koy, §2 elde edersin. Demek ki belirsizlik rahatsız edilmiş elektronların hikâyesi değildir. Şu ifadedir: <b>sırası önemli olan iki sorunun ortak keskin bir cevabı yoktur.</b>
+Örnek: Hangi sorular geçinir?
+§1 ve §2, sağa doğru yer ve yukarı doğru yer: §3, demek ki komütatör §4. İkisi de tam bilinebilir.
+Bir elektronun spin şapkaları, §1 biriminde: §2, §3. §4, §5. §6’nin sağ üst elemanı §7. Sıfır değil.
+Demek ki “yukarı mı aşağı mı?” ile “sola mı sağa mı?” sorularının ortak cevabı yoktur. Birini tam bilen, öteki hakkında yazı turadan yüzde §1 fazla bilir.
+<b>Çorap ve ayakkabı.</b> Sıra önemliyse iki cevap birden senin olamaz.
+§1 bir <b>boks ringidir</b>: iki şapka girer, kavga çıkıp çıkmadığını görürsün.
+§1: “<b>x</b> ile <b>p</b>, <b>i</b>nce bir <b>kemer</b> için dövüşür”.
+§1’te dene: §2 ve §3. Fark §4. Doğru.
+İki şapka yer değiştirmiyorsa büyüklüklerinin ikisi birden keskin olamaz. Yer ve momentum için fark §1’dır.
+Her çift belirsiz değildir. §1 ile §2 yer değiştirir: §3 yönündeki yeri ve §4 yönündeki momentumu tam bilebilirsin.
+§1 yönündeki spin ile §2 yönündeki spin de yer değiştirmez.
+§1. §2’nin alabileceği en küçük değer kaçtır?
+Sıfırın yarısı 0’dır. İkisi de kesin olabilir.
+Belli bir durumda §1 ve §2. §3 en az ne kadardır?
+§1 ne demektir?
+önce §1, sonra §2
+önce §1, §2’ye etki eder, sonra §3
+ikisi aynı anda
+sıranın anlamı yoktur
+Duruma en yakın şapka ilk etki eder.
+Belirsizlik bağıntısının en derin nedeni nedir?
+aletlerin duyarlığı hep sınırlıdır
+elektronlar fazla hızlıdır
+bakarken ışık elektronu iter
+konum ile momentum yer değiştirmez
+Daha hiçbir alet yapılmadan, kuramın yapısındadır.
+Sıradan iki sayının komütatörü §1 kaçtır?
+§1. Sayılar sıraya aldırmaz.
+# qm-4.5
+Ölçüm
+Önce: bir olanaklar bulutu. Sonra: onlardan biri. Arada ne olduğu kuramın açık sorusudur.
+Ölçümün üç kuralı. Şimdi üçüncüsüne yakından bak.
+Geniş bir dalgadaki elektrona sor: neredesin? Tek bir yer söyler. <i>Hemen</i> bir daha sor. <b>Aynı</b> cevabı verir. Demek ki ilk soruyla bir şey değişti. Önce dalga genişti. Sonra, onu bulduğun yerde keskin bir tepedir.
+Ölçümden sonraki durum
+Bir olanaklar toplamı, c n kare olasılıkla onlardan biri olur.
+sonuca ait özdurum
+bir ok
+önceki durumda ondan ne kadar olduğu
+karmaşık sayı
+Bu ani değişime <b>çöküş</b> ya da indirgenme denir. Kuramın ne kadar tuhaflaştığına bak. İki tür değişim tanır:
+Ölçümler arasında
+Ölçümde
+Kural
+Schrödinger denklemi
+Born kuralı
+Gidiş
+pürüzsüz
+ani
+Önceden belli mi?
+evet, tamamen
+hayır, yalnız olasılıklar
+Geri alınabilir mi?
+evet
+hayır
+Sorular iz bırakır
+Spini §1 boyunca ölç: yukarı. Yine §2 boyunca ölç: kesinlikle yukarı. Şimdi §3 boyunca ölç: sola ya da sağa, 50:50. Bir kez daha §4 boyunca. Hâlâ yukarı mı? <b>Hayır. 50:50.</b> §5 sorusu, §6 cevabını silmiştir.
+Sanki insanlara “uzun musun?” diye sormuş, yalnız uzunları geçirmiş, onlara “sarışın mısın?” diye sormuş ve sarışınların yarısının kısa olduğunu görmüşsün gibi.
+Örnek: Art arda üç süzgeç
+§1 boyunca spini yukarı 1000 atomluk bir demet. Bir süzgeç yalnız §2 boyunca “sağ” olanı geçirir. Olasılık ½: §3 atom.
+Ardından §1 boyunca “aşağı” süzgeci gelir. “Sağ”dan aşağının olasılığı yine ½: §2 atom.
+Ortadaki süzgeç olmasa: hepsi yukarıdır, “aşağı” süzgeci §1 atom geçirir. <i>Fazladan</i> bir süzgeç sonunda <i>daha çok</i> atom çıkarır. Durumu ortadaki soru değiştirdi.
+Kuantum sorusu bir <b>bakış</b> değil, bir <b>damgadır</b>. Sonrasında durum sorunun izini taşır.
+“İki kez sor, aynı cevap.” Tek başına bu, ölçümden sonraki durumun özdurum olmasını gerektirir.
+Ölçüm rastgele bir özdeğer verir ve ona ait durumu bırakır. Uymayan bir soru eski cevapları siler.
+“Ölçüm” insan istemez. Cevabın çevrede kalıcı izini bırakan her temas bunu yapar.
+Ölçümün <i>ne olduğu</i> ve fizikçilerin neyde anlaşamadığı bu kursun sonunda gelir.
+§1. 2. durumu buluyor ve hemen bir daha soruyorsun. Yine 2 bulma olasılığın kaçtır?
+Durum artık §1’dir, olasılık 1’dir.
+45°’de kutuplu ışık dikey bir süzgeci ½ olasılıkla geçer. Ardından bir dikey süzgeç daha gelir. İkisinden birden ne kadarı geçer?
+İlk süzgeçten sonra ışık dikey<i>dir</i>. §1.
+Enerjiyi ölçüp §1 buluyorsun. Bir saat sonra (atomu hiçbir şey rahatsız etmedi) yine ölçüyorsun. Sonuç
+izin verilen herhangi bir enerji
+ortalama enerji
+hep en düşük enerji
+§1 durağan bir durumdur. Yalnız fazı döndü.
+Kuantum mekaniğinde hangi değişim şansa bağlıdır?
+Schrödinger denkleminin verdiği
+ikisi de
+ölçümdeki
+hiçbiri
+Schrödinger denklemi kesin belirlidir. Zarı Born kuralı getirir.
+§1 boyunca spini yukarı 800 atom, §2 boyunca “sol” süzgeciyle karşılaşıyor. Ortalama kaçı geçer?
+Yarısı: 400.
+# qm-5.1
+Spin
+Elektron, hangi yönü sorarsan sor yalnız yukarı ya da aşağı bakan minik bir mıknatıs gibi davranır.
+Hareketli yük mıknatıs yapar. İçinde hiçbir şey kıpırdamadığı hâlde elektron da öyledir.
+§1 porsiyonlarıyla gelen açısal momentum.
+Stern ve Gerlach 1922’de gümüş atomlarını düzgün olmayan bir manyetik alandan geçirdi. Küçük bir mıknatıs olan atom itilir: yukarı bakıyorsa yukarı, aşağı bakıyorsa aşağı, yana bakıyorsa azıcık. Cam levhada bir leke bekliyorlardı. <b>İki nokta</b> buldular. Yukarı ya da aşağı, arada hiçbir şey yok.
+Bütün düzeneği yan yatır, yine iki nokta vardır: sol ya da sağ. Sanki bir pusula ibresine yönünü soruyorsun ve o hep yalnız “tam senin yönün” ya da “tam tersi” diyor.
+Yarım spin
+Herhangi bir yöndeki spin, artı ya da eksi h-bar bölü ikidir.
+§1 yönündeki spin
+açısal momentumun yarım porsiyonu
+aynı soru, yandan sorulmuş
+Matrisler eski dostlardır: §1 işaret çevirir, §2 değiş tokuş yapar. Yer değiştirmezler; ikisini birden kimse bilemez.
+Döndürülmüş sorunun olasılığı
+Spin yukarıysa, teta kadar döndürülmüş yönde yukarı bulma olasılığı, tetanın yarısının kosinüsünün karesidir.
+eski ile yeni yön arasındaki açı
+radyan ya da derece
+Açının yarısı nereden gelir
+§1: aynı soru. Olasılık 1 olmalı.
+İki kez sor, aynı cevap.
+§1: ters soru. “Aşağı boyunca yukarı”nın olasılığı 0 olmalı.
+Atom yukarı, demek ki kesinlikle aşağı değil.
+“Yukarı” ve “aşağı” durumları, uzayda 180° ayrı oldukları hâlde <i>durum uzayının okları olarak</i> diktir. Bu yüzden bütün açılar yarılanır. Garip bir sonuç: elektronu 360° döndür, §1’si işaret değiştirir. Ancak 720°’den sonra eski hâline döner.
+Örnek: Bir spine açıyla sor
+Spin yukarı. 60°’de soruyorsun. Yukarı olasılığı: §1.
+90°’de: §1. Saf yazı tura.
+60°’de, çoğunun ortalaması: §2 biriminde §1. Bu §3’dir: kalabalık sıradan bir pusula ibresi gibi davranır.
+<b>İnatçı bir pusula</b>: hangi yönü sorarsan sor “tam evet” ya da “tam hayır” der.
+§1, dikilen ya da sarkan bir <b>yılandır</b>.
+§1: “<b>açıyı yarıla, gölgenin karesini al</b>”.
+180°’de hiçbir şey kalmamalı. §1. Yarım olmasa 1 olurdu, bu da yanlış.
+Herhangi bir yönde spin yalnız §1 ya da §2 verir. Açılı sorunun olasılığı §3’dir.
+Elektron topaç gibi dönmez. Yeterince hızlı dönen bir yüzeyin ışıktan hızlı gitmesi gerekirdi. Spin, yük gibi kendi başına bir özelliktir.
+Orbital başına iki elektron, biri yukarı, biri aşağı. Bütün element tablosu buna asılıdır.
+Bir spin yukarı. 120°’de yukarı bulma olasılığı kaçtır?
+Olasılık kaç derecede tam 0,5’tir?
+§1, §2’de olur: 90 derece.
+Stern ve Gerlach, hiçbir klasik mıknatısın yapmayacağı neyi gördü?
+ortada tek keskin nokta
+bir halka
+leke yerine iki keskin nokta
+her atomun kendi eğimi için bir nokta
+Klasik mıknatıslar her yöne bakar, düzgünce yayılırlardı.
+Bir spin §1 boyunca “sağ” ölçüldü. §2 hakkında ne biliyorsun?
+hiçbir şey: 50:50
+yukarıdır
+aşağıdır
+sıfırdır
+§1 ile §2 yer değiştirmez.
+Aynı spin yukarı. 60°’de <i>aşağı</i> olasılığı kaçtır?
+# qm-5.2
+Kübit
+En küçük kuantum sistemi: iki durum ve aralarındaki her şey. Bir kürenin üstünde bir nokta.
+Spinin iki durumu vardır. Başka çok şeyin de: fotonun kutuplanması, bir atomun iki düzeyi.
+Ketler, yazmak için.
+Bit 0 ya da 1’dir. <b>Kübit</b> ikisinden yapılmış bir oktur. Bilginin hidrojen atomudur: bütün büyüyü hâlâ taşıyan en basit şey.
+Kübit
+Alfa çarpı sıfır artı beta çarpı bir; uzunlukların karelerinin toplamı bir.
+iki durum, örneğin spin yukarı ve spin aşağı
+§1 olan karmaşık sayılar
+iki açı: enlem ve boylam gibi, küre üzerinde bir nokta
+radyan
+Neden bir küre
+İki karmaşık sayı dört sıradan sayıdır.
+Her birinin uzunluğu ve fazı vardır. Gerçekten serbest olanı say.
+Eksi bir: §1.
+Olasılıklar toplamda %100 etmelidir.
+Eksi bir: ortak faz görülemez.
+Bütün okları birlikte döndür, hiçbir ölçüm fark etmez.
+İki sayı kalır: kutuptan aşağı bir açı ve çevresinde bir açı.
+Bu bir yerküredir. Adı <b>Bloch küresidir</b>: kuzey kutbu §1, güney kutbu §2, ekvatorda farklı fazlarla bütün eşit karışımlar.
+Kapılar: küreyi döndürmek
+Kübitle hesap yapmak, küresini döndürmek demektir. En yararlı üç dönüş:
+Kapı
+Matris
+Ne yapar
+0 ile 1’i değiştirir: kuantum DEĞİL kapısı
+0’a dokunmaz, 1’e eksi işareti verir: saf bir faz
+Hadamard kapısı: 0’dan eşit karışım yapar
+Örnek: Birbirini silen iki yazı tura
+§1’da başla ve §2 uygula: §3. 1 olasılığı §4. Kusursuz bir yazı tura.
+<i>Bakmadan</i> bir daha §1 uygula. §2 parçası §3.
+Yani §1 olasılıkla 0 alırsın. Art arda iki yazı tura ve sonuç kesin. Dünyadaki hiçbir para bunu yapamaz. 1’e giden iki yol birbirini silmiştir: bir bilgisayarda girişim.
+Kübit bir <b>yerküredir</b>. Yükseklik olasılıkları, boylam fazı söyler.
+§1 <b>yan yatmış bir merdivendir</b>: kutuptan ekvatora ve geri.
+§1, §2 ile gider: <b>kuzey kutbunda</b>, §3’da yalnız 0 vardır.
+Kuzey kutbu saf §1 olmalı: §2, §3.
+Kübit küre üzerinde bir noktadır. Yüksekliği 0 ile 1’in olasılıklarını, boylamı girişim yapan fazı verir.
+Kübit “sonsuz bilgi tutmaz”. Okuduğunda tek bit alırsın, 0 ya da 1; gerisi gitmiştir.
+Bir kübit bir küredir. İkisi yeni bir dünyadır.
+§1. 1 okuma olasılığı kaçtır?
+Bir kübit §1’de duruyor. 0 okuma olasılığı kaçtır?
+§1 ve §2 durumları
+tek ve aynı durumdur, çünkü bir parçanın önündeki işaret asla ölçülemez
+0 ile 1 için farklı olasılıklar verir, ayırt etmek için tek okuma yeter
+ikisi de §1’ya eşittir
+0 ile 1 için aynı olasılıkları verir, ama §1 kapısından sonra ayırt edilebilir
+§1 ilkini §2’a, ikincisini §3’e çevirir. Faz baştan beri gerçekti.
+Kuantum bilgisayarı klasik olanın kullanamadığı neyi kullanır?
+çok daha yüksek saat hızında çalışan işlemcileri
+üst üste binmiş çok sayıda hesap yolu arasındaki girişimi
+daha küçük transistörleri
+her kübitte sonsuz bit saklayan bir belleği
+Yanlış cevaplar birbirini siler, doğrular toplanır. “Her şeyi aynı anda dener” hikâyenin yalnız yarısıdır.
+3 kübiti birlikte kaç karmaşık sayı anlatır?
+§1: 000, 001, ..., 111’in her biri için bir tane. 300 kübitle sayı, görünür evrendeki atomlardan çoktur.
+# qm-5.3
+Dolanıklık
+İki parçacık, tek durum. Ne kadar uzak olurlarsa olsunlar hiçbirinin kendi durumu yoktur.
+Tek parçacığın üst üste binmesi. Şimdi <i>çiftlerin</i> üst üste binmesi.
+İki kübiti iki artı iki değil, dört sayı anlatır.
+Bir çift eldiven al, her birini bir kutuya koy, birini Tokyo’ya yolla. Seninkini aç: sol. Tokyo’dakinin sağ olduğunu anında bilirsin. Gizemli bir yanı yok: baştan beri sağdı.
+Dolanık parçacıklar buna benzer. Soru, gerçekten böyle <i>olup olmadıklarıdır</i>: her birinin cevabı baştan beri yanında mıydı? Einstein buna emindi. Otuz yıl boyunca kimse karar vermenin yolunu görmedi.
+Dolanık bir çift
+Bir bölü kök iki çarpı: ikisi de sıfır, artı ikisi de bir.
+ilk parçacık 0’da <i>ve</i> ikincisi 0’da
+ikisi de 1’de
+olasılıkları ½ ve ½ yapar
+Birini ölç: 0 ya da 1, saf yazı tura. Ötekini yan odada ya da Mars’ta ölç: <b>hep aynı sonuç</b>.
+Neden iki ayrı durum olamaz
+Diyelim ki her parçacığın kendi durumu vardı: §1.
+İleri sürdüğümüzün tersini varsay ve nereye vardığına bak.
+Çarpımı aç. Dört birleşim.
+§1 ve §2 gerekir, ama §3 ve §4.
+Çiftimizde 01 ve 10 karışık birleşimleri yoktur.
+İmkânsız.
+§1 ise §2 ya da §3’dır. Ama o zaman §4 ya da §5 de sıfırdır. Demek ki <b>hiçbir tek tek durum çifti bunu vermez</b>. Bütün tamamen bilinir, parçaların kendi durumu yoktur. Schrödinger bunu kuantum mekaniğinin <i>asıl</i> ayırt edici özelliği saydı.
+Işıktan hızlı telefon yok
+Bununla mesaj yollayabilir misin? Hayır. Sen ne yaparsan yap, karşındaki yalnız rastgele bir 0 ve 1 dizisi görür. Uyuşma ancak listeleri sıradan postayla karşılaştırınca ortaya çıkar. Bu bir bağdır, kanal değil.
+Örnek: Açılı ölçülen iki dolanık spin
+Alice 0°’de ölçüyor ve “yukarı” buluyor. §1 çifti için Bob’un spini de artık yukarıdır. 60°’de ölçerse §2 olasılıkla yukarı bulur.
+Demek ki sonuçları durumların %75’inde uyuşur, yüzde §1’inde ayrılır.
+Uyuşma eksi ayrılma: §1, yani §2. Bu sayıyı sonraki derse sakla: adı <b>korelasyondur</b>.
+<b>Ortak banka hesabı.</b> Hesabın bakiyesi vardır, ama “senin yarın”ın ne kadar olduğunu kimse söyleyemez.
+Tek kette iki rakam, §1: <b>tek ok ucunda</b> iki parçacık.
+Dolanıklık sınaması: dıştaki sayıları ve içtekileri çarp. §1 ise ikisi ayrıdır, değilse dolanıktır.
+Dolanık parçacıklar tek bir durumu paylaşır. Bütün kesindir, tek sonuçlar salt şanstır ve birlikte uyarlar.
+Dolanıklık hiçbir şey yollamaz. Bob’un listesi tek başına, Alice ölçmeden önce de sonra da yazı turaya benzer.
+Einstein gizli talimatlar olması gerektiğini düşündü. Nasıl denetleneceğini Bell buldu.
+§1. §2 kaçtır?
+§1: dolanık değil. Yalnızca iki ayrı eşit karışım.
+§1 için: ikisinin de 1 gösterme olasılığı kaçtır?
+§1 çiftindeki <i>tek</i> bir parçacığın durumu nedir?
+öteki ne olursa olsun §1
+kendi durumu yoktur
+§1, yalnızca biz bilmiyoruz
+Yalnız çiftin bir durumu vardır. Tek başına her biri kusursuz bir para gibi davranır.
+Bununla neden ışıktan hızlı mesaj yollanamaz?
+parçacıkların kendisi ışıktan yavaş gider
+yasayla yasaklanmıştır
+karşı taraf okuyamadan dolanıklık bozulur
+her taraf yalnız denetleyemediği rastgele sonuçlar görür
+Öteki liste olmadan sonuçlar bilgi taşımaz.
+§1 durumunda iki kübit ölçülüyor. <i>Farklı</i> sonuçların olasılığı kaçtır?
+01 ve 10 yoktur: 0.
+# qm-5.4
+Bell sınaması
+Parçacıklar gizli cevaplar mı taşır? Kararı bir eşitsizlik verir ve doğa hayır der.
+Eldiven mi, başka bir şey mi? 1964’e kadar bu felsefeydi.
+Diyelim ki Einstein haklı. Her çift kaynağından bir <b>talimat listesiyle</b> çıkar: “0°’de sorulursa yukarı de; 45°’de aşağı de ...”. O zaman sonuçlar bize rastgele görünebilir, ama önceden belirlenmiştir.
+CERN’de çalışan ve izinli yılında bunu düşünen John Bell, böyle listelerin her şeyi yapamayacağını buldu. Ne kadar iyi uyuşabileceklerinin bir sınırı vardır. Kuantum mekaniği ise <i>daha fazlasını</i> öngörür.
+Bell eşitsizliği (CHSH biçimi)
+Gizli talimatlarla S asla ikiden büyük olamaz.
+Alice’in seçebileceği iki yön
+açılar
+Bob’un seçebileceği iki yön
+açılar
+korelasyon: eşit sonuçların payı eksi farklı olanların payı
+−1 ile 1 arası
+Sınır neden iki; yalnız aritmetikle
+Her çift için liste dört cevap içerir: §1, her biri +1 ya da −1.
+Varsayım <i>tam budur</i>: her cevap bellidir, kimsenin sormadıkları da.
+Düzenle. Yalnızca parantez.
+§1 ile §2 ya eşit ya zıttır. Demek ki parantezlerden biri 0, öteki §3’dir.
+Dene: §1, 0 ve 2 verir. §2, 2 ve 0 verir. Üçüncü bir durum yoktur.
+Her tek çift için değer §1 ya da §2’dir; ortalama arada kalır.
+−2 ile 2 arasındaki sayıların ortalaması 2,8 olamaz. Hiç fizik kullanılmadı, yalnız listelere olan inanç.
+Şimdi kuantum mekaniği. Çiftimiz için §1. §2, §3, §4, §5 açılarını seç.
+Örnek: En iyi açılar
+§1. Eksi işaretiyle gelir, demek ki yardım eder.
+§1 ve §2, ikisi de §3. §4.
+Bu §1’dir, <b>2’den büyük</b>. Doğa bunu yapıyorsa liste yoktur.
+John Clauser 1972’de ölçtü, Alain Aspect 1982’de önemli bir açığı kapattı, sonraki deneyler ötekileri birlikte kapattı. Her seferinde: 2’den büyük. Aspect, Clauser ve Anton Zeilinger 2022’de Nobel Ödülü aldı. Bugün aynı sınama kuantum şifrelemede gizli anahtarları korur.
+Ayrı odalarda sorgulanan ikizler. <b>Hazırlanmış bir hikâyeyle</b> ancak 2’ye kadar uyuşabilirler. Kuantum ikizleri hikâyesiz 2,83’e ulaşır.
+<b>Listeler</b> için §1, <b>kuantumlar</b> için §2. “<b>Kurala iki, asiye iki kök iki.</b>”
+§1: parantezlerden biri hep boştur. Demek ki 2.
+Cevapları yerel ve sabit olan hiçbir kuram §1’den fazlasına ulaşamaz. Deneyler 2,8’e ulaşır. Cevaplar önceden orada değildi.
+Bell, bir şeyin bir parçacıktan ötekine ışıktan hızlı uçtuğunu kanıtlamaz. <i>İkisinin birden</i> doğru olmasını dışlar: sabit cevaplar ve uzaktan etkinin yokluğu.
+Bundan gerçeklik resmimiz için ne çıktığı hâlâ tartışılıyor.
+Dört korelasyonun hepsi §1. §2 kaçtır?
+§1. Özel bir şey değil.
+Bir deneyde §1, §2, §3, §4. §5 kaçtır?
+§1. 2’nin üstünde: gizli liste yok.
+Bell eşitsizliği neyi varsayar?
+her parçacık sabit cevaplar taşır ve uzaktaki seçimler onları etkilemez
+kuantum mekaniği doğrudur ve her ölçüm iki parçacığın da durumunu değiştirir
+ışığın sonsuz hızlı olduğunu
+dedektörler her parçacığı yakalar ve kaynak yalnız kusursuz çiftler yollar
+Bu türden bütün kuramlar hakkında bir ifadedir. Çiğnenmesi bu yüzden çok şey söyler.
+Kuantum mekaniğinin izin verdiği en büyük değer
+sonsuz
+Doğa listeleri aşar, ama aritmetiğin sınırı olan 4’e varmaz.
+§2 ile §1. §3 kaçtır?
+# qm-5.5
+Özdeş parçacıklar: madde neden yer kaplar
+İki elektron birbirine benzemez. Aynıdır. Kimya, sağlam zemin ve lazerler bundan çıkar.
+Yalnız §1 görülebilir; demek ki §2 işaret değiştirebilir.
+Yarım spin ile spin 1 şimdi iki karakter arasında karar veriyor.
+Her madeni paranın bir çiziği vardır. Hiçbir elektronun yoktur. Bununla şunun arasında iz, numara, hiçbir fark yoktur. Biri arkandan iki elektronu değiştirse <b>dünyada hiçbir şey anlayamazdı</b>.
+Demek ki değiştirmek hiçbir olasılığı değiştiremez. §1 aynı kalmalıdır. §2’nin kendisi için tam iki olanak kalır.
+İki karakter
+İki bozonu değiştir, psi aynı kalır. İki fermiyonu değiştir, psi işaret değiştirir.
+1. parçacık burada, 2. parçacık orada
+bozonlar
+spin 0, 1, 2 ...: fotonlar, Higgs, helyum-4 atomları
+fermiyonlar
+spin ½, 3/2 ...: elektronlar, protonlar, nötronlar, kuarklar
+Eksi işaretinden sağlam zemine
+Aynı §1 durumunda iki fermiyon: §2.
+İkisini aynı yere, her şeyi aynı olacak biçimde koymayı dene.
+Değiştir: §1. Tam olarak aynı şey.
+Çarpmanın sırası önemsizdir.
+Ama fermiyonlarda değiştirmek eksi vermelidir: §1.
+Karakterlerinin kuralı.
+Yalnız sıfır kendi tersidir. Sıfır olan bir dalga fonksiyonu şu demektir: <b>bu yoktur</b>. İki elektron asla aynı durumda olamaz. Pauli ilkesi budur.
+Fermiyonlar <b>yalnızlardır</b>: her biri kendi koltuğuna oturur. Elektronlar bu yüzden en alt duruma düşmek yerine kabuklarda üst üste dizilir, atomların boyları bu yüzden farklıdır, kimya bu yüzden vardır ve sen bu yüzden sandalyeden aşağı düşmezsin.
+Bozonlar <b>parti insanlarıdır</b>: bir durumda ne kadar çoklarsa bir sonrakinin katılması o kadar olasıdır. Lazerler bu yüzden çalışır.
+Örnek: Kutuyu doldur
+Düzeyleri §1 (çarpı §2) olan kutuya beş elektron konuyor. Her düzey 2 tane alır, spin yukarı ve spin aşağı. En düşük diziliş §3. Enerjisi: §4 çarpı §5.
+Elektronlar bozon olsaydı beşi de dipte otururdu: §1.
+Fark, §1 birim, yalnız olmanın bedelidir. Dağları ve sönmüş yıldızları taşıyan bu basınçtır.
+<b>F</b>ermiyonlar: “<b>F</b>ilmde her koltuğa bir kişi”. <b>B</b>ozonlar: “<b>B</b>alo, herkes pistte”.
+<b>Eksi</b>, iki yalnızın arasındaki <b>çittir</b>.
+İki eş fermiyon: §1, demek ki sıfır. Bütün kanıt budur.
+İki elektronu değiştirmek eksi işareti verir. Bu yüzden ikisi asla aynı durumu paylaşamaz ve madde yer kaplar.
+Pauli ilkesi bir kuvvet değildir. Hiçbir şey itmez. Paylaşılan durum yalnızca yoktur.
+Dışarlama ilkesi element tablosunu kurar.
+Bir kutunun en alt üç düzeyine, spinle birlikte, kaç elektron sığar?
+Düzey başına iki: §1.
+Düzeyleri §1 (çarpı §2) olan kutuda dört elektron. En düşük toplam enerji §3 biriminde kaçtır?
+Bunlardan hangileri bozondur?
+elektronlar
+protonlar
+fotonlar
+kuarklar
+Fotonların spini 1’dir. Lazer bu yüzden milyarlarcasını tek durumda biriktirebilir.
+Çok elektronlu bir atom neden en alt duruma çökmez?
+her durum spin yönü başına yalnız bir elektron alır
+elektronlar birbirini elektrikle iter, bu da yeter
+çekirdek onları iter
+yaklaşamayacak kadar hızlı giderler
+İtme de vardır, ama belirleyici neden dışarlama ilkesidir.
+Düzeyler 1, 4, 9 (çarpı §1), üç bozon. En düşük toplam enerji §2 biriminde kaçtır?
+Üçü de dipte: §1.
+# qm-5.6
+Eşevresizlik ve bütün bunların anlamı
+Kediler neden hem ölü hem diri değildir. Ve dürüst fizikçiler gerisinde neden hâlâ anlaşamıyor.
+İki değişim kuralı, biri pürüzsüz, biri ani. Sınır nerede?
+Dolanıklık; bu kez bütün çevreyle.
+Schrödinger 1935’te bir şeyin eksik olduğunu göstermek için kedisini uydurdu. Yarı bozunmuş bir atom. Bir dedektör, bir çekiç, zehir, bir kedi. Denklem her şey için geçerliyse kedi sonunda ölü ile dirinin üst üste binmesinde olur. Böyle bir kediyi hiç kimse görmedi. Neden?
+Hava çoktan baktı
+Her saniye kediye milyar kere milyarlarca hava molekülü çarpar. Her biri diri kediden, ölü kediden sektiğinden farklı seker. Minicik bir andan sonra “ölü mü diri mi” bilgisi bütün odaya yayılmıştır. <b>Yol biliniyordur</b>, dedektörlü çift yarıktaki gibi. Girişim gitmiştir.
+Buna <b>eşevresizlik</b> denir. Yeni bir yasa değildir. Schrödinger denklemiyle hesaplanan, çevreyle dolanıklıktır.
+Sönen girişim
+Karışık terim, yani şeritleri yapan terim, eşevresizlik süresinde söner.
+eşevresizlik süresi: iyi korunmuş tek atomlarda saatlerden, gündelik şeylerde akıl almaz kısalığa kadar
+şeritler, gerçek bir üst üste binmenin tek işareti
+Eşevresizlik neyi açıklar, neyi açıklamaz
+Büyük, farklı şeyler arasında neden hiç girişim görmediğimizi açıklar.
+Büyük şeyler korunamaz. Sırrı ele vermeye tek foton yeter.
+Dünyanın neden klasik göründüğünü açıklar: “ve”nin yerini “ya da” alır.
+Karışık terim olmadan formüller tam sıradan bir olasılığın formülleridir.
+Neden öteki değil de <i>bu</i> sonucun çıktığını <b>açıklamaz</b>.
+Eşevresizlikten sonra iki olanak da denklemde durur, yalnız girişimsiz. Neden birini buluruz? Fizik şimdilik burada biter, yorum başlar.
+Dört dürüst cevap
+Hepsi şimdiye kadar yapılan her deneyle uyuşur ya da uyuşacak biçimde kurulmuştur. Neyin <i>gerçek</i> olduğunu söylemekte ayrılırlar.
+Yorum
+Ne der
+Bedeli
+<b>Kopenhag</b>
+Kuram sonuçları öngörür. Arkasında bir şey sorma.
+Ölçümün ne olduğunu söylemez
+<b>Çoklu dünyalar</b>
+Denklem hep geçerlidir. Bütün sonuçlar, artık karşılaşmayan dallarda gerçekleşir.
+Uçsuz bucaksız sayıda dal ve o zaman “olasılık” ne demek sorusu
+<b>Kılavuz dalga</b> (Bohm)
+Parçacıkların hep bir yeri vardır. Onlara bir dalga yol gösterir.
+Her uzaklığa anında etkiyen bir etki
+<b>Çöküş modelleri</b>
+Dalga gerçekten çöker; büyük şeyleri vuran yeni bir doğa yasasıyla.
+Yeni sabitler; deneyler arıyor ve şimdiye kadar bir şey bulmadı
+Örnek: Bir üst üste binme ne kadar yaşar?
+Bir kuantum bilgisayarı kübiti §1 μs evreli tutuyor. Bir kapı 50 ns sürüyor. Kaç kapı sığar? §2.
+100 μs sonra girişim §1’e düşmüştür.
+300 μs sonra: §1. Kuantum bilgisayarlarını yapmak bu yüzden bu kadar zordur, bu yüzden bu kadar soğukturlar.
+Kuantum davranışı bir <b>sırdır</b>. Ne kadar çok bilen olursa o kadar çabuk yayılır. Bir kedinin yıldızlardan çok sırdaşı vardır.
+“<b>Evreli = sır saklanmış.</b>”
+Hep sor: evrende herhangi bir şey hangi yol olduğunu bilebilir mi? Evetse önce karesini al, sonra topla.
+Çevre büyük şeyleri durmadan ölçer. Bu girişimi öldürür ve dünyayı klasik gösterir. Neden tek bir sonucun çıktığı hâlâ açıktır.
+“Gerçekliği gözlemci yaratır”, fiziğin söylediğinin çok ötesine geçer. Eşevresizlik için zihin gerekmez, bir hava molekülü yeter.
+Şimdi çift yarığa geri dön. Başka gözlerle okuyacaksın.
+Alet çantan tamam. Şimdi onunla bir şey yap: bir atom.
+Evrelilik §2 μs ile §1 gibi düşüyor. 40 μs sonra ne kalır?
+Bir kübitte §1 ms, bir kapı 20 ns. §2 içine kaç kapı sığar?
+Eşevresizlik ne yapar?
+olanaklardan birini seçer, ötekileri siler
+büyük şeyler için Schrödinger denklemini kapatır
+parçacıkları ağırlaştırır
+olanaklar arasındaki girişimi yok eder
+<i>Tek</i> bir sonucun seçilmesi açık soru olarak kalır.
+Kuantum mekaniğinin yorumları nerede ayrılır?
+şimdiye kadar yapılmış deneyler için öngörülerinde
+gerçeklik hakkında söylediklerinde, şimdiye kadar sınanan öngörülerde değil
+hidrojen atomu ve öteki küçük atomlar için verdikleri enerjilerde
+Bell eşitsizliğinin çiğnenip çiğnenmediğinde
+Çöküş modelleri minik sapmalar öngörür ve deneyler onları arıyor.
+Girişimin %1’e düşmesi kaç §1 sürer (§2)?

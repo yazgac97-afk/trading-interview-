@@ -1,0 +1,448 @@
+# math-1.1
+Bir denklem ne söyler
+Denklem, denge hakkında bir cümledir. Yüksek sesle okuyabilirsin, okumalısın da.
+Her şeyden önce bir söz: bu kurstaki hiçbir sembol duvar değildir. Her biri, uzun uzun yazmaktan bıkan birinin kısalttığı bir kelimedir.
+Şuna bak:
+Şunu söyler: <i>bir ışık parçasının enerjisi, sabit bir sayı çarpı ışığın titreşme hızıdır</i>. Koca bir cümle dört işarete indi. Denklem bundan ibarettir: havası alınmış bir cümle.
+Harfler birer isimdir
+Fizikte bir harf bir <b>büyüklüğü</b> temsil eder: ölçüp birimli bir sayı olarak yazabildiğin bir şeyi. §1 bir enerjidir. §2 bir frekanstır. §3 doğanın hiç değişmeyen bir sayısıdır.
+Göreceklerinin çoğunu bu dilin üç alışkanlığı açıklar:
+Yan yana iki harf <b>çarpılır</b>. §1, §2 demektir.
+Aralarındaki çizgi <b>böler</b>. §1, §2 bölü §3 demektir.
+Aşağıdaki küçük harf bir <b>etikettir</b>, işlem değildir. §1 tek bir isimdir: elektronun kütlesi.
+Fizik Latin harflerini erkenden tüketti ve Yunan harflerini ödünç aldı. Yaklaşık on beşiyle karşılaşacaksın. Kartları çevir ve her adı yüksek sesle söyle.
+psi (“psi” diye oku). Üç dişli bir yaba. Dalga fonksiyonu, bu kursun yıldızı.
+lambda. Bacaklarını açmış bir sörfçü. Dalga boyu.
+omega. Bir su çarkının iki kovası. Bir şeyin ne kadar hızlı döndüğü.
+teta. Ortadan kesilmiş bir pizza. Bir açı.
+fi. Bir cep saati. Bir açı, çoğu zaman bir faz.
+h çizgi. Kemerli bir sandalye. Planck sabiti bölü §1.
+büyük delta. Bir çadır. Bir değişim ya da yayılma.
+sigma. Yana yuvarlanmış bir top. Ortanın çevresindeki yayılma.
+büyük sigma. Üst üste kutular. Hepsini topla.
+pi. Taş bir kapı. 3,14159..., çemberin sayısı.
+Eşittir işareti bir terazidir
+§1, sol taraf ile sağ tarafın aynı ağırlıkta olduğunu söyler. Bir taraf büyürse öteki de onu izlemek zorundadır. Bu yüzden her denkleme sorulacak asıl soru şudur: <b>bunu iki katına çıkarırsam şuna ne olur?</b>
+Kuvvet hızı değiştirir
+Kuvvet, kütle çarpı ivmedir.
+kuvvet, ne kadar güçlü ittiğin
+newton, N
+kütle, ne kadar madde olduğu
+kilogram, kg
+ivme, hızın ne kadar çabuk değiştiği
+her saniye, metre bölü saniye
+Bunu bir hikâye gibi oku. İki kat güçlü it, aynı araba iki kat çabuk hızlanır. Arabaya iki kat kütle yükle, aynı itiş ivmenin yarısını verir. Hiçbir şey hesaplamadan bir denklem kullandın.
+Örnek: Alışveriş arabasını itmek
+Bir arabanın kütlesi 20 kg. Her saniye 1,5 m/s hız kazansın istiyorsun. Ne kadar güçlü itmelisin? Önce bildiklerini yaz: §1 ve §2. Bilinmeyen §3.
+Sayıları harflerin yerine koy: §1 newton.
+Hikâyeyle denetle. Araba iki kat ağır olsaydı iki kat itmen gerekirdi: §1 newton.
+Denklem iki kefeli bir terazidir. Neyi değiştirirsen değiştir, dengede kalmak zorundadır.
+Her harfe tek bir resim ver ve onu ömür boyu koru. Uygulama bunu senin için yapıyor: §1 hep bir dağdır, §2 hep bir yumruktur.
+§1: bir <b>yumruk</b> bir <b>dağı</b> <b>hızlanana</b> kadar iter. Yumruk = dağ × gaz pedalı.
+§1 hangi taraftaydı, unuttun mu? Uç durumu düşün: daha çok kütle daha çok kuvvet ister, demek ki §2 ile §3 çarpılır.
+Her denklemi yüksek sesle oku, sonra her harf için sor: bu iki katına çıkarsa ötekilere ne olur?
+Aşağıdaki küçük harf ismin parçasıdır. §1, §2 çarpı §3 değildir; §4 de §5 çarpı sıfır değildir. Başlangıçtaki hızdır.
+§1, bu dersin en çok kullanılan cümlesi, fiziksel anlamının tamamına orada kavuşur.
+12 N’lik bir kuvvet 3 kg’lık bir kütleye etkiyor. İvme kaç m/s²’dir?
+§1’dan ivme, kuvvet bölü kütledir: §2.
+§1’de frekans beş kat büyürse enerji kaç kat değişir?
+§1 sabittir ve §2, §3 çarpı §4’dir; o hâlde §5 aynı oranda, 5 kat büyür.
+§1’de (uzaklık = hız × zaman) zaman yarıya iniyor, hız aynı kalıyor. Uzaklık
+iki katına çıkar
+değişmez
+yarıya iner
+dört kat küçülür
+§1, §2 çarpı §3’dir. §4 sabitken §5, §6’yi adım adım izler.
+§1 ne demek?
+tek bir büyüklük: elektronun kütlesi
+kütle çarpı §1 sayısı
+kütle bölü §1
+kütle üzeri §1
+Satırın altındaki küçük harf bir etikettir. <i>Kimin</i> kütlesi olduğunu söyler.
+1.500 kg’lık bir araba 2 m/s² ile hızlanıyor. Kuvvet kaç newtondur?
+# math-1.2
+Onun kuvvetleri
+Evren 0,00000000000000000000000000000000001 m’den milyar kere milyar kere milyar metreye uzanır. Onun kuvvetleri ikisini de kolayca yazdırır.
+Bir denklemi okuyabiliyorsun. Şimdi içine girecek sayılara ihtiyacın var; bunlar da devasa boylarda geliyor.
+Bir atom yaklaşık 0,0000000001 m genişliğindedir. En yakın yıldız yaklaşık 40.000.000.000.000.000 m uzaktadır. Bunları kimse okuyamaz. Kimse sıfırları iki kez sayıp aynı sonucu bile bulamaz.
+Sıfırları say, sayısını yaz
+§1, §2 demektir. Yukarıdaki küçük sayı, yani <b>üs</b>, onla kaç kez çarptığını sayar. Aşağı inerken her adım ona böler:
+Deseni gördün mü? Üsteki eksi işareti sayıyı negatif yapmaz. Onu <b>küçük</b> yapar.
+Her sayı, 1 ile 10 arasında bir sayı çarpı onun bir kuvveti olarak yazılabilir: 384.000 km, §1 km’dir. Buna bilimsel gösterim denir.
+Kuvvetleri çarpmak ve bölmek
+Çarparken üsleri topla. Bölerken çıkar.
+üsler: kaç tane onun çarpıldığı
+saf sayılar
+Toplamak neden doğru
+Üslerin ne demek olduğunu açık yaz. İki tane on, sonra üç tane on.
+Say. Yan yana beş tane on. Üsler yalnızca sayar, sayılar da toplanır.
+§1’yi kendisine bölmek 1 vermelidir ve kural §2 der. O hâlde §3’ın başka seçeneği yoktur.
+Cetveli sürükle. Kaydırıcının her adımı şeyleri on kat büyütür ya da küçültür. Nerede yaşadığına dikkat et: aşağı yukarı atom ile Güneş’in ortasında.
+Basamakların adları
+Ön ek
+İşaret
+Kuvvet
+Nerede karşına çıkar
+giga
+bir protonun enerjisi, GeV ile
+mega
+çekirdeğin içindeki enerjiler, MeV ile
+kilo
+kilometre
+mili
+bir milimetre
+mikro
+bir bakteri, μm ile
+nano
+ışığın dalga boyu, nm ile
+piko
+atomun yarı boyu 50 pm’dir
+femto
+bir protonun boyu, fm ile
+Örnek: Bir saç telinin enine kaç atom sığar?
+Bir saç teli yaklaşık §1 m kalınlığındadır, bir atom yaklaşık §2 m. “Kaç tane sığar” sorusu bir bölmedir: §3.
+Ayır. Öndeki sayılar: §1.
+Üsler: §1.
+Birlikte: yan yana §1 atom.
+Üs bir <b>asansördür</b>. Bir kat yukarı on kat fazla, bir kat aşağı on kat azdır. Zemin kat, §1, 1’dir.
+Binlik basamaklarla aşağı: <b>mi</b>li, <b>mi</b>kro, <b>na</b>no, <b>pi</b>ko, <b>fem</b>to. “<b>M</b>ini <b>mi</b>nik <b>na</b>zlı <b>pi</b>yanist, <b>fem</b>inen.”
+Kuraldan emin değil misin? 100 × 1000 = 100.000 ile dene. İki sıfır ile üç sıfır beş eder.
+Üs, on çarpanlarını sayar. Çarpmak sayıları toplar, bölmek çıkarır.
+§1 eksi bin değildir. Binde birdir, 0,001’dir ve pozitiftir.
+Planck sabiti §1’tür. Bu ders olmadan yalnızca bir sıfır yığınıdır.
+§1’i, 1 ile 10 arasında bir sayı çarpı onun kuvveti olarak yaz. Öndeki sayı kaç, üs kaç?
+§1. Önde 6 durur, üs 5’tir.
+Işık bir saniyede §1 m yol alır. Bir nanosaniyede, §2 s’de, kaç metre alır?
+§1 m. Yaklaşık bir okul cetveli kadar.
+En büyüğü hangisi?
+Önce kuvvet karar verir. §1, §2’ün on katıdır; bu yüzden §3, §4’dan büyüktür.
+Bir çekirdek yaklaşık §1 m, bir atom yaklaşık §2 m genişliğindedir. Atom kaç kat büyüktür?
+Böl: §1. Çekirdek 1 cm’lik bir misket olsaydı atom bir kilometre genişliğinde olurdu.
+0,5 mikrometrede kaç nanometre vardır?
+§1 nm. Bu, yeşil ışığın dalga boyudur.
+# math-1.3
+Birimler, fiziğin dil bilgisi
+Birimsiz bir sayı hiçbir şey söylemez. Birimler formüllerini de senin yerine denetler.
+Her sayıyı yazabiliyorsun. Şimdi ona bir anlam ver.
+“Cevap 40.” Kırk ne? Kilometre mi? Derece mi? 1999’da bir uzay aracı Mars’ta kayboldu, çünkü bir ekip pound-kuvvetle, öteki newtonla çalışmıştı. Birimler süs değildir. Sayının yarısıdır.
+Neredeyse her şeyi üç birim kurar
+Uzunluklar <b>metreyle</b> (m), süreler <b>saniyeyle</b> (s), kütleler <b>kilogramla</b> (kg) ölçülür. Öteki birimlerin neredeyse hepsi bu üçünün birleşimidir.
+Büyüklük
+Birim
+Neyden yapılmış
+hız
+metre bölü saniye
+kuvvet
+newton, N
+kg · m / s²
+enerji
+joule, J
+N · m, bir yol boyunca bir kuvvet
+frekans
+hertz, Hz
+1 / s, “saniyede kaç kez”
+güç
+watt, W
+Birimler denklemdeki harfler gibi davranır. Onları çarpar, böler ve sadeleştirirsin:
+Hız çarpı zaman bir uzaklıktır. Birimler bunu senden önce biliyordu.
+İki taraf da aynı birimi taşır
+Soldaki birim sağdakiyle aynıdır. Köşeli parantez “birimi” demektir.
+içindekinin “birimi”
+bir birim
+Bu sana bir yalan makinesi verir. Biri bir formül yazar ve birimler uymazsa formül yanlıştır. Fizik bilmeye gerek yok.
+Yalnız birimlerden bir formül kur
+Bir sarkacın uzunluğu §1 (m) ve §2 (m/s²) yerçekiminde asılı. Bir salınım ne kadar sürer?
+Cevabın neye bağlı olabileceğini say. Kütle de önemli olabilirdi, ama kilogram asla sadeleşemezdi; bu yüzden düşer.
+Saniye istiyorsun. Metre kaybolmalı; metresi olanı ötekine böl.
+Karekök s²’yi s yapar. Tam kuram yalnızca öndeki sayıyı ekler: §1.
+Örnek: Bir ışık yılı ne kadardır?
+Işık yılı, ışığın bir yılda aldığı <b>uzaklıktır</b>. Uzaklık, hız × zamandır. Hız §1 m/s. Saniyeler sadeleşsin diye zaman saniye olmalı.
+Bir yıl: §1 s.
+Çarp: §1 m. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Birim denetimi: §1. Işık yılı bir uzunluktur, zaman değil.
+Birimler sayının <b>pasaportudur</b>. Pasaport yoksa denkleme giriş yok.
+Üç kurucu: <b>m</b>etre, <b>s</b>aniye, <b>k</b>ilogram. Elinde kronometreyle bir kilo kaldıran, bir metrelik adam.
+Formülü unuttun mu? Elindekilerin birimlerini yaz ve cevabın birimi çıkana kadar birleştir. Saf bir sayı dışında her şeyi verir.
+Birimlerle tam harflerle olduğu gibi hesap yap. Sonunda uymuyorlarsa dur: ya formül ya dönüştürme yanlıştır.
+Hesaplamadan önce dönüştür. 90 km/sa, 90 m/s değildir. 3,6’ya böl: 25 m/s.
+Orada elektronvoltla tanışırsın; atomların ve parçacıkların sayıldığı birimle.
+72 km/sa’yi m/s’ye çevir.
+72 km 72.000 m’dir, bir saatte 3600 s vardır: §1 m/s.
+Işık Güneş’ten Dünya’ya kaç saniyede gelir? Uzaklık §1 m, hız §2 m/s.
+Zaman, uzaklık bölü hızdır: §1 s, sekiz dakikadan biraz fazla.
+Biri şöyle diyor: enerji = kütle × hız. Birimler ne der?
+Doğrudur, çünkü iki tarafta da kilogram ve metre var
+Yanlış olmalı: joule kg·m²/s²’dir, bu ise kg·m/s
+Hız metre bölü saniyeyle ölçüldükçe doğrudur
+Birimler bunu söyleyemez
+Hız kareli olmalıdır. §1 ile §2’yi karşılaştır: ikisi de kg·m²/s² taşır.
+“Hz” frekansın birimidir. Temel birimlerle nedir?
+50 Hz, saniyede elli kez demektir. “Saniyede” bir bölü saniyedir.
+60 W’lık bir lamba her saniye 60 joule kullanır. 5 dakikada kaç joule kullanır?
+Watt × saniye = joule. §1 J.
+# math-1.4
+Fonksiyonlar ve grafikler
+Fonksiyon bir makinedir: bir sayı koyarsın, bir sayı çıkar. Grafik bütün cevapları bir anda gösterir.
+Denklem iki büyüklüğü bağlar. Grafik bu bağın tamamını tek bakışta gösterir.
+Bir otomat kod alır ve sana içecek verir. Aynı kod hep aynı içeceği verir. İşte bu bir <b>fonksiyondur</b>.
+§1 yazar ve “f x” diye okuruz. §2 giren, §3 makine, §4 çıkandır. <b>Parantez çarpma demek değildir.</b> Şu demektir: <i>makineye bunu veriyorum</i>.
+§1 ise §2 şu demektir: 3’ü al, karesini al, 1 ekle. 10 çıkar.
+Bütün cevapları birden gör
+Gireni yatay eksene, çıkanı dikey eksene koy. Her çift bir noktadır. Bütün noktalar birlikte <b>grafiği</b> yapar. Bin sayılık bir tablonun sakladığını tek bakış söyler: nerede yükselir, nerede döner, nerede sıfırdır.
+Beş biçim fizikte tekrar tekrar karşına çıkar. Şimdi tanış, sonra eski dostlar gibi selamlarsın.
+Biçim
+Formül
+Karşına ne olarak çıkacak
+doğru
+sabit hızda uzaklık; fotonun frekansa karşı enerjisi
+parabol
+uçan top; yayın enerjisi
+hiperbol
+momentuma karşı dalga boyu
+ters kare
+yerçekimi, elektrik kuvveti, lambanın parlaklığı
+üstel
+atomların bozunması, tünel etkisi
+Doğru
+y, eğim çarpı x artı başlangıç değeridir.
+çıkan
+herhangi
+eğim: §2 1 artınca §1’nin ne kadar değiştiği
+§2 birimi başına §1 birimi
+giren
+herhangi
+§1’daki değer, doğrunun başladığı yer
+§1’nin birimi
+Örnek: Bir makineyi oku
+Taksinin açılışı 4, her kilometresi 2. Fonksiyon §1; §2 kilometre sayısıdır.
+Yedi kilometre §1 tutar.
+Soruyu tersine çevir. 30 ödedin. Ne kadar gittin? §1, §2 km verir.
+§1 bir <b>kıyma makinesidir</b>: §2 üstten girer, §3 yandan çıkar.
+§1: <b>m</b> dağın eği<b>m</b>i, ne kadar dik; <b>b</b> ise <b>b</b>aşlangıç kampı, yola çıktığın yer.
+§1 koy. Kalan, başlangıç olmalıdır; demek ki §2 tek başına durur, §3 ise §4’e aittir.
+Fonksiyon her giren için tam bir çıkan verir. Grafik, bütün çiftlerin çizilmiş listesidir.
+§1, §2 değildir. §3 de §4 değildir: §5 için §6.
+Dalga fonksiyonu §1 bu tür bir makinedir: ona bir yer verirsin, sana bir sayı verir.
+§1 için §2 kaçtır?
+Lambanın parlaklığı §1 ile değişir. Üç kat uzağa çekiliyorsun. Parlaklığın ne kadarı kalır?
+Uzaklık kareli ve paydada girer: §1.
+§1. §2 iki katına çıkarsa §3
+yarıya iner
+iki katına çıkar
+aynı kalır
+12 azalır
+§1 çizginin altındadır. Altta iki kat büyük, üstte yarısı kadar demektir.
+§1 ne demek?
+sıradan cebirdeki gibi, §1 sayısı çarpı §2 sayısı
+§1 üzeri §2
+§1 fonksiyonunun §2 yerinde verdiği değer
+§1 grafiğinin §2 yerindeki eğimi
+Fonksiyon adından sonraki parantez gireni tutar. Şöyle oku: “psi x” ya da “x’te psi”.
+Bir doğru (0, 3) ve (4, 11) noktalarından geçiyor. Eğimi kaçtır?
+§1 4 artarken 8 yükselir: §2.
+# math-1.5
+Bir denklemi çevirmek
+Formülü biliyorsun ama başka bir harfi istiyorsun. O harf yalnız kalana kadar iki tarafa aynı şeyi yap.
+İlk dersteki terazi: iki kefeye aynı davrandığın sürece dengede kalır.
+Formül, üç arkadaş hakkında bir cümle gibidir. §1, hızı ve zamanı biliyorsan uzaklığı söyler. Ama aynı cümle zamanı da bilir; yeter ki doğru sor.
+Tek kural: iki kefe, aynı işlem
+Bir tarafa ne yaparsan ötekine de yap. Bir harfi yalnız bırakmak için ona yapılanı dıştan içe geri al.
+Ona bir şey <b>ekleniyor</b>: iki taraftan da çıkar.
+Onu bir şey <b>çarpıyor</b>: iki tarafı da böl.
+Bir çizginin <b>altında</b> duruyor: önce iki tarafı onunla çarp.
+<b>Karesi</b> alınmış: iki tarafın da karekökünü al.
+Hareket enerjisinden hızı çek
+Bildiğin formül bu. §1’yi istiyorsun. §2’nin çevresinde üç katman var: bir kare, bir §3 ve bir yarım.
+Önce dış katmanı kaldır. 2 ile çarpmak yarımı geri alır.
+§1 çarpıyor, bölmek onu geri alır.
+Son katman karedir. Karekök onu geri alır.
+Soyunmayı düşün: gömlek önce giyilmiş olsa da palto gömlekten önce çıkar.
+Üçlü üçgen
+Uzaklık, hız çarpı zaman. Hız, uzaklık bölü zaman. Zaman, uzaklık bölü hız.
+alınan yol
+hız
+geçen süre
+Örnek: Bir elektron ne kadar hızlı?
+Bir elektronun hareket enerjisi §1 J, kütlesi §2 kg. §3 kullan.
+Kökün içi: §1. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Kök: §1 m/s. Bu, yalnız 100 voltluk bir gerilimden ışık hızının %2’sidir.
+Harfi soy. <b>Önce palto</b>: ondan en uzaktaki işlem ilk çıkar.
+Üç arkadaş için §1: istediğini başparmağınla kapat. Yan yanaysa çarp, üst üsteyse böl.
+Kolay sayılarla dene. 2 saatte 60 km, 30 km/sa’dir. Senin yazdığın 120 diyorsa baş aşağıdır.
+İki tarafa da aynısını yap ve katmanları dıştan içe soy.
+§1’te her parçayı ayrı ayrı ters çeviremezsin. Önce topla: §2, sonra çevir: §3, 8 değil.
+De Broglie tek bir denklemi çevirdi ve maddenin dalga olduğunu keşfetti.
+§1. §2’yi yalnız bırak. Sonra §3 ve §4 için hesapla.
+§1 ile çarp: §2. §3’ya böl: §4.
+§1. §2 ve §3 (basit sayılar) ise §4 kaçtır?
+§1, o hâlde §2.
+§1. §2 nedir?
+§1 ile çarp, §2’ye böl: §3. Sonra karekök al.
+§2’de §1’i en çabuk hangi ilk adım yalnız bırakır?
+iki taraftan 7 çıkar
+her şeyi 7’ye böl
+iki tarafa 7 ekle
+karekök al
+7 dış katmandır. O gidince §1 ve §2.
+§1, §2 ve §3. §4 kaçtır?
+# math-2.1
+Açılar, sinüs ve kosinüs
+Bir oku çemberde döndür ve gölgesini izle. O gölge sinüs dalgasıdır.
+Sinüs ve kosinüs birer fonksiyondur: bir açı verirsin, sana −1 ile 1 arasında bir sayı verirler.
+Yandan görülen bir dönme dolap düşün. Bir kabin sabit hızla dönüyor. Şimdi dolabı unut ve yalnız <b>yüksekliğine</b> bak: yukarı, aşağı, yukarı, aşağı; tepede ve dipte en yavaş, ortada en hızlı. Yüksekliği zamana karşı çiz; fiziğin en önemli eğrisini çizmiş olursun.
+Açıları ölçmenin daha iyi bir yolu
+Derece eski bir alışkanlıktır: tam tur 360. Doğa başka bir ölçüyü yeğler. Çemberin yarıçapını al ve kenar boyunca yatır. Kapladığın açı bir <b>radyandır</b>.
+Bütün kenar §1 yarıçap uzunluğundadır. Demek ki tam tur §2 radyan, yarım tur §3, çeyrek tur §4’dir.
+Dereceden radyana
+Dereceyi pi bölü yüz seksenle çarp.
+yarım tur, 3,14159...
+radyan
+İki gölge
+Merkeze 1 uzunluğunda bir ok koy ve §1 açısına baksın. Yukarıdan gelen ışık gölgesini zemine düşürür: o uzunluk §2’dır. Yandan gelen ışık gölgesini duvara düşürür: o da §3’dır.
+Sinüs, kosinüs ve çember
+Kosinüs zemindeki gölge, sinüs duvardaki gölgedir. Kareleri toplanınca bir eder.
+okun açısı, “sağa bakmak”tan başlayıp saat yönünün tersine ölçülür
+radyan
+ucun ne kadar sağda olduğu
+−1 ile 1 arasında bir sayı
+ucun ne kadar yukarıda olduğu
+−1 ile 1 arasında bir sayı
+Karelerin toplamı neden bir
+Ok, zemindeki gölgesi ve ucunun yüksekliği dik açılı bir üçgen yapar.
+Zemin ile duvar dik açıyla buluşur; geometrinin en eski teoremi geçerlidir.
+Pisagor: iki kısa kenarın kareleri toplamı uzun kenarın karesidir; okun uzunluğu da 1’dir.
+Yalnızca §1 ve §2 için yeni isimler. Kuantum mekaniğinde tam bu satır “olasılıkların toplamı %100’dür” diyecek.
+Açı
+radyan
+cos
+sin
+Ok nereye bakar
+sağ
+yukarı
+sol
+aşağı
+Örnek: Dolaptaki bir kabin
+Dolabın yarıçapı 10 m. Bir kabin yatayın 30° üstünde. Milden yüksekliği §1. Radyan olarak 30°, §2’tür.
+§1, yükseklik §2 m.
+Yana uzaklık §1 m.
+§1 <b>ortadan kesilmiş bir pizzadır</b>: açı bir dilimdir.
+~<b>K</b>osinüs yere ya<b>k</b>ın yatar, <b>s</b>inüs <b>s</b>ırım gibi dik durur.
+Hangisi 1’den başlar? 0 açısındaki ok zeminde düz yatar. Zemin gölgesi tam boydur: §1, §2.
+Sinüs ve kosinüs, dönen bir okun iki gölgesidir. Onları okun boyu bağlar: kareleri toplanınca bir eder.
+Hesap makineni denetle. Kuantum formüllerinde açı hep radyandır; radyan kipinde §1 −0,988’dir, 0,5 değil.
+Euler’in formülü, kursun en güzeli, bu dönen okun tek kısa satırda yazılmış hâlidir.
+60 derece kaç radyandır?
+1 uzunluğundaki bir okta §1 ve ok sağ yukarı bakıyor. §2 kaçtır?
+§1, o hâlde §2.
+Ok dümdüz aşağı bakıyor. O zaman
+Aşağı bakınca uç ne solda ne sağdadır (cos = 0) ve merkezin bir altındadır (sin = −1).
+Tam tur kaç radyandır?
+§1, yaklaşık 3,14
+§1, yaklaşık 6,28
+Çemberin kenarı §1 yarıçap uzunluğundadır; bir radyan bir yarıçaplık kenarı kaplar.
+Herhangi bir açı için §1 kaçtır?
+3’ü dışarı al: §1.
+# math-2.2
+Bir dalga ve sayıları
+Yükseklik, boy, tempo ve hız. Her basit dalgayı dört sayı anlatır; onları kısa bir formül bağlar.
+Dönen ok bir sinüs eğrisi çizdi. Eğriyi yürüt, bir dalgan olur.
+Bir gölete taş at. Halkalar dışa koşar, ama sudaki yaprak yalnızca iner çıkar. Dalganın sırrı budur: <b>desen yol alır, su yerinde kalır</b>.
+Önce fotoğraf, sonra film çek
+<b>Fotoğraf</b> dalgayı dondurur. Bir çizgi boyunca tepeler ve vadiler görürsün. Bir tepeden ötekine uzaklık <b>dalga boyudur</b>, §1.
+Tek bir noktanın <b>filmi</b> onun inip çıktığını gösterir. Bir tam turun süresi <b>periyottur</b>, §1. Bir saniyeye kaç tur sığdığı <b>frekanstır</b>, §2. Yani §3.
+Dalga formülü
+Dalganın hızı, frekansı çarpı dalga boyudur.
+desenin hızı
+frekans: saniyede geçen dalga sayısı
+hertz, 1/s
+dalga boyu: tepeden tepeye
+Hız neden frekans çarpı dalga boyu
+Bir iskelede dur. Bir saniyede önünden §1 dalga geçer.
+Frekansın anlamı budur. Kelimenin söylediğinden başla.
+Her birinin boyu §1 metredir.
+Dalga boyunun anlamı budur.
+İlk dalga artık §1 dalga boyu uzaktadır ve oraya bir saniyede gitti. Saniyede alınan yol hızdır. Trenin vagonlarını say, bir vagonun boyuyla çarp.
+Aynı iki sayı, çember dilinde
+Dalga dönen bir oktan geldiği için fizikçiler tur yerine radyan saymayı sever. Bir tur §1 radyandır, öyleyse:
+Dalga sayısı ve açısal frekans
+k, iki pi bölü lambdadır. Omega, iki pi çarpı f’dir.
+dalga sayısı: metre başına radyan. Metrede çok dalga, büyük §1
+açısal frekans: saniyede radyan
+dalga boyu
+frekans
+Bunlarla ilerleyen dalga tek satırdır: §1. §2 <b>genliktir</b>, tepelerin yüksekliği. Parantezin içi <b>fazdır</b>: dalganın burada ve şimdi turunun neresinde olduğunu söyler.
+Örnek: La notası
+Bir diyapazon saniyede 440 kez titreşir. Ses 343 m/s ile gider. Dalga boyu §1 m.
+Periyot §1 s.
+Dalga sayısı §1 1/m.
+§1, her ayağı bir tepede duran bir <b>sörfçüdür</b>. §2 dalgalanan bir <b>bayraktır</b>. §3 bir <b>su çarkıdır</b>. §4 bir <b>tekmecidir</b>: metre başına tekme.
+§1: bir <b>bayrak</b> ve bir <b>sörfçü</b> yarışır; hızı birlikte yaparlar.
+Birimler. §1 1/s, §2 m’dir. m/s elde etmenin tek yolu çarpmaktır.
+Dalga boyu fotoğrafa, frekans filme aittir. Çarpılınca hızı verirler.
+§1 ile §2 ters yönde gider. Kısa dalganın §3’si büyüktür. Kuantum mekaniğinde hızlı ve enerjik olanlar kısa dalgalar olacak.
+Işık tam bu sayıları olan bir dalgadır. Rengi, dalga boyudur.
+Elektronda dalga boyu sana momentumunu söyler.
+Yeşil ışığın dalga boyu §1 m, hızı §2 m/s. Frekansı kaç hertzdir?
+§1 Hz. Saniyede altı yüz bin milyar vuruş.
+Bir dalganın periyodu 0,2 s, dalga boyu 3 m. Ne kadar hızlı gider?
+Saniyede §1, o hâlde §2 m/s.
+Hız aynı kalıyor, frekans iki katına çıkıyor. Dalga boyu
+iki katına çıkar
+yarıya iner
+aynı kalır
+dört kat büyür
+§1 sabittir. Çarpanlardan biri iki katına çıkarsa öteki yarıya inmelidir.
+Hangi dalganın dalga sayısı §1 en büyüktür?
+genliği en büyük olanın
+en yavaş olanın
+periyodu en uzun olanın
+dalga boyu en kısa olanın
+§1, bir metreye ne kadar dalga sığdığını sayar.
+Bir iskelenin önünden saniyede üç dalga geçiyor. Her biri 2 m. Hızları kaç m/s?
+# math-2.3
+Dalgalar toplanınca
+Aynı yerdeki iki dalga düpedüz toplanır. Bazen bir artı bir iki eder, bazen hiç.
+Bir dalganın dört sayısını biliyorsun. Şimdi ikisi karşılaşsın.
+İki insan aynı noktada duramaz. İki dalga durabilir. Birbirinin içinden hiçbir şey olmamış gibi geçerler; üst üste bindikleri sürece yükseklikleri <b>toplanır</b>.
+Üst üste binme
+Her yerde yükseklik, iki yüksekliğin toplamıdır.
+iki dalganın aynı yerdeki yükseklikleri
+aynı birim
+Tepe üstüne tepe: iki kat tepe. Buna <b>yapıcı</b> girişim denir. Tepe üstüne vadi: düz su. Buna <b>yıkıcı</b> girişim denir. Gürültü önleyen kulaklıklar bununla yaşar. Ters dalgayı üretirler; bir ses artı başka bir ses sessizlik eder.
+Aradaki her şey <b>faz farkına</b>, §1’ye bağlıdır: bir dalganın ötekine göre ne kadar kaydığına. Sıfır, §2, §3: uyum içinde. §4, §5: karşı karşıya.
+Fazla kaydırılmış iki eşit dalga
+Elimizdekini tam yaz: aynı dalga iki kez, biri §1 kadar kaymış.
+İki sinüsü toplamanın bilinen kuralı. Yukarıdaki grafikte sınayabilirsin, kanıtlaman gerekmez.
+Yeni yükseklik §1’dir.
+Sonucu oku. Yine aynı dalga, yalnızca genliği farklı. §1’da kosinüs 1’dir ve yükseklik iki katına çıkar. §2’de kosinüs 0’dır ve hiçbir şey kalmaz.
+Duran dalgalar
+Şimdi iki eşit dalga birbirine <b>karşı</b> koşsun; dalganın iki uçta geri atıldığı gitar telindeki gibi. Desen artık yol almaz. Bazı noktalar hiç kıpırdamaz (<b>düğümler</b>), bazıları en çok salınır.
+İki ucundan bağlı tel yalnız sığan dalgaları kabul eder: bir yarım dalga, iki yarım, üç yarım.
+Sığan dalgalar
+Telin uzunluğu, tam sayıda yarım dalga boyudur.
+telin uzunluğu
+kaç yarım dalga: tam sayı
+dalga boyu
+<b>Burada bir an dur.</b> Yalnızca uçlar sabit diye, pürüzsüz bir şeyden tam sayılar çıktı. Bu duyguyu unutma. Atomdaki elektronların yalnız belli enerjileri olmasının nedeni budur.
+Örnek: Bir gitar teli
+Bir tel 0,65 m uzunluğunda. En pes notada tek yarım dalga vardır: §1 m.
+Üçüncüsünde üç yarım dalga vardır: §1 m.
+Teldeki dalga 143 m/s ile gider; en pes nota §1 Hz, yani la.
+Girişim tek resimde: <b>el çırpan iki el</b>. Uyumluysa yüksek bir şak, uyumsuzsa hiç ses.
+§1: bir <b>atlama ipi</b>. Bir karın, iki karın, üç karın. Asla iki buçuk değil, çünkü eller sabit durur.
+Çiz. Tek karın yarım dalgadır; §2 için §1. Sonra §3 ile çarp.
+Dalgalar yükseklik yükseklik toplanır. Uçları sabitle; yalnız tam sayıda yarım dalga hayatta kalır.
+Yıkıcı girişim enerjiyi yok etmez. Taşır: karanlık yerlerin bedelini yanlarındaki daha parlak yerler öder.
+Çift yarığın bütün gizemi budur: elektronlar dalga gibi toplanır.
+Genliği 3 olan iki dalga tam uyum içinde buluşuyor. Toplamın yüksekliği kaçtır?
+Tepe üstüne tepe: §1.
+1,2 m’lik tel dört yarım dalga taşıyor. Dalga boyu nedir?
+İki eşit dalga, faz farkı kaç olunca birbirini tamamen siler?
+§1 yarım turdur: biri tepedeyken öteki vadidedir.
+İki ucu sabit bir tel neden yalnız belli dalga boylarını kabul eder?
+çünkü telin gerginliği tek bir frekansa izin verir
+çünkü dalga yorulur
+çünkü dalga iki uçta da sıfır olmak zorundadır
+çünkü üzerinde yalnız tek dalga hızına izin vardır
+Sabit iki uç iki koşuldur. İkisini birden yalnız tam sayıda yarımı olan dalgalar sağlar.
+Genliği 1 olan iki dalganın faz farkı §1. Toplamın genliği kaçtır?

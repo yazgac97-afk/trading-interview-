@@ -1,0 +1,1 @@
+{"name":"quantum-lab","private":true,"type":"module","scripts":{"build":"esbuild src/index.js --bundle --minify --format=iife --target=chrome110 --legal-comments=none --banner:js=\"/* Quantum Lab. Contains three.js, MIT licence, copyright three.js authors */\" --outfile=../base/www/lab.js","test":"node test/physics.mjs"},"devDependencies":{"esbuild":"0.28.2","three":"0.188.0"}}

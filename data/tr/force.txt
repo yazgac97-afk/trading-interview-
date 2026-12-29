@@ -1,0 +1,387 @@
+# force-1.1
+Dördü yan yana
+Bir mıknatıs, düşen bir elma, parlayan Güneş, bozunan bir atom. Dört kuvvet; kimsenin bulduğu bir beşincisi yok.
+Elektrik yerçekiminden §1 kat güçlüdür. Kuvvetlerin ne kadar farklı olabileceğinin ilk ipucu buydu.
+Oyuncular. Şimdi kimin neyi hissettiğini sor.
+Çevrene bak. Sandalyen seni tutuyor, ışık sayfaya düşüyor, bir kas kasılıyor, kahve kokuyor. <b>Hepsi elektromanyetizmadır.</b> Dokunduğun, gördüğün, tattığın her şey bu tek kuvvetti. Ancak bir şey düşünce yerçekimi de katılır.
+Öteki ikisi çekirdekte saklanır. Onlar olmasa ne atom olurdu ne güneş ışığı.
+Kuvvet
+Neye etkir
+Kim taşır
+Erimi
+Gücü (yaklaşık)
+güçlü
+kuarklar, gluonlar
+gluonlar
+elektromanyetik
+elektrik yükü
+foton
+sonsuz
+zayıf
+kuarklar ve leptonlar
+yerçekimi
+enerjisi olan her şey
+(graviton? bulunmadı)
+sonsuz
+Güç sayıları nerede ve nasıl karşılaştırdığına bağlıdır. Onları kutsal metin değil, bir sıralama say.
+İki kuvveti karşılaştır
+Eş iki parçacıkta yerçekiminin elektriğe oranı, G m kare bölü k e karedir.
+yerçekimi sabiti, §1
+N·m²/kg²
+iki temel yük arasındaki elektriğin gücü
+parçacığın kütlesi
+kg
+Uzaklık neden düşer
+İki kuvvet de aynı biçimde, bir küre üzerinde seyrelir. İkisinin de habercisi kütlesizdir.
+§1 oranda sadeleşir.
+Demek ki karşılaştırma her uzaklıkta aynıdır: atomda da yıldızlar arasında da. Yerin değil, doğanın bir özelliğidir.
+Örnek: Yerçekimi ne kadar zayıf?
+İki proton: §1. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+§1 yüklü eş iki parçacık ne kadar ağır olmalı ki kuvvetler eşit olsun? §2 kg. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> Bu, ancak seçebildiğin bir toz tanesidir.
+Buzdolabı mıknatısı bir ataşı <i>bütün Dünya’nın</i> çekimine karşı tutar. Bu oranı her sabah görürsün.
+~Güçlüden zayıfa: <b>G</b>üçlü, <b>E</b>lektromanyetik, <b>Z</b>ayıf, <b>Y</b>erçekimi: “<b>G</b>ezgin <b>e</b>linde <b>z</b>eytin <b>y</b>er”.
+Dört karakter: <b>tutkal</b> (güçlü), <b>inşaatçı</b> (elektromanyetik), <b>simyacı</b> (zayıf, bir parçacığı ötekine çevirir), <b>mimar</b> (yerçekimi, büyükleri biçimlendirir).
+Sonsuz erim kütlesiz habercilere aittir: foton ve herhâlde graviton.
+Her şeyi dört kuvvet yapar. Güçlü ve zayıf çekirdeği, elektromanyetizma gündelik hayatı, yerçekimi göğü yönetir.
+Zayıf kuvvet önemsiz olduğu için zayıf değildir. O olmasa Güneş yanmazdı. Yerçekimi de gökte yalnızca onu götüren bir şey olmadığı için kazanır.
+Neden bazıları evrenin öbür ucuna uzanır da ötekiler bir protonun öbür yanına bile varamaz.
+İki elektron arasında elektrik kuvveti yerçekiminden kaç kat güçlüdür? 4.2e42 gibi, onun kuvveti olarak yaz.
+Nötrino dört kuvvetten kaçını hisseder?
+Yük yok, renk yok. Zayıf kuvvet ile yerçekimi kalır: 2.
+Sandalyede otururken seni hangi kuvvet tutar?
+sandalyenin ve bedeninin çekirdekleri arasındaki güçlü kuvvet
+zayıf kuvvet
+yerçekimi, çünkü sandalyeyi yukarı, sana doğru çeker
+elektromanyetik kuvvet (Pauli ilkesiyle birlikte)
+Sandalyenin elektronları seninkileri içeri almaz.
+Hangi kuvvet kesinlikle her şeye etkir?
+güçlü kuvvet
+yerçekimi
+elektromanyetik kuvvet
+zayıf kuvvet
+Enerjiye etkir, o da her şeyde vardır. Işık bile sapar.
+Dört kuvvetten kaçının erimi sonsuzdur?
+Elektromanyetizma ve yerçekimi: 2.
+# force-1.2
+Alışverişle kuvvet
+İki parçacık birbirine üçüncüsünü atar. Top ne kadar ağırsa atış o kadar kısadır.
+Alanlar ve dalgacıkları. Kuvvet, bir alanın ötekine uzattığı dalgacıktır.
+Heisenberg; ağır bir habercinin ne kadar uzağa gittiğini tahmin etmek için.
+Buzun üstünde iki kişi birbirine ağır bir top atıyor. Her atışta ve her tutuşta birbirlerinden uzaklaşırlar. Topu göremeyeceğin kadar uzaktan bakınca bu bir itme gibi görünür.
+Resim yardım eder ama topaldır: çekimi açıklayamaz. Sonunda ayakta kalan hesaptır. <b>Yükler çevrelerindeki alanı bozar ve bozulma öteki yüke ulaşır.</b> Feynman bu hesaplar için çizimler icat etti.
+Feynman diyagramlarını okumak
+Düz çizgiler madde parçacıkları, dalgalılar fotonlardır (kıvırcık: gluonlar, kesikli: W, Z, Higgs).
+Çizgilerin buluştuğu yerde, <b>köşede</b>, bir şey el değiştirir.
+Her köşede yük, enerji ve momentum denktir.
+Her köşe süreci, <b>kuvvetin gücünü</b> ölçen bir çarpan kadar seyrekleştirir.
+Diyagram fotoğraf değildir. Bir formülün parçasıdır. Olasılığı bulmak için <i>bütün</i> diyagramların oklarını toplar, sonra karesini alırsın. Yine çift yarık: bütün yollar sayılır.
+Bir haberci ne kadar uzağa ulaşır?
+Erim, h-bar bölü habercinin kütlesi çarpı c’dir.
+kuvvetin erimi
+fm
+habercinin kütlesi. 0 ise erim sonsuzdur
+MeV/§1
+Erim nereden gelir
+Kütleli bir alanda durgun bir bozulma §1’ye uyar; §2.
+Bozulmanın gerçek bir parçacık olarak uçup gidecek enerjisi yoktur. Tünel durumudur bu: “artı çıkıp gider”.
+Çözüm söner. §1 küre üzerindeki bildik seyrelmedir, üstel kütlenin bedelidir.
+§1 için yalnız §2 kalır.
+Bu tam Coulomb potansiyelidir. Işığın ve elektriğin sonsuz erimi, fotonun kütlesizliğidir.
+Parçacıkların “boşluktan kısa süreliğine enerji ödünç aldığını” sık sık okursun. Doğru büyüklüğü veren bir hatırlatmadır. Gerçekte ödünç alınan bir şey yoktur; enerji her köşede korunur. Böyle habercilere <b>sanal</b> denir: yakalayabileceğin parçacıklar değil, alanın bozulmasına katkılardır.
+Örnek: Erimden kütleye
+Yukawa 1935’te nükleonlar arasındaki kuvvetin yaklaşık 1,4 fm uzandığını biliyordu. Demek ki habercisi §1 MeV olmalıydı. Pion 1947’de bulundu: 139,6 MeV.
+W 80.360 MeV’dir: §1 fm.
+Protonun boyuna, 0,84 fm’ye oranı §1: yüzde birin üçte biri. Zayıf kuvvet bu yüzden zayıftır.
+<b>Ağır top yakına</b>, hafif top uzağa, ışığın kendisi ise sonsuza dek uçar.
+§1: bir <b>dağın</b> ve bir <b>kuyruklu yıldızın</b> üstünde <b>kemerli bir sandalye</b>.
+§1 sonsuz erim vermelidir, demek ki §2 altta durur.
+Kuvvetler, el değiştiren haberciler olarak çizilen alan bozulmalarıdır. §1 kütleli bir haberci yaklaşık §2 kadar uzanır.
+Feynman diyagramları uzaydaki yolları göstermez. Dalgalı çizginin ne biçimi ne yeri vardır.
+W o kadar ağırdır ki zayıf kuvvet bir protonun öbür yanına zor uzanır.
+Bir haberci 500 MeV. Erimi kaç fm’dir?
+§1 fm.
+Bir kuvvetin erimi 0,1 fm. Habercisi kaç MeV’dir?
+§1 MeV.
+Elektrik kuvveti neden sonsuz uzağa ulaşır?
+foton hızlıdır
+fotonun kütlesi yoktur
+yükler güçlüdür
+uzay boştur
+Kütle yoksa §1 üsteli de yoktur. Yalnız seyrelme kalır.
+Bir sürecin olasılığını hesaplamak için
+en güzel diyagram seçilir
+diyagramların kareleri toplanır
+yalnız en çok köşeli diyagram alınır
+bütün diyagramların okları toplanır, sonra karesi alınır
+Ayırt edilemeyen yollar kareden önce toplanır.
+Habercinin kütlesi iki katına çıkıyor. Erim kaç katı olur?
+§1: yarısı, 0,5.
+# force-2.1
+Elektromanyetizma: elimizdeki en iyi kuram
+Fotonlar ve yükler. Öngörüleri deneyle on iki basamağa kadar uyuşur.
+Maxwell’in alanları. Şimdi fotonlarla.
+Her köşe bir çarpana mal olur. İşte büyüklüğü.
+Elektrik gerçekte ne kadar güçlüdür? “§1” bunu söylemez, çünkü metreye ve coulomba bağlıdır. Başka bir yıldızdan gelen konuk onunla bir şey yapamazdı. Birimi olmayan bir sayı gerekir.
+İnce yapı sabiti
+Alfa, k e kare bölü h-bar c’dir; yaklaşık 137’de bir.
+alfa: elektromanyetizmanın gücü, saf bir sayı
+elektriğin gücü, 1,44 eV·nm
+eV·nm
+kuantum ile görelilik birlikte, 197,3 eV·nm
+eV·nm
+Bir sayının üç anlamı
+§1: hidrojenin en alt durumundaki elektronun, ışık hızı biriminde hızı.
+Bohr’dan: §1. Demek ki hafif atomlardaki elektronlar Schrödinger denklemi için yeterince yavaştır; ağır atomlarda (altın için §2) görelilik kendini hissettirir: altına rengini o verir.
+Bir diyagramın her ek fotonla seyrekleştiği çarpandır.
+Her fotonun iki köşesi vardır, her köşe §1 getirir. §2 küçük olduğu için birkaç diyagramdan sonra durabilirsin. Bu kuram bu yüzden bu kadar iyi hesaplanır.
+Ölçülebildiği kadarıyla evrenin her yerinde aynıdır.
+Uzak gaz bulutlarının renkleri laboratuvardaki basamakların aynısını gösterir.
+Kuramın adı <b>kuantum elektrodinamiğidir</b>, kısaca QED. Vitrini elektronun manyetizmasıdır. Dirac denklemi §1 der. Elektronun kendisiyle alıp verdiği fotonlar azıcık ekler:
+Kuram ile deney ilk on iki basamakta uyuşur. Sanki İstanbul ile New York arasını ölçmüş ve bir saç telinin genişliğinden az yanılmışsın gibi.
+Örnek: α’yı hesapla
+Tersi: §1.
+Manyetizmaya ilk düzeltme: §1. Ölçülen: 0,00115965. Tek bir diyagram üç basamak verir.
+§1 oltadaki bir <b>balıktır</b>: ışığın yüke ne kadar sıkı takıldığı.
+“<b>1 – 3 – 7</b>”: fizikçilerin eski şakasıyla tek Tanrı, üç kişi, yedi gün.
+Birimi olmamalı: enerji × uzunluk bölü enerji × uzunluk.
+§1 sayısı elektromanyetizmanın gücüdür. Küçük olduğu için QED eşsiz bir duyarlıkla hesaplanabilir.
+Neden 1/137 olduğunu kimse açıklayamıyor. Açıkladığını söyleyene çok mektup gelir.
+Güç, meğer sabit değilmiş.
+Hidrojenin taban durumundaki elektronun hızı §1’nin ne kadarıdır?
+Bu §1’dır: 0,0073.
+Bir ek fotonlu süreç yaklaşık §1 kat seyrektir. İki ek fotonla ne kadar seyrek olur?
+§2 sabiti yerine neden §1 yeğlenir?
+birimi yoktur, bizim metremize ve saniyemize bağlı değildir
+daha büyüktür, sonuçlarda virgülden sonra daha az sıfır olur
+daha büyüktür
+kesin bir tam sayıdır, ötekinin ise ölçülmesi gerekir
+Saf bir sayı bizim cetvellerimiz değil, doğa hakkında bir şey söyler.
+QED hesap olarak neden bu kadar iyi işler?
+fotonlar ağırdır, birden çoğu neredeyse hiç belirmez
+her süreç için tek bir diyagram vardır
+her ek foton yalnız küçük α çarpanını getirir
+elektronlar büyüktür
+Dizi hızla küçülür. Güçlü kuvvette küçülmez, orada bilgisayarlar terler.
+§2 ve §3 ise §1 kaç eV·nm’dir?
+§1 eV·nm.
+# force-2.2
+Güçlü kuvvet
+Kuarklar arasında bir lastik bant. Çek, zayıflamaz. Daha sert çek, serbest bir kuark yerine yeni kuarklar alırsın.
+Renk ve “tek başına yalnız beyaz var olur” kuralı.
+Çekirdeği tutan, bu kuvvetin soluk bir yankısıdır.
+Bildiğin her kuvvet uzaklıkla zayıflar. Bu zayıflamaz. Bir femtometre aralıklı iki kuark birbirini <b>on beş tonluk</b> bir ağırlıkla çeker; iki femtometrede de on beş tondur. Hiç pes etmeyen bir lastik bant düşün.
+Nedeni: gluonların kendisi de renk taşır. Fotonların elektrik yükü yoktur, birbirlerine aldırmazlar. Gluonlar birbirini çeker. Bu yüzden iki kuark arasındaki alan çizgileri uzaya yayılmaz. Bir <b>sicim</b> olarak demetlenir.
+İki kuark arasındaki potansiyel
+Eksi dört bölü üç alfa s h-bar c bölü r, artı sigma çarpı r.
+çiftin §1 uzaklığındaki enerjisi
+GeV
+güçlü kuvvetin gücü: Z’nin kütlesinde yaklaşık 0,12, küçük enerjilerde daha büyük
+sicimin gerilimi: fm başına yaklaşık 0,9 GeV. Burada yayılma değil!
+GeV/fm
+Neden hiçbir kuark çıkamaz
+Büyük §1’de enerji §2 gibi büyür.
+Sicimin her uzunluk parçasında aynı enerji vardır. İki kat uzun, iki kat enerji.
+Yaklaşık 1 fm’de sicimde 1 GeV vardır.
+Boşluktan yeni bir kuark–karşı kuark çifti yapmaya yetecek enerji.
+Sicim kopar ve iki uçta yeni kuarklar oturur.
+Bu, daha uzun bir sicimden ucuzdur. Artık iki mezonun var ve hâlâ serbest kuarkın yok. Mıknatısı ikiye kırınca da tek kutup değil, iki mıknatıs elde edersin.
+Buna <b>hapsolma</b> denir. Dedektörde <b>jet</b> olarak görülür: bir kuark dışarı vurulur, sicim tekrar tekrar kopar ve o yöne bir parçacık serpintisi uçar.
+Peki çok yakında?
+Orada tersi olur: kuvvet <b>zayıflar</b>. Yan yana kuarklar birbirini neredeyse fark etmez. Buna <b>asimptotik özgürlük</b> denir (Gross, Politzer ve Wilczek, 2004 Nobel Ödülü). Yüksek enerjili çarpışmalarda bir şeyler hesaplayabilmek yalnız bunun sayesindedir.
+Ya çekirdekte protonları ve nötronları bir arada tutan kuvvet? Onlar beyazdır ve bir şey hissetmemeleri gerekir. Ama birbirine yapışan yüksüz iki molekül gibi, kısa uzaklıkta kuvvetin birazı dışarı sızar: Yukawa’nın düşündüğü gibi, pion alışverişiyle.
+Örnek: On beş ton
+§1 GeV/fm, newton olarak: §2 N. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Ağırlık olarak: 9,81’e böl, §1 kg. Bildiğimiz bir boyu olmayan bir parçacığın üstünde neredeyse on beş ton.
+2 fm’lik sicimdeki enerji: §1 GeV, neredeyse iki proton.
+<b>Sürprizli lastik bant</b>: kopana dek çek, her uçta yeni bir kuark biter.
+~Burada §1, <b>sicimin</b> gerilimidir: <b>s</b>icim için s.
+“<b>İçeride Coulomb, dışarıda çamaşır ipi</b>”: yakında §1, uzakta düz bir doğru.
+Uzaklıkla büyüyen enerji şu demektir: asla serbest değil.
+Gluonlar birbirine yapışır ve çekişi zayıflamayan bir sicim kurar. Kuarklar bu yüzden asla tek başına belirmez. Çok yakındayken neredeyse serbesttirler.
+Güçlü kuvvet “sonsuz güçlü” olmaz. Çekişi sabit kalır. Uzaklıkla büyüyen <i>enerjidir</i>.
+Yüksek enerjilerde bu kuvvet zayıflar. Birleşmenin anahtarı budur.
+0,9 GeV/fm’lik 0,5 fm’lik bir sicimde kaç GeV vardır?
+§1 GeV.
+Sicim (0,9 GeV/fm) kaç fm olunca her biri 0,14 GeV olan iki piona yetecek enerji olur?
+§1 fm.
+Gluonlarla fotonlar arasındaki her şeyi açıklayan fark nedir?
+gluonların kütlesi büyüktür, fotonların yoktur
+gluonlar ışıktan yavaştır
+gluonlar kendi kuvvetlerinin yükünü taşır
+gluonlar fermiyondur
+Bu yüzden birbirini çeker ve alanı bir sicime demetlerler.
+Bir protondan büyük bir güçle kuark çekiyorsun. Eline ne geçer?
+yeni mezonlar
+serbest bir kuark
+bir nötron ve bir foton
+hiçbir şey, çekmek imkânsızdır
+Sicimdeki enerji yeni kuark çiftlerine dönüşür.
+Kaç tür gluon vardır?
+Renk ile karşı rengin §1 birleşimi, eksi bir tam beyaz olan: 8.
+# force-2.3
+Zayıf kuvvet: simyacı
+Aşağı kuarkı yukarı kuarka çevirir. Bir parçacığın ne olduğunu değiştiren tek kuvvettir.
+Beta bozunması: bir nötron proton olur.
+Ağır haberciler, minik erim.
+Üç kuvvet iter ve çeker. Dördüncüsü başka bir şey yapar: <b>dönüştürür</b>. Elektron nötrino olur, aşağı kuark yukarı olur. Simyacıların düşü vardır, yalnız yavaştır ve altına aldırmaz.
+Beta bozunması, içeriden
+Bir aşağı kuark, bir yukarı kuark ile bir W eksi olur. W eksi, bir elektron ile bir antinötrino olur.
+aşağı ve yukarı kuark: udd, uud olur; nötron proton olur
+zayıf kuvvetin habercisi, 80,4 GeV
+sonunda uçup giden
+Neden bu kadar zayıf
+Bozunan nötronun harcayacak 1,3 MeV’si vardır. W 80.400 MeV’dir.
+Demek ki gerçek bir W yapılamaz. Yalnız 0,002 fm uzanan bir alan bozulması olarak vardır.
+Zayıf kuvvetin §1 yükü yaklaşık elektromanyetizmanınki kadardır. Küçük enerjilerde onu bu kadar zayıf yapan, paydadaki devasa kütledir.
+Gücün karesini al ve §1 enerjisini paylaşmanın kaç yolu olduğunu say. Ömür bu yüzden enerjiye şiddetle bağlıdır: saniyenin kesirlerinden milyarlarca yıla.
+Çok yüksek enerjilerde, W’nin kütlesi artık önemsizken, zayıf kuvvet hiç de zayıf değildir. Elektromanyetizma kadar güçlüdür. İkisinin bir olduğunun ipucu buydu.
+Doğa solaktır
+Tsung-Dao Lee ile Chen-Ning Yang 1956’da küstah bir soru sordu: bir sürecin ayna görüntüsünün de aynı sıklıkla olduğunu hiç denetleyen oldu mu? Chien-Shiung Wu denetledi. Kobalt atomlarını soğuttu, spinlerini hizaladı ve elektronları saydı. Spin yönünde uçandan çoğu <i>ters</i> yöne uçuyordu. <b>Aynada, var olmayan bir süreç görülürdü.</b> Zayıf kuvvet yalnız solak parçacıklara etkir. Başka hiçbir kuvvet solu sağdan ayıramaz.
+Örnek: Enerji nereye gider
+Serbest bir nötronun bozunmasında §1 MeV açığa çıkar.
+W’nin kütlesi kaç kat büyüktür? §1.
+§1 ile: bir çekirdeğin harcayacak iki kat enerjisi varsa §2 kat hızlı bozunur.
+Zayıf kuvvet bir <b>giyinme odasıdır</b>: parçacık d olarak girer, u olarak çıkar.
+~<b>W</b>: İngilizce “weak”, yani zayıf; ama kendisi ağırdır. <b>Z</b>: “zero”, yani <b>sıfır</b> yük.
+Üç tuhaflığı: kimliği <b>değiştirir</b>, <b>solaktır</b>, habercileri <b>ağırdır</b>.
+Köşedeki yük: §1. Bir W⁻ olmalıdır.
+Zayıf kuvvet kuarkları ve leptonları birbirine çevirir. Yalnızca habercileri çok ağır olduğu için zayıftır.
+Çizimde 80 GeV’lik bir W belirse de beta bozunması enerjinin korunumunu çiğnemez. W sanaldır: bir formülde bir çizgi.
+Güneş ateşinin ilk adımı zayıf bir süreçtir. Güneş bu yüzden bu kadar yavaş yanar.
+§1 sürecinde W’nin yükü kaçtır?
+§1, demek ki §2.
+Bir çekirdeğin bozunma enerjisi ötekinin üç katı. §1 kuralına göre kaç kat hızlıdır?
+Zayıf kuvvet, başka hiçbirinin yapamadığı neyi yapabilir?
+protonları ve nötronları çekirdekte bir arada tutabilir
+habercileri kütlesiz olduğu için sonsuz uzağa ulaşabilir
+ışığa etkiyebilir
+bir tür kuarkı ya da leptonu başka bir türe çevirebilir
+O olmasa hiçbir nötron proton olamaz, hiçbir yıldız hidrojen yakamazdı.
+Wu’nun deneyi neyi gösterdi?
+güçlü kuvvet protonlarda ve nötronlarda aynıdır
+zayıf kuvvet solu sağdan ayırır
+beta bozunmasının elektronlarının hiç spini yoktur
+zayıf kuvvet yoktur
+O zamana dek doğanın ayna simetrisi apaçık sayılıyordu.
+Bir nötron (udd) proton (uud) oluyor. Kaç kuark değişir?
+Tam 1 aşağı kuark yukarı olur.
+# force-3.1
+Korunum yasaları ve simetri
+Enerji neden korunur? Çünkü doğa yasaları bugün de dünküyle aynıdır. Bunu Emmy Noether kanıtladı.
+Momentum korunur. Orada <i>korunduğunu</i> gördün. Şimdi <i>nedenini</i> görüyorsun.
+Yük, enerji ve lepton sayısı denk olmalıydı. Bu, daha derin bir nedeni olan muhasebeydi.
+Bir sürü korunum yasası kullandın: enerji, momentum, açısal momentum, yük. Ayrı gerçekler gibi görünüyorlardı. Kadın olduğu için Göttingen’de ücretli bir görev almasına izin verilmeyen matematikçi Emmy Noether, 1918’de hepsinin <b>tek</b> bir gerçek olduğunu gösterdi.
+Noether teoremi
+Yasaların her sürekli simetrisine, korunan bir şey karşılık gelir.
+simetri
+doğa yasaları fark etmeden yapabildiğin bir şey
+korunum yasası
+toplamı hiç değişmeyen bir şey
+Şunu yapabilirsin ...
+... ve hiçbir şey değişmez. Demek ki şu korunur:
+deneyi yarın yapmak
+<b>enerji</b>
+başka bir yerde yapmak
+<b>momentum</b>
+laboratuvarı döndürmek
+<b>açısal momentum</b>
+bütün §1’lerin fazını birlikte döndürmek
+<b>elektrik yükü</b>
+En basit durum, sonuna kadar
+İki cisim ve yalnız §2 <i>uzaklığına</i> bağlı bir §1 enerjisi.
+“Yer önemsizdir” bu demektir: ikisini de aynı miktarda itersem hiçbir şey değişmez.
+§1 yalnız farkı bildiği için eğimler zıttır. Etki ile tepki simetriden <i>çıkar</i>.
+Kuvvet, momentumun değişimidir. Toplam sıfırdır, demek ki toplam momentum kalır. “Her yerde aynıdır”dan “momentum korunur”u elde ettik.
+Parçacık fiziği bundan yaşar. Bir korunum yasasını çiğneyen süreç asla olmaz. Hiçbirini çiğnemeyen süreç ise er ya da geç <i>olur</i>.
+Defterde tutulan
+Örnek
+elektrik yükü
+her zaman
+enerji ve momentum
+her zaman
+baryon sayısı
+kuarklar §1, karşı kuarklar §2 sayılır
+lepton sayısı
+elektron, nötrino +1, karşı parçacıkları −1
+acayiplik
+yalnız güçlü ve elektromanyetik kuvvette. Zayıf kuvvet bozabilir
+Örnek: İzinli mi, yasak mı?
+§1: yük §2, tamam. Baryon sayısı: önce §3
+... sonra §1. Standart Model’de yasak. Sen bu yüzden dağılmazsın. Deneyler onlarca yıldır arıyor ve bir şey bulmadı.
+§1: lepton sayısı önce 1, sonra §2. İzinli; müonlar böyle bozunur.
+~“<b>Z</b>engin <b>E</b>vde, <b>Y</b>olcu <b>M</b>otorda”: <b>Z</b>aman <b>E</b>nerjiyi, <b>Y</b>er <b>M</b>omentumu verir. Döndürmek de dönmeyi: açısal momentum.
+Noether = <b>“fark edemediğini kaybedemezsin”</b>.
+Eşler hep aynı: enerji zamanla, momentum uzayla. Heisenberg bağıntısındaki ve §1’deki çiftlerin aynısı.
+Yasaların her simetrisinin korunan bir büyüklüğü vardır. Enerji zamandan, momentum yerden, yük fazdan gelir.
+Enerjinin korunumu gökten inmiş kutsal bir kural değildir. Yasalar zamanla değişmediği için geçerlidir. Genişleyen bir evrende ne anlama geldiğine çok dikkatle bakmak gerekir.
+Simetri, birleşmenin de yoludur.
+Bir mezonun (kuark ve karşı kuark) baryon sayısı kaçtır?
+§1: bozunmadan sonra lepton sayısı kaçtır?
+§1, öncekiyle aynı.
+Doğa yasaları İstanbul’da ve Mars’ta aynıdır. Bundan hangisinin korunumu çıkar?
+enerjinin
+momentumun
+yükün
+kütlenin
+Uzayda yer değiştirme simetrisi.
+§1 neden imkânsızdır?
+enerji eksik kalırdı
+fotonlar fazla ağırdır
+nötrinolar yoktur
+elektrik yükü kaybolurdu
+Elektron en hafif yüklü parçacıktır. Yükü verecek daha hafif bir şey yoktur. Bu yüzden sonsuza dek yaşar.
+Bir helyum-4 çekirdeğinin baryon sayısı kaçtır?
+Her biri 1 olan 4 nükleon.
+# force-3.2
+Hepsinin ardında tek kuvvet mi?
+Elektrik ile manyetizmanın bir olduğu ortaya çıktı. Elektromanyetik ile zayıf kuvvetin de. Devamı var mı?
+İlk birleşme: elektrik, manyetizma ve ışık.
+Higgs alanı bir arada olması gerekeni ayırır.
+Güçlü kuvvet yüksek enerjide zayıflar.
+Newton elmanın ve Ay’ın aynı yasayla düştüğünü gördü. Maxwell mıknatısın ve güneş ışınının aynı şey olduğunu gördü. İki bölüm her bir olduğunda fizik ileri sıçradı. Bunun rastlantı olmadığına inanmak çekicidir.
+İşe yarayan birleşme
+1960’larda Glashow, Salam ve Weinberg elektromanyetik kuvvet ile zayıf kuvveti <b>tek</b> bir kuramla anlattı. Yüksek enerjide hepsi aynı türden, kütlesiz dört haberci vardır. Sonra Higgs alanı vadisine oturur. Habercilerin üçü onu hisseder ve ağırlaşır: W⁺, W⁻, Z. Bir birleşim ise fark etmez: foton. <b>İki kuvvet bugün, evren soğuduğu için farklıdır</b>; su buharının her yönde aynı, buz kristalinin ise farklı olması gibi.
+Parmak izi
+Weinberg açısının kosinüsü, W’nin kütlesi bölü Z’nin kütlesidir.
+karışım açısı: iki asıl kuvvetin nasıl harmanlandığı
+yaklaşık 28°
+iki habercinin kütleleri
+GeV
+Güçler enerjiyle nasıl değişebilir
+Boşluk boş değildir. Elektronun çevresinde sanal çiftler dizilir ve yükünü perdeler.
+Bir iyonun çevresindeki su molekülleri gibi. Uzaktan, yakından gördüğünden az yük görürsün.
+Bu yüzden §1 enerjiyle büyür: 1/137’den Z’nin kütlesinde yaklaşık 1/128’e.
+Yüksek enerji, yakından, perdenin içinden bakmak demektir.
+Renkte tersidir: gluonlar yükü yayar, §1 enerjiyle <i>düşer</i>.
+Asimptotik özgürlük buydu. Gluonların kendisi renk taşır ve perdelemeye karşı çalışır.
+Üç çizgi birbirine doğru gider.
+Biri büyür, biri düşer. On üç onluk basamak ileriye uzatılınca §1 GeV yakınında neredeyse buluşurlar. <b>Neredeyse.</b> Standart Model’de birbirlerini ıskalarlar.
+Üçünün bir olduğu kurama <b>büyük birleşik kuram</b> denir. Böyle kuramlar protonların çok seyrek de olsa bozunduğunu öngörür. Dağların altındaki dev su tankları onlarca yıldır bunu bekliyor. Bir tanesi bile bozunmadı. Demek ki: güzel bir fikir, kanıt yok. Yerçekimi ise tamamen kenarda duruyor.
+Örnek: İki sayı
+Açı §1 derecedir.
+§1 GeV’de §2 fm’ye bakılır. Bu §3 fm’dir. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> Oraya ulaşmak için LHC gibi bir halkanın çevresi neredeyse yarım ışık yılı olmalıydı.
+<b>Doğuşta ikiz</b> olan iki kardeş; biri kalın bir palto giydi (W, Z), öteki giymedi (foton).
+Şimdiye kadarki birleşmeler: Newton (gök ve yer), Maxwell (elektrik, manyetizma, ışık), Einstein (uzay ve zaman), Glashow–Salam–Weinberg (elektromanyetik ve zayıf).
+Hangisi daha ağır olur? Z bütün karışımı içerir, demek ki §1 ve kosinüs 1’in altındadır.
+Elektromanyetik ve zayıf kuvvet, Higgs alanının ayırdığı tek kuvvettir. Güçlü kuvvetin de ona ait olup olmadığı açıktır.
+Büyük birleşme bir umuttur, sonuç değil. Hiçbir deney onu doğrulamadı.
+Yerçekimi katılmayı reddeder. Kursun son dersi budur.
+Geriye tek kuvvet kaldı, hepsinin en eskisi ve en tuhafı. Onu anlamak için önce zaman hakkında inandığından vazgeçmelisin.
+Yeterli enerjisi olan sıcak bir evrende elektrozayıf kuvvetin kaç kütlesiz habercisi vardır?
+4 tanedir: sonradan W⁺, W⁻, Z ve foton olurlar.
+§1 137’den 128’e düşüyor. Güç yüzde kaç büyür?
+§1, demek ki yüzde 7,0.
+W ile Z neden ağırdır da foton değildir?
+foton, Higgs alanını hissetmeyen birleşimdir
+foton daha önce, Higgs alanı henüz açılmamışken yapıldı
+foton ışık hızında gider ve hız kütlesini alır
+W ve Z kuarklardan yapılmıştır
+“Elektrikçe yüksüz boşluk” tam bu demektir: Higgs alanının elektrik yükü yoktur.
+Büyük birleşik kuramın güçlü bir işareti ne olurdu?
+bir nötronun bozunması
+daha ağır bir elektron
+bir protonun bozunması
+serbest bir kuark
+Böyle kuramlarda kuarklar leptona dönüşebilir.
+Standart Model dört kuvvetten kaçını anlatır?
+Güçlü, elektromanyetik, zayıf: 3. Yerçekimi eksiktir.

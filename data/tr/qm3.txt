@@ -1,0 +1,307 @@
+# qm-3.1
+Schrödinger denklemini okumak
+Enerji, hareket artı yere eşittir. Cümle budur. Şimdi dalgaların diliyle.
+§1. Tam bu üç parçayla yeniden karşılaşacaksın.
+Bir dalganın ikinci türevi, §1 çarpı dalgadır.
+Momentum uzayda, enerji zamanda dönmektir.
+1925 Noel’i, İsviçre dağlarında bir otel. Anlatılana göre Schrödinger gürültüye karşı her kulağına bir inci takmıştı ve aklında bir seminerden kalan soru vardı: <i>dalga varsa denklemi nerede?</i> Ocakta döndüğünde bulmuştu.
+Şimdi gelenden korkma. Parçalarının hepsi zaten sende.
+Schrödinger denklemi
+i h-bar çarpı psi’nin zamanla değişimi, eksi h-bar kare bölü iki m çarpı psi’nin bükülmesi, artı V çarpı psi’dir.
+<b>toplam enerji</b>: okların zamanda ne kadar hızlı döndüğü
+eV × ψ
+<b>hareket enerjisi</b>: dalganın ne kadar keskin büküldüğü
+eV × ψ
+<b>yer enerjisi</b>: arazi
+eV × ψ
+kıvrık bir d: “yalnız ... yönündeki değişim, gerisi sabit tutulur”
+parçacığın kütlesi
+kg
+Sembolleri kapat, yalnız anlamı oku:
+Bu hız trenidir. Aynı cümle, dalgalarla söylenmiş.
+Kendin kur
+Kesin bildiğimiz tek şeyle başla: serbest parçacığın dalgası, Planck ve de Broglie ile.
+Enerjiyi <i>dalganın içinden</i> nasıl çıkarırsın? Zaman türevi §1’yı aşağı indirir. §2 ile çarp, karşında §3 durur. Demek ki “§4” bir sorudur: <i>enerjin ne?</i>
+Aynı numara uzayda. İki türev §1’yi indirir. Öndeki çarpanla birlikte hareket enerjisidir.
+Enerji = hareket + yer olmasını iste ve §1’ye etki ettir. <b>Bu bir kanıt değildir.</b> Serbest parçacığa uydurduk ve her durum için ileri sürüyoruz. Kanıtı yüz yıllık deneylerdir.
+Bütün gün ne yapar
+Onu sonraki anın kuralı olarak oku: <i>§1’nin zamandaki değişimini bükülmesi ve arazi belirler.</i> Bana şimdiki §2’yi ver, az sonraki §3’yi söyleyeyim. Zar yok, sıçrama yok. Ölçümler arasında kuantum mekaniği saat gibi düzenlidir.
+Peki §1? O olmasa denklem ısınınki olurdu ve her dalga sönüp giderdi. Onunla oklar küçülmek yerine döner. <b>Dünyanın sönüp gitmesini §2 önler.</b>
+Örnek: Bir dalgada dene
+nm başına §2 olan serbest bir elektron (§1). Elektronlar için §3 eV·nm². Bükülme terimi §4 eV verir.
+Demek ki ok 1/s olarak §1 ile dönmelidir. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+İki kat §1 ile enerji §2 eV, dört kat. İki kat keskin bükül, dört kat öde.
+~<b>E</b>nerji = <b>h</b>areket + <b>y</b>er. “<b>E</b>v, <b>h</b>er zaman bir <b>y</b>erdedir.”
+§1 yalnız tek bir şeye bakan, <b>eğilmiş bir d’dir</b>. §2 bir <b>saat</b>, §3 bir <b>gülümseme ölçer</b>, §4 bir <b>vadidir</b>.
+“<b>Saat, gülümseme artı vadidir.</b>” Saat (zamanda dönme) = gülümseme (uzayda bükülme) + vadi (arazi).
+§1’den: §2 ve §3 koy. İkincinin karesini al: §4. Her şeyin sağına §5 as.
+Schrödinger denklemi, bir dalga için yazılmış enerji = hareket + yer’dir. Sana az sonraki ψ’yi söyler.
+Klasik fizikten türetilmez. Klasik fizik, büyük şeyler için özel hâl olarak <i>ondan</i> çıkar.
+Buradan enerji düzeylerine küçük bir adım kaldı.
+§1 eV·nm². nm başına §2 için hareket enerjisi kaç eV’dir?
+§1 eV.
+Bir bölgede toplam enerji 5 eV ve §1 eV. §2 kaç 1/nm’dir?
+Harekete 3 eV kalır: §1, demek ki nm başına §2.
+Hangi terim hareket enerjisidir?
+zamanda birinci türevli olan
+§2’nin önünde §1 olan
+§1
+uzayda ikinci türevli olan
+Keskin bükülme kısa dalga, kısa dalga büyük momentum demektir.
+İki ölçüm arasında §1 nasıl değişir?
+rastgele, her an biraz
+pürüzsüz ve tamamen belirli biçimde
+durumdan duruma ani kuantum sıçramalarıyla
+hiç değişmez
+Şans yalnız ölçümle girer. Denklemin kendisinde zar yoktur.
+Dalga boyu yarıya iniyor. Hareket enerjisi kaç kat büyür?
+§1 iki katına çıkar ve kareli girer: 4.
+# qm-3.2
+Durağan durumlar: izin verilen enerjiler
+Bazı dalgalar biçimini korur ve yalnız döner. Enerjileri bir atomun düzeyleridir.
+§1: yönünü koruyan oklar. Burada biçimini koruyan dalgalardır.
+Denklemin tamamı. Şimdi değişmeyen çözümleri iste.
+Gitar telini herhangi bir yerinden çek, karmakarışık bir hareket çıkar. Ama karışmayan özel biçimler vardır: saf notalar. İnip çıkarlar ve biçimlerini korurlar.
+Elektronların da saf notaları vardır. Her saf notanın tek kesin bir enerjisi vardır.
+Zamandan bağımsız Schrödinger denklemi
+Psi’ye etki eden H, E çarpı psi verir. Enerji makinesi aynı dalgayı, enerjisiyle çarpılmış olarak geri verir.
+Hamilton işlemcisi, “H şapka”: enerjiyi soran makine
+durumun biçimi
+enerjisi, tek sayı, her yerde aynı
+eV
+Tam denklemden buna
+Biçimi sabit, bütün okları aynı hızla dönen bir dalga iste. Saf nota budur. Saatin ibresi §1 ile döner.
+Sol yana koy. Zaman türevi §1 sayısını üretmekten başka bir şey yapmaz.
+Dönen çarpan iki yanda da durur ve sadeleşir. Zaman kayboldu. Kalan, tıpkı matrislerdeki gibi bir özdeğer denklemidir.
+<b>Neden “durağan”?</b> Bütün oklar birlikte döner, ama §1 ortak dönüşü görmez. Demek ki ölçebileceğin hiçbir şey değişmez. Atomun en alt durumundaki elektron dönmez. Görünür hiçbir anlamda hareket etmez, bu yüzden ışımaz. Bohr’un ikinci bilmecesi çözüldü.
+Düzey avı
+Kafana oturana kadar bu grafikle oyna, çünkü <b>kuantum sıçramalarının nereden geldiğini</b> burada görürsün. Bir enerji seç, sol kenardan başla ve dalgayı denkleme çizdir. Neredeyse her enerjide sağda sonsuza fırlar. Bu bir parçacık değildir: uzakta sonsuz olasılık. Yalnız özel enerjilerde tam sıfıra iner. <b>Düzeyler bunlardır.</b> Tam sayıları kimse ısmarlamadı. Enerjileri kenarlar ayıklar.
+Örnek: Aynı biçim mi, değil mi?
+1 eV ve 3 eV’lik iki durum. Tek başına her biri durgundur. Karışımda okları farklı hızlarda döner. Fark 2 eV’dir; §1 saniyede §2 radyanla atar. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Frekans §1 Hz.
+Bu frekanstaki ışıkta §1 nm’dir. Çalkalanan elektron tam atlamanın ışığını yayar. Her şey birbirine uyar.
+Elektronun <b>saf notaları</b>. Akor hareket eder, saf nota durur.
+§1 <b>şapkalı bir aşçıdır</b>: dalgayı alır ve hesapla, §2 ile birlikte geri sunar.
+§1: “<b>şapkalı aşçı mızrağı geri verir, üstüne hesabı koyar</b>”.
+Makine solda, sayı sağda, iki kez aynı §1.
+Tek enerjili durumlar biçimini korur. Yalnız belli enerjiler sığan dalga verir; düzeyler bunlardır.
+“Durağan”, “hareketsiz” demek değildir. Hareket enerjisi sıfır değildir. Yalnızca hiçbir şey <i>değişmez</i>.
+Bir kutuda bu durumları elle yazabilirsin.
+Bir durum 2 eV’dir. Okları 1/s olarak ne hızla döner, §1? (§2 eV·s)
+§1 1/s.
+İki düzey 3,1 eV aralıklı. Atlamanın ışığı kaç nm’dir?
+§1 nm.
+Taban durumundaki elektron neden ışımaz?
+çemberde döner, ama ölçebileceğimiz ışığı veremeyecek kadar yavaş
+§1 zamanla değişmez, hiçbir yük ileri geri çalkalanmaz
+ışır, ama aynı miktarda ışığı hemen geri alır
+orada yükü yoktur
+Işığı salınan yük yapar. Burada salınan bir şey yoktur.
+Enerjileri basamaklı yapan nedir?
+elektronlar parçacıktır, parçacıklar da sayılabilir
+denklemde yalnız §1 vardır
+potansiyelin kendisi basamaklardan oluşur
+dalganın sığması gerekir: uzakta sıfırlanmalıdır
+Serbest elektronun her enerjisi olabilir. Hapset, yalnız sığan dalgalar sağ kalır.
+Karışımı §1 Hz ile atan iki durumun arası kaç eV’dir? (§2 eV·s)
+§1 eV.
+# qm-3.3
+Kutudaki parçacık
+İki duvar ve bir elektron. En basit kuantum sistemi; şimdiden renkleri açıklar.
+§1, iki ucu bağlı tel.
+Sığan durumların belli enerjileri vardır. Şimdi hesapla.
+Bir elektronu geçemeyeceği iki duvar arasına kilitle. Duvarın olduğu yerde §1. Demek ki elektron dalgası, tel gibi iki ucundan bağlıdır. Sonra ne olduğunu biliyorsun.
+Kutunun düzeyleri
+Dalgalar n karınlı sinüslerdir. Enerji, n kare h kare bölü sekiz m L karedir.
+karın sayısı, kuantum sayısı
+1, 2, 3 ... 0 değil
+kutunun genişliği
+kütle
+kg
+§1 düzeyinin enerjisi
+J ya da eV
+Dört satırda enerji
+Dalga iki duvarda da sıfır olmalıdır. Yalnız tam sayıda yarım dalga sığar.
+De Broglie dalga boyunu momentuma çevirir.
+Kutunun içinde §1. Bütün enerji hareket enerjisidir.
+Yerine koy. 8, §1’dir: bir kez §2’den, iki kez §3’den. Schrödinger denklemini az önce bir gitar teliyle çözdün.
+Keşfedilecek üç şey. <b>En düşük enerji sıfır değildir.</b> Elektron hapsedildiği için asla duramaz. <b>Düzeyler §1 gibi uzaklaşır</b>. Ve <b>küçük kutunun enerjileri yüksektir</b>: yarı genişlik, dört kat enerji.
+Örnek: 1 nm’lik kutuda bir elektron
+Bir elektron ve §1 nm için §2 eV. Bu §3’dir. Bu sayıyı öğren, gerisi çarpmadır.
+§1 eV.
+2’den 1’e atlayış §1 eV’lik bir foton verir.
+Kutuyu 0,5 nm’ye sıkıştır. Foton artık §1 eV’dir: kızılötesi yerine morötesi. Rengi kutunun boyu seçer.
+Bir sonraki televizyonunda kuantum noktaları olabilir: her biri elektronlara kutu olan birkaç nanometrelik kristaller. Malzeme aynı olduğu hâlde büyük noktalar kırmızı, küçükler mavi parlar.
+<b>Kafeste bir kaplan</b>. Kafes ne kadar küçükse o kadar huzursuzdur ve asla yatmaz.
+~§1: “<b>n</b>ane ile <b>h</b>avuç, ikisi kareli, <b>8</b> <b>m</b>asa üstünde, <b>L</b>eğen de kareli”. Masa dışında her yerde kare.
+§1. Zaten ezbere bildiğin üç adım.
+Kutuya yalnız tam yarım dalgalar sığar. Bu yüzden enerji §1 ve §2 ile büyür ve asla sıfır olmaz.
+§1 yasaktır. Karnı olmayan dalga her yerde sıfırdır: kutuda parçacık yok.
+Minik kristaller, kuantum noktaları böyle kutulardır. Renklerini boyları belirler.
+1 nm için §1 eV. Aynı kutuda §2 kaç eV’dir?
+§1 eV.
+0,2 nm’lik kutudaki bir elektronun §1’i kaç eV’dir?
+Beş kat küçük, 25 kat çok: §1 eV. Atom enerjilerinin boyu.
+§1 durumunda elektronu kutunun tam ortasında bulma olasılığı
+sıfırdır
+her yerden büyüktür
+yarımdır
+her yerdekiyle aynıdır
+İki karınlı sinüsün ortada bir düğümü vardır. Yine de elektron iki yanda da bulunur.
+Kutu üç kat genişletiliyor. Enerjiler
+üç kat küçülür
+dokuz kat büyür
+dokuz kat küçülür
+aynı kalır
+§1 paydada kareli durur.
+§1 durumunun kaç düğümü (duvarlar arasında sıfırı) vardır?
+Beş karnı 4 sıfır ayırır.
+# qm-3.4
+Dalga paketleri: kuantum parçacığı nasıl hareket eder
+Bir dalga topağı yol alır, yayılır ve neredeyse top gibi davranır.
+Bir yerde duran topak, momentum karışımı ister.
+Saf durumlar durur. Karışımlar hareket eder.
+Saf dalga her yerdedir ve hareket göstermez. Top bir yerdedir ve hareket eder. Birinden ötekine nasıl geçilir? Toplayarak. §1’sı az farklı çok sayıda dalga al. Bir noktada hepsi uyum içindedir ve bir tepe yapar, başka yerde birbirini siler. Zaman geçtikçe uyuştukları nokta <b>ilerler</b>.
+Paketin hızı
+Paket d omega bölü d k hızıyla gider; bu da p bölü m’dir.
+topağın, yani dalga “grubunun” hızı
+dalga sayısı §1 olan bir dalganın ne kadar hızlı döndüğü
+karışımın ortasındaki dalga sayısı
+Neden dω/dk
+İki dalga fazlarının uyuştuğu yerde uyum içindedir: §1.
+Topak, dalgaların birbirine yardım ettiği yerdir. Nerede olduğunu sor.
+Zaman başına yeri çek. Birbirine yakın dalgalar için türev olur.
+Serbest parçacıkta §1. Eğimi §2, yani <b>sıradan hızdır</b>. Kuantum topağı tam Newton’un topu gibi gider.
+Paket aynı zamanda <b>genişler</b>. İçinde hızlı ve yavaş dalgalar vardır; hızlılar maratondaki koşucular gibi öne kaçar. Elektronda bu göz açıp kapayana kadar olur, toz tanesinde evrenin yaşı boyunca bile olmaz.
+Yayılma
+Genişlik sigma sıfırdan başlayıp büyür. Başlangıç ne kadar dar, parçacık ne kadar hafifse o kadar hızlı.
+başlangıçtaki genişlik
+zaman
+kütle
+kg
+Örnek: Bir elektron ve bir toz tanesi
+Bir elektron §1 nm ile başlıyor. Belirgin biçimde yayıldığı süre §2 s. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+§1 kg’lık bir toz tanesi, §2 μm: §3 s, 600 yıl.
+Futbol topunda süre evrenin yaşından uzundur. Çevrendeki dünya bu yüzden sağlam görünür.
+Paket bir <b>bisikletçi grubudur</b>: bir bütün olarak ilerler, bazıları hızlı olduğu için de uzar.
+~Grup hızı <b>eğimdir</b> (§1), oran değil.
+Sonunda Newton’la uyuşmalı, §1. §2 bunun yalnız yarısını verirdi.
+“Burada olan ve hareket eden” parçacık bir dalga karışımıdır. Topak §1 ile gider ve yavaşça yayılır.
+Yayılma, elektronun büyümesi demek değildir. Büyüyen, onu bulabileceğin bölgedir. Yine tam bir tane bulursun.
+Bu paketi bir duvara yolla; imkânsız bir şey olur.
+Bir elektronda nm başına §1. §2 hızı §3 m/s biriminde kaçtır?
+§1 nm ve genişlik §2 süresinde iki katına çıkıyor. §3 kaçtır?
+§1’den §2 çıkar.
+Bir paket ötekinden dar başlıyor. Yayılması
+daha yavaştır
+aynı hızdadır
+daha hızlıdır
+hiç olmaz
+Yerde dar, momentumda geniş demektir. Daha farklı hızlar, daha hızlı yayılma. Yine Heisenberg.
+Dalga paketinde ilerleyen nedir?
+çok sayıda dalganın uyum içinde olduğu yer
+tek dalga boylu tek bir dalga
+bir dalganın sırtı boyunca giden elektron
+hiçbir şey, yalnız büyür
+Her dalga kendi yoluna gider. Topak bir uyuşma desenidir.
+§1 kg·m/s, §2 kg olan bir paket. §3 m/s biriminde ne kadar hızlıdır?
+# qm-3.5
+Tünel etkisi
+Dalga duvarda durmaz. Söner. Duvar yeterince inceyse öbür yandan birazı çıkar.
+Sönen üstel §1.
+Artı işareti: “eksenden uzağa bükül”. Harekete enerji yok; dalga yok, ama kuyruk var.
+Tepe için fazla alçak kalan hız treni.
+Bir top, kendisine fazla yüksek bir tepeye doğru yuvarlanır. Geri döner. Hep; bir milyon denemede bir milyon kez. Kuantum topu da geri döner, <i>neredeyse</i> hep. Bazen öbür yanda bulunur. Delik kazmadı. Üstünden tırmanmadı. Yalnızca oradaydı.
+Duvarın içinde denkleme bak. Orada §1’dir, yani “hareket enerjisi” eksidir. Hareket enerjisi eksi olan dalga salınamaz. Ama çözüm sıfır değildir:
+Duvarın içinde sönme
+İçeride psi, e üzeri eksi kappa x gibi söner. Geçme olasılığı yaklaşık e üzeri eksi iki kappa d’dir.
+kappa: ne kadar hızlı söndüğü. Elektronlar için, eV ile, nm başına §1
+ne kadar enerjinin eksik olduğu
+J ya da eV
+duvarın kalınlığı
+geçme olasılığı. Burada sıcaklık değil, periyot değil!
+0 ile 1 arası
+Denklemden olasılığa
+Düzenlenmiş Schrödinger denklemi. Solda bükülme, sağda harekete kalan enerji.
+Duvarın içinde §1 eksidir, iki eksi buluşur ve <b>artı</b> kalır. Eksi müzik yapar, artı çıkıp gider.
+Öteki çözüm §1 duvarın içinde büyürdü. Kalın bir duvarda rolü yoktur.
+Öbür yanda ok §1’ye küçülmüştür. Olasılık uzunluğunun karesidir, 2 bundan gelir. (Tam formüllerde önde bir çarpan vardır; hükmeden üsteldir.)
+Paketin duvara çarpışını izle. Çoğu geri atılır, küçük bir topak geçer. <b>Elektron bölünmez.</b> Bakarsan onu bütün olarak ya bu yanda ya öbür yanda bulursun.
+Örnek: Bir atom daha
+Bir elektronun metalden çıkmak için 4 eV’si eksik. nm başına §1.
+0,5 nm’lik bir aralıktan: §1. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Ucu yalnız 0,1 nm, yarım atom uzaklaştır: akım §1 kat düşer.
+Taramalı tünelleme mikroskobu tek tek atomları böyle hisseder: bir iğne yüzeyin üstünde süzülür ve tünel akımı yüksekliğini atomun yüzde birine kadar söyler. Telefonundaki flash bellek fotoğraflarını, ince bir oksit tabakasından tünelleyen elektronlarla saklar.
+<b>Duvardan gelen müzik.</b> Komşunun bası senin yanında daha zayıftır, ama oradadır. Duvar kalınlaştıkça azalır.
+§1 (kappa) dalganın üstüne çekilmiş bir <b>kepdir</b>.
+§1: “<b>iki kep derinliğinde</b>”: iki kez (kareden), kappa (kep), d (derinlik).
+Duvar yoksa (§1) §2 olmalı: §3. Daha kalın daha az demek olmalı; demek ki eksi.
+Enerjinin yetmediği yerde dalga durmaz, söner. İnce bir duvardan geçme şansı kalır.
+Elektron tünellerken enerji kaybetmez. Önceki enerjisiyle varır. Küçük olan yalnızca <i>olasılıktır</i>.
+Uranyum tünellemeyle bozunur, Güneş onun sayesinde parlar.
+nm başına §1, duvar 0,2 nm. §2 kaçtır?
+Bir duvar §1 veriyor. İki kat kalın bir duvar aynı kurala göre ne verir?
+İki kat üs, kare demektir: §1.
+Aynı duvardan, aynı eksik enerjiyle en kolay hangisi tüneller?
+bir proton
+bir helyum çekirdeği
+bir uranyum atomu
+bir elektron
+Kütle §1’da kökün altındadır. Daha hafif, daha yavaş sönme demektir.
+Tünelledikten sonra elektronun
+enerjisi azalmıştır, duvarın bedelini ödedi
+enerjisi eskisiyle aynıdır
+enerjisi eskisinden çoktur
+enerjisi yoktur
+Hiçbir şeyin içinden zorlanarak geçmedi. Enerji korunur.
+0,3 nm’lik duvar için §1. §2 nm başına kaçtır?
+§1, demek ki §2.
+# qm-3.6
+Kuantum yayı
+Eşit aralıklı basamaklar ve hiç bitmeyen bir titreme. Bütün fiziğin en çok kullanılan modeli budur.
+Her sakin vadi bir yaydır, §1 ile.
+Kutu §1 gibi düzeyler verdi. Daha yumuşak bir duvar deseni değiştirir.
+Kuantum parçacığını bir yayın parabolüne koy. Duvarlar artık yumuşaktır ve yukarı çıktıkça genişler. Yüksek düzeyler daha çok yer bulur. Sonuç var olan en güzel desendir: <b>bütün basamaklar eşit yüksekliktedir</b>.
+Salınıcının düzeyleri
+Enerji, n artı yarım çarpı h-bar omegadır.
+kaç porsiyonun depolandığı. Bu kez 0’dan başlar
+her basamağın yüksekliği
+eV
+sıfır nokta enerjisi: mutlak sıfırda kalan titreme
+eV
+İşte yine Planck. Onun §1 porsiyonları yayların basamaklarıdır. 1900’de gerçeğe, düşünmeye cesaret ettiğinden daha yakındı.
+Yarım nereden gelir
+Bir yayın enerjisi. Klasik olarak en düşük değer 0’dır: hareket yok, tam ortada.
+Tam ortada <i>ve</i> hareketsiz olmak yasaktır: §1.
+Heisenberg. Öyleyse izin verilenin en azını al, §1.
+Dar olmak harekete, geniş olmak gerilmeye mal olur. Arada bir yerde en ucuz uzlaşma yatar.
+Eğimi sıfırla. Orada iki bedel eşittir, her biri §1. Yarım, Heisenberg’in imzasıdır.
+Örnek: Bir hidrojen molekülü
+H₂’nin iki atomu §1 eV ile salınır. Sıfır nokta enerjisi §2 eV.
+Bir basamak yukarısı §1 eV’dedir.
+Oda sıcaklığı bunu yapabilir mi? Basamak §1 eV, §2 eV. Çarpan §3. Odandaki hidrojen hiç salınmaz: yalnız titrer. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Helyum, ne kadar soğutursan soğut, normal basınçta donmaz. Sıfır nokta titremesi, bir kristali tutacak kuvvetlerden güçlüdür.
+<b>Deniz fenerinde bir merdiven</b>: bütün basamaklar aynı yükseklikte. Zemin kat da yerden yarım basamak yukarıda.
+“<b>n buçuk, kemerli çark</b>”: §1, §2 (<b>kemerli</b> sandalye), §3 (su <b>çarkı</b>).
+§1 basamakları Planck’tan gelir. Yarım Heisenberg’den gelir: durmak yasaktır.
+Kuantum yayının basamakları eşittir, §1; en düşük enerjisi §2. Hiçbir şey asla tamamen duramaz.
+Sıfır nokta enerjisiyle makine çalıştıramazsın. Zaten en alt durumdur. Altında düşecek bir yer yoktur.
+Evrendeki her alan böyle yayların bir toplamıdır ve basamakları parçacıklardır.
+§1 eV. §2 kaç eV’dir?
+§1 eV.
+§1 eV ile bir basamaklık atlamanın ışığı kaç nm’dir?
+§1 nm, kızılötesi.
+Salınıcının basamakları kutununkilerden nasıl ayrılır?
+uzaklaşırlar, kutununkiler eşit aralıklıdır
+eşit aralıklıdırlar, kutununkiler uzaklaşır
+atomdaki gibi yukarı doğru yaklaşırlar
+fark yoktur
+Yayın vadisi enerjiyle genişler ve yüksek durumlara daha çok yer verir.
+Mutlak sıfırda bir molekül
+tamamen durur
+dağılır
+eksi enerjilidir
+hâlâ §1 ile titrer
+Ortada durmak belirsizlik bağıntısını bozardı.
+0,3 eV’lik bir foton bir salınıcıyı bir basamak yukarı çıkarıyor. Sıfır nokta enerjisi kaç eV’dir?
+Yarım basamak: 0,15 eV.

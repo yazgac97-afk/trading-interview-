@@ -1,0 +1,610 @@
+@qm-3.2#0
+Düzey avı
+Arazi
+kutu, # nm
+iki oda
+yay
+Denediğin enerji
+Kutunun en alt düzeyini bul.
+# eV yakınında.
+Kutunun ikinci düzeyini bul.
+İlkinin dört katı.
+Yayın herhangi bir düzeyini bul.
+# eV yakınında, sonra her # eV’de bir.
+sağ duvarda ψ
+İzinli mi
+Olması gereken
+Dalga aşağı kaçıyor. Enerjiyi azıcık değiştir.
+Dalga yukarı kaçıyor. Enerjiyi azıcık değiştir.
+evet, düzey #
+Sığıyor. Bu enerji bir düzeydir.
+@qm-3.3#0
+Kutu
+Kutunun genişliği L
+Göster
+En düşük enerjiyi # nm’lik kutudakinin tam dört katı yap.
+Yarı genişlik.
+#. basamaktan #. basamağa atlama görünen ışık versin.
+Enerji Eₙ
+İçerideki düğüm
+Bir basamak aşağı inişin ışığı
+Kutuyu daralt, bütün düzeyler yukarı fırlasın.
+@qm-3.4#0
+Yola çıkan topak
+Ortadaki dalga sayısı k
+Başlangıçtaki genişlik σ₀
+Topak başlangıçtakinin en az üç katı genişleyene dek bekle.
+Dar başla ve bekle.
+Topağı # nm noktasına getir (±#).
+# nm’de başlıyor.
+Hız p/m
+# nm/fs
+Şimdiki genişlik
+Topağın yeri
+Mavi: ψ’nin gerçek kısmı. Boyalı: |ψ|². Yolda topak genişler, kısa ve hızlı dalgalar öne geçer.
+@qm-3.5#0
+Duvara doğru
+Elektronun enerjisi E
+Duvarın yüksekliği V
+Duvarın kalınlığı d
+Bir elektronu %# ile %# arasında bir olasılıkla tünelle.
+Duvarı biraz yükselt ya da kalınlaştır.
+Enerjiden yüksek bir duvarla bütün çarpışmayı sonuna dek izle.
+Oynat’a bas.
+Enerjiden alçak ama yine de %#’ten çoğunu geri atan bir duvar bul.
+Dalga her basamağı hisseder.
+Tek enerjide geçme olasılığı
+Topak: şimdi duvarın ardında
+Klasik bir top
+asla geçmez
+Kırmızı: enerji çizgisiyle aynı ölçekte çizilmiş duvar. Topakta birkaç enerji vardır; payı ilk sayıdan bu yüzden biraz ayrılır.
+geçer
+@qm-3.6#0
+Kuantum yayı
+Bir basamağın yüksekliği ħω
+# eV’lik basamaklarla # eV’lik enerjiye ulaş.
+Üç buçuk basamak.
+Elektron hangi durumda bir topun bulunamayacağı yerde en sıktır? En alttakine bak ve karşılaştır: n = #’a git.
+Her basamakta azalır: büyük sistemler klasikleşir.
+Enerji (n + ½)ħω
+Sıfır nokta enerjisi
+Topun bulunamayacağı yerde
+Bütün basamaklar eşit yüksektir. Eğri parabolden azıcık taşar: yine tünelleme.
+yayın uzaması
+ħω basamağıyla enerji
+@qm-4.1#0
+ψ’de ne kadar φ var?
+ψ’nin yönü
+Soru φ’nin yönü
+ψ’nin kesinlikle hayır dediği bir soru sor.
+Olasılığı tam %# olan bir soru sor.
+Aralarında #°.
+Örtüşme ⟨φ|ψ⟩
+Olasılık |⟨φ|ψ⟩|²
+Yapı taşlarıyla
+ψ’nin φ üstündeki yeşil gölgesi örtüşmedir. Karesi olasılıktır.
+@qm-4.2#0
+Duruma bir soru sor
+Durum: küredeki açı θ
+Soru
+Z: yukarı mı aşağı mı?
+X: sağ mı sol mu?
+Atom sayısı
+Yeniden sor
+X sorusunu kesinlikle cevaplayan bir durum bul.
+Ekvatorda: #°.
+Kesinlikle aşağı diyen durumu bul.
+Güney kutbu.
+Mümkün cevaplar
++# ve # başka yok
++# olasılığı (kuram)
+Görülen
+# kez +# # kez #
+Cevaplar hep özdeğerdir. Durum yalnız ne sıklıkta olduklarını belirler.
+#: aşağı
++#: yukarı
+Bu sorunun bir özdurumu: cevap kesin.
+#: sol
++#: sağ
+@qm-4.3#0
+Kalabalık ve tek ölçüm
+E₁’in ağırlığı
+E₂’nin ağırlığı
+E₃’ün ağırlığı
+Yeni dizi
+Hiç yayılması olmayan bir durum yap.
+Yalnız bir ağırlık sıfırdan farklı.
+# ölçüm topla.
+Beklenen değer ⟨E⟩
+Şimdiye dek ortalama
+Son tek sonuç
+Mavi: tek sonuçlar, hep # # ya da #. Turuncu: giderek oturan ortalamaları.
+ölçüm
+@qm-4.4#0
+İki dönüş, iki sıra
+x çevresinde dönüş
+z çevresinde dönüş
+Sıranın önemsiz olduğu (ikisi de sıfır olmayan) dönüşler bul.
+x çevresinde #° dönüş oku z ekseninde bırakır.
+Sonuçları #° ayır.
+İki çeyrek dönüş.
+İki sonuç arasındaki açı
+Sıra önemli mi?
+İki ok da yukarı başlar ve aynı iki dönüşü, yalnız başka sırayla alır. Elindeki bir kitapla dene.
+önce x, sonra z
+önce z, sonra x
+@qm-4.5#0
+Art arda üç süzgeç
+İkinci süzgecin dönmesi
+İkinci süzgeç
+yerinde
+çıkarıldı
+Üçüncü süzgecin dönmesi
+Üçüncüsü #°’deyken ortadaki süzgeci çıkar.
+Hiçbir şey geçmez.
+#. süzgeç #°’deyken olabildiğince çok atom geçir.
+Ortadaki süzgeç tam yarı yolda: #°.
+#. süzgeçten sonra (yukarı)
+#. süzgeçten sonra
+Ortadaki süzgeç yeni bir soru sorar ve eski cevap silinir.
+süzgeç #
+her süzgeç yalnız spini okunun yönünde olan atomları geçirir
+yok
+Ortadaki süzgeç olmadan: yukarı asla aşağı değildir.
+@qm-5.1#0
+Stern ve Gerlach
+Mıknatısın dönmesi θ
+Yollanan atom (hepsi yukarı)
+Yeni atomlar
+Kusursuz bir yazı tura yap.
+Yandan sor: #°.
+# atom yolla.
+Yukarı olasılığı, cos²(θ/#)
+Görülen yukarı / aşağı
+Ortalama (ħ/# biriminde)
+Klasik bir mıknatıs noktaların arasında bir leke bırakırdı.
+levha
+mıknatıs #°’de
+açı ne olursa olsun iki nokta
+@qm-5.2#0
+Bir kübitin yerküresi
+θ, kuzey kutbundan aşağı
+φ, küre çevresinde
+Kapı
+kapı yok
+# ile #’in eşit karışımını yap.
+Ekvatorda herhangi bir yer.
+H ile, ekvatordaki bir durumu kesin |#⟩ yap.
+Ekvatorda, φ = #.
+# okuma olasılığı
+Küredeki yükseklik
+Yükseklik olasılıkları verir, boylam fazdır.
+Mavi: kapıdan önce. Turuncu: sonra.
+@qm-5.2#1
+Yerküre, elle döndürülen
+Döndür
+Eğ
+Küreyi fareyle ya da parmağınla sürükle. Ok değişmez, yalnız baktığın yan değişir.
+@qm-5.3#0
+İki parçacık, tek durum
+Alice ile Bob arasındaki açı
+Çift
+dolanık
+iki ayrı para
+Ölçülen çift
+Yeni çiftler
+Dolanık çiftlerin hep uyuştuğu açıyı bul.
+Aynı yön.
+Hep ayrıldıkları açıyı bul.
+Eşit sonuç (kuram)
+Görülen eşit sonuç
+Alice tek başına görür
+%# yukarı
+Her satır tek başına yazı turaya benzer. Bağı yalnız karşılaştırma gösterir.
+Alice
+Bob
+son # çift; yeşil: eşit sonuçlar
+@qm-5.4#0
+Bell sınaması
+Çiftler
+kuantum
+cevap listesi taşıyor
+Alice a
+Alice a′
+Bob b
+Bob b′
+Kuantum çiftleriyle S’yi #’nin üstüne çıkar.
+Listelerle izin verdikleri en yükseğe çık: en az #.
+Aynı açılar.
+Listelerin sınırı
+Kuantumun sınırı
+Listelerle açıları istediğin kadar çevir: (azıcık şans dışında) asla #’nin üstüne çıkmaz.
+Açıları çevir. En iyileri #° aralıklıdır.
+#’nin üstünde. Hazır cevaplı hiçbir liste bunu yapamaz.
+@qm-5.5#0
+Yalnızlar ve parti insanları
+Parçacıklar
+fermiyonlar (elektronlar)
+bozonlar
+Kaç tane?
+Fermiyonlarla toplam # E₁’e ulaş.
+İlk üç düzeyi doldur.
+Kutuya # bozon koy.
+Yalnız # E₁ tutar.
+En düşük toplam enerji
+En yüksek dolu düzey
+Parçacık başına ortalama
+Düzey başına iki, biri yukarı biri aşağı. Sonraki daha yukarı çıkmak zorundadır.
+Hepsi en alt durumda. Lazer ve yoğuşma böyle çalışır.
+@qm-5.6#0
+Sır dışarı sızıyor
+Havayla temas
+neredeyse yok
+biraz
+çok
+Girişimi %#’un altına düşür.
+Bekle ya da daha çok hava al.
+# τ bekle ve yine de üçte birden çoğunu koru.
+İyi yalıt. Kuantum bilgisayarlarının sanatı budur.
+Kalan girişim
+Dünya der ki
+ikisi de
+Şeritler kesikli eğriye, yani yol bilinince çıkan eğriye doğru solar.
+olasılık
+arada
+ya o ya bu
+@atom-1.1#0
+Atomun neden bir boyu var
+Elektrona verdiğin yarıçap
+Bizimkine göre Planck sabiti
+Elektronu dünyamızın vadisine koy (%# içinde).
+Bohr yarıçapı, # nm.
+Atomları iki kat büyüt.
+Planck sabiti yaklaşık # kat büyük.
+Hapsedilmenin bedeli
++# eV
+Yakın olmanın kazancı
+Toplam
+En ucuz yarıçap
+Kırmızı: hareket. Mavi: çekim. Turuncu: toplam. Bir vadisi vardır, atom orada oturur.
+yarıçap (nm)
+@atom-1.2#0
+Ne kadar uzakta?
+Düzey n
+Kürenin yarıçapı
+Taban durumunun yaklaşık %#’ini tutan küreyi bul.
+# ile # a₀ arasında.
+n = #’ye git: hangi küre elektronun yarısını tutar?
+# a₀ yakınında.
+Kürenin içinde olasılık
+En olası uzaklık
+# a₀ = # nm
+Kenar yoktur. Eğri yalnızca giderek küçülür.
+çekirdeğe uzaklık (a₀ biriminde)
+uzaklık başına olasılık
+@atom-1.3#0
+Orbitaller, kesit
+Orbital
+#d, yonca
+#d, halka
+ψ, işaretiyle
+Bir halter bul.
+ψ’nin sıfır olduğu üç yüzeyi olan bir orbital bul.
+Kuantum sayıları
+ψ = # olan yüzey
+Bunlardan merkezden geçen
+Mavi: oklar bir yöne bakar. Turuncu: ters yöne. Aradaki beyaz: bir düğüm.
+Ne kadar koyuysa elektronu orada bulmak o kadar olasıdır.
+@atom-1.3#1
+Orbitaller, her yandan
+#p, z boyunca
+#p, x boyunca
+#d, eğik yonca
+Ön yarıyı kes
+Noktalar
+# yer
+Resmin yarı genişliği
+Döndürmek için sürükle. Her nokta elektronun bulunabileceği bir yerdir. Mavi ve turuncu: ψ’nin iki işareti. Noktalar hidrojen için hesaplanan |ψ|²’den çekilir.
+@atom-1.4#0
+Koltukları doldur
+Elektron sayısı Z
+Neondan öte bir soy gazda dur.
+# # ya da #.
+Demiri bul.
+# proton.
+Element
+karbon (C)
+Dolu koltuklar
+Kabuk başına
+Dış kabuk
+# elektron
+Blokların genişliği koltuk sayısıdır: # # ve #. Bakır gibi birkaç metal, biraz daha ucuz bir diziliş için bir elektronu kaydırır.
+He
+Li
+Be
+Ne
+Na
+Mg
+Al
+Si
+Cl
+Ar
+Ca
+Sc
+Ti
+Cr
+Mn
+Fe
+Co
+Ni
+Cu
+Zn
+Ga
+Ge
+As
+Se
+Br
+Kr
+Rb
+Sr
+Zr
+Nb
+Mo
+Tc
+Ru
+Rh
+Pd
+Ag
+Cd
+In
+Sn
+Sb
+Te
+Xe
+mavi: s koltukları, mor: d koltukları, yeşil: p koltukları
+hidrojen (H)
+# elektron
+helyum (He)
+kapalı: bir soy gaz
+lityum (Li)
+berilyum (Be)
+bor (B)
+azot (N)
+oksijen (O)
+flor (F)
+neon (Ne)
+sodyum (Na)
+magnezyum (Mg)
+alüminyum (Al)
+silisyum (Si)
+fosfor (P)
+kükürt (S)
+klor (Cl)
+argon (Ar)
+potasyum (K)
+kalsiyum (Ca)
+skandiyum (Sc)
+titanyum (Ti)
+vanadyum (V)
+krom (Cr)
+mangan (Mn)
+demir (Fe)
+kobalt (Co)
+nikel (Ni)
+bakır (Cu)
+çinko (Zn)
+galyum (Ga)
+germanyum (Ge)
+arsenik (As)
+selenyum (Se)
+brom (Br)
+kripton (Kr)
+rubidyum (Rb)
+stronsiyum (Sr)
+itriyum (Y)
+zirkonyum (Zr)
+niyobyum (Nb)
+molibden (Mo)
+teknesyum (Tc)
+rutenyum (Ru)
+rodyum (Rh)
+paladyum (Pd)
+gümüş (Ag)
+kadmiyum (Cd)
+indiyum (In)
+kalay (Sn)
+antimon (Sb)
+tellür (Te)
+iyot (I)
+ksenon (Xe)
+@atom-1.5#0
+Yut mu, kopyala mı?
+Üst durumdaki atomlar
+Işığı en az on kat güçlendir.
+Neredeyse bütün atomlar yukarıda.
+Malzemeyi tam saydam yap.
+Yarı yarıya.
+Kazanç N₂ − N₁
+Başlangıca göre sondaki ışık
+Bu
+bir soğurucu
+Aşağıda daha çok atom: ışık söner. Isı tek başına asla %#’yi aşmaz.
+turuncu noktalar: üst durumdaki atomlar; eğri: ışığın gücü
+saydam
+Kopyalama ile yutma dengede.
+bir lazer ortamı
+Yukarıda aşağıdan çok atom: her foton yutulduğundan daha sık kopyalanır.
+@atom-2.1#0
+İki proton, bir elektron
+Protonların uzaklığı
+Birleşim
+artı
+eksi
+En güçlü bağın uzaklığını bul (# eV içinde).
+Eksinin asla bağlamadığını göster: eksiyle # a₀’a git.
+Enerji ayrı dururkenkinden yüksek.
+Ayrı durmaya göre
+Molekül
+bir arada kalır
+Ortadaki yoğunluk
+Elektron kırmızı protonların arasında toplanır ve onları tutar.
+molekül boyunca yer (a₀)
+ψ, boyalı: |ψ|²
+dağılır
+Ortada bir düğüm var. Protonları tutan bir şey yok.
+@atom-2.2#0
+Düzeylerden bantlara
+Yan yana atom
+Elektronların atlama kolaylığı
+Düzeyleri ortalama # eV’den yakın yap.
+Çok atom.
+Düzey sayısı
+Bandın genişliği
+Düzeylerin ortalama aralığı
+Bant asla #t’den genişlemez. Ama her atomla düzeyler birbirine yaklaşır.
+# atom: # düzey; turuncu: dolu, her atomdan bir elektronla
+# atom: # düzey; turuncu: dolu, her atomdan bir elektronla
+@atom-2.2#1
+Kim iletir?
+Malzeme
+silisyum
+germanyum
+elmas
+Silisyumu, payı germanyumun # K’deki payına ulaşana dek ısıt.
+Yaklaşık # K’ye ısıt.
+# K’de bile yalıtan malzemeyi bul.
+Çok büyük bir boşluk.
+Boşluk
+Aşan pay: e üzeri −Eg/#kT
+Demek ki
+çok az iletir
+Geçirdiği ışık
+boşluğun altındaki kızılötesi
+Yarı iletkeni ısıt, daha iyi iletir. Metalde ısı yalnız rahatsız eder.
+dolu bant
+boş bant
+boşluk
+mavi: karşıya geçen elektronlar; kırmızı: bıraktıkları deşikler
+yok
+iletir
+dolu
+hemen üstünde boş koltuklar
+bakır: yarım bant
+belirgin iletir
+yalıtır
+bütün görünen ışık
+@atom-2.3#0
+Dalgalar buluşana dek soğut
+Sıcaklık: # üzeri
+Atomlar arası uzaklık
+Bütün atomlar tek dalgayı paylaşana dek soğut.
+Kelvinin milyonda birinin altı.
+Dalgaların uzunluğu
+Dalga ÷ uzaklık
+Durum
+sıradan bir gaz
+Gerçek rubidyum yoğuşmaları derecenin yüz milyarda birkaçında oluşur.
+rubidyum atomları ve dalgaları
+ortak tek dalga
+dalgalar örtüşüyor: bir Bose–Einstein yoğuşması
+neredeyse
+@part-1.1#0
+Bir çekirdek kur
+Proton Z
+Nötron N
+Altın kur: # proton ve # nötron.
+Altın# tek kararlı olan.
+Karbona karbon#’den iki fazla nötron ver.
+Karbon# arkeologların saati.
+Çekirdek
+karbon#
+Yarıçap
+# fm
+Tahmin
+kararlılık vadisinde
+Tahmin, çekirdeği sıvı damlası sayan basit bir modelden gelir. Eğilimi gösterir, her izotopu değil.
+kırmızı: protonlar, gri: nötronlar
+hidrojen#
+fazla nötron
+lityum#
+berilyum#
+azot#
+flor#
+az nötron
+neon#
+magnezyum#
+alüminyum#
+fosfor#
+kükürt#
+argon#
+kalsiyum#
+skandiyum#
+vanadyum#
+krom#
+demir#
+kobalt#
+bakır#
+çinko#
+germanyum#
+arsenik#
+brom#
+kripton#
+stronsiyum#
+zirkonyum#
+niyobyum#
+teknesyum#
+rutenyum#
+paladyum#
+gümüş#
+indiyum#
+kalay#
+tellür#
+iyot#
+sezyum#
+lantan#
+seryum#
+neodimyum#
+prometyum#
+öropyum#
+gadolinyum#
+disprozyum#
+holmiyum#
+tulyum#
+iterbiyum#
+hafniyum#
+tantal#
+renyum#
+iridyum#
+platin#
+cıva#
+talyum#
+bizmut#
+polonyum#
+ağır: bozunur
+radon#
+fransiyum#
+aktinyum#
+toryum#
+uranyum#
+@part-1.2#0
+Tepesinde demir olan dağ
+Nükleon A
+yalnız bak
+ikiye böl
+ikisini kaynaştır
+Dağın zirvesini bul (# MeV içinde).
+# ile # nükleon arasında.
+Ağır bir çekirdeği böl ve # MeV’den çok kazan.
+A’yı # yakınında dene.
+Hafif bir çekirdeği bölmenin enerjiye mal olduğunu göster.
+A #’ın altında.
+Nükleon başına bağlanma
+# MeV
+Bütün bağlanma enerjisi
+Mavi: ölçülmüş kütlelerden hesaplandı. Turuncu: damla modeli. Yokuş yukarı götüren her şey enerji çıkarır.
+³He
+⁴He
+nükleon sayısı A
+nükleon başına MeV
+# MeV’ye mal olur
+# MeV açığa çıkar

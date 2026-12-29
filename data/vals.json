@@ -1,0 +1,646 @@
+{
+"math": [
+[
+[
+"⟦\\pi⟧",
+"about 3.1416: how many diameters fit around a circle"
+],
+[
+"⟦e⟧",
+"about 2.7183: the number whose growth rate equals itself"
+],
+[
+"⟦180^\\circ⟧",
+"⟦\\pi⟧ radians"
+],
+[
+"⟦i^2⟧",
+"⟦-1⟧"
+],
+[
+"⟦e^{i\\pi}⟧",
+"⟦-1⟧"
+],
+[
+"Slope of ⟦x^2⟧",
+"⟦2x⟧"
+],
+[
+"Slope of ⟦\\sin x⟧",
+"⟦\\cos x⟧"
+],
+[
+"Slope of ⟦e^{kx}⟧",
+"⟦k\\,e^{kx}⟧"
+],
+[
+"nano",
+"⟦10^{-9}⟧, a billionth"
+],
+[
+"femto",
+"⟦10^{-15}⟧, the scale of a nucleus"
+]
+],
+[
+[
+"⟦\\pi⟧",
+"yaklaşık 3,1416: bir çemberin çevresine kaç çap sığdığı"
+],
+[
+"⟦e⟧",
+"yaklaşık 2,7183: büyüme hızı kendisine eşit olan sayı"
+],
+[
+"⟦180^\\circ⟧",
+"⟦\\pi⟧ radyan"
+],
+[
+"⟦i^2⟧",
+"⟦-1⟧"
+],
+[
+"⟦e^{i\\pi}⟧",
+"⟦-1⟧"
+],
+[
+"⟦x^2⟧’nin eğimi",
+"⟦2x⟧"
+],
+[
+"⟦\\sin x⟧’in eğimi",
+"⟦\\cos x⟧"
+],
+[
+"⟦e^{kx}⟧’in eğimi",
+"⟦k\\,e^{kx}⟧"
+],
+[
+"nano",
+"⟦10^{-9}⟧, milyarda bir"
+],
+[
+"femto",
+"⟦10^{-15}⟧, bir çekirdeğin ölçeği"
+]
+]
+],
+"phys": [
+[
+[
+"⟦g⟧",
+"9.81 m/s²: how fast speed grows in free fall"
+],
+[
+"⟦c⟧",
+"⟦2.998\\times10^8⟧ m/s, the speed of light"
+],
+[
+"⟦e⟧ (charge)",
+"⟦1.602\\times10^{-19}⟧ C"
+],
+[
+"1 eV",
+"⟦1.602\\times10^{-19}⟧ J"
+],
+[
+"⟦m_e⟧",
+"⟦9.109\\times10^{-31}⟧ kg"
+],
+[
+"⟦m_p⟧",
+"⟦1.673\\times10^{-27}⟧ kg, 1836 electrons"
+],
+[
+"⟦k_B⟧",
+"⟦8.617\\times10^{-5}⟧ eV/K"
+],
+[
+"⟦k_BT⟧ at room temperature",
+"about 0.025 eV, one fortieth"
+]
+],
+[
+[
+"⟦g⟧",
+"9,81 m/s²: serbest düşüşte hızın ne kadar çabuk büyüdüğü"
+],
+[
+"⟦c⟧",
+"⟦2.998\\times10^8⟧ m/s, ışık hızı"
+],
+[
+"⟦e⟧ (yük)",
+"⟦1.602\\times10^{-19}⟧ C"
+],
+[
+"1 eV",
+"⟦1.602\\times10^{-19}⟧ J"
+],
+[
+"⟦m_e⟧",
+"⟦9.109\\times10^{-31}⟧ kg"
+],
+[
+"⟦m_p⟧",
+"⟦1.673\\times10^{-27}⟧ kg, 1836 elektron"
+],
+[
+"⟦k_B⟧",
+"⟦8.617\\times10^{-5}⟧ eV/K"
+],
+[
+"Oda sıcaklığında ⟦k_BT⟧",
+"yaklaşık 0,025 eV, kırkta bir"
+]
+]
+],
+"qm": [
+[
+[
+"⟦h⟧",
+"⟦6.626\\times10^{-34}⟧ J·s ⟦=4.136\\times10^{-15}⟧ eV·s"
+],
+[
+"⟦\\hbar⟧",
+"⟦h/2\\pi=1.055\\times10^{-34}⟧ J·s"
+],
+[
+"⟦hc⟧",
+"1240 eV·nm"
+],
+[
+"Visible photons",
+"1.7 eV (red) to 3.3 eV (violet)"
+],
+[
+"Hydrogen levels",
+"⟦-13.6\\ \\text{eV}/n^2⟧"
+],
+[
+"Box levels",
+"⟦\\dfrac{n^2h^2}{8mL^2}⟧"
+],
+[
+"Oscillator levels",
+"⟦\\left(n+\\tfrac12\\right)\\hbar\\omega⟧"
+],
+[
+"Uncertainty",
+"⟦\\Delta x\\,\\Delta p\\ge\\hbar/2⟧"
+],
+[
+"Commutator",
+"⟦[\\hat x,\\hat p]=i\\hbar⟧"
+],
+[
+"Spin of the electron",
+"⟦\\pm\\hbar/2⟧ along any direction"
+]
+],
+[
+[
+"⟦h⟧",
+"⟦6.626\\times10^{-34}⟧ J·s ⟦=4.136\\times10^{-15}⟧ eV·s"
+],
+[
+"⟦\\hbar⟧",
+"⟦h/2\\pi=1.055\\times10^{-34}⟧ J·s"
+],
+[
+"⟦hc⟧",
+"1240 eV·nm"
+],
+[
+"Görünen fotonlar",
+"1,7 eV (kırmızı) ile 3,3 eV (mor)"
+],
+[
+"Hidrojen düzeyleri",
+"⟦-13.6\\ \\text{eV}/n^2⟧"
+],
+[
+"Kutu düzeyleri",
+"⟦\\dfrac{n^2h^2}{8mL^2}⟧"
+],
+[
+"Salınıcı düzeyleri",
+"⟦\\left(n+\\tfrac12\\right)\\hbar\\omega⟧"
+],
+[
+"Belirsizlik",
+"⟦\\Delta x\\,\\Delta p\\ge\\hbar/2⟧"
+],
+[
+"Komütatör",
+"⟦[\\hat x,\\hat p]=i\\hbar⟧"
+],
+[
+"Elektronun spini",
+"her yönde ⟦\\pm\\hbar/2⟧"
+]
+]
+],
+"atom": [
+[
+[
+"Bohr radius ⟦a_0⟧",
+"0.0529 nm"
+],
+[
+"Ground state of hydrogen",
+"−13.6 eV"
+],
+[
+"Size of an atom",
+"about ⟦10^{-10}⟧ m"
+],
+[
+"Size of a nucleus",
+"about ⟦10^{-15}⟧ m to ⟦10^{-14}⟧ m"
+],
+[
+"Electrons per shell",
+"⟦2n^2⟧: 2, 8, 18, 32"
+],
+[
+"Orbital letters",
+"s, p, d, f for ⟦l=0,1,2,3⟧"
+],
+[
+"Gap of silicon",
+"about 1.1 eV"
+]
+],
+[
+[
+"Bohr yarıçapı ⟦a_0⟧",
+"0,0529 nm"
+],
+[
+"Hidrojenin taban durumu",
+"−13,6 eV"
+],
+[
+"Bir atomun boyu",
+"yaklaşık ⟦10^{-10}⟧ m"
+],
+[
+"Bir çekirdeğin boyu",
+"yaklaşık ⟦10^{-15}⟧ m ile ⟦10^{-14}⟧ m"
+],
+[
+"Kabuk başına elektron",
+"⟦2n^2⟧: 2, 8, 18, 32"
+],
+[
+"Orbital harfleri",
+"⟦l=0,1,2,3⟧ için s, p, d, f"
+],
+[
+"Silisyumun boşluğu",
+"yaklaşık 1,1 eV"
+]
+]
+],
+"part": [
+[
+[
+"Proton",
+"up, up, down (uud), 938.3 MeV"
+],
+[
+"Neutron",
+"up, down, down (udd), 939.6 MeV"
+],
+[
+"Charge of the up quark",
+"⟦+\\tfrac23e⟧"
+],
+[
+"Charge of the down quark",
+"⟦-\\tfrac13e⟧"
+],
+[
+"⟦E=mc^2⟧ for 1 u",
+"931.5 MeV"
+],
+[
+"Matter particles",
+"6 quarks and 6 leptons"
+],
+[
+"Force particles",
+"photon, 8 gluons, W⁺, W⁻, Z"
+],
+[
+"Higgs boson",
+"125 GeV, found in 2012"
+],
+[
+"⟦\\hbar c⟧",
+"197.3 MeV·fm"
+]
+],
+[
+[
+"Proton",
+"yukarı, yukarı, aşağı (uud), 938,3 MeV"
+],
+[
+"Nötron",
+"yukarı, aşağı, aşağı (udd), 939,6 MeV"
+],
+[
+"Yukarı kuarkın yükü",
+"⟦+\\tfrac23e⟧"
+],
+[
+"Aşağı kuarkın yükü",
+"⟦-\\tfrac13e⟧"
+],
+[
+"1 u için ⟦E=mc^2⟧",
+"931,5 MeV"
+],
+[
+"Madde parçacıkları",
+"6 kuark ve 6 lepton"
+],
+[
+"Kuvvet parçacıkları",
+"foton, 8 gluon, W⁺, W⁻, Z"
+],
+[
+"Higgs bozonu",
+"125 GeV, 2012’de bulundu"
+],
+[
+"⟦\\hbar c⟧",
+"197,3 MeV·fm"
+]
+]
+],
+"force": [
+[
+[
+"Order of strength",
+"strong, electromagnetic, weak, gravity"
+],
+[
+"Range",
+"electromagnetic and gravity: endless. Strong: 1 fm. Weak: 0.002 fm"
+],
+[
+"⟦\\alpha⟧",
+"about 1/137, the strength of electricity"
+],
+[
+"Mass of the W",
+"80.4 GeV"
+],
+[
+"Mass of the Z",
+"91.2 GeV"
+],
+[
+"Range of a messenger",
+"⟦\\hbar/(mc)⟧"
+]
+],
+[
+[
+"Güç sırası",
+"güçlü, elektromanyetik, zayıf, yerçekimi"
+],
+[
+"Erim",
+"elektromanyetik ve yerçekimi: sonsuz. Güçlü: 1 fm. Zayıf: 0,002 fm"
+],
+[
+"⟦\\alpha⟧",
+"yaklaşık 1/137, elektriğin gücü"
+],
+[
+"W’nin kütlesi",
+"80,4 GeV"
+],
+[
+"Z’nin kütlesi",
+"91,2 GeV"
+],
+[
+"Bir habercinin erimi",
+"⟦\\hbar/(mc)⟧"
+]
+]
+],
+"cosmos": [
+[
+[
+"⟦c⟧",
+"299,792,458 m/s, exactly"
+],
+[
+"⟦G⟧",
+"⟦6.674\\times10^{-11}⟧ N·m²/kg²"
+],
+[
+"Mass of the Earth",
+"⟦5.97\\times10^{24}⟧ kg"
+],
+[
+"Radius of the Earth",
+"6371 km"
+],
+[
+"Mass of the Sun",
+"⟦1.99\\times10^{30}⟧ kg"
+],
+[
+"1 light-year",
+"⟦9.46\\times10^{15}⟧ m"
+],
+[
+"Age of the universe",
+"about 13.8 billion years"
+],
+[
+"What it is made of",
+"5% ordinary matter, 27% dark matter, 68% dark energy"
+],
+[
+"Planck length",
+"⟦1.616\\times10^{-35}⟧ m"
+]
+],
+[
+[
+"⟦c⟧",
+"tam 299.792.458 m/s"
+],
+[
+"⟦G⟧",
+"⟦6.674\\times10^{-11}⟧ N·m²/kg²"
+],
+[
+"Dünya’nın kütlesi",
+"⟦5.97\\times10^{24}⟧ kg"
+],
+[
+"Dünya’nın yarıçapı",
+"6371 km"
+],
+[
+"Güneş’in kütlesi",
+"⟦1.99\\times10^{30}⟧ kg"
+],
+[
+"1 ışık yılı",
+"⟦9.46\\times10^{15}⟧ m"
+],
+[
+"Evrenin yaşı",
+"yaklaşık 13,8 milyar yıl"
+],
+[
+"Neyden yapılmış",
+"%5 sıradan madde, %27 karanlık madde, %68 karanlık enerji"
+],
+[
+"Planck uzunluğu",
+"⟦1.616\\times10^{-35}⟧ m"
+]
+]
+],
+"dyn": [
+[
+[
+"Size of an angular momentum",
+"⟦\\sqrt{l(l+1)}\\,\\hbar⟧"
+],
+[
+"Steps along one axis",
+"⟦m\\hbar⟧, with ⟦m=-l,\\dots,l⟧"
+],
+[
+"Average distance in hydrogen",
+"⟦\\langle r\\rangle=\\tfrac12a_0\\left(3n^2-l(l+1)\\right)⟧"
+],
+[
+"Bohr magneton ⟦\\mu_B⟧",
+"⟦5.788\\times10^{-5}⟧ eV/T"
+],
+[
+"Line of cold hydrogen",
+"1420.4 MHz, 21.1 cm"
+]
+],
+[
+[
+"Bir açısal momentumun büyüklüğü",
+"⟦\\sqrt{l(l+1)}\\,\\hbar⟧"
+],
+[
+"Bir eksen boyunca basamaklar",
+"⟦m\\hbar⟧, ⟦m=-l,\\dots,l⟧"
+],
+[
+"Hidrojende ortalama uzaklık",
+"⟦\\langle r\\rangle=\\tfrac12a_0\\left(3n^2-l(l+1)\\right)⟧"
+],
+[
+"Bohr magnetonu ⟦\\mu_B⟧",
+"⟦5.788\\times10^{-5}⟧ eV/T"
+],
+[
+"Soğuk hidrojenin çizgisi",
+"1420,4 MHz, 21,1 cm"
+]
+]
+],
+"adv": [
+[
+[
+"First-order shift",
+"⟦\\langle n|\\hat V|n\\rangle⟧"
+],
+[
+"Golden rule",
+"⟦\\Gamma=\\dfrac{2\\pi}{\\hbar}|V_{fi}|^2\\rho⟧"
+],
+[
+"Life and width of a level",
+"⟦\\tau\\,\\Gamma_E=\\hbar⟧"
+],
+[
+"Slow scattering",
+"⟦\\sigma=4\\pi a^2⟧"
+]
+],
+[
+[
+"Birinci mertebe kayma",
+"⟦\\langle n|\\hat V|n\\rangle⟧"
+],
+[
+"Altın kural",
+"⟦\\Gamma=\\dfrac{2\\pi}{\\hbar}|V_{fi}|^2\\rho⟧"
+],
+[
+"Bir düzeyin ömrü ve genişliği",
+"⟦\\tau\\,\\Gamma_E=\\hbar⟧"
+],
+[
+"Yavaş saçılma",
+"⟦\\sigma=4\\pi a^2⟧"
+]
+]
+],
+"info": [
+[
+[
+"Qubit",
+"⟦\\alpha|0\\rangle+\\beta|1\\rangle⟧, ⟦|\\alpha|^2+|\\beta|^2=1⟧"
+],
+[
+"Numbers for ⟦n⟧ qubits",
+"⟦2^n⟧"
+],
+[
+"Bell limit",
+"2 for lists, ⟦2\\sqrt2⟧ for quanta"
+],
+[
+"Teleporting one qubit",
+"one entangled pair and 2 classical bits"
+],
+[
+"Grover search",
+"about ⟦\\tfrac{\\pi}{4}\\sqrt N⟧ steps"
+]
+],
+[
+[
+"Kübit",
+"⟦\\alpha|0\\rangle+\\beta|1\\rangle⟧, ⟦|\\alpha|^2+|\\beta|^2=1⟧"
+],
+[
+"⟦n⟧ kübit için sayı",
+"⟦2^n⟧"
+],
+[
+"Bell sınırı",
+"listeler için 2, kuantumlar için ⟦2\\sqrt2⟧"
+],
+[
+"Bir kübiti ışınlamak",
+"bir dolanık çift ve 2 klasik bit"
+],
+[
+"Grover araması",
+"yaklaşık ⟦\\tfrac{\\pi}{4}\\sqrt N⟧ adım"
+]
+]
+]
+}

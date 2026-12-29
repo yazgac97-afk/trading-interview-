@@ -1,0 +1,232 @@
+# math-5.1
+Vektörler: yön gösteren listeler
+Ok, bir sayı listesidir. İki okun çarpımı, birinin ne kadarının öteki boyunca yattığını söyler.
+Yine oklar; bu kez istediğin kadar çok yönle.
+“Üç sokak doğu, iki sokak kuzey.” Bu bir oktur ve bir listedir: §1. Üç sayılık bir liste uzayda bir oktur. Yüz sayılık bir liste, kimsenin gözünde canlandıramayacağı bir uzayda bir oktur. Aritmetik buna aldırmaz.
+<b>Vektör</b>, üstüne bir ok konarak yazılır, §1, ya da sütun olarak:
+Vektörleri parça parça, uç uca toplarsın. Birini germek için her parçayı aynı sayıyla çarparsın.
+Benim ne kadarım senin boyunca yatıyor?
+İki ok hakkında en yararlı soru ne kadar uyuştuklarıdır. Cevap tek bir sayıdır, <b>skaler çarpım</b>.
+Skaler çarpım
+a nokta b: parça parça çarp ve topla. Uzunluk çarpı uzunluk çarpı aralarındaki açının kosinüsüne eşittir.
+ilk okun parçaları
+herhangi
+uzunluğu, §1
+aynı
+iki ok arasındaki açı
+radyan
+Aynı yön: olabildiğince büyük. Dik açı: <b>sıfır</b>. Zıt: eksi. Bu işte sıfırın kendi adı vardır: oklar <b>ortogonaldir</b>, yani diktir. Kuantum mekaniğinde şu anlama gelecek: <i>bu iki durumun ortak hiçbir şeyi yok, bir ölçüm onları kesinlikle ayırabilir</i>.
+Yapı taşları
+Dik açılı, bir uzunluğunda iki ok al: §1 sağa, §2 yukarı baksın. Düzlemdeki her ok ikisinin karışımıdır: §3. Böyle bir takıma <b>baz</b> denir.
+§2’de ne kadar §1 olduğunu nasıl bulursun? Skaler çarpımı al: §3. Bu hamleyi aklında tut. <i>Bir durumda bir şeyden ne kadar olduğunu sormak için onunla skaler çarp.</i>
+Örnek: Bu oklar uyuşuyor mu?
+§1 ve §2. Skaler çarpım §3.
+İkisinin de uzunluğu §1.
+Buradan §1. Neredeyse uyuşuyorlar: açı yalnız 16°.
+Skaler çarpım bir <b>uyuşma ölçerdir</b>. Dostlar artı, yabancılar sıfır, düşmanlar eksi verir.
+Nokta bir <b>el sıkışmadır</b>: parça parçayla el sıkışır, sen el sıkışmaları sayarsın.
+§1: “<b>uzun, uzun ve yakın</b>”: iki uzunluk ve yönlerinin ne kadar yakın olduğu.
+Dik açıda hiçbir şey kalmamalı. Bunu §1 yapar, §2 yapmazdı.
+Vektör bir listedir. Skaler çarpım, bir okun ne kadarının öteki boyunca yattığını söyler. Sıfır, ortak hiçbir şey yok demektir.
+Skaler çarpım bir sayıdır, ok değil.
+Kuantum mekaniğinde durum <i>bir vektördür</i> ve skaler çarpım ünlü paranteze, §1’ye dönüşür.
+§1. Birbirine diktirler.
+§1’in uzunluğu kaçtır?
+Bir uzunluğundaki iki okun skaler çarpımı 0,5. Aralarındaki açı
+§1, 60°’ye aittir.
+“Ortogonal” ne demek?
+skaler çarpım sıfırdır
+oklar eşit uzunluktadır
+oklar aynı yöne bakar
+oklar zıttır
+Dik açıda hiçbirinin öteki boyunca bir parçası yoktur.
+§2’de ne kadar §1 vardır?
+# math-5.2
+Matrisler: oklar için makineler
+Matris bir ok alır, bir ok verir. Kuantum mekaniğinde her ölçüm bir matristir.
+Fonksiyon sayılar için bir makineydi. Matris oklar için bir makinedir.
+Lastik bir örtünün üstüne kareli kâğıt koy. Ger, döndür, ters çevir. Düz çizgiler düz kalır, merkez yerinde durur. Üzerindeki her ok değişmiştir. Nasıl değiştiğini söyleyen kural <b>matristir</b>: sayılardan bir kare.
+Matris bir vektöre etki eder
+Her satır okla skaler çarpılır. İlk satır ilk parçayı, ikinci satır ikinci parçayı verir.
+matrisin elemanları
+herhangi
+giren ok
+herhangi
+Sütunlar sana ne söyler
+Makineye en basit oku ver, sağa bir adım. <b>İlk sütun</b> çıkar.
+“Yukarı bir adım” oku <b>ikinci sütun</b> olarak çıkar.
+Sütunlar, iki yapı taşının vardığı yerlerdir.
+Öteki bütün oklar bu ikisinin karışımıdır; artık hepsine ne olduğunu biliyorsun. Bir matris tek bakışta böyle okunur.
+Hazır ayarları dene. Döndürme bütün okları aynı açıyla çevirir. Germe tek yönde çeker. Çevirme aynalar.
+Sıra önemlidir
+Önce döndürüp sonra germek mi, önce gerip sonra döndürmek mi? Sonuçlar farklıdır. Matrislerde §1 ile §2 genellikle <b>aynı değildir</b>. Sıradan sayılar bunu asla yapmaz: §3.
+Bunu bir çekmeceye koy. Bir gün açacak ve içinde Heisenberg’in belirsizlik ilkesini bulacaksın.
+Örnek: İki makine, iki sıra
+§1 iki parçayı değiştirir. §2 ikincinin işaretini çevirir. §3’yi önce §4’den, sonra §5’ten geçir. §6’den sonra hâlâ §7, §8’ten sonra §9’dir. İkinci parça §10.
+Şimdi tersi. §1’ten sonra: §2. §3’den sonra: §4. İkinci parça §5.
+Aynı makineler, aynı ok, zıt sonuçlar. §1 ve §2 gerçek kuantum ölçümleridir: bir elektronun yan ve yukarı spini.
+Matris bir <b>makarna makinesidir</b>: içine bir ok girer, başka bir biçim çıkar.
+~Satır çarpı sütun: satır yan yatar, sütun ayakta durur. “<b>Satır boyunca yürü, sütundan in.</b>”
+§1 ver. İlk sütunu tükürmek zorundadır.
+Matrisin sütunları yapı taşlarının nereye vardığını gösterir. İki matrisin sırası önemlidir.
+Bir oka uygulanan §1, <b>önce</b> §2, sonra §3 demektir. Oka en yakın olan ilk etki eder.
+İşlemciler, yani kuantum mekaniğinin “şapkaları” matrislerdir.
+§1 = ? İki parçayı da ver.
+İlk parça §1. İkinci parça §2.
+Bir matris §1’yi §2’e, §3’i §4’a gönderiyor. Kaç derece döndürür?
+Sağ yukarı, yukarı sol olur: 90 derecelik bir dönüş. Bu matris §1’nin yaptığını yapar.
+§1 ne yapar?
+her okun iki parçasını değiştirir
+her oku sıfır yapar
+her oku 90° döndürür
+hiçbir şey, her ok olduğu gibi kalır
+Sütunları yapı taşlarının kendisidir. Birim matris denir; matrislerin “1”idir.
+Çoğu §1 ve §2 matrisi için
+İki işin sırası önemlidir, çorap ile ayakkabı gibi.
+§1: sonucun ilk parçası kaçtır?
+Bu matris parçaları değiştirir. İlk parça §1.
+# math-5.3
+Özdeğerler: yönünü koruyan oklar
+Her makinenin yalnızca gerdiği özel okları vardır. Bir ölçümün verebileceği sonuçlar yalnız bu germe çarpanlarıdır.
+Bir matrisin ızgarayı döndürüp büktüğünü gördün. Bazı oklar direnir.
+Bir yerküreyi çevir. Eksen üzerindekiler dışında her şehir hareket eder. Eksen özeldir: dönme onun yönüne bir şey yapmaz. Her makinenin böyle kendi okları vardır ve onları bulmak çoğu zaman makineyi anlamakla aynı şeydir.
+Özdeğer denklemi
+A, v’ye etki edince v’nin kendisini, yalnızca lambda kadar gerilmiş olarak geri verir.
+makine, bir matris
+özvektör: yönünü koruyan ok
+sıfır değil
+özdeğer: germe çarpanı. Burada dalga boyu değil!
+bir sayı
+Almanca <i>eigen</i> “kendi” demektir. Özvektörler makinenin kendi oklarıdır. Denklemin ne kadar tuhaf olduğuna bak. Solda koca bir makine, sağda sade bir sayı durur. Bu oklar için, yalnız onlar için, makine bir sayı gibi davranır.
+Sonuç aynı çizgiye gelene kadar oku çevir. Bir özvektör buldun.
+Gerçek bir örnekte bul
+Henüz hesaplama. Makinenin ne yaptığını sor. Değiş tokuştan hangi oklar sağ çıkar?
+İki parça eşitse değiştirmek bir şeyi değiştirmez. Germe çarpanı 1’dir.
+Parçalar zıtsa değiştirmek işareti çevirir. Bu −1 ile germektir: aynı çizgi, ters yön.
+İki ok birbirine diktir.
+§1. Kuantum mekaniğinin makinelerinde bu hep böyledir; özvektörler her durum için yapı taşı olabilir.
+Fizikçiler neden önemser: kuantum mekaniğinde ölçüm bir matristir ve <b>gösterebileceği tek sonuçlar özdeğerleridir</b>. Bu matris bir elektronun x yönündeki spinini anlatır. Özdeğerleri +1 ve −1’dir. Arada bir şeyi hiç kimse görmedi.
+Örnek: Bir şüpheliyi denetle
+§1. §2 özvektör mü? §3’nin ilk parçası §4.
+İkinci parça §1. Sonuç §2 aynı çizgidedir.
+Demek ki evet; özdeğer §1.
+§1’yi dene. Parçalar §2 ve §3. Bu §4’dir: özdeğer §5.
+<b>Yerkürenin ekseni</b>: her şey döner, eksen yönünü korur.
+~§1: “<b>A</b> <b>v</b>ardı, <b>l</b>eyla <b>v</b>arlığını korudu”: A, v, eşittir, lambda, v.
+Makine solda, sade sayı sağda, iki yanda aynı ok. Bütün fikir budur.
+Özvektör yönünü korur. Germe çarpanı, yani özdeğer, bir ölçümün gösterebileceği şeydir.
+§1 harfi artık dalga boyu değil, germe çarpanı demektir. Hangisi olduğunu komşuları söyler.
+Bir atomun enerjileri, bir spinin iki değeri: hepsi özdeğerdir.
+§1 köşegendir. Özdeğerleri nedir?
+§1, 2 ile; §2, 7 ile gerilir. Köşegen matriste doğrudan okursun: 2 ve 7.
+§1. Özdeğer kaçtır?
+§1, yani 4.
+Düzlemde 90° döndürmenin gerçek özvektörü yoktur. Neden?
+her oku eskisinden uzun yapar
+her okun yönünü değiştirir
+sayılarının yarısı sıfırdır
+matris değildir
+Hiçbir ok kendi çizgisinde kalmaz. (Karmaşık sayılarla iki tane vardır; özdeğerleri §1 ve §2.)
+§1, §2’nın özvektörüyse §3
+özdeğeri üç kat olan bir özvektördür
+özvektör değildir
+sıfırdır
+yine özvektördür, özdeğeri aynıdır
+Yalnız yön sayılır. Oku önceden germek kuralda bir şeyi değiştirmez.
+Bir makine §1’yi §2’ya gönderiyor. Özdeğer kaçtır?
+# math-5.4
+Şans, ortalama ve yayılma
+Kuantum mekaniği olasılıkları öngörür. Onları ortalamaya ve yayılmaya çevirmeyi öğren.
+Olasılıklarıyla birlikte bir sonuç tablosu da bir fonksiyondur.
+Zar at. Sonra ne geleceğini kimse söyleyemez. Ama altı bin kez at, ne geleceğini herkes söyler: her birinden yaklaşık bin tane. <b>Tek olaylar özgürdür, kalabalıklar değil.</b> Kuantum mekaniği böyle kalabalıkların kuramıdır.
+Ortalama ve yayılma
+Ortalama, her değer çarpı olasılığıdır, hepsi toplanır. Sigma, karelerin ortalaması eksi ortalamanın karesinin köküdür.
+mümkün değerler
+herhangi
+olasılıkları. Toplamları 1’dir
+0 ile 1 arası
+ortalama ya da beklenen değer
+§1’in birimi
+yayılma: tipik bir sonucun ortalamadan uzaklığı
+§1’in birimi
+§1 büyük bir Yunan S’sidir: <i>her §2 için topla</i>. Sivri parantezler §3, <i>ortalaması</i> demektir. Kuantum mekaniğinin neredeyse her sayfasında göreceksin.
+Yayılma formülü nereden gelir
+Her sonucun ortalamadan uzaklığını ölç. Karesini al, yoksa sola ve sağa uzaklıklar birbirini götürürdü. Sonra ortalamasını al.
+Kareyi aç. §1 sabit bir sayıdır, ortalamanın dışına çıkabilir.
+İkisi gider, biri döner. “Karelerin ortalaması eksi ortalamanın karesi.”
+Atışlar biriktikçe sütunların nasıl oturduğunu izle. Ortalama en olası sonuç değildir. Mümkün bir sonuç bile olmayabilir: zarın ortalaması 3,5’tir ve hiçbir zar 3,5 göstermez.
+Örnek: Bir kuantum parası
+Bir spin 0,8 olasılıkla +1, 0,2 olasılıkla −1 veriyor. Ortalama §1.
+Karelerin ortalaması: iki sonucun da karesi 1, o hâlde §1.
+Yayılma: §1.
+§1 <b>üst üste kutulardır</b>: topla. §2 <b>yana yuvarlanmış bir toptur</b>: ortadan ne kadar uzak. §3 ortalamayı tartan <b>iki eldir</b>.
+§1 = “<b>karelerin ortalaması eksi ortalamanın karesi</b>”. Tekerleme gibi söyle.
+Hiç şans yoksa, tek değer varsa §1 olur ve yayılma 0’dır. Güzel.
+Ortalama her değeri olasılığıyla tartar. Yayılma, tek tek sonuçların çevresinde ne kadar dağıldığını söyler.
+“Ortalama”, “şimdi göreceğin şey” demek değildir. Bir elektronun spinini bin kez ölç; her seferinde +1 ya da −1 çıkar, asla 0,6 değil.
+“Beklenen değer” §1, bir kuantum durumu için bu ortalamadır.
+Bir oyun 0,3 olasılıkla 10, yoksa 0 ödüyor. Ortalama nedir?
+Bu oyunun yayılması nedir?
+§1 ve §2. §3.
+Bir listedeki bütün olasılıklar
+toplanınca 1 etmelidir
+eşit olmalıdır
+0,5’ten büyük olmalıdır
+toplanınca ortalamayı vermelidir
+Bir şey olmak zorundadır; “bir şey”in olasılığı %100’dür.
+Bir büyüklük hep aynı sonucu veriyor. Yayılması §1
+sonuca eşittir
+sonsuzdur
+Dağılma yoksa yayılma yoktur. Kuantum mekaniğinde bu, özdurumlarda olur.
+2 ve 6 değerleri eşit olasılıkla geliyor. Ortalama nedir?
+# math-5.5
+Her noktada şans: yoğunluk
+Tam olarak nerede? Bir yer için olasılık tereyağı gibi yayılmıştır. Ancak bir aralık için, alan olarak bir olasılık alırsın.
+Eğrinin altındaki alan bir toplamdır. Burada toplam bir olasılıktır.
+Ayrı ayrı sonuçların olasılıkları. Şimdi sonuçlar bütün bir çizgiyi dolduruyor.
+<i>Tam</i> saat 14:00’te, saniyenin son milyarda birine kadar, yağmur yağma olasılığı nedir? Elbette sıfır. Ama 14:00 ile 15:00 arasında soru anlamlıdır. Sürekli değişen şeylerde olasılık bir noktaya değil, bir <b>aralığa</b> aittir.
+Olasılık yoğunluğu
+x’i a ile b arasında bulma olasılığı, ro’nun a’dan b’ye altındaki alandır. Bütün alan birdir.
+ro, §1’teki olasılık yoğunluğu
+1 / §1 birimi, “metre başına olasılık”
+aralığın olasılığı
+0 ile 1 arası
+sonsuz: “sonuna kadar”
+Ekmeğin üstündeki tereyağını düşün. §1, §2 noktasında ne kadar kalın sürüldüğüdür. İnce yerde az, kalın yerde çok vardır. Bir ekmek parçasında ne kadar tereyağı var? Kalınlık çarpı genişlik. Toplam tereyağı 1’dir.
+Çan eğrisi
+Bir yoğunluk ötekilerden çok karşına çıkar. Toplanan çok sayıda küçük rastgele itme hep onu verir: <b>Gauss</b> ya da çan eğrisi. Kuantum yayının en düşük durumu tam bu biçimdedir.
+Çan eğrisi
+Bir bölü sigma kök iki pi, çarpı e üzeri eksi x eksi mü kare bölü iki sigma kare.
+mü, orta
+§1’in birimi
+yayılma: %68’i bir sigma, %95’i iki sigma içindedir
+§1’in birimi
+Örnek: Düzgün bir yayılma
+Bir parçacık 4 nm’lik kutunun bir yerinde, her yer eşit olasılıkta. Yoğunluk düz bir çizgidir. Alanı 1 olmalı; yüksekliği nm başına §1.
+1 nm’lik bir aralıkta bulma olasılığı §1.
+0,1 nm’lik aralığın olasılığı §1. Aralığı yarıla, olasılık yarılanır.
+§1 <b>ipte, şurupla dolu bir balondur</b>: burada ne kadar yoğun?
+<b>Ekmekte tereyağı.</b> Yoğunluk kalınlıktır, olasılık miktardır.
+Olasılığın birimi yoktur, §1 metredir. Demek ki yoğunluk “metre başına” olmalıdır.
+Sürekli bir büyüklükte olasılık, yoğunluğun altındaki alandır. Bütün alan birdir.
+Yoğunluk 1’den büyük olabilir. Bütün tereyağı nanometrenin onda birindeyse kalınlık nm başına 10’dur. Alan yine 1’dir.
+§1 tam böyle bir yoğunluktur: elektronu bulma yoğunluğu.
+Dil elinde. Sonraki kurs sana onunla söyleyeceğin ilk şeyleri verir: hareket, kuvvet ve enerji.
+0 ile 1 arasında yoğunluk §1. §2’i 0,5’in altında bulma olasılığı nedir?
+Alan, §1’nin 0,5’teki değeridir: §2.
+Bir çan eğrisinde §1 ve §2. Yaklaşık ne kadarı 8 ile 12 arasındadır?
+Bu, her yana bir sigmadır: yaklaşık 0,68.
+Bir parçacığı <i>tam olarak</i> tek bir noktada bulma olasılığı
+birdir
+oradaki §1’ya eşittir
+sıfırdır
+yarımdır
+Noktanın genişliği yoktur, üstündeki alan sıfırdır. Bunun yerine küçük bir aralık sor.
+§1’nun birimi 1/nm. §2 nedir?
+bir olasılık, saf bir sayı
+bir uzunluk, nanometre
+bir yoğunluk, 1/nm
+bir enerji
+1/nm çarpı nm sadeleşir. Yoğunluğun integrali bu yüzden bir olasılıktır.
+Düz bir yoğunluk 5 uzunluğunu kaplıyor. Yüksekliği kaçtır?
+Yükseklik × 5 = 1; yükseklik 0,2’dir.

@@ -1,0 +1,525 @@
+@part-1.3#0
+Dört yüz atom
+Atomlar
+Yarı ömür olarak zaman
+İki yarı ömür bekle.
+Yaklaşık dörtte biri kalır.
+İyot#’i # günden uzun izle.
+Beş yarı ömür.
+# yıl
+Kalan (kuram)
+Bu örnekte kalan
+Sıradaki karenin hangisi olacağını kimse söyleyemez. Ama her yarı ömürden sonra, birkaç eksik ya da fazla, yarısı gitmiştir.
+# gün
+# milyar yıl
+@part-1.4#0
+Zincirleme tepkime
+Bölünme başına yeni bölünme k
+Kuşak
+# kuşak boyunca düzgün çalışan bir reaktör işlet.
+Tek kuşakta binden çok bölünmeye ulaş.
+k = # için on kuşak gerekir.
+Bu kuşaktaki bölünme
+Hepsi birlikte
+düzgün: bir reaktör
+Uranyumda bir kuşak saniyenin milyonda birinden kısa sürer. Reaktör tam #’de tutulur.
+söner
+büyür: bir çığ
+@part-2.1#0
+Harita
+yukarı
+tılsım
+üst
+gluon
+Higgs bozonu
+aşağı
+acayip
+alt
+foton
+müon
+tau
+Z bozonu
+elektron nötrinosu
+müon nötrinosu
+tau nötrinosu
+W bozonu
+Elektromanyetik kuvveti taşıyan parçacığı bul.
+Işık.
+Yüksüz bir lepton bul.
+Üç hayaletten biri.
+Ad
+Kütle
+Spin
+Kuvvetler
+güçlü, elektromanyetik, zayıf, yerçekimi
+Her protonda ve nötronda.
+mor: kuarklar, yeşil: leptonlar, mavi: haberciler, turuncu: Higgs
+# GeV
+Ağır bir yukarı kuark. Keşfi: #.
+En ağırları; aşağı yukarı bir altın atomu kadar. Keşfi: #.
+güçlü
+Güçlü kuvveti taşır, kendisi de renk taşır.
+kütle verir
+Kütle veren alanın bir dalgacığı. Keşfi: #.
+Kaonlarda ve başka kısa ömürlü parçacıklarda.
+Ağır bir aşağı kuark. Keşfi: #.
+elektromanyetik kuvvetin ta kendisi
+Işık. Elektromanyetik kuvveti taşır.
+elektromanyetik, zayıf, yerçekimi
+Her çekirdeğin çevresinde. Keşfi: #.
+# mikrosaniye yaşayan ağır bir elektron.
+Daha da ağırı.
+zayıf
+Yükü değiştirmeden zayıf kuvveti taşır.
+minicik, # eV’nin altında
+zayıf, yerçekimi
+Güneş’ten gelir; her saniye milyarlarcası tırnağının içinden geçer.
+minicik
+Müonlarla gelir.
+Taularla gelir.
+zayıf, elektromanyetik
+Zayıf kuvveti taşır ve bir parçacığı ötekine çevirir.
+@part-2.2#0
+Kuarklarla kur
+Kurulacak
+baryon: üç kuark
+mezon: kuark + karşı kuark
+Birinci
+İkinci
+Üçüncü (yalnız baryon)
+Bir proton kur.
+yukarı, yukarı, aşağı.
+Bir nötron kur.
+yukarı, aşağı, aşağı.
+Yukarı kuark ve bir karşı kuarkla yükü +# olan bir mezon kur.
+örneğin yukarı + karşı aşağı.
+Λ (ya da Σ⁰)
+Baryon sayısı
+beyaz
+Kırmızı, yeşil ve mavi, güçlü yükün üç değerinin adından ibarettir. Birlikte: beyaz.
+karşı d
+kısa bir an için vardır ya da var olabilir
+nötron
+π⁰’ın bir parçası
+karşı K⁰
+karşı B⁰
+karşı u
+karşı s
+karşı D⁰
+karşı c
+karşı b
+karşı Bₛ
+Bc⁺
+Bc⁻
+@part-2.3#0
+Yolda değişen nötrinolar
+Başlangıç türü
+Yol ÷ enerji
+km/GeV
+Müon nötrinosunun neredeyse kaybolduğu bir yol bul (%#’un altında).
+# km/GeV yakınında.
+Elektron nötrinosu olarak başla. O kadar çok değişir mi? %#’ten azının kaldığı bir yer bul.
+Küçük çukurları yaklaşık aynı uzaklıklarda gelir.
+Turuncu: elektron, mavi: müon, yeşil: tau. Üçü toplamda hep %# eder. Tipik ölçülmüş değerlerle hesaplandı.
+yol ÷ enerji (km/GeV)
+şu türde bulunan %
+@part-2.4#0
+Enerjiden madde
+Çarpışmanın enerjisi: # üzeri
+MeV
+Bir proton ve bir antiprotona ancak yetecek kadar ver.
+Yaklaşık # GeV.
+Listedeki her şeyi yap.
+# GeV’nin üstünde.
+Yapabildiğin çiftler
+{2} çiftten {1} tanesi
+En ağırı
+elektron + pozitron
+#mc²’ye her ulaşıldığında yeni bir çift türü mümkün olur. Hep bir parçacık ile ayna ikizi birlikte.
+müon + antimüon
+iki yüklü pion
+proton + antiproton
+tau + antitau
+tılsımlı mezonlar
+alt mezonlar
+Z + Higgs
+üst + karşı üst
+# TeV
+@part-2.5#0
+Alan bir yataktır
+Alanın dalgası
+İçindeki porsiyon n
+Boşluğu yap.
+Hiç porsiyon yok.
+Üçüncü dalgaya beş parçacık koy.
+Bu dalgadaki parçacık
+Boşluğun üstündeki enerji
+Çok sayıda bağlı yay. Dalgaları yalnız tam porsiyon alabilir; bir porsiyona parçacık deriz.
+her fazla porsiyon: bir parçacık daha
+boşluk: parçacık yok, yine de titriyor
+@part-2.6#0
+Sıfır olmayan arazi
+Evrenin sıcaklığı
+× kritik
+Parçacık alanı ne kadar güçlü hisseder
+Parçacıkların kütlesi olana dek evreni soğut.
+Kritik sıcaklığın altı.
+Bugünün soğuk evreninde (T = #) bir parçacığa üst kuarkın kütlesini, yaklaşık # GeV ver.
+Alanı neredeyse tam # güçle hisseder.
+Alanın durduğu değer
+Parçacığın kütlesi
+Foton, y = #
+kütlesiz kalır
+Sıcak evren: vadi sıfırda. Hiçbir şeyin kütlesi yok.
+Higgs alanının gücü
+Yeterince soğuk: ortası bir tümsek, alan vadiye yuvarlanıyor. Onu hisseden her şey kütle kazanır.
+@part-2.7#0
+Dedektördeki izler
+pion
+nötrino
+GeV
+En dış katmana iz bırakarak ulaşan parçacığı bul.
+Ağır elektron.
+Bir elektronun izini # m’den küçük yarıçapa bük.
+Az momentum.
+İç bölümdeki iz
+kıvrık, yarıçap # m
+Durduğu yer
+ilk kalorimetrede
+Kendini ele verdiği şey
+kıvrımı
+Her parçacık türü kendi imzasını bırakır. Nötrino (kesikli) hiç bırakmaz.
+içeride: iz dedektörü; mor ve yeşil: kalorimetreler; dışarıda: müon odaları
+hiçbir yerde: dış odalara ulaşır
+ikinci kalorimetrede
+ilk kalorimetrede, izsiz
+enerjisi
+hiçbir yerde: hiçbir şey bırakmaz
+eksik momentum
+@force-1.1#0
+Kim neyi hisseder?
+kuark
+Dört kuvveti de hisseden bir parçacık bul.
+Rengi ve yükü vardır.
+Tam ikisini hissedeni bul.
+Bir hayalet ya da tutkalın kendisi.
+elektromanyetik
+yerçekimi
+Renkli: hissedilir. Gri: hissedilmez. Ölçek logaritmiktir, yoksa yerçekimi hiç görünmezdi.
+güç, kaba; ölçeğin her basamağı onun bir kuvvetidir
+Yalnız zayıf kuvvet ve yerçekimi: nötrinolar bu yüzden hayalettir.
+Nötronun yükü yoktur, ama küçük bir mıknatıstır ve kuarkları yüklüdür.
+Fotonlar hiçbir şeyi çekmez, ama yerçekimi yollarını büker.
+@force-1.2#0
+Ağır top yakına uçar
+Habercinin kütlesi: # üzeri
+ya da
+bu kütleyi kullan
+hiç kütlesiz
+Kuvvete nükleonlar arasındaki erimi ver, yaklaşık # fm (±#).
+# MeV yakınında bir haberci: pion.
+Zayıf olan kadar kısa erimli bir kuvvet yap: # fm’nin altında.
+# MeV’den çok.
+Erim ħ/mc
+# fm’de #/r’den kalan
+Karşılaştır
+bilinen haberci yok
+Kesikli: #/r, kütlesiz habercinin alanı. Kütle onu keser.
+erim
+uzaklık (fm)
+alanın gücü
+pion gibi
+#×#^# fm
+W ve Z gibi
+foton
+@force-2.1#0
+Daha güçlü α ile atomlar
+Çekirdeğin yükü Z
+Bizimkine göre α
+Altına git.
+Z = #: ışık hızının yarısından çok.
+Altının bile basit formülü bozduğu bir α bul.
+Bizimkinin # katından çok.
+En içteki elektronun hızı
+c’nin %#’i
+Yaklaşık bağlanma
+Görelilikle büzülme
+Basit bir tahmin, v = Zα·c. Ağır atomlarda iç elektronlar o kadar hızlıdır ki Einstein’ın da sözü geçer. Altına rengini verir, cıvayı sıvı tutar.
+altın
+ışık hızı
+çekirdeğin yükü Z
+ışık hızının %’si
+# keV
+basit formül çöker
+@force-2.2#0
+Bir kuarkı çek
+Kuarkların uzaklığı
+fm
+Sicim kopana dek çek.
+# fm’den biraz çok.
+Sicimdeki enerji
+Çekiş
+# ton
+Elindeki
+gerilmiş tek bir mezon
+Çekiş zayıflamaz. Enerji her adımda büyür.
+gluon sicimiyle bağlı kuark ve karşı kuark
+uzaklık # ile # fm; yukarı: enerji
+sicim koptu
+iki mezon
+Asla serbest bir kuark alamazsın. Sicim yeni bir çift yapmayı yeğler.
+enerji yeni bir kuark çiftine dönüştü (yeşil)
+@force-2.3#0
+Nötronun içinden
+Bozunmayı sonuna dek izle.
+Kuarklar
+u d d: nötron
+Kuarkların yükü
+Ayrılan yük
+Bir nötron: yukarı, aşağı, aşağı.
+zaman sağa doğru akar
+Bir aşağı kuark değişmek üzere.
+u u d: proton
+Yukarı kuarka dönüşür ve bir W⁻ verir.
+W⁻, bir elektron ve bir antinötrino olur. Nötron artık bir protondur.
+antinötrino
+@force-3.1#0
+İzinli mi, yasak mı?
+Tepkime
+n → p + e⁻ + anti-νₑ
+μ⁻ → e⁻ + anti-νₑ + νμ
+Tahminin
+olur
+asla olmaz
+Defterler
+kapalı
+açık
+Yasak bir tepkime bul ve doğru tahmin et.
+Örneğin protonun bozunması.
+Yalnızca kütle yetmediği için olmayan tepkimeyi bul.
+Serbest bir proton nötron olamaz.
+Karar
+defterleri aç
+Önce düşün: yük, baryon sayısı, lepton sayısı; ve kütle yetiyor mu? Sonra defterleri aç.
+izinli
+doğru
+Her satır denk; demek ki er ya da geç olur.
+elektrik yükü
+baryon sayısı
+lepton sayısı
+kütle (MeV)
+yasak
+yanlış
+Tek bozuk satır yeter. Asla olmaz.
+enerji (hareketinki de)
+@force-3.2#0
+Neredeyse buluşan üç çizgi
+Enerji: # üzeri
+Üç çizginin en çok yaklaştığı enerjiyi bul.
+#^# ile #^# GeV arasında.
+Güçlü kuvvet α₃
+Zayıf kuvvet α₂
+Üçüncüsü α₁
+Çizgilerin aralığı
+Kırmızı: güçlü, yeşil: zayıf, mavi: elektromanyetizmaya karışan ortak. Standart Model, en düşük mertebe. Birbirlerini ıskalarlar ve bunun ne demek olduğunu kimse bilmez.
+enerji (GeV)
+# / güç
+@cosmos-1.1#0
+Hızları toplamak
+Sondanın gemiden görülen hızı
+Geminin hızı
+Hızlı bir gemiden ışık at (u = # c).
+Senin için yine # c’dir.
+# c’nin altında iki hızla # c’den çoğuna ulaş.
+İkisi de #’e yakın.
+Eski kural u + v
+Doğa
+Eksik kalan
+Kesikli: sağduyunun beklediği. Turuncu: ölçülen. Çizgiyi kimse aşamaz.
+geminin hızı (c)
+bizim gördüğümüz hız (c)
+@cosmos-1.2#0
+Işıktan yapılmış saat
+Saatin hızı
+Bizim zamanımız
+tik
+Hareketli saati yarı hızda işlet.
+Yaklaşık # c.
+Hareketli saat yalnız bir tik yaparken bizde dört tik geçsin.
+# c’de γ = #.
+Bizim saatimiz
+Hareketli saat
+Uzunluğunun küçüldüğü değer
+Eğik yolda ışığın bir tiki daha uzun sürer. Demek ki hareketli saat yavaş işler.
+bizimki
+hareketli saat
+ışık ikisinde de eşit hızlıdır, ama hareketli saatte yolu daha uzundur
+@cosmos-1.3#0
+Enerji denen üçgen
+Durgun enerji mc²
+Momentum pc
+Işık hızında giden bir parçacık yap.
+Kütle yok.
+Kenarları tam sayı, E = # olan bir üçgen bul.
+# ve #.
+Newton derdi ki
+Uzun yeşil kenar: yavaş ve ağır. Uzun mavi kenar: hızlı, neredeyse ışık.
+pc
+mc²
+Kütle yoksa üçgen bir çizgidir: E = pc ve hız c’dir.
+@cosmos-2.1#0
+Newton’un topu
+# km yükseklikte hız
+km/s
+Uçulan yol
+Bir çember yap (en uzak nokta başlangıca en çok # km farkla).
+Yaklaşık # km/s.
+Dünya’dan sonsuza dek ayrıl.
+Çemberdekinden kök iki kat hızlı.
+Dünya’ya geri düşer
+Bir tur sürer
+En uzak nokta
+# km yukarıda
+Çember / kaçış hızı
+# / # km/s
+Top tepede durur ve sağa atar. Yörünge, hep ıskalayan bir düşüştür.
+yörüngede döner
+# dakika
+sonsuza dek kaçar
+@cosmos-2.2#0
+Elmanın üstünde iki karınca
+Başlangıçtaki uzaklık
+Kuzeye yürünen yol
+Yaşadıkları yer
+bir elma
+düz bir masa
+Karıncaları kutupta buluştur.
+Masada hiç yaklaşmadıklarını göster.
+Masaya geç.
+# adım
+Şimdiki uzaklık
+Biri döndü mü?
+hiç
+Her karınca dosdoğru gider, yine de yaklaşırlar. Bir karınca buna kuvvet derdi. Yalnızca elmanın biçimidir.
+Düz bir masada düz yollar sonsuza dek yan yana kalır.
+@cosmos-2.2#1
+Bükülmüş bir örtü
+Kütlenin Schwarzschild yarıçapı
+km
+# Güneş
+# km’den # km’ye, cetvelle
+# km
+Kütle olmasa
+Döndürmek için sürükle. Örtü, kütlenin çevresindeki uzayın düz bir kesitini gösterir ve yalnız üstündeki uzaklıklar anlamlıdır: burada hiçbir şey aşağı yuvarlanmaz ve kendisi de bükülen zaman resimde yoktur. Turuncu çemberler: çevreleri #π × # km ve #π × # km. Mavi: aralarındaki yol, # km’den uzun.
+@cosmos-2.3#0
+Hangi saat ileride?
+Yükseklik: # üzeri
+GPS uydularına, # km’ye git (±#).
+# üzeri #.
+İki etkinin birbirini götürdüğü yüksekliği bul (# μs içinde).
+Dünya yarıçapının yarısı kadar yukarısı, yaklaşık # km.
+Yükseklik
+Yerçekiminden
+günde +# μs
+Yörünge hızından
+günde # μs
+Birlikte
+Yeşil: yüksek, demek ki hızlı. Kırmızı: hareketli, demek ki yavaş. Turuncu: çemberdeki bir uydu için, yerdeki saate göre toplam (Dünya’nın dönmesi sayılmadı).
+uzay istasyonu
+GPS
+yükseklik (km)
+günde μs
+@cosmos-2.4#0
+Onu bir deliğe sıkıştır
+Kütle: # üzeri
+Güneş
+Süzüldüğün yer
+× rs
+Samanyolu’nun merkezindeki deliği kur: # milyon Güneş.
+Saatinin yarı hızda işlediği yerde süzül.
+Yarıçapın # katı.
+Schwarzschild yarıçapı
+Saatinin işleyişi
+Işığının gerilme çarpanı
+Senin bir günün
+uzakta # gün
+Çubuk, uzaktan bakınca saatinin ne kadar hızlı işlediğini gösterir. Kenarda dururdu.
+turuncu halka: ışık burada dönebilir (# r)
+# × Dünya–Güneş
+@cosmos-2.5#0
+İki kara delik şarkı söyler
+Birinci kütle
+İkinci kütle
+Duyulan ilk çifti ayarla: # ve # Güneş.
+# Eylül #’te görüldü.
+# Hz’in üstünde şarkı söyleyen bir çift yap.
+Hafif delikler: birlikte yaklaşık # Güneş.
+Sondan hemen önceki ses
+# Hz
+Işınlanan, yaklaşık
+# Güneş
+Şimdiki ses
+Daha yakın, daha hızlı, daha tiz, sonra sessizlik. En basit formülle hesaplandı; birleşme anı yalnızca taslaktır. Ağır çiftler daha pes söyler.
+zaman (s)
+uzayın gerilmesi
+@cosmos-3.1#0
+Üzümlü kek
+Uzayın büyüklüğü
+Yaşadığın galaksi
+Başka bir galaksiye taşın ve hiçbir şeyin değişmediğini gör.
+Merkez yoktur.
+Kırmızıya kayma #’e geri git (±#).
+Uzay # katıydı.
+O zaman yollanan ışığın kırmızıya kayması
+Dalgaların gerilmesi
+Uzayın sıcaklığı
+Kırmızı oklar: iki kat uzak, iki kat hızlı. Başka bir galaksiye taşın: her şey yine senden kaçar.
+ışık dalgası uzayla birlikte gerilir
+@cosmos-3.2#0
+Bir galaksiyi tart
+Karanlık madde
+× gereken
+Yıldızlar ve gaz
+Noktaları ortalama # km/s’den az sapmayla tuttur.
+Karanlık maddeye ihtiyacın olacak.
+Kenardaki hız
+# km/s
+Yalnız yıldızlar verirdi
+Ortalama sapma
+Siyah: tipik bir sarmal galaksinin ölçüm noktaları (bu alıştırma için yapıldı). Mavi: görünen yıldızların yapabildiği.
+merkeze uzaklık (# ışık yılı)
+yıldızların hızı (km/s)
+@cosmos-3.3#0
+Doğuşta belirlenen bir hayat
+Yıldızın kütlesi: # üzeri
+Sonu nötron yıldızı olan bir yıldız yap.
+# Güneş’ten çok, ama fazla değil.
+Yaklaşık # milyon yıl yaşayan bir yıldız bul (±%#).
+Yaklaşık # Güneş.
+# × Güneş
+Yaklaşık ömrü
+Parlaklığı
+Geriye bıraktığı
+beyaz cüce
+Kaba kurallar: ömür M üzeri # ile, parlaklık M üzeri # ile gider. Boylar ölçekli değildir.
+şimdi
+trilyon yıldan uzun
+neredeyse sonsuza dek yanar
+# milyon yıl
+nötron yıldızı
+kara delik (olasılıkla)
+@cosmos-3.4#0
+İki kuramın buluştuğu yer
+İki uzunluğun yaklaşık eşit olduğu kütleyi bul.
+#^# kg yakınında.
+Yalnız yerçekiminin sayıldığı bir kütle bul.
+Kaldırabildiğin her şey ve fazlası.
+Kuantum uzunluğu ħ/mc
+Yerçekimi uzunluğu #Gm/c²
+Sayılan
+kuantum mekaniği
+Planck uzunluğu
+Mavi: kuantum mekaniğinin bir kütleyi ne kadar keskin yerleştirmene izin verdiği. Kırmızı: bu kütledeki kara deliğin ne kadar büyük olacağı. Planck kütlesinde, yaklaşık bir toz tanesinin ağırlığında kesişirler.
+kütle (kg)
+uzunluk: # üzeri (m)
+ikisi birden

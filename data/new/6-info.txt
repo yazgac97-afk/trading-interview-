@@ -1,0 +1,298 @@
+@book info kind=c
+T Quantum Information ¦ Kuantum Bilgi
+D1 Qubits, circuits and algorithms: how to calculate with arrows, and why it is so hard to build. ¦ Kübitler, devreler ve algoritmalar: oklarla nasıl hesap yapılır ve yapması neden bu kadar zordur.
+D2 You build every circuit yourself in the laboratory. At the end you know what quantum computers can do, and what they cannot. ¦ Her devreyi laboratuvarda kendin kurarsın. Sonunda kuantum bilgisayarların neyi yapabildiğini ve neyi yapamadığını bilirsin.
+@sec
+T Qubits and what they can do ¦ Kübitler ve yapabildikleri
+S Gates, the ban on copying, and messages nobody can read in secret. ¦ Kapılar, kopyalama yasağı ve kimsenin gizlice okuyamayacağı mesajlar.
+@lesson info-1.1
+T Gates and circuits ¦ Kapılar ve devreler
+S A quantum program is a row of turns, read from left to right like notes. ¦ Kuantum programı, notalar gibi soldan sağa okunan bir dönüşler dizisidir.
+< qm-5.2 One qubit on its globe. ¦ Küresinde tek kübit.
+< dyn-1.2 A pulse is a turn. ¦ Darbe bir dönüştür.
+P Sheet music does not make a sound. It tells the hands what to do and when. A circuit is sheet music for qubits: each line is a qubit, each box a turn, and time runs to the right. ¦ Nota kâğıdı ses çıkarmaz. Ellere ne yapacağını ve zamanını söyler. Devre, kübitlerin notasıdır: her çizgi bir kübit, her kutu bir dönüştür ve zaman sağa akar.
+F
+M H|0\rangle=\tfrac{|0\rangle+|1\rangle}{\sqrt2},\qquad\text{CNOT}\,|a,b\rangle=|a,\ a\oplus b\rangle
+Y H makes an equal mixture. CNOT flips the second qubit if the first one is one. ¦ H eşit karışım yapar. CNOT, birinci kübit bir ise ikinciyi çevirir.
+W H ; Hadamard gate, a half turn about a slanted axis ¦ Hadamard kapısı, eğik eksen çevresinde yarım dönüş
+W \oplus ; add without carrying: 1 ⊕ 1 = 0 ¦ eldesiz toplama: 1 ⊕ 1 = 0
+W a,b ; the two bits, 0 or 1 ¦ iki bit, 0 ya da 1
+L circuit n=2 pre=bell
+R Two gates make entanglement ¦ İki kapı dolanıklık yapar
+- |00\rangle\xrightarrow{H_1}\tfrac{1}{\sqrt2}(|00\rangle+|10\rangle) ## H acts on the first qubit only. ¦ H yalnız birinci kübite etki eder.
+- \xrightarrow{\text{CNOT}}\tfrac{1}{\sqrt2}(|00\rangle+|11\rangle) ## In the second term the first qubit is one, so the second flips. ¦ İkinci terimde birinci kübit birdir, ikinci çevrilir.
+- \ne(\dots)\otimes(\dots) ## It cannot be written as one state times another. The two have become one thing. ¦ Bir durum çarpı öteki diye yazılamaz. İkisi tek bir şey olmuştur.
+E Count the arrows ¦ Okları say
+- 3 qubits have $2^3=\ans{8}$ arrows. ¦ 3 kübitin $2^3=\ans{8}$ oku vardır.
+- 50 qubits have $1.13\times10^{15}$. At 16 bytes each this is about $\ans{18}$ million gigabytes. ¦ 50 kübitin $1.13\times10^{15}$. Her biri 16 bayttan yaklaşık $\ans{18}$ milyon gigabayt.
+Kl <b>X</b> flips, <b>Z</b> signs, <b>H</b> halves, <b>CNOT</b> asks first. ¦ <b>X</b> çevirir, <b>Z</b> işaretler, <b>H</b> yarılar, <b>CNOT</b> önce sorar.
+Ki A circuit is a <b>recipe that can be cooked backwards</b>. ¦ Devre, <b>tersten pişirilebilen bir tariftir</b>.
+I H, T and CNOT are enough to build every quantum computation as exactly as you like. ¦ H, T ve CNOT, her kuantum hesabını istediğin kesinlikte kurmaya yeter.
+X A gate acts on all arrows at once, but you can never read all of them. A look gives one answer. ¦ Kapı bütün oklara birden etki eder, ama hepsini asla okuyamazsın. Bakış tek cevap verir.
+> info-1.2 One thing no circuit can do. ¦ Hiçbir devrenin yapamadığı bir şey.
+Q1 How many arrows have 10 qubits? ¦ 10 kübitin kaç oku vardır? => 1024 => $2^{10}$. ¦ $2^{10}$.
+Q2 The Bell pair: what is the chance for 01? ¦ Bell çifti: 01 gelme olasılığı? => 0 => It is not in the state. ¦ Durumda yoktur.
+Q3 H on all of 4 qubits. The chance of each answer? ¦ 4 kübitin hepsine H. Her cevabın olasılığı? => 0.0625 => $1/16$. ¦ $1/16$.
+V CNOT twice in a row gives ¦ Art arda iki CNOT ne verir? => the old state ¦ eski durumu // a Bell pair ¦ Bell çiftini // always zeros ¦ hep sıfırları => $a\oplus a=0$: the flips cancel. ¦ $a\oplus a=0$: çevirmeler götürülür.
+V Which gate do you see on $|0\rangle$ by measuring at once? ¦ Hemen ölçünce $|0\rangle$ üzerinde hangi kapıyı fark edersin? => X ¦ X // Z ¦ Z // T ¦ T => Z and T change only phases there. ¦ Z ve T orada yalnız fazı değiştirir.
+N $1\oplus1\oplus1=$ ? ¦ $1\oplus1\oplus1=$ ? => 1 => Odd number of ones. ¦ Tek sayıda bir.
+@lesson info-1.2
+T No copies allowed ¦ Kopyalamak yasak
+S An unknown state cannot be copied. It can only be moved, and then the original is gone. ¦ Bilinmeyen bir durum kopyalanamaz. Yalnızca taşınabilir ve o zaman aslı gider.
+< info-1.1 Gates act on each arrow in the same way. ¦ Kapılar her oka aynı biçimde etki eder.
+< qm-5.3 Entangled pairs. ¦ Dolanık çiftler.
+P You copy files all day long. With a qubit this fails, and not because the machines are poor. In 1982 it was proved in three lines that no machine can ever do it. The proof is so short that you can keep it in your head. ¦ Bütün gün dosya kopyalarsın. Kübitte bu olmaz; nedeni makinelerin kötülüğü değildir. 1982’de hiçbir makinenin bunu asla yapamayacağı üç satırda kanıtlandı. Kanıt, aklında tutabileceğin kadar kısadır.
+F
+M U|\psi\rangle|0\rangle=|\psi\rangle|\psi\rangle\ \text{ for all }\psi\quad\text{is impossible}
+Y There is no machine that copies every state. ¦ Her durumu kopyalayan bir makine yoktur.
+W U ; any allowed machine ¦ izin verilen herhangi bir makine
+W |\psi\rangle ; the unknown state ¦ bilinmeyen durum
+L bloch th=70 ph=40
+R The proof ¦ Kanıt
+- U|0\rangle|0\rangle=|0\rangle|0\rangle,\quad U|1\rangle|0\rangle=|1\rangle|1\rangle ## Suppose it copies the two poles. ¦ İki kutbu kopyaladığını varsay.
+- U(a|0\rangle+b|1\rangle)|0\rangle=a|00\rangle+b|11\rangle ## Machines act on each part, so the mixture must give this. ¦ Makineler her parçaya etki eder; karışım bunu vermek zorundadır.
+- (a|0\rangle+b|1\rangle)^{\otimes2}=a^2|00\rangle+ab(|01\rangle+|10\rangle)+b^2|11\rangle ## But two copies would be this. The two agree only if a or b is zero. ¦ Oysa iki kopya bu olurdu. İkisi ancak a ya da b sıfırsa aynıdır.
+P Moving is allowed: this is teleportation. Ada and Ben share a Bell pair. Ada measures her unknown qubit together with her half, and calls Ben with two ordinary bits. Ben makes one of four turns and holds the state. Ada’s copy is destroyed by her measurement. ¦ Taşımak serbesttir: buna ışınlama denir. Ada ile Ben bir Bell çifti paylaşır. Ada bilinmeyen kübitini kendi yarısıyla birlikte ölçer ve Ben’i arayıp iki sıradan bit söyler. Ben dört dönüşten birini yapar ve durum onun elindedir. Ada’nınki ölçümle yok olmuştur.
+E What Ben has before the call ¦ Aramadan önce Ben’de ne var
+- The four results come with the chance $\ans{0.25}$ each. ¦ Dört sonucun her biri $\ans{0.25}$ olasılıkla gelir.
+- Without the two bits Ben’s qubit shows 0 with the chance $\ans{0.5}$, whatever was sent. So nothing travels faster than light. ¦ İki bit olmadan Ben’in kübiti, ne gönderilmiş olursa olsun $\ans{0.5}$ olasılıkla 0 gösterir. Demek ki hiçbir şey ışıktan hızlı gitmez.
+Ki <b>A fax that eats the original</b>, and needs a phone call. ¦ <b>Aslını yiyen bir faks</b>, üstüne bir de telefon gerekir.
+Kl Teleport: 1 pair + 2 bits = 1 qubit moved. Dense coding: 1 pair + 1 qubit = 2 bits sent. ¦ Işınlama: 1 çift + 2 bit = 1 kübit taşınır. Yoğun kodlama: 1 çift + 1 kübit = 2 bit gönderilir.
+I Copying would break linearity. Moving is fine, as long as the original vanishes. ¦ Kopyalamak doğrusallığı bozardı. Aslı kaybolduğu sürece taşımak serbesttir.
+X Known states may be made as often as you like. Only the unknown one cannot be copied. ¦ Bilinen durumları istediğin kadar yapabilirsin. Kopyalanamayan yalnızca bilinmeyendir.
+> info-1.3 The ban as a lock for secrets. ¦ Sırlar için kilit olarak bu yasak.
+Q1 How many ordinary bits does the teleportation of 3 qubits need? ¦ 3 kübiti ışınlamak kaç sıradan bit ister? => 6 => Two each. ¦ Her biri için iki.
+Q2 A copier for 0 and 1 is fed $\tfrac{1}{\sqrt2}(|0\rangle+|1\rangle)$. The chance that both outputs agree? ¦ 0 ve 1 kopyalayan makineye $\tfrac{1}{\sqrt2}(|0\rangle+|1\rangle)$ verilir. İki çıkışın aynı olma olasılığı? => 1 => It makes a Bell pair, not two copies. ¦ İki kopya değil, bir Bell çifti yapar.
+Q3 True copies of this state would agree in which share of the cases? ¦ Bu durumun gerçek kopyaları ne sıklıkla aynı çıkardı? => 0.5 => Two independent coins. ¦ İki bağımsız para.
+V If copying were possible, one could ¦ Kopyalamak mümkün olsaydı ne yapılabilirdi? => send messages faster than light ¦ ışıktan hızlı mesaj gönderilebilirdi // build no computers ¦ bilgisayar yapılamazdı // make energy ¦ enerji üretilebilirdi => Ben would copy his half a thousand times and see in which direction Ada measured. ¦ Ben kendi yarısını bin kez kopyalar ve Ada’nın hangi yönde ölçtüğünü görürdü.
+V Which gate does Ben apply for the result 00? ¦ 00 sonucunda Ben hangi kapıyı uygular? => none ¦ hiçbirini // X ¦ X // X and Z ¦ X ve Z => In this one case he already has the state. ¦ Bu tek durumda zaten elindedir.
+N How many bits can one qubit carry in dense coding? ¦ Yoğun kodlamada tek kübit kaç bit taşır? => 2 => With a pair shared before. ¦ Önceden paylaşılmış bir çiftle.
+@lesson info-1.3
+T A key that notices spies ¦ Casusu fark eden anahtar
+S Whoever listens must look, and whoever looks leaves traces. This gives a secret key. ¦ Dinleyen bakmak zorundadır, bakan iz bırakır. Bundan gizli bir anahtar çıkar.
+< info-1.2 An unknown state cannot be copied. ¦ Bilinmeyen durum kopyalanamaz.
+< qm-4.4 Two questions that do not go together. ¦ Birlikte sorulamayan iki soru.
+P A perfect cipher has been known for a hundred years: add a random key as long as the message, and use it once. The trouble was always how to hand over the key. In 1984 Bennett and Brassard found a way to do it in the open. ¦ Kusursuz bir şifre yüz yıldır biliniyor: mesaj kadar uzun rastgele bir anahtar ekle ve onu bir kez kullan. Sorun hep anahtarın nasıl teslim edileceğiydi. 1984’te Bennett ve Brassard bunu açıkta yapmanın bir yolunu buldu.
+F
+M |0\rangle,|1\rangle\ \ (\text{basis }+)\qquad|{+}\rangle,|{-}\rangle\ \ (\text{basis }\times)\qquad\text{spy: error}=\tfrac12\cdot\tfrac12=\tfrac14
+Y Send each bit in one of two bases. A spy who guesses the basis makes one error in four. ¦ Her biti iki tabandan birinde gönder. Tabanı tahmin eden casus dörtte bir hata yapar.
+W + ; question “upright or flat?” ¦ “dik mi yatay mı?” sorusu
+W \times ; question “slanted this way or that?” ¦ “bu yana mı, o yana mı eğik?” sorusu
+L emwave on=1 a=90 f=45
+R The protocol ¦ Protokol
+- \text{Ada: random bit, random basis} ## She sends one photon for each bit. ¦ Her bit için bir foton yollar.
+- \text{Ben: random basis} ## Half of the time it is the same as Ada’s, and then his bit is right. ¦ Yarı yarıya Ada’nınkiyle aynıdır; o zaman biti doğrudur.
+- \text{both: tell bases, not bits} ## In public. They throw away all cases with different bases. ¦ Herkesin önünde. Tabanları farklı olanları atarlar.
+- \text{compare a sample} ## No errors: the rest is a secret key. Errors of 25%: somebody has measured in between. ¦ Hata yoksa kalan gizli anahtardır. %25 hata varsa araya biri girmiştir.
+E Catch the spy ¦ Casusu yakala
+- 1000 photons. After comparing bases about $\ans{500}$ are left. ¦ 1000 foton. Tabanlar karşılaştırılınca yaklaşık $\ans{500}$ kalır.
+- They compare 20 bits. The chance that a spy stays unseen is $0.75^{20}=\ans{0.0032}$. ¦ 20 biti karşılaştırırlar. Casusun fark edilmeme olasılığı $0.75^{20}=\ans{0.0032}$.
+Ki <b>A soap bubble as an envelope</b>: whoever opens it breaks it. ¦ <b>Zarf olarak sabun köpüğü</b>: açan patlatır.
+I Safety comes from a law of nature, not from a hard sum. ¦ Güvenlik zor bir hesaptan değil, doğa yasasından gelir.
+X The key is not sent in secret and then protected. It only comes into being by comparing. ¦ Anahtar gizlice gönderilip korunmaz. Ancak karşılaştırmayla ortaya çıkar.
+= Satellites and glass fibres already carry such keys over hundreds of kilometres. ¦ Uydular ve cam lifler böyle anahtarları şimdiden yüzlerce kilometre taşıyor.
+> info-2.3 Why the old ciphers are in danger. ¦ Eski şifreler neden tehlikede.
+Q1 Ben guesses the wrong basis. With which chance is his bit right all the same? ¦ Ben yanlış tabanı seçti. Biti yine de hangi olasılıkla doğrudur? => 0.5 => A fair coin. ¦ Adil bir para.
+Q2 A spy measures only every second photon. Which error rate appears? ¦ Casus yalnız her ikinci fotonu ölçer. Hata oranı? => 0.125 => Half of 25%. ¦ %25’in yarısı.
+Q3 How many of 4000 photons are left as raw key, on average? ¦ 4000 fotondan ortalama kaçı ham anahtar olarak kalır? => 2000 => Half. ¦ Yarısı.
+V Why does the spy not simply copy each photon? ¦ Casus neden her fotonu kopyalamıyor? => unknown states cannot be copied ¦ bilinmeyen durumlar kopyalanamaz // photons are too fast ¦ fotonlar çok hızlıdır // she has no time ¦ vakti yoktur => That is the whole trick. ¦ Bütün numara budur.
+V May the two tell their bases on the phone? ¦ İkisi tabanlarını telefonda söyleyebilir mi? => yes, the photons have already been measured by then ¦ evet, o sırada fotonlar çoktan ölçülmüştür // no, that gives the key away ¦ hayır, anahtarı ele verir // only in code ¦ yalnız şifreyle => The basis alone says nothing about the bit. ¦ Taban tek başına bit hakkında bir şey söylemez.
+N $1011\oplus0110$: how many ones has the result? ¦ $1011\oplus0110$: sonuçta kaç tane bir vardır? => 3 => 1101. ¦ 1101.
+@sec
+T Algorithms ¦ Algoritmalar
+S Let wrong answers cancel. Three circuits that beat every ordinary computer. ¦ Yanlış cevapları birbirine sildir. Her sıradan bilgisayarı geçen üç devre.
+@lesson info-2.1
+T One question instead of two ¦ İki yerine tek soru
+S The first algorithm that wins. It asks about all inputs at once and lets interference answer. ¦ Kazanan ilk algoritma. Bütün girdileri birden sorar ve cevabı girişime verdirir.
+< info-1.1 Circuits. ¦ Devreler.
+< phys-3.4 Half mirrors: split, delay, compare. ¦ Yarı aynalar: böl, geciktir, karşılaştır.
+P Is a coin honest, or has it two equal sides? You must look at both sides, twice. A quantum computer looks once. It does not learn what the sides are. It learns only whether they agree, and that was the question. ¦ Bir para düzgün mü, yoksa iki yüzü aynı mı? İki yüze, iki kez bakman gerekir. Kuantum bilgisayar bir kez bakar. Yüzlerin ne olduğunu öğrenmez. Yalnız aynı olup olmadıklarını öğrenir; soru da buydu.
+F
+M |x\rangle\ \to\ (-1)^{f(x)}|x\rangle,\qquad H\,[\dots]\,H:\ \ P(0)=\left|\tfrac12\left((-1)^{f(0)}+(-1)^{f(1)}\right)\right|^2
+Y The question writes its answer into the sign. The last H compares the signs. ¦ Soru, cevabını işarete yazar. Son H işaretleri karşılaştırır.
+W f ; an unknown function that gives 0 or 1 ¦ 0 ya da 1 veren bilinmeyen fonksiyon
+W (-1)^{f(x)} ; plus for 0, minus for 1 ¦ 0 için artı, 1 için eksi
+W P(0) ; one if both values agree, zero if not ¦ değerler aynıysa bir, değilse sıfır
+L circuit n=1 pre=inter
+R Follow the signs ¦ İşaretleri izle
+- H|0\rangle=\tfrac{1}{\sqrt2}(|0\rangle+|1\rangle) ## Both inputs at once. ¦ İki girdi birden.
+- \to\tfrac{1}{\sqrt2}\left((-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle\right) ## One use of f. ¦ f’nin tek kullanımı.
+- H:\ \text{same signs}\to|0\rangle,\ \text{different}\to|1\rangle ## Exactly the second half mirror. ¦ Tam olarak ikinci yarı ayna.
+E Large inputs ¦ Büyük girdiler
+- With n bits f is either constant or half and half. An ordinary computer needs up to $2^{n-1}+1$ questions: for $n=10$ that is $\ans{513}$. ¦ n bitle f ya sabittir ya yarı yarıya. Sıradan bilgisayar $2^{n-1}+1$ soruya kadar ister: $n=10$ için $\ans{513}$.
+- The circuit needs $\ans{1}$ question. ¦ Devre $\ans{1}$ soru ister.
+Ki <b>Write the answer into the sign, then let the waves talk.</b> ¦ <b>Cevabı işarete yaz, sonra dalgaları konuştur.</b>
+Kl Every algorithm: spread out (H) → mark by phase → let them interfere → look. ¦ Her algoritma: yay (H) → fazla işaretle → giriştir → bak.
+I The gain comes from interference, not from “trying everything at once”. ¦ Kazanç “her şeyi birden denemekten” değil, girişimden gelir.
+X You do not learn $f(0)$ or $f(1)$. The circuit gives one bit, and that bit is about both. ¦ $f(0)$’ı ya da $f(1)$’i öğrenmezsin. Devre tek bit verir; o bit ikisi hakkındadır.
+> info-2.2 Mark and turn again and again: search. ¦ Tekrar tekrar işaretle ve döndür: arama.
+Q1 $f(0)=1$, $f(1)=1$. What is $P(0)$? ¦ $f(0)=1$, $f(1)=1$. $P(0)$ kaçtır? => 1 => Both minus: the same sign. ¦ İkisi de eksi: aynı işaret.
+Q2 $f(0)=0$, $f(1)=1$. What is $P(0)$? ¦ $f(0)=0$, $f(1)=1$. $P(0)$ kaçtır? => 0 => They cancel. ¦ Birbirini siler.
+Q3 $n=20$: how many questions may an ordinary computer need in the worst case? ¦ $n=20$: sıradan bilgisayar en kötü durumda kaç soru sorar? => 524289 => $2^{19}+1$. ¦ $2^{19}+1$.
+V Which part of the interferometer is f? ¦ Girişimölçerin hangi parçası f’dir? => the glass that delays one way ¦ bir yolu geciktiren cam // the lamp ¦ lamba // the detector ¦ dedektör => It changes only the phase. ¦ Yalnız fazı değiştirir.
+V Leave out the last H. What does a measurement give? ¦ Son H’yi çıkarırsan ölçüm ne verir? => a fair coin, whatever f is ¦ f ne olursa olsun adil bir para // f(0) ¦ f(0) // the right answer ¦ doğru cevap => Signs are invisible without comparison. ¦ Karşılaştırmadan işaretler görünmez.
+N How many functions from one bit to one bit exist? ¦ Bir bitten bir bite kaç fonksiyon vardır? => 4 => Two constant, two balanced. ¦ İki sabit, iki dengeli.
+@lesson info-2.2
+T Finding a needle: Grover ¦ İğneyi bulmak: Grover
+S A million boxes, one prize, about 800 steps. The arrow of the right answer is turned up bit by bit. ¦ Bir milyon kutu, tek ödül, yaklaşık 800 adım. Doğru cevabın oku azar azar büyütülür.
+< info-2.1 Mark by the sign. ¦ İşaretle belirtmek.
+< math-5.2 Mirrors and turns in a plane. ¦ Düzlemde aynalar ve dönüşler.
+P You look for a name in a phone book that is sorted by numbers. On average you read half of it. Lov Grover showed in 1996 that waves can do better: not a miracle, but the square root. ¦ Numaraya göre sıralı bir telefon rehberinde bir isim arıyorsun. Ortalama yarısını okursun. Lov Grover 1996’da dalgaların daha iyisini yapabildiğini gösterdi: mucize değil, karekök.
+F
+M \sin\theta=\frac{1}{\sqrt N},\qquad P_k=\sin^2\big((2k+1)\theta\big),\qquad k_{\text{best}}\approx\frac\pi4\sqrt N
+Y Each step turns the state by two theta towards the answer. After about pi over four root N steps it is there. ¦ Her adım durumu cevaba doğru iki teta döndürür. Yaklaşık pi bölü dört kök N adımda oradadır.
+W N ; number of boxes ¦ kutu sayısı
+W \theta ; the small angle at the start ¦ baştaki küçük açı
+W k ; steps taken ¦ atılan adım
+G k_{\text{best}} | \approx | \frac\pi4 | \sqrt N
+L circuit n=2 pre=grover
+R Two mirrors make a turn ¦ İki ayna bir dönüş yapar
+- |s\rangle=\sin\theta\,|\text{hit}\rangle+\cos\theta\,|\text{rest}\rangle ## All boxes equally: only two directions matter, the hit and the rest. ¦ Bütün kutular eşit: yalnız iki yön önemli, isabet ve kalan.
+- \text{mark: hit}\to-\text{hit} ## A mirror along “rest”. ¦ “Kalan” boyunca bir ayna.
+- \text{mirror at }|s\rangle ## Each arrow is flipped about the average of all. The marked one, now below, jumps far up. ¦ Her ok, hepsinin ortalamasına göre çevrilir. Şimdi aşağıda olan işaretli ok yükseğe sıçrar.
+- \text{two mirrors}=\text{turn by }2\theta ## As with two mirrors in a dressing room. ¦ Soyunma kabinindeki iki ayna gibi.
+E Four boxes and a million ¦ Dört kutu ve bir milyon
+- $N=4$: $\theta=30^\circ$. After one step $\sin^290^\circ=\ans{1}$. Found for sure. ¦ $N=4$: $\theta=30^\circ$. Bir adımdan sonra $\sin^290^\circ=\ans{1}$. Kesin bulunur.
+- $N=10^6$: $\frac\pi4\times1000=\ans{785}$ steps instead of 500,000 tries. ¦ $N=10^6$: 500.000 deneme yerine $\frac\pi4\times1000=\ans{785}$ adım.
+Ki <b>Push the swing, and get off at the top.</b> ¦ <b>Salıncağı it ve tepede in.</b>
+Kr One step more than best, and the chance falls again. ¦ En iyiden bir adım fazlası olasılığı yeniden düşürür.
+I Search becomes a turn in a plane. The gain is a square root, and it is proved that nobody can do better. ¦ Arama, düzlemde bir dönüşe dönüşür. Kazanç kareköktür ve daha iyisinin olamayacağı kanıtlanmıştır.
+X Grover does not look into all boxes and tell you the hit. After each run you still have one single answer. ¦ Grover bütün kutulara bakıp isabeti söylemez. Her çalıştırmadan sonra elinde yine tek bir cevap vardır.
+> info-2.3 An algorithm that wins by much more. ¦ Çok daha fazla kazandıran bir algoritma.
+Q1 How many steps for $N=10{,}000$? ¦ $N=10{,}000$ için kaç adım? => 78.5 => $\frac\pi4\times100$. ¦ $\frac\pi4\times100$.
+Q2 $N$ grows by a factor 100. By which factor do the steps grow? ¦ $N$ 100 kat büyürse adımlar kaç kat büyür? => 10 => A root. ¦ Karekök.
+Q3 $N=4$, two steps ($\sin^2150^\circ$). The chance? ¦ $N=4$, iki adım ($\sin^2150^\circ$). Olasılık? => 0.25 => Turned too far: as bad as guessing. ¦ Fazla döndü: tahmin etmek kadar kötü.
+V A key of 128 bits is searched with Grover. It is then as weak as an ordinary key of ¦ 128 bitlik anahtar Grover ile aranırsa hangi sıradan anahtar kadar zayıf olur? => 64 bits ¦ 64 bit // 127 bits ¦ 127 bit // 16 bits ¦ 16 bit => $\sqrt{2^{128}}=2^{64}$. So one doubles the key. ¦ $\sqrt{2^{128}}=2^{64}$. Çare anahtarı iki katına çıkarmaktır.
+V What does “mark” mean? ¦ “İşaretlemek” ne demek? => change the sign of the right arrow ¦ doğru okun işaretini değiştirmek // delete the wrong ones ¦ yanlışları silmek // measure it ¦ ölçmek => Its size stays the same at first. ¦ Boyu önce aynı kalır.
+N The size of each arrow at the start for $N=100$? ¦ $N=100$ için baştaki her okun boyu? => 0.1 => $1/\sqrt{100}$. ¦ $1/\sqrt{100}$.
+@lesson info-2.3
+T The beat in the numbers: Shor ¦ Sayılardaki ritim: Shor
+S Breaking a large number into factors is finding a rhythm. Waves are masters of rhythm. ¦ Büyük bir sayıyı çarpanlarına ayırmak bir ritim bulmaktır. Dalgalar ritmin ustasıdır.
+< math-6.4 Fourier: from the shape to its waves. ¦ Fourier: şekilden dalgalarına.
+< info-2.1 Interference picks the answer. ¦ Cevabı girişim seçer.
+P $15=3\times5$ is easy. For a number with 600 digits, all computers of the world together would not finish in the age of the universe. Your bank relies on that. In 1994 Peter Shor found a circuit for which it is no harder than multiplying. ¦ $15=3\times5$ kolaydır. 600 basamaklı bir sayıda dünyanın bütün bilgisayarları evrenin yaşı kadar sürede bitiremezdi. Bankan buna güvenir. 1994’te Peter Shor, bunun çarpmaktan zor olmadığı bir devre buldu.
+F
+M a^r\equiv1\ (\text{mod }N)\ \Rightarrow\ \gcd(a^{r/2}\pm1,\,N)\ \text{ divides }N,\qquad\text{QFT}|x\rangle=\frac{1}{\sqrt Q}\sum_ke^{2\pi ikx/Q}|k\rangle
+Y Find the beat r of the powers of a. Then half the beat gives the factors. ¦ a’nın kuvvetlerinin ritmi r’yi bul. Ritmin yarısı çarpanları verir.
+W r ; after how many powers the remainder is one again ¦ kaç kuvvet sonra kalanın yeniden bir olduğu
+W \text{QFT} ; the Fourier transform, done with gates ¦ kapılarla yapılan Fourier dönüşümü
+W \gcd ; greatest common divisor, quick on any computer ¦ en büyük ortak bölen, her bilgisayarda hızlı
+L circuit n=3 pre=qft
+R Factor 15 with a = 7 ¦ a = 7 ile 15’i ayır
+- 7^1,7^2,7^3,7^4,\dots\equiv7,4,13,1,\dots ## Remainders after division by 15. After four steps it starts again: $r=4$. ¦ 15’e bölümden kalanlar. Dört adımda baştan başlar: $r=4$.
+- 7^{2}-1=48,\quad7^2+1=50 ## Half of the beat, minus and plus one. ¦ Ritmin yarısı, eksi ve artı bir.
+- \gcd(48,15)=3,\quad\gcd(50,15)=5 ## And there are the factors. ¦ İşte çarpanlar.
+P Only the first line is hard. The quantum computer writes all powers at once and measures the remainder. What is left is a comb with the distance r. The Fourier transform turns a comb into sharp peaks, and from a peak you read r. ¦ Yalnız ilk satır zordur. Kuantum bilgisayar bütün kuvvetleri birden yazar ve kalanı ölçer. Geriye aralığı r olan bir tarak kalır. Fourier dönüşümü tarağı keskin tepelere çevirir; r tepeden okunur.
+E How much effort ¦ Ne kadar emek
+- A Fourier transform on n qubits needs about $n^2/2$ gates. For $n=2048$ that is about $\ans{2.1}$ million. ¦ n kübitlik Fourier yaklaşık $n^2/2$ kapı ister. $n=2048$ için yaklaşık $\ans{2.1}$ milyon.
+- An ordinary fast Fourier transform on $2^{2048}$ numbers could not even store them: there are only about $10^{\ans{80}}$ atoms in the visible universe. ¦ $2^{2048}$ sayıda sıradan hızlı Fourier onları saklayamazdı bile: görünür evrende yalnız yaklaşık $10^{\ans{80}}$ atom vardır.
+Ki <b>A song betrays its beat.</b> Fourier is the ear. ¦ <b>Şarkı ritmini ele verir.</b> Fourier kulaktır.
+I Factoring is period finding, and period finding is a Fourier transform. ¦ Çarpanlara ayırmak periyot bulmaktır, periyot bulmak da bir Fourier dönüşümüdür.
+X No machine has broken a real key this way yet. It needs thousands of clean qubits, that is, a great many noisy ones. ¦ Henüz hiçbir makine gerçek bir anahtarı böyle kırmadı. Binlerce temiz, yani çok daha fazla gürültülü kübit gerekir.
+= New ciphers that resist this circuit are already being introduced. ¦ Bu devreye dayanan yeni şifreler şimdiden kullanıma giriyor.
+> info-3.1 How to get clean qubits from noisy ones. ¦ Gürültülülerden temiz kübit nasıl yapılır.
+Q1 The beat of the powers of 2 modulo 7? ¦ 2’nin kuvvetlerinin 7’ye göre ritmi? => 3 => 2, 4, 1. ¦ 2, 4, 1.
+Q2 $2^r\equiv1$ mod 15. What is r? ¦ $2^r\equiv1$ mod 15. r kaçtır? => 4 => 2, 4, 8, 1. ¦ 2, 4, 8, 1.
+Q3 A comb of distance 8 in a register of 64. How far apart are the peaks after the Fourier transform? ¦ 64’lük kayıtta aralığı 8 olan tarak. Fourier’den sonra tepeler ne kadar aralıklıdır? => 8 => $64/8$. ¦ $64/8$.
+V Why can you not just read off the powers? ¦ Kuvvetleri neden doğrudan okuyamazsın? => a measurement gives only one of them ¦ ölçüm yalnız birini verir // they are too large ¦ çok büyüktürler // they are secret ¦ gizlidirler => The beat sits in all of them together. ¦ Ritim hepsinin bütünündedir.
+V What happens if r is odd? ¦ r tek çıkarsa ne olur? => take another a and try again ¦ başka bir a alıp yeniden dene // the number is prime ¦ sayı asaldır // the circuit breaks ¦ devre bozulur => At least half of all choices work. ¦ Seçimlerin en az yarısı işe yarar.
+N $\gcd(24,35-11)$? ¦ $\gcd(24,35-11)$? => 24 => Both are 24. ¦ İkisi de 24.
+@sec
+T Building it ¦ Yapmak
+S Errors, hardware and noise: the honest state of things. ¦ Hatalar, donanım ve gürültü: işin dürüst durumu.
+@lesson info-3.1
+T Repair without looking ¦ Bakmadan onarmak
+S You may not look at a qubit, but you may ask whether two agree. That is enough to heal errors. ¦ Kübite bakamazsın, ama ikisinin aynı olup olmadığını sorabilirsin. Hataları iyileştirmeye bu yeter.
+< info-1.2 No copies allowed. ¦ Kopyalamak yasak.
+< info-1.1 CNOT compares without telling. ¦ CNOT söylemeden karşılaştırır.
+P Three friends keep the same secret number. One of them gets it wrong. Ask each pair only “do you agree?” and you know who is wrong, although you never learn the number. ¦ Üç arkadaş aynı gizli sayıyı saklar. Biri yanlış hatırlar. Her çifte yalnız “aynı mısınız?” diye sor; sayıyı hiç öğrenmeden kimin yanıldığını bilirsin.
+F
+M a|0\rangle+b|1\rangle\ \to\ a|000\rangle+b|111\rangle,\qquad\text{ask }Z_1Z_2,\ Z_2Z_3
+Y Spread one qubit over three. Ask only whether neighbours agree. ¦ Tek kübiti üçe yay. Yalnız komşuların aynı olup olmadığını sor.
+W Z_1Z_2 ; “are 1 and 2 equal?”: plus one for yes, minus one for no ¦ “1 ile 2 aynı mı?”: evet için artı bir, hayır için eksi bir
+W a,b ; the secret; it is never read ¦ sır; hiç okunmaz
+L circuit n=3 pre=ghz
+R One flipped qubit ¦ Çevrilmiş tek kübit
+- a|100\rangle+b|011\rangle ## Qubit 1 was flipped by noise. ¦ Gürültü kübit 1’i çevirdi.
+- Z_1Z_2=-1,\quad Z_2Z_3=+1 ## Both parts give the same answers, so the question does not tell a from b. ¦ İki parça da aynı cevabı verir; soru a’yı b’den ayırmaz.
+- \text{table: }(-,+)\to1,\ (-,-)\to2,\ (+,-)\to3,\ (+,+)\to\text{none} ## The two signs name the sick one. ¦ İki işaret hastayı söyler.
+- X_1:\ a|000\rangle+b|111\rangle ## Flip it back. The secret was never touched. ¦ Geri çevir. Sırra hiç dokunulmadı.
+E Is it worth it? ¦ Değer mi?
+- Error per qubit $p=0.01$. The code fails with two or three errors: $3p^2-2p^3=\ans{0.000298}$. ¦ Kübit başına hata $p=0.01$. Kod iki ya da üç hatada bozulur: $3p^2-2p^3=\ans{0.000298}$.
+- That is $\ans{33.6}$ times better than a single qubit. ¦ Tek kübitten $\ans{33.6}$ kat iyidir.
+Ki <b>Ask about agreement, never about content.</b> ¦ <b>İçeriği değil, uyuşmayı sor.</b>
+Kl Bit flips need 3, phase flips 3 more, both together 9 qubits (Shor) or 5 at least. ¦ Bit hatası 3, faz hatası 3 daha, ikisi birden 9 kübit (Shor) ya da en az 5 ister.
+I Below a certain error rate, more qubits mean less error. Above it, more qubits only make it worse. ¦ Belli bir hata oranının altında daha çok kübit daha az hata demektir. Üstünde ise işi yalnız kötüleştirir.
+X $a|000\rangle+b|111\rangle$ is not three copies. Three copies would be $(a|0\rangle+b|1\rangle)^{\otimes3}$. ¦ $a|000\rangle+b|111\rangle$ üç kopya değildir. Üç kopya $(a|0\rangle+b|1\rangle)^{\otimes3}$ olurdu.
+= Today’s best design, the surface code, asks each qubit only about its neighbours on a chessboard. ¦ Bugünün en iyi tasarımı olan yüzey kodu, her kübite satranç tahtasındaki komşularını sorar.
+> info-3.3 Where the errors come from. ¦ Hataların nereden geldiği.
+Q1 The answers are $(+,-)$. Which qubit is sick? ¦ Cevaplar $(+,-)$. Hangi kübit hasta? => 3 => 1 and 2 agree, 2 and 3 do not. ¦ 1 ile 2 aynı, 2 ile 3 değil.
+Q2 $p=0.1$. How often does the code fail ($3p^2-2p^3$)? ¦ $p=0.1$. Kod ne sıklıkla bozulur ($3p^2-2p^3$)? => 0.028 => Still better than 0.1. ¦ Yine de 0,1’den iyi.
+Q3 At which p is the code no better than one qubit? ¦ Kod hangi p’de tek kübitten iyi değildir? => 0.5 => $3p^2-2p^3=p$. ¦ $3p^2-2p^3=p$.
+V A tiny unwanted turn by 1° happens. The check ¦ 1°’lik küçük, istenmeyen bir dönüş oldu. Denetim ne yapar? => forces it into “no error” or “full flip” ¦ onu “hata yok” ya da “tam çevrilme”ye zorlar // cannot see it ¦ onu göremez // makes it larger ¦ büyütür => The question itself makes the error digital. ¦ Sorunun kendisi hatayı basamaklı yapar.
+V Two qubits flip at once. The three-qubit code ¦ İki kübit birden çevrilirse üç kübitlik kod => heals in the wrong direction ¦ yanlış yönde onarır // heals it ¦ onarır // stops ¦ durur => It blames the healthy one. ¦ Sağlam olanı suçlar.
+N How many yes-no answers does a check of 3 qubits give? ¦ 3 kübitlik denetim kaç evet-hayır cevabı verir? => 2 => Two pairs are enough. ¦ İki çift yeter.
+@lesson info-3.2
+T What qubits are made of ¦ Kübitler neyden yapılır
+S A circuit without resistance, a floating atom, a photon. Each is good at something and bad at something else. ¦ Dirençsiz bir devre, havada duran bir atom, bir foton. Her birinin iyi ve kötü olduğu bir şey vardır.
+< dyn-1.2 Drive a two-level system with pulses. ¦ İki düzeyli sistemi darbelerle sürmek.
+< atom-2.3 Matter in one common wave. ¦ Tek ortak dalgadaki madde.
+P Nature is full of two-level systems. A good qubit must meet demands that fight each other: leave me alone, so that I live long, and react at once when I am called. ¦ Doğa iki düzeyli sistemlerle doludur. İyi bir kübit birbiriyle çekişen istekleri karşılamalıdır: uzun yaşayayım diye beni rahat bırak ve çağırınca hemen cevap ver.
+F
+M \text{gates in a lifetime}=\frac{T_2}{t_{\text{gate}}},\qquad E_{01}\ne E_{12}
+Y What counts is how many gates fit into the life of the qubit. And the steps of the ladder must be unequal. ¦ Önemli olan kübitin ömrüne kaç kapı sığdığıdır. Bir de merdivenin basamakları eşit olmamalıdır.
+W T_2 ; how long the phase survives ¦ fazın ne kadar yaşadığı ; s
+W t_{\text{gate}} ; length of one pulse ¦ bir darbenin süresi ; s
+W E_{01},E_{12} ; first and second step ¦ birinci ve ikinci basamak ; eV
+L cone j=0.5 i=0
+P <b>Superconducting circuits</b> are tiny springs of current. A Josephson contact makes the steps unequal, so a pulse can pick 0 and 1. Gates take tens of nanoseconds, lives some tens to hundreds of microseconds. <b>Trapped ions</b> are perfect twins by nature. They live for seconds or longer, but gates take microseconds. <b>Neutral atoms</b> sit in rows of light, many at a time. <b>Photons</b> live for ever and hardly notice each other, which is the trouble. <b>Spins in silicon</b> are small and could use the factories of chips. ¦ <b>Üstün iletken devreler</b> akımdan yapılmış minik yaylardır. Josephson eklemi basamakları eşitsiz yapar; darbe 0 ile 1’i seçebilir. Kapılar onlarca nanosaniye, ömür onlarca ile yüzlerce mikrosaniye sürer. <b>Tuzaklanmış iyonlar</b> doğuştan kusursuz ikizdir. Saniyelerce ya da daha uzun yaşar, ama kapılar mikrosaniyeler ister. <b>Nötr atomlar</b> ışıktan sıralarda, çok sayıda durur. <b>Fotonlar</b> sonsuza dek yaşar ve birbirini neredeyse hiç fark etmez; dert de budur. <b>Silisyumdaki spinler</b> küçüktür ve çip fabrikalarını kullanabilir.
+R Why a plain spring is no qubit ¦ Sıradan yay neden kübit olamaz
+- E_1-E_0=E_2-E_1=\hbar\omega ## In a spring all steps are equal. ¦ Yayda bütün basamaklar eşittir.
+- \text{pulse}:\ 0\to1\to2\to\dots ## A pulse that lifts 0 to 1 also lifts 1 to 2 and so on. ¦ 0’ı 1’e çıkaran darbe 1’i de 2’ye çıkarır, böyle gider.
+- E_J\cos\varphi\approx E_J\left(1-\tfrac12\varphi^2+\tfrac1{24}\varphi^4\right) ## The Josephson contact is a spring with a fourth power. The upper steps get smaller. ¦ Josephson eklemi dördüncü kuvveti olan bir yaydır. Üst basamaklar küçülür.
+E Compare ¦ Karşılaştır
+- Circuit: $T_2=100$ µs, gate 25 ns: $\ans{4000}$ gates. ¦ Devre: $T_2=100$ µs, kapı 25 ns: $\ans{4000}$ kapı.
+- Ion: $T_2=1$ s, gate 20 µs: $\ans{50000}$ gates, but 800 times slower. ¦ İyon: $T_2=1$ s, kapı 20 µs: $\ans{50000}$ kapı, ama 800 kat yavaş.
+Ki <b>A hermit with a telephone</b>: alone, but quick to answer. ¦ <b>Telefonlu bir münzevi</b>: yalnız, ama çabuk cevap veren.
+I Unequal steps to address it, silence to keep it, coupling to use it. No material wins in all three. ¦ Seslenmek için eşitsiz basamak, korumak için sessizlik, kullanmak için bağ. Hiçbir malzeme üçünde birden kazanmaz.
+X The number of qubits alone says little. Ten good ones beat a hundred poor ones. ¦ Kübit sayısı tek başına az şey söyler. On iyi kübit yüz kötüsünü yener.
+> info-3.3 What eats the phase. ¦ Fazı ne yer.
+Q1 $T_2=200$ µs, gate 40 ns. How many gates? ¦ $T_2=200$ µs, kapı 40 ns. Kaç kapı? => 5000 => $200{,}000/40$. ¦ $200{,}000/40$.
+Q2 A qubit at 5 GHz: which temperature has the same energy ($h f/k_B$, 0.048 K per GHz)? ¦ 5 GHz’lik kübit: hangi sıcaklık aynı enerjidedir ($h f/k_B$, GHz başına 0,048 K)? => 0.24 => So it is cooled to 0.01 K. ¦ Bu yüzden 0,01 K’e soğutulur.
+Q3 The second step is 0.2 GHz smaller than the first of 5 GHz. At which frequency would the wrong jump 1→2 happen? ¦ İkinci basamak, 5 GHz’lik birinciden 0,2 GHz küçük. Yanlış sıçrama 1→2 hangi frekanstadır? => 4.8 => A clean pulse must avoid it. ¦ Temiz bir darbe bundan kaçınmalıdır.
+V Why are ions so equal? ¦ İyonlar neden bu kadar aynıdır? => they are the same atom, made by nature ¦ doğanın yaptığı aynı atomdur // they are polished ¦ cilalanmışlardır // they are cold ¦ soğukturlar => Circuits come from a factory and differ a little. ¦ Devreler fabrikadan çıkar ve biraz farklıdır.
+V Why must superconducting qubits be so cold? ¦ Üstün iletken kübitler neden bu kadar soğuk olmalı? => heat would lift them from 0 to 1 by itself ¦ ısı onları kendiliğinden 0’dan 1’e çıkarırdı // wires would melt ¦ teller erirdi // cold is quieter for ears ¦ soğuk kulağa daha sessizdir => $k_BT$ must be far below the step. ¦ $k_BT$ basamaktan çok küçük olmalıdır.
+N Which level number must a qubit never visit? The lowest such number. ¦ Kübitin asla uğramaması gereken en küçük düzey numarası? => 2 => 0 and 1 are the qubit. ¦ 0 ile 1 kübittir.
+@lesson info-3.3
+T Noise, and what can be done today ¦ Gürültü ve bugün yapılabilenler
+S Every gate loses a little. The product of many small losses decides everything. ¦ Her kapı biraz kaybettirir. Her şeye çok sayıda küçük kaybın çarpımı karar verir.
+< dyn-3.3 The corners of $\rho$ fade. ¦ $\rho$’nun köşeleri solar.
+< info-3.1 Repair costs many qubits. ¦ Onarım çok kübite mal olur.
+P Whisper a sentence through a row of a hundred people. If everyone is right 99 times in 100, what comes out at the end? The right sentence in only 37 of 100 tries. A quantum circuit is such a row. ¦ Bir cümleyi yüz kişilik bir sırada kulaktan kulağa fısılda. Herkes yüzde 99 doğruysa sonda ne çıkar? Doğru cümle, 100 denemenin yalnız 37’sinde. Kuantum devresi böyle bir sıradır.
+F
+M F\approx(1-\epsilon)^{G}\approx e^{-\epsilon G}
+Y The chance of a clean run falls exponentially with the number of gates. ¦ Temiz bir çalışmanın olasılığı kapı sayısıyla üstel olarak düşer.
+W \epsilon ; error of one gate ¦ tek kapının hatası
+W G ; number of gates ¦ kapı sayısı
+W F ; share of runs without any error ¦ hatasız çalışmaların payı
+G F | \approx | (1-\epsilon)^{G} | \approx | e^{-\epsilon G}
+L circuit n=2 pre=bell noise=0.1
+R Two ways to forget ¦ Unutmanın iki yolu
+- \rho_{11}\to\rho_{11}e^{-t/T_1} ## The qubit falls from 1 to 0 and gives its energy away. ¦ Kübit 1’den 0’a düşer ve enerjisini verir.
+- \rho_{01}\to\rho_{01}e^{-t/T_2} ## The world learns the phase. The corners fade. ¦ Dünya fazı öğrenir. Köşeler solar.
+- T_2\le2T_1 ## Whoever falls also loses the phase. The other way round this is not so. ¦ Düşen fazını da kaybeder. Tersi doğru değildir.
+E How deep can you go? ¦ Ne kadar derine inilebilir?
+- $\epsilon=0.001$: $F$ is one half after $\ln2/0.001=\ans{693}$ gates. ¦ $\epsilon=0.001$: $F$, $\ln2/0.001=\ans{693}$ kapıdan sonra yarıya iner.
+- For $10^{10}$ gates one needs $\epsilon$ near $10^{-\ans{10}}$. Only error correction gets there. ¦ $10^{10}$ kapı için $\epsilon$ yaklaşık $10^{-\ans{10}}$ olmalı. Oraya yalnız hata düzeltme götürür.
+P So the honest picture: small circuits work today and can already be too large for a full check by ordinary computers. Large algorithms such as Shor’s wait for corrected qubits. The first useful tasks will probably be the ones nature does anyway: molecules and materials. ¦ Dürüst resim şudur: küçük devreler bugün çalışıyor ve sıradan bilgisayarların tam denetleyemeyeceği kadar büyük olabiliyor. Shor gibi büyük algoritmalar düzeltilmiş kübitleri bekliyor. İlk yararlı işler büyük olasılıkla doğanın zaten yaptıkları olacak: moleküller ve malzemeler.
+Ki <b>Whisper down the line.</b> Fewer people or better ears. ¦ <b>Kulaktan kulağa.</b> Ya daha az kişi ya daha iyi kulak.
+Kl $T_1$: falls. $T_2$: forgets. ¦ $T_1$: düşer. $T_2$: unutur.
+I Noise sets the depth, and correction lifts the limit at the price of many qubits for one. ¦ Derinliği gürültü belirler; düzeltme, bir kübit için birçok kübit bedeliyle sınırı kaldırır.
+X More speed does not always help. Faster pulses are wider in frequency and hit wrong levels. ¦ Daha hızlı olmak hep iyi değildir. Hızlı darbeler frekansta geniştir ve yanlış düzeylere çarpar.
+> qm-5.6 Where all of this began: the leaking secret. ¦ Hepsinin başladığı yer: sızan sır.
+Q1 $\epsilon=0.01$ and 50 gates. F? ¦ $\epsilon=0.01$, 50 kapı. F? => 0.605 => $0.99^{50}$. ¦ $0.99^{50}$.
+Q2 F shall be 0.9 for 1000 gates. Which ε ($0.105/1000$), in units of $10^{-4}$? ¦ 1000 kapıda F 0,9 olsun. ε ($0.105/1000$) kaç $10^{-4}$? => 1.05 => $\ln(1/0.9)=0.105$. ¦ $\ln(1/0.9)=0.105$.
+Q3 $T_1=60$ µs. The largest possible $T_2$, in µs? ¦ $T_1=60$ µs. Mümkün olan en büyük $T_2$ kaç µs? => 120 => $2T_1$. ¦ $2T_1$.
+V You average over many noisy runs. The wrong share ¦ Gürültülü birçok çalışmanın ortalamasını alırsan yanlış pay => stays, but it is known more exactly ¦ kalır, ama daha kesin bilinir // vanishes ¦ kaybolur // grows ¦ büyür => Averaging removes scatter, not bias. ¦ Ortalama saçılmayı giderir, sapmayı değil.
+V What is a fair test of a claim “quantum computer beats supercomputer”? ¦ “Kuantum bilgisayar süper bilgisayarı geçti” iddiası için adil sınav nedir? => compare with the best known ordinary method ¦ bilinen en iyi sıradan yöntemle karşılaştırmak // count the qubits ¦ kübitleri saymak // ask the maker ¦ üreticiye sormak => Ordinary methods get better, too. ¦ Sıradan yöntemler de iyileşir.
+N 100 gates with 1% error each: F in percent? ¦ Her biri %1 hatalı 100 kapı: F yüzde kaç? => 36.6 => $0.99^{100}$. ¦ $0.99^{100}$.

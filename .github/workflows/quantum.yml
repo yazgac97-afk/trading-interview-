@@ -1,0 +1,84 @@
+name: Quantum from Zero
+
+# This branch holds only Quantum from Zero (its first home is quantum/ in trader-math-options-lab). Every push: builds the app from the
+# source, checks that the signed APK in apk/ holds exactly this app, uses it on an emulated phone, packs and starts the Windows program
+# on Windows, and only then publishes both. The newest Trading Interview stays the "Latest" release.
+on:
+  push:
+    branches: [quantum-from-zero]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - name: The app from the source, and the same app in the signed APK
+        run: |
+          (cd lab && npm ci && npm test && npm run build) && git diff --exit-code base/www/lab.js
+          python3 tools/fix1.py && python3 tools/pics.py && python3 tools/build.py --strict
+          VER=$(node -p "require('./package.json').version"); cp "apk/Quantum-from-Zero-$VER.apk" Quantum-signed.apk
+          for f in $(cd out/app/www && find . -type f); do unzip -p Quantum-signed.apk "assets/www/${f#./}" | cmp - "out/app/www/$f"; done
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); "$BT/apksigner" verify --print-certs Quantum-signed.apk | grep -qi 4e9bb1f03bbf233c9d4aaa65d4e4b5b355b635120e37b8f9b357ecda67810015
+          "$BT/aapt" dump badging Quantum-signed.apk | grep -q "versionName='$VER'"
+      - uses: actions/upload-artifact@v4
+        with: { name: app, path: out/app }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Start and use it on an emulated phone
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash test/android.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: phone, path: shots }
+
+  windows:
+    needs: android
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: app, path: out/app }
+      - run: cd win && npm ci --ignore-scripts && node node_modules/electron/install.js && node pack.mjs
+      - name: Start and use the program on Windows
+        run: cd win && node start.mjs "../out/win/Quantum from Zero/Quantum from Zero.exe" ../shots --ignore-gpu-blocklist --enable-unsafe-swiftshader
+      - name: Icon, version and pictures
+        shell: pwsh
+        run: |
+          $e = Resolve-Path "out/win/Quantum from Zero/Quantum from Zero.exe"; $i = (Get-Item $e).VersionInfo; "$($i.ProductName) $($i.ProductVersion) $($i.CompanyName)"
+          $v = (Get-Content package.json -Raw | ConvertFrom-Json).version; if ($i.ProductVersion -ne $v) { exit 1 }
+          Add-Type -AssemblyName System.Drawing; $b = [System.Drawing.Icon]::ExtractAssociatedIcon($e).ToBitmap(); $b.Save("$PWD/shots/0-icon.png")
+          foreach ($f in Get-ChildItem shots/*.png) { $m = [System.Drawing.Image]::FromFile($f); $k = [math]::Min(1, 900 / $m.Width); $s = New-Object System.Drawing.Bitmap $m, ([int]($m.Width * $k)), ([int]($m.Height * $k)); $t = New-Object IO.MemoryStream; $s.Save($t, [System.Drawing.Imaging.ImageFormat]::Jpeg); "PIC $($f.Name) $([Convert]::ToBase64String($t.ToArray()))" }
+          New-Item -ItemType Directory rel | Out-Null; Push-Location out/win; 7z a -tzip -mx=9 "../../rel/Quantum-from-Zero-$v-Windows.zip" "Quantum from Zero" | Select-Object -Last 2; Pop-Location; Get-ChildItem rel
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: rel }
+
+  release:
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: windows, path: rel }
+      - env: { GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}' }
+        run: |
+          VER=$(node -p "require('./package.json').version"); TAG="quantum-from-zero-v$VER"; cp "apk/Quantum-from-Zero-$VER.apk" rel/; ls -l rel; sha256sum rel/*
+          gh release delete "$TAG" --repo "$REPO" --yes --cleanup-tag || true
+          gh release create "$TAG" rel/* --repo "$REPO" --target "${{ github.sha }}" --latest=false --title "Quantum from Zero $VER (Windows, Android)" \
+            --notes "Telefon: Quantum-from-Zero-$VER.apk dosyasını indirip aç; eskisinin üstüne kurulur, ilerleme kalır. Windows: Quantum-from-Zero-$VER-Windows.zip dosyasını indir, klasörün tamamını çıkar, içindeki Quantum from Zero.exe dosyasını aç. Dersler internetsiz çalışır. Kişisel kullanım içindir."

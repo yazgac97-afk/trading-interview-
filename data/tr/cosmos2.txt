@@ -1,0 +1,243 @@
+# cosmos-3.1
+Genişleyen evren
+Bütün galaksiler bizden kaçıyor. Özel olduğumuz için değil. Uzayın kendisi büyüyor.
+Daha uzun dalga daha kırmızıdır.
+Planck eğrisi. Evrenin kendisi ona göre parlar.
+Edwin Hubble 1929’da galaksilerin uzaklıklarını renkleriyle karşılaştırdı. Ne kadar uzaksa o kadar kırmızı. Kırmızı şu demektir: dalgalar gerilmiş. Bütün galaksiler uzaklaşıyor ve iki kat uzak, iki kat hızlı demek.
+Bir patlamanın merkezinde miyiz? Hayır. Fırındaki üzümlü keki düşün. Her üzüme göre ötekilerin hepsi uzaklaşır, uzaktakiler daha hızlı. <b>Merkez yoktur. Büyüyen hamurdur.</b>
+Hubble yasası
+Hız, Hubble sabiti çarpı uzaklıktır. Bir artı kırmızıya kayma, dalganın gerilmesidir.
+bir galaksinin uzaklaşma hızı
+km/s
+Hubble sabiti, her megaparsek (3,26 milyon ışık yılı) için yaklaşık 70 km/s
+km/s/Mpc
+uzaklık
+Mpc
+kırmızıya kayma. §1: uzay o zamandan beri iki katına çıkmış
+saf sayı
+Filmi geri sar
+Bugün her şey uzaklaşıyorsa önceden daha yakındı. Hepsi ne zaman tek yerdeydi? Uzaklık bölü hız; uzaklık sadeleşir.
+§1 milyar yıl.
+Bu kadar basit bir tahmin, kesin değer olan 13,8 milyar yılın yakınına düşüyor. Hız zamanla değişti, ama sapmalar neredeyse birbirini götürüyor.
+Daha yakın, daha sıcak da demektir.
+Dalgası kısa ışık daha sıcak ışıktır. Başlangıçta her yerde birden sıcak, yoğun bir hâl vardı: <b>büyük patlama</b>. <i>Uzayın içinde</i> bir patlama değil; hesaplayabildiğimiz kadar geriye, <i>uzayın</i> büyümesinin başlangıcı.
+En eski ışık
+Evren ilk 380.000 yıl boyunca parlayan bir sisti. Sonra 3000 kelvine soğudu, elektronlarla çekirdekler atom oldu ve ışığın yolu birden açıldı. Hâlâ yolda; 1100 kat gerilmiş, bugün 2,7 kelvinde: <b>kozmik mikrodalga ardalan ışıması</b>. Şimdiye kadar ölçülmüş en kusursuz Planck eğrisidir.
+Başlangıçtan sonraki süre
+Ne oldu
+saniyenin milyonda biri
+kuarklar proton ve nötron olarak birleşti
+ilk dakikalar
+ilk çekirdekler: hidrojen ve helyum
+380.000 yıl
+ilk atomlar; ışık serbest kaldı
+birkaç 100 milyon yıl
+ilk yıldızlar
+9,2 milyar yıl
+Güneş ve Dünya
+13,8 milyar yıl
+bunu okuyorsun
+Örnek: Sıcaklık ve uzaklık
+Bir galaksi 200 Mpc uzakta. §1 km/s.
+O zaman 3000 K, bugün 2,725 K. §1 kat gerilmiş.
+Ardalan ışıması en çok hangi dalga boyunda parlar? §1 m, bir milimetre: mikrodalga.
+<b>Üzümlü kek</b>: üzümler hamurun içinde ilerlemez, aralarındaki hamur büyür.
+~§1: “<b>V</b>arılmaz <b>H</b>anlar <b>d</b>ağılır”: v, H, d.
+İki kat uzak, iki kat hızlı: düz bir doğrudan ibaret.
+Uzay genişler, bu yüzden uzak ışık gerilmiş ve kızarmış gelir. Geri sarılınca 13,8 milyar yıl önceki sıcak bir başlangıca götürür.
+Atomlar, insanlar ve güneş sistemi birlikte büyümez. Bağlı olan bir arada kalır. Büyüyen, galaksi kümelerinin <i>arasındaki</i> uzaydır.
+Ne kadar hızlı büyüdüğü içinde ne olduğuna bağlıdır.
+656 nm’lik bir çizgi 1312 nm’de geliyor. §1 kaçtır?
+§1, demek ki §2.
+Bir galaksi 3500 km/s ile kaçıyor. Kaç Mpc uzaktadır (§1)?
+§1 Mpc.
+Büyük patlama nerede oldu?
+galaksimiz Samanyolu’nun merkezinde
+evrenin kenarında
+her yerde, senin oturduğun yerde de
+önceden boş olan bir uzayın tek bir noktasında
+O zaman bütün yerler birbirine yakındı. İçine patlanacak bir dışarı yoktu.
+Işıkla neden başlangıçtan 380.000 yıl sonrasından daha geriyi göremeyiz?
+ondan önce evren opak bir sisti
+ondan önce evrenin hiçbir yerinde foton yoktu
+teleskoplarımız bunun için hâlâ fazla küçük
+fazla soğuktu
+Serbest elektronlar her fotonu saçıyordu. Kütleçekim dalgalarıyla belki bir gün daha geriye bakılabilir.
+Bir galaksi ışığını yollayalı beri uzay dört kat büyüdü. Kırmızıya kayması §1 kaçtır?
+§1, demek ki §2.
+# cosmos-3.2
+Karanlık madde ve karanlık enerji
+Bütün atomlar, yıldızlar ve gezegenler birlikte yüzde beştir. Öteki 95’in ne olduğunu kimse bilmiyor.
+Yörünge hızından kütle okunur. Burada hesap tutmaz.
+Genişleme yavaşlamalıydı. Hızlanıyor.
+Vera Rubin 1970’lerde galaksilerin kenarındaki yıldızların ne kadar hızlı gittiğini ölçtü. Gezegenlerdeki kuralı bekliyordu: ne kadar dışarıda, o kadar yavaş. Buldukları: <b>kenara kadar her yerde eşit hızlı</b>. Galaksilerin dağılması gerekirdi. Ya orada yerçekimi başka türlü işliyor ya da görülebilenden çok daha fazla kütle var.
+Yörünge hızı kütleyi söyler
+r yarıçapı içindeki kütle, v kare çarpı r bölü G’dir.
+yörüngenin içindeki, görünen görünmeyen bütün kütle
+kg
+§1 uzaklığındaki yörünge hızı
+Düz bir eğri ne demektir
+Newton’un yörüngesi. Kütlenin (neredeyse) tamamı ortadaysa §1 dışarı doğru §2 gibi düşmelidir.
+Ölçülen: §1 sabit.
+Binlerce galaksi için gözlem budur.
+Demek ki neredeyse hiç yıldız kalmayan yerde bile kütle dışarı doğru büyümeye devam eder. Her galaksiyi karanlık bir hale sarar.
+Başka izler de aynı şeyi söyler: galaksi kümeleri ışığı yıldızlarının izin verdiğinden daha çok saptırır. Ardalan ışımasındaki desen de yalnız karanlık maddeyle uyar. Parlamaz, ışık soğurmaz, kendi içinden geçer. Belki bilinmeyen bir parçacıktır. İnsanlar onu onlarca yıldır yerin derinliklerinde ve LHC’de arıyor. <b>Şimdiye kadar hiçbir şey.</b>
+Karanlık enerji
+1998’de iki ekip, yerçekiminin genişlemeyi ne kadar yavaşlattığını ölçmek istedi. Mum olarak parlaklığı bilinen patlayan yıldızları kullandılar. Mumlar <i>fazla sönüktü</i>, yani fazla uzaktı. <b>Genişleme hızlanıyor.</b> Onu süren şeye karanlık enerji denir. En basit açıklama: boş uzayın kendisinin, seyrelmeyen bir enerjisi vardır.
+Pay
+Ne
+sıradan madde: atomlar, yıldızlar, sen
+karanlık madde
+karanlık enerji
+Karanlık enerji gerçekten sabit mi? Milyonlarca galaksiyi ölçen DESI projesi 2025’te onun zayıfladığına dair ipuçları bildirdi. Temmuz 2026’nın yeni verileri basit resme yine daha iyi uyuyor. Şu an dürüst cevap: <b>açık</b>.
+Örnek: Samanyolu’nu tart
+Güneş merkezin çevresinde §1 m uzakta §2 m/s ile döner. §3 kg. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Güneş kütlesi olarak: §1. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> Yalnız bizim yörüngemizin içinde yüz milyar Güneş.
+Dört kat dışarıda hız yaklaşık aynıdır. Demek ki, neredeyse hiç yıldız kalmadığı hâlde, oradaki kütle §1 katıdır.
+<b>Gece bir atlıkarınca</b>: yalnız lambaları görürsün. Ama ne kadar hızlı döndüklerinden bütünün ne kadar ağır olması gerektiğini bilirsin.
+<b>5 – 27 – 68</b>: toplam 100. “Tanıdığın <b>5</b> parmak, yüzü kapalı <b>27</b> kart, hâlâ kutuda <b>68</b> kart.”
+Kenarda hız, içeride çok kütle demektir.
+Galaksilerin hareketi, sıradan maddenin beş katı karanlık maddeyi ele verir. Karanlık enerji denen bir şey de uzayı giderek hızlı açar. İkisinin de ne olduğu açıktır.
+Karanlık madde ile karanlık enerji bambaşka iki şeydir. Biri toplar, öteki dağıtır. Aynı olan yalnız bilgisizliğimizdir.
+Fiziğin en büyük açık sorularından ikisi.
+Bütün kütle merkezde olsaydı 9 kat uzaktaki hız nasıl olurdu?
+İçerideki hızın §1 katı.
+Karanlık madde sıradan maddenin kaç katıdır (%5’e karşı %27)?
+Vera Rubin ne buldu?
+çok dışarıdaki yıldızlar, güneş sistemindeki gibi, çok daha yavaştır
+galaksiler sağlam bir tekerlek gibi tek parça döner
+galaksilerin merkezi yoktur
+çok dışarıdaki yıldızlar içeridekiler kadar hızlı döner
+Düz dönme eğrisi karanlık maddenin en açık işaretlerinden biridir.
+Karanlık enerjinin kanıtı nedir?
+kendi galaksimizdeki yıldızlar dışarı doğru gider
+uzak süpernovalar beklenenden sönüktür
+Ay uzaklaşıyor
+galaksilerde beklenenden çok daha fazla toz vardır
+Daha sönük, daha uzak demektir: genişleme hızlanmıştır.
+Evrenin içeriğinin yüzde kaçı sıradan madde <i>değildir</i>?
+# cosmos-3.3
+Yıldızların hayatı
+Kanındaki her demir atomu, Güneş doğmadan önce ölmüş bir yıldızda yapıldı.
+Kaynaşma demire kadar tırmanır ve orada biter.
+Ölü yıldızları dışarlama ilkesi ayakta tutar.
+Bu bile yetmezse ...
+Yıldız, milyarlarca yıl süren bir kavgadır. Yerçekimi onu ezmek ister. İçeriden gelen ısı geri iter. Yakacak bir şey oldukça kavga berabere gider. Sonra ne olacağı tek bir sayıya bağlıdır: <b>ne kadar ağır olduğuna</b>.
+Doğduğundaki kütle
+Yazgısı
+Güneş gibi
+kırmızı dev → Dünya büyüklüğünde <b>beyaz cüce</b>
+yaklaşık 8 Güneş’ten çok
+süpernova → şehir büyüklüğünde <b>nötron yıldızı</b>
+çok daha ağır
+süpernova → <b>kara delik</b>
+Bir yıldız ne kadar yaşar?
+Yaklaşık on milyar yıl çarpı Güneş cinsinden kütlenin eksi iki buçuğuncu kuvveti.
+Güneş kütlesi biriminde kütle (⊙ Güneş’in eski işaretidir)
+saf sayı
+ömür, kaba bir kural
+yıl
+Ağırlar neden genç ölür
+Yakıt §1 ile orantılıdır.
+İki kat kütle, iki kat hidrojen.
+Işıma gücü yaklaşık §1 gibi büyür.
+Gözlem; kuram da doğrular. Daha ağır bir yıldızın kendini taşıması için içinin çok daha sıcak olması gerekir. Kaynaşma da tünellemeye dayandığı için sıcaklığa şiddetle tepki verir.
+Stok bölü tüketim. On Güneş kütleli bir yıldızın on katı vardır ve üç bin kat hızlı yakar.
+Sondan sonra
+Güneş yakıtını bitirince elektronları o kadar sıkışana dek büzülür ki onu <b>Pauli’nin dışarlama ilkesi</b> durdurur: bir beyaz cüce. Bir yıldızı bir kuantum kuralı ayakta tutar. 1,4 Güneş kütlesinin üstünde bu bile yetmez (Chandrasekhar bunu 19 yaşında, İngiltere’ye giden gemide hesapladı). Elektronlar protonların içine bastırılır ve bir <b>nötron yıldızı</b> kalır: 20 km genişliğinde, bir çay kaşığı milyarlarca ton çeken bir çekirdek maddesi küresi.
+Büyük kütleli yıldızlarda kaynaşma demire kadar sürer. Sonra bir anda durur. Çekirdek bir saniyeden kısa sürede çöker, dış katmanlar uçar: bir <b>süpernova</b>. Böyle patlamalarda ve nötron yıldızları çarpıştığında ağır elementler, örneğin altın yapılır. Külden yeni yıldızlar, gezegenler, kan çıkar.
+Örnek: Güneş’in sayıları
+Güneş saniyede 4,26 milyon tonu ışığa çevirir. 10 milyar yılda (§1 s): §2 kg. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Kütlesine oranla: §1. Binde bir bile değil.
+10 Güneş kütleli bir yıldız §1 yıl yaşar. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> Güneş’in şimdiki yaşına art arda yüzden çok böyle ömür sığar.
+<b>Mum ve meşale</b>: küçük olan bütün gece dayanır, büyük olan alevlenir ve biter.
+Kalıntılar, hafiften ağıra: <b>beyaz cüce, nötron yıldızı, kara delik</b>: ayakta tutan <b>elektronlar, nötronlar, hiçbir şey</b>.
+Daha ağır daha kısa demektir, demek ki eksi üs.
+Yıldız yerçekimini ısıyla dengeler. Ne kadar yaşayacağına ve ne kalacağına kütlesi karar verir: beyaz cüce, nötron yıldızı ya da kara delik.
+Yıldızlar ateş gibi “yanmaz”. İşin içinde oksijen yoktur. Çekirdekler kaynaşır ve bu milyon kat çok verir.
+4 Güneş kütleli bir yıldız kurala göre kaç milyon yıl yaşar?
+§1: 312,5 milyon yıl.
+Güneş 4,6 milyar yıldır parlıyor. 10 milyardan kaç milyar yıl kaldı?
+Bir beyaz cücenin daha da çökmesini ne önler?
+içinde hâlâ süren kaynaşmanın ısısı
+elektronlarının dışarlama ilkesi
+büzülmüş yıldızın hızlı dönüşü
+karanlık enerji
+Orada artık hiçbir şey yanmaz. Yalnızlar mutlak sıfırda bile mesafelerini korur.
+Büyük kütleli bir yıldızda kaynaşma neden demirde biter?
+demir çekirdekleri manyetiktir ve buluşmadan birbirini iter
+demir bir metaldir
+yıldızın hiçbir yerinde hidrojen kalmamıştır, yalnız hidrojen kaynaşabilir
+demirden sonra kaynaşma enerji vermez, enerjiye mal olur
+Demir bağlanma eğrisinin zirvesindedir.
+25 Güneş kütleli bir yıldız: ömrü kurala göre Güneş’inkinden kaç kat kısadır?
+# cosmos-3.4
+Kuantum kütleçekimi: açık soru
+İki kuram dünyayı kusursuz anlatır. Her biri ötekiyle çelişir. Kenara hoş geldin.
+Uzay-zaman pürüzsüzdür ve enerjinin nerede olduğuna tepki verir.
+Ama enerji üst üste binmede burada <i>ve</i> orada olabilir.
+İki kuramın birden gerektiği kara delikler.
+Üst üste binmede bir elektron al: biraz solda, biraz sağda. Enerjisi uzay-zamanı büker. <b>Ama nerede?</b> Solda mı, sağda mı? Genel göreliliğin “ikisi de” için bir sözü yoktur. Tek ve belirli bir uzay-zaman ister. Kuantum mekaniği bunu vermeyi reddeder.
+Genellikle fark edilmez. Atomlarda yerçekimi, gezegenlerde kuantum mekaniği önemsizdir. Yalnız bir şeyin hem minicik <i>hem</i> aşırı ağır olduğu yerde ikisi de sayılır: kara deliklerin merkezinde ve en başta.
+İkisinin buluştuğu ölçek
+Planck uzunluğu, h-bar G bölü c küpün köküdür.
+Planck uzunluğu
+kuantum mekaniğinin imzası
+yerçekiminin imzası
+N·m²/kg²
+göreliliğin imzası
+Tek bir düşünceyle bul
+§1 büyüklüğünde bir şeyi görmek için §2 enerjisi gerekir.
+Hızlandırıcılar dersi. İnce ayrıntı, çok enerji.
+Bu enerjinin kütlesi §1’dir, demek ki bir Schwarzschild yarıçapı vardır: §2.
+Enerji uzayı büker. Çoğunu küçük bir noktaya sıkıştır, ne olacağını biliyorsun.
+§1 için, <i>tam bakmak istediğin yerde</i> bir kara delik oluşur.
+O zaman yaklaşık 1’lik bir çarpan dışında §1. Daha çok enerji yalnız deliği büyütür. <b>Planck uzunluğunun altında “daha küçük” anlamını yitiriyor gibidir.</b> Belki uzay dipte pürüzsüz değildir.
+Elimizdeki tek köprü
+Stephen Hawking 1974’te kuantum alanlarını bir kara deliğin yanına koydu. Kara deliklerin Planck’ın fırını gibi <b>parladığı</b> ortaya çıktı:
+Bir kara deliğin sıcaklığı
+Sıcaklık, h-bar c küp bölü sekiz pi G M k B’dir.
+sıcaklık. Büyük delikler soğuktur
+kütle
+kg
+tek formülde bütün fizik: kuantum, görelilik, yerçekimi, ısı
+Yavaşça buharlaşır. Ya sonra? İçine düşmüş her şey: onların bilgisi yok mu oldu? Kuantum mekaniği asla der, görelilik omuz silker. Bu <b>bilgi paradoksu</b> elli yıldır fiziği uğraştırıyor.
+Fikir
+Özü
+Durumu
+Sicim kuramı
+Parçacıklar titreşen minik sicimlerdir. Titreşimlerden biri gravitondur.
+Zarif ve zengin. Şimdiye kadar sınanmadı
+Döngü kuantum kütleçekimi
+Uzayın kendisi en küçük döngülerden oluşur.
+Şimdiye kadar sınanmadı
+Ortaya çıkan uzay-zaman
+Uzay ve zaman dolanıklıktan doğar.
+Genç, heyecan verici, tamamlanmamış
+Örnek: Kenardaki sayılar
+Planck uzunluğu: §1 m. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Ona göre bir proton: §1. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> Planck uzunluğunun yanında proton, senin yanında dokuz bin ışık yılı gibidir.
+Bir Güneş kütleli kara deliğin sıcaklığı: §1 K. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> Evrenin ardalanından soğuk. Hâlâ verdiğinden çoğunu alır.
+§1: hâlâ anlamı olan, <b>merdivenin en küçük basamağı</b>.
+“<b>Mağarada, üç kuyruklu yıldızın üstünde kemer ve dev</b>”: §1.
+Üç harf, üç kuram: §1 kuantum, §2 yerçekimi, §3 görelilik. Üçünün tek formülde durduğu yerde bilginin kenarındasın.
+§1, §2 ve §3’den uzunluk yapmanın <i>tek</i> yolu vardır. Birimleri dene.
+Genel görelilik belirli bir uzay-zaman ister, kuantum mekaniği üst üste binmelere izin verir. Planck uzunluğunda ikisi birden geçerli olmalıydı ve nasıl olacağını kimse bilmiyor.
+“Her şey sicimdir”, “çoklu evren kanıtlandı”: böyle cümleler bilimin önünden koşar. Fikirler arasında karar veren bir deney henüz yoktur.
+Bir terazi ve iki kefeyle başladın. Bir an geri dön ve ne kadar yol aldığına bak.
+Bir kara deliğin kütlesi on kat. Sıcaklığı kaç katıdır?
+Işık Planck uzunluğunu Planck zamanında alır. §1 s biriminde kaçtır?
+Kuantum mekaniği ile genel görelilik neden birbirine uymaz?
+biri belirli bir uzay-zaman ister, öteki enerjinin yerinin üst üste binmesine izin verir
+ikisinden biri deneylerle çürütüldü, ama hangisi olduğunda henüz kimse anlaşamadı
+biri gerçek, öteki karmaşık sayılarla yazılır ve bunlar karıştırılamaz
+ikisinde de fazla harf vardır
+İkisi de kendi alanında parlak biçimde doğrulanmıştır. Bu kadar zor yapan da budur.
+Bir kuantum kütleçekimi kuramında hangi sabitler görünmelidir?
+yalnız §1
+§1 ve §2
+§1, §2 ve §3
+yalnız §1
+Her biri üç büyük fikirden birini temsil eder.
+Dört kuvvetten kaçının kanıtlanmış bir kuantum kuramı vardır?
+Güçlü, elektromanyetik, zayıf: 3. Dördüncüsü birini bekliyor.

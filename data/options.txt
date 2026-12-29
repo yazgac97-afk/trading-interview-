@@ -1,0 +1,118 @@
+math-1.1/1|1=the mass multiplied by the number ⟦e⟧
+math-1.3/0|0=It is right, because both sides contain kilograms and metres|2=It is right as long as the speed is measured in metres per second
+math-1.4/1|0=the number ⟦\psi⟧ multiplied by the number ⟦x⟧, as in ordinary algebra|3=the slope of the graph of ⟦\psi⟧ at the place ⟦x⟧
+math-1.5/1|1=divide the left side by 5|2=add 7 on both sides of it
+math-2.1/1|0=⟦\pi⟧, about 3.14|2=360, as in degrees
+math-2.2/1|0=the one with the largest amplitude|2=the one with the longest period of all
+math-2.3/1|0=because the tension of the string allows only one frequency|3=because only one wave speed is allowed on it
+math-3.1/0|0=where the curve crosses the zero line|3=only at ⟦x=0⟧, in the origin
+math-3.3/1|0=what is ⟦x⟧ multiplied by the number ⟦e⟧?|1=what is the slope of ⟦e^x⟧ at ⟦x⟧?
+math-3.4/0|1=the acceleration|2=the average speed
+math-3.5/0|0=they swing like ⟦\sin(3x)⟧ and ⟦\cos(3x)⟧, forever|1=they are straight lines with the slope 3
+math-3.5/1|1=because ⟦k⟧ is a constant and not a function of ⟦x⟧|3=because the equation contains a minus sign
+math-4.1/0|0=it turns it by 180°, so that it becomes negative|2=it doubles its length and keeps its direction
+math-4.3/1|1=because ⟦\theta⟧ is an angle, and angles have no length|0=because ⟦i⟧ is smaller than one and holds the growth back
+math-5.2/0|0=it swaps the two parts of every arrow|2=it turns every arrow by 90°
+math-5.3/0|0=it makes every arrow longer than before|2=half of its numbers are zero
+math-5.5/1|1=a length, in nanometres|2=a density, in 1/nm
+phys-1.1/0|0=a constant velocity|1=your position
+phys-1.2/0|0=slowly comes to a stop, as there is no push|2=stops at once
+phys-1.3/0|1=the hot gas pushes against the space behind the rocket and finds a hold there|2=the gas pushes against the Earth, however far away it is
+phys-1.4/0|0=rolls over the hill, only more slowly than on level ground|1=stops on the slope and stays there for good
+phys-1.5/1|0=twice as long, as the way is longer|3=four times as long
+phys-1.6/1|0=energy, the joule|1=the force
+phys-2.1/0|2=planets are far too heavy to be moved by electricity|3=gravity gets stronger with distance and electricity weaker
+phys-2.2/0|0=they repel each other at every distance|1=the electron moves more slowly than when it is alone
+phys-2.5/1|0=doubles too, because the average energy doubles|3=is halved
+qm-1.1/0|0=they are reflected by the walls and cannot be absorbed by the oven at all|1=short waves move too slowly to take part in the exchange of heat
+qm-1.1/1|1=light travels through space as a stream of small particles|3=short waves cannot exist inside a hot oven at all
+qm-1.2/1|0=the special theory of relativity of 1905|2=the famous relation ⟦E=mc^2⟧ between mass and energy
+qm-1.3/0|0=their atoms move too slowly to mix the colours|2=the air filters out the other colours of their light
+qm-1.3/1|0=equally far apart, like a ladder|1=further and further apart
+qm-1.4/0|1=electrons are brighter, so more of them arrive at each spot|2=electrons are smaller than photons, so they fit into finer gaps
+qm-2.1/1|0=the exact place where the electron is, before anybody has looked for it there|2=how much of the electron’s charge sits at the place ⟦x⟧ at this moment
+qm-2.2/1|1=the particle has no energy at this point|2=the particle is standing still there
+qm-2.3/0|1=through one very careful measurement|2=through measuring the same copy again
+qm-2.4/0|1=its position is measured with much better instruments|3=the relation holds only for charged particles, such as electrons
+qm-2.4/1|1=the nucleus repels it as soon as it comes too close to it|2=it circles so fast that it is thrown outwards all the time
+qm-3.1/0|0=the one with the first derivative in time|1=the one with ⟦V(x)⟧ in front of ⟦\psi⟧
+qm-3.1/1|0=by chance, a little in each moment|2=in sudden quantum jumps from state to state
+qm-3.2/0|0=it moves on a circle, but too slowly to give off light that we could measure|2=it does radiate, but it takes the same amount of light back in at once
+qm-3.2/1|0=electrons are particles, and particles are countable|2=the potential itself is made of steps
+qm-3.4/1|1=one single wave with one wavelength|2=the electron, along the crest of a wave
+qm-3.5/1|0=less energy, it paid for the wall|2=more energy than it had
+qm-3.6/0|0=they move apart, those of the box are equally spaced|2=they get closer together towards the top, as in an atom
+qm-4.1/0|2=the two states are the same state, written with two names|3=the energy of both states is zero, so nothing can be measured
+qm-4.2/0|0=because the wave function itself is always a real number|3=because ⟦\hbar⟧ is a real number and a common factor
+qm-4.3/1|0=for all states that are normalised|3=for states with ⟦\langle A\rangle=0⟧
+qm-4.4/0|0=first ⟦\hat x⟧ acts on ⟦\psi⟧, then ⟦\hat p⟧|2=both act on ⟦\psi⟧ at the same time
+qm-4.4/1|0=instruments always have a limited precision|2=light pushes the electron during the look
+qm-5.1/0|0=one sharp spot in the middle|3=a spot for each atom’s own tilt
+qm-5.1/1|1=it is up as well|3=it is zero
+qm-5.2/0|0=are one and the same state, since a sign in front of a part can never be measured|1=give different chances for 0 and 1, so a single reading is enough to tell them apart
+qm-5.2/1|0=processors that switch at a much higher clock frequency|3=a memory that stores infinitely many bits in each qubit
+qm-5.3/0|2=⟦|0\rangle⟧, we only do not know it|0=⟦|1\rangle⟧, whatever the other one is
+qm-5.3/1|0=the particles themselves travel more slowly than light|2=the entanglement breaks before the other side can read it
+qm-5.4/0|1=quantum mechanics is right, and every measurement changes the state of both particles|3=the detectors catch every particle, and the source sends out only perfect pairs
+qm-5.5/1|1=the electrons repel each other electrically, and that is enough|3=they move too fast to come close to it
+qm-5.6/0|0=it chooses one of the possibilities and deletes the others|1=it switches Schrödinger’s equation off for large things
+qm-5.6/1|0=the predictions they make for the experiments that have been done so far|2=the energies they give for the hydrogen atom and other small atoms
+atom-1.1/0|0=that gold atoms are hard balls that fill the whole space|2=that the electrons are heavy enough to throw them back
+atom-1.2/0|1=from Bohr’s rule for circular orbits, which has to be put in by hand first|3=from the mass of the proton, which is a whole multiple of the electron’s
+atom-1.2/1|0=twice as deep|3=half as deep as before
+atom-1.3/1|1=the energy of the electron in it|2=the number of electrons that fit in
+atom-1.4/0|0=they have the same number of shells around the nucleus|2=their nuclei contain the same number of neutrons
+atom-1.4/1|0=the atoms would become larger and larger, and chemistry would be much richer|2=every shell would hold one electron only, so all elements would be metals
+atom-1.5/0|0=it is started by a collision, and no light is needed to set it off|2=the new photon has twice the energy of the passing one
+atom-1.5/1|0=yes, once more than half of the atoms are up|1=yes, but only in a gas that is thin enough
+atom-2.1/0|1=its two nuclei are too heavy to be held together by a pair of electrons|3=its electrons all have the same spin, so none of them can sit in the lower state
+atom-2.1/1|0=its greatest density of electrons|3=half of the density of one atom
+atom-2.2/0|0=it contains no electrons that could take up any light|3=its atoms are so far apart that light slips through
+atom-2.2/1|1=rises, because the atoms tremble more|2=stays the same, as in glass
+atom-2.3/0|0=a pair is twice as heavy and therefore moves more slowly|1=the charges of the two electrons cancel in a pair
+part-1.1/0|0=different elements|2=the same nucleus with a different charge
+part-1.1/1|1=neutrons are negative and cancel some of the protons|2=neutrons are lighter, so the nucleus saves energy with them
+part-1.2/0|1=at hydrogen, the lightest|2=at uranium, the heaviest
+part-1.3/0|0=it throws out two protons and two neutrons in one piece, and becomes lighter by four units|3=an electron that was sitting inside the nucleus all the time is set free
+part-1.3/1|1=the older one, because it has less time left|2=the younger one, because it is less stable
+part-1.4/0|0=iron nuclei are too heavy to be brought together|2=iron has no neutrons left to give away
+part-1.4/1|0=close to 0|2=just over 2
+part-2.1/0|0=all six quarks and the electrons|2=protons, neutrons and neutrinos
+part-2.2/0|1=otherwise the electric repulsion between the two up quarks would tear the proton apart|3=otherwise they would all have the same mass and could not be told apart in a detector
+part-2.2/1|0=from the masses of the three quarks that are inside it|3=from the Higgs field alone, as for the electron
+part-2.3/0|0=they fly at nearly the speed of light|3=their electric charge is far too small for it
+part-2.3/1|1=that they fly faster than light|3=that they carry a small charge
+part-2.4/0|1=the positron is the antiparticle of the proton, with the same mass|2=the positron is a proton that has lost its neutrons on the way
+part-2.4/1|0=antimatter falls upwards, so it left the region in which we live long ago|3=matter is a little more stable, and all of the antimatter decayed into light
+part-2.5/0|2=they are too small for their differences to be seen|3=they were all made at one moment, in the big bang
+part-2.5/1|0=the field does not exist in this region of space|1=absolute nothingness, with an energy of exactly zero
+part-2.6/0|1=it moves too fast to be slowed down|2=it is its own antiparticle
+part-2.7/0|0=momentum is not conserved in collisions at such high energies|3=one of the two protons had more quarks than the other one
+force-1.1/0|0=the strong force between the nuclei of the chair and of your body|2=gravity, because it pulls the chair upwards towards you
+force-1.2/0|0=the photon is very fast|2=charges are never screened
+force-1.2/1|1=add the squares of all diagrams, one after the other|2=take only the diagram with the largest number of vertices
+force-2.1/0|1=it is larger, so the results have fewer zeros behind the decimal point|3=it is an exact whole number, while the other has to be measured
+force-2.1/1|0=photons are heavy, so more than one of them hardly ever appears|1=there is only a single diagram for each process
+force-2.2/0|0=gluons have a large mass, photons have none|1=gluons are slower than light
+force-2.3/0|0=hold protons and neutrons together inside a nucleus|1=reach endlessly far, because its messengers have no mass
+force-2.3/1|0=the strong force is the same for protons and neutrons|2=electrons from beta decay have no spin at all
+force-3.1/0|0=energy|3=the mass
+force-3.1/1|0=the energy would not be conserved|1=spin would be the only thing kept
+force-3.2/0|1=the photon was made earlier, when the Higgs field was still switched on|2=the photon moves at the speed of light, and speed takes away its mass
+cosmos-1.3/0|0=its length would shrink to nothing before it gets there|2=the light in front of it would push it back
+cosmos-2.1/0|1=the pull of the Earth ends before it reaches the Moon, so nothing makes it fall|2=the pull of the Sun and the pull of the Earth cancel exactly at the place of the Moon
+cosmos-2.1/1|0=falls to a half of it|3=stays the same
+cosmos-2.2/0|0=you are certainly in empty space, far away from every star, because you would feel gravity|1=there is no gravity where you are, because otherwise you would be pressed to the floor
+cosmos-2.2/1|2=photons do have a small mass, which the Sun attracts|3=the hot air around the Sun deflects it like a lens
+cosmos-2.3/1|0=a little bluer|2=a little slower
+cosmos-2.4/1|0=he hits the hard surface of the hole and is crushed at once|1=he sees time stand still and never gets inside
+cosmos-2.5/0|1=because a single one is too small to hold such a long wave in its arms|2=so that one of them can send out the wave and the other one can receive it
+cosmos-2.5/1|0=the black holes fly towards us, and the tone is raised as with a siren|3=the detector warms up while the wave passes through its mirrors
+cosmos-3.1/0|0=at the centre of the Milky Way, our galaxy|3=at one point in a space that was empty before
+cosmos-3.1/1|1=there were no photons anywhere in the universe before|2=our telescopes are still too small for that
+cosmos-3.2/0|0=stars far out are much slower, as in the solar system|1=galaxies turn like a solid wheel, all in one piece
+cosmos-3.2/1|0=stars in our own galaxy move outwards|3=galaxies contain far more dust than expected
+cosmos-3.3/0|0=the heat of the fusion that still goes on in it|2=the fast rotation of the shrunken star
+cosmos-3.3/1|0=iron nuclei are magnetic and push each other away before they meet|2=there is no hydrogen left anywhere in the star, and only hydrogen can fuse
+cosmos-3.4/0|1=one of the two has been disproved by experiments, but nobody has agreed on which one yet|2=one is written with real numbers and the other with complex numbers, and these cannot be mixed
+cosmos-3.4/1|1=only ⟦\hbar⟧ and ⟦c⟧, not ⟦G⟧|0=only ⟦G⟧, since it is gravity

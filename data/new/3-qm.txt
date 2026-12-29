@@ -1,0 +1,332 @@
+@add qm
+@sec
+T Wave mechanics completed ¦ Dalga mekaniğini tamamlamak
+S The experiments that leave no way out, and the wells, needles and ladders that every physicist knows by heart. ¦ Kaçış bırakmayan deneyler ve her fizikçinin ezbere bildiği kuyular, iğneler ve merdivenler.
+@lesson qm-6.1
+T Light hits like a ball: Compton ¦ Işık top gibi çarpar: Compton
+S An X-ray bounces off an electron and comes back redder. Only a particle with momentum can do that. ¦ Bir X ışını elektrona çarpıp daha kırmızı geri döner. Bunu ancak momentumu olan bir parçacık yapabilir.
+< qm-1.2 Light gives its energy in portions. Do the portions also push? ¦ Işık enerjisini porsiyon porsiyon verir. Porsiyonlar iter mi de?
+< cosmos-1.3 Energy, momentum and mass in one triangle. ¦ Enerji, momentum ve kütle tek üçgende.
+P Throw a tennis ball at a football. The football rolls away and the tennis ball comes back slower. In 1923 Arthur Compton did the same with X-rays and electrons. The light came back with a longer wave: it had paid for the push. ¦ Bir tenis topunu futbol topuna at. Futbol topu yuvarlanır, tenis topu daha yavaş döner. Arthur Compton 1923’te aynısını X ışınları ve elektronlarla yaptı. Işık daha uzun dalgayla döndü: itmenin bedelini ödemişti.
+F
+M \lambda'-\lambda=\frac{h}{m_ec}\,(1-\cos\theta)
+Y The wave grows by the Compton length times one minus cosine theta. ¦ Dalga, Compton uzunluğu çarpı bir eksi kosinüs theta kadar uzar.
+W \lambda'-\lambda ; how much longer the light comes back ¦ ışığın ne kadar uzayarak döndüğü ; m
+W \frac{h}{m_ec} ; the Compton length of the electron, 2.43 pm ¦ elektronun Compton uzunluğu, 2,43 pm ; m
+W \theta ; the angle by which the light turns ¦ ışığın saptığı açı
+G \lambda'-\lambda | = | \frac{h}{m_ec} | (1 | - | \cos\theta)
+L scatter k=3 hard=1
+R Two conservation laws do it all ¦ İki korunum yasası yeter
+- \vec p_e=\vec p-\vec p\,' ## Momentum is kept: the electron takes what the light has lost. ¦ Momentum korunur: ışığın kaybettiğini elektron alır.
+- p_e^2=p^2+p'^2-2pp'\cos\theta ## Square it. That is the cosine rule in the triangle of arrows. ¦ Karesini al. Oklar üçgenindeki kosinüs kuralı.
+- \sqrt{p_e^2c^2+m^2c^4}=pc-p'c+mc^2 ## Energy is kept. Light has $E=pc$. ¦ Enerji korunur. Işık için $E=pc$.
+- mc\,(p-p')=pp'(1-\cos\theta) ## Square the energy line and subtract: nearly everything cancels. ¦ Enerji satırının karesini al ve çıkar: neredeyse hepsi götürülür.
+- \frac1{p'}-\frac1p=\frac{1-\cos\theta}{mc} ## Divide by $pp'$. With $p=h/\lambda$ this is the formula. ¦ $pp'$’ye böl. $p=h/\lambda$ ile formül çıkar.
+E Straight back ¦ Dümdüz geri
+- At $\theta=180^\circ$: $1-\cos\theta=\ans{2}$. ¦ $\theta=180^\circ$’de $1-\cos\theta=\ans{2}$.
+- The shift is $2\times2.426=\ans{4.852}$ pm. For X-rays of 71 pm that is 7%, for green light one part in 100,000. ¦ Kayma $2\times2.426=\ans{4.852}$ pm. 71 pm’lik X ışınında %7, yeşil ışıkta yüz binde bir.
+Ki <b>Billiards with light.</b> The white ball comes back tired, that is redder. ¦ <b>Işıkla bilardo.</b> Beyaz top yorgun, yani daha kırmızı döner.
+Kr Check the ends: no turn, no loss. Straight back, twice the Compton length. ¦ Uçları denetle: sapma yoksa kayıp yok. Dümdüz geri dönüşte iki Compton uzunluğu.
+I A photon carries the momentum $p=h/\lambda$ and gives part of it away like any ball. ¦ Foton $p=h/\lambda$ momentumunu taşır ve her top gibi bir kısmını verir.
+X The shift does not depend on the wavelength. What changes is how much of the wave it is. ¦ Kayma dalga boyuna bağlı değildir. Değişen, dalganın ne kadarına denk geldiğidir.
+> qm-6.2 The atom answers in portions too, even to electrons. ¦ Atom da porsiyonlarla cevap verir, elektronlara bile.
+Q1 The shift at 90°, in pm? ¦ 90°’deki kayma kaç pm? => 2.43 => $\cos90^\circ=0$. ¦ $\cos90^\circ=0$.
+Q2 The shift at 60°, in pm? ¦ 60°’deki kayma kaç pm? => 1.213 => Half of 2.426. ¦ 2,426’nın yarısı.
+Q3 A photon of 10 pm turns by 180°. What is its new wavelength, in pm? ¦ 10 pm’lik bir foton 180° sapıyor. Yeni dalga boyu kaç pm? => 14.85 => $10+4.85$. ¦ $10+4.85$.
+V Why is the shift not seen with visible light? ¦ Kayma görünen ışıkta neden fark edilmez? => a few picometres are nothing against 500 nm ¦ birkaç pikometre 500 nm’nin yanında hiçtir // visible light has no momentum ¦ görünen ışığın momentumu yoktur // electrons do not feel it ¦ elektronlar onu duymaz => The shift is there, just far too small. ¦ Kayma vardır, yalnızca çok küçüktür.
+V Light bounces off a whole atom instead of one electron. The shift is ¦ Işık tek elektron yerine bütün bir atoma çarparsa kayma => thousands of times smaller ¦ binlerce kat küçüktür // the same ¦ aynıdır // larger ¦ büyüktür => The mass stands below. ¦ Kütle paydadadır.
+N In units of $h/m_ec$: the largest possible shift? ¦ $h/m_ec$ biriminde mümkün olan en büyük kayma? => 2 => At 180°. ¦ 180°’de.
+@lesson qm-6.2
+T Atoms take only whole meals: Franck and Hertz ¦ Atomlar yalnız tam öğün yer: Franck ve Hertz
+S Electrons run through mercury vapour. Again and again, at every 4.9 volts, they suddenly lose everything. ¦ Elektronlar cıva buharının içinden koşar. Her 4,9 voltta bir, ansızın her şeylerini kaybederler.
+< qm-1.3 Levels seen in light. Now without any light. ¦ Işıkta görülen düzeyler. Şimdi hiç ışık olmadan.
+< phys-2.2 A volt gives an electron one electronvolt. ¦ Bir volt elektrona bir elektronvolt verir.
+P You doubt that atoms have levels? Then do not ask light, ask with fists. In 1914 Franck and Hertz pushed electrons through mercury vapour and raised the voltage slowly. The current rose, and at 4.9 volts it fell. Then it rose, and fell at 9.8. ¦ Atomların düzeyleri olduğuna inanmıyor musun? O zaman ışığa değil, yumruğa sor. 1914’te Franck ve Hertz elektronları cıva buharından geçirdi ve gerilimi yavaşça artırdı. Akım yükseldi, 4,9 voltta düştü. Sonra yükseldi ve 9,8’de yine düştü.
+F
+M eU=n\,\Delta E
+Y At n times the step energy, every electron has lost its energy for the n-th time. ¦ Basamak enerjisinin n katında her elektron enerjisini n’inci kez kaybeder.
+W U ; the voltage at a dip ¦ akımın düştüğü gerilim ; V
+W \Delta E ; the first step of the atom, 4.9 eV for mercury ¦ atomun ilk basamağı, cıvada 4,9 eV ; eV
+W n ; how many atoms one electron has hit with success ¦ bir elektronun başarıyla çarptığı atom sayısı
+G eU | = | n | \Delta E
+L orbital a=0 b=2 in=70
+R Reading the curve ¦ Eğriyi okumak
+- E_e<\Delta E ## Too weak: the electron bounces off without loss. The atom is far heavier and takes next to nothing. ¦ Çok zayıf: elektron kayıpsız seker. Atom çok daha ağırdır, neredeyse hiçbir şey almaz.
+- E_e=\Delta E ## Enough: the atom takes the whole step, the electron stands still and does not reach the end. ¦ Yeterli: atom bütün basamağı alır, elektron durur ve sona ulaşamaz.
+- E_e\text{ again from }0 ## With more voltage it speeds up once more and can lose a second step further on. ¦ Daha çok gerilimle yeniden hızlanır ve ilerde ikinci basamağı kaybedebilir.
+E The light that must follow ¦ Ardından gelmesi gereken ışık
+- The atom gives the 4.9 eV back as light: $\lambda=1240/4.9=\ans{253}$ nm. ¦ Atom 4,9 eV’yi ışık olarak geri verir: $\lambda=1240/4.9=\ans{253}$ nm.
+- The third dip lies at $\ans{14.7}$ V. ¦ Üçüncü düşüş $\ans{14.7}$ V’tadır.
+P Exactly this ultraviolet line was found. Two quite different questions, with electrons and with light, got the same answer. ¦ Tam da bu morötesi çizgi bulundu. Elektronla ve ışıkla sorulan iki bambaşka soru aynı cevabı aldı.
+Ki A <b>vending machine</b>: it takes 4.90 or nothing. No change, no credit. ¦ Bir <b>otomat</b>: 4,90 alır ya da hiçbir şey. Para üstü yok, veresiye yok.
+I The levels belong to the atom, not to the light. Anything that brings the exact step can lift it. ¦ Düzeyler ışığa değil atoma aittir. Tam basamağı getiren her şey onu yükseltebilir.
+X The electron may bring more than the step and keep the rest. A photon may not: it is taken whole or not at all. ¦ Elektron basamaktan fazlasını getirip kalanını saklayabilir. Foton yapamaz: ya bütün alınır ya hiç.
+= Street lamps, neon signs and the first lasers are driven by such blows. ¦ Sokak lambaları, neon tabelalar ve ilk lazerler böyle çarpmalarla çalışır.
+> qm-3.2 Why there are levels at all. ¦ Düzeylerin neden var olduğu.
+Q1 At which voltage does the second dip lie for mercury? ¦ Cıvada ikinci düşüş kaç voltta? => 9.8 => $2\times4.9$. ¦ $2\times4.9$.
+Q2 Neon has dips 18.7 V apart. Which wavelength would the direct light have, in nm? ¦ Neonda düşüşler 18,7 V aralıklı. Doğrudan ışığın dalga boyu kaç nm olurdu? => 66.3 => $1240/18.7$. ¦ $1240/18.7$.
+Q3 An electron with 7 eV hits a mercury atom and lifts it. How many eV does it keep? ¦ 7 eV’lik elektron bir cıva atomuna çarpıp onu yükseltir. Kendisine kaç eV kalır? => 2.1 => $7-4.9$. ¦ $7-4.9$.
+V Why do the electrons lose nothing below 4.9 eV? ¦ 4,9 eV’nin altında elektronlar neden bir şey kaybetmez? => the atom has no level it could be lifted to ¦ atomun yükselebileceği bir düzey yoktur // they miss the atoms ¦ atomları ıskalarlar // mercury is a liquid ¦ cıva sıvıdır => Half a step does not exist. ¦ Yarım basamak yoktur.
+V What did the experiment add to the spectral lines? ¦ Deney, tayf çizgilerine ne ekledi? => levels without the help of light ¦ ışığın yardımı olmadan düzeyleri // the mass of mercury ¦ cıvanın kütlesini // the speed of light ¦ ışığın hızını => An independent witness is worth more than ten friends. ¦ Bağımsız bir tanık on dosttan değerlidir.
+N Up to 30 V, how many mercury dips are there? ¦ 30 V’a kadar cıvada kaç düşüş vardır? => 6 => $30/4.9=6.1$. ¦ $30/4.9=6.1$.
+@lesson qm-6.3
+T See it without touching it ¦ Dokunmadan görmek
+S One photon, two ways, and a bomb that explodes at a touch. You can still find out that it is there. ¦ Tek foton, iki yol ve dokununca patlayan bir bomba. Yine de orada olduğunu öğrenebilirsin.
+< phys-3.4 The table with two half mirrors. ¦ İki yarı aynalı masa.
+< qm-1.5 One electron at a time interferes with itself. ¦ Tek tek giden elektron kendisiyle girişir.
+P A box may contain a bomb so touchy that a single photon sets it off. Look inside and you die. In 1993 Elitzur and Vaidman asked: can you know that a working bomb is there without any light touching it? The answer is yes. ¦ Bir kutuda tek bir fotonun patlattığı kadar hassas bir bomba olabilir. İçine bakarsan ölürsün. 1993’te Elitzur ve Vaidman sordu: hiçbir ışık dokunmadan orada çalışan bir bomba olduğunu bilebilir misin? Cevap evet.
+F
+M P_1=\left|\tfrac12+\tfrac12\right|^2=1,\qquad P_2=\left|\tfrac12-\tfrac12\right|^2=0
+Y Both ways open: the arrows agree at detector 1 and cancel at detector 2. ¦ İki yol açık: oklar dedektör 1’de uyuşur, dedektör 2’de birbirini siler.
+W \tfrac12 ; the arrow of one way after two half mirrors ¦ iki yarı aynadan sonra bir yolun oku
+W P_1,P_2 ; chance to click at each detector ¦ her dedektörün ötme olasılığı
+L optics ph=0 b2=1 bomb=1 rate=40
+R Now block one way ¦ Şimdi bir yolu kapat
+- P(\text{bomb})=\tfrac12 ## After the first half mirror the photon is found in the blocked way half of the time. Bang. ¦ İlk yarı aynadan sonra foton yarı yarıya kapalı yolda bulunur. Patlar.
+- \text{else: only one way is left} ## No bang means: the state is now the other way alone. ¦ Patlama yoksa durum artık yalnızca öteki yoldur.
+- P_1=P_2=\tfrac14 ## The second half mirror splits this one way. Nothing is left to cancel it. ¦ İkinci yarı ayna bu tek yolu böler. Onu silecek bir şey kalmamıştır.
+P So whenever detector 2 clicks, you know that the way was blocked, and the photon has not been there. The mere chance to be caught has left a mark. ¦ Demek ki dedektör 2 ne zaman öterse yolun kapalı olduğunu bilirsin, üstelik foton oraya gitmemiştir. Yalnızca yakalanma olasılığı bile iz bırakmıştır.
+E Search until you know ¦ Öğrenene kadar ara
+- A click at 1 (one quarter) tells nothing, so you send another photon. In the end a bomb is found alive with $\frac{1/4}{1/4+1/2}=\ans{0.333}$. ¦ 1’deki ötüş (dörtte bir) bir şey söylemez, yeni bir foton yollarsın. Sonunda bomba sağ bulunur: $\frac{1/4}{1/4+1/2}=\ans{0.333}$.
+- With cleverer mirrors this share can come as near to $\ans{1}$ as you like. ¦ Daha akıllı aynalarla bu pay $\ans{1}$’e istediğin kadar yaklaşır.
+Ki <b>The dog that did not bark.</b> What could have happened, and did not, changes the state. ¦ <b>Havlamayan köpek.</b> Olabilecekken olmayan şey durumu değiştirir.
+I A blocked way matters even if nobody takes it, because it removes an arrow from the sum. ¦ Kapalı bir yol, kimse oradan geçmese de önemlidir; çünkü toplamdan bir oku çıkarır.
+X The photon did not “feel the bomb from afar”. No force acted. The sum had one term less. ¦ Foton “bombayı uzaktan hissetmedi”. Hiçbir kuvvet etkimedi. Toplamda bir terim eksikti.
+> qm-5.6 Where a trace of the way is left, the stripes go. ¦ Yolun izi nerede kalırsa çizgiler orada kaybolur.
+Q1 Bomb in place. How many of 1000 photons end in detector 2 on average? ¦ Bomba yerinde. 1000 fotondan ortalama kaçı dedektör 2’ye ulaşır? => 250 => One quarter. ¦ Dörtte biri.
+Q2 No bomb, but the glass delays one way by 90°. What is $P_2$? ¦ Bomba yok, ama cam bir yolu 90° geciktiriyor. $P_2$ kaçtır? => 0.5 => $\sin^245^\circ$. ¦ $\sin^245^\circ$.
+Q3 The first mirror sends only 10% into the blocked way, the second one is matched. What is the chance of a bang? ¦ İlk ayna kapalı yola yalnız %10 yollar. Patlama olasılığı? => 0.1 => The share that is found there. ¦ Orada bulunan pay.
+V Detector 2 clicks. What do you know for sure? ¦ Dedektör 2 öttü. Kesin olarak ne biliyorsun? => one of the ways was blocked ¦ yollardan biri kapalıydı // the photon hit the bomb ¦ foton bombaya çarptı // both ways were open ¦ iki yol da açıktı => With both open it never clicks. ¦ İkisi açıkken hiç ötmez.
+V The bomb is a dud: light passes through it unchanged. What does the table show? ¦ Bomba bozuk: ışık içinden değişmeden geçiyor. Masa ne gösterir? => all photons at detector 1 ¦ bütün fotonlar dedektör 1’de // a quarter at detector 2 ¦ dörtte biri dedektör 2’de // half and half ¦ yarı yarıya => A dud leaves no trace, so both arrows are there. ¦ Bozuk bomba iz bırakmaz, iki ok da oradadır.
+N Bomb in place: chance for detector 1? ¦ Bomba yerinde: dedektör 1’in olasılığı? => 0.25 => The open way, split once more. ¦ Açık yol, bir kez daha bölünmüş.
+@lesson qm-6.4
+T Chance flows like water ¦ Olasılık su gibi akar
+S If the chance grows here, it must have come from next door. ψ has a current. ¦ Olasılık burada artıyorsa yandan gelmiş olmalı. ψ’nin bir akımı vardır.
+< qm-2.2 $|\psi|^2$ says where. ¦ $|\psi|^2$ nerede olduğunu söyler.
+< qm-3.1 Schrödinger’s equation says how ψ changes. ¦ Schrödinger denklemi ψ’nin nasıl değiştiğini söyler.
+P A bath with the tap closed: if the water rises on the left, it must fall on the right, and in between it flows. The total chance is always one, so chance behaves like that water. ¦ Musluğu kapalı bir küvet: sol tarafta su yükseliyorsa sağda alçalmalı ve arada akmalıdır. Toplam olasılık hep birdir; olasılık da bu su gibi davranır.
+F
+M j=\frac{\hbar}{m}\,\text{Im}\left(\psi^*\frac{\partial\psi}{\partial x}\right),\qquad\frac{\partial|\psi|^2}{\partial t}=-\frac{\partial j}{\partial x}
+Y The current is h-bar over m times the imaginary part of psi star times the slope of psi. What flows out more than in is lost from the density. ¦ Akım, h çizgi bölü m çarpı psi yıldız çarpı psi’nin eğiminin sanal kısmıdır. Girenden fazla çıkan, yoğunluktan eksilir.
+W j ; probability per second that passes a place ¦ bir yerden saniyede geçen olasılık ; 1/s
+W \text{Im} ; the part along i ¦ i yönündeki kısım
+G j | = | \frac{\hbar}{m} | \text{Im} | (\psi^* | \frac{\partial\psi}{\partial x})
+L corkscrew kind=w k=3
+R Find the current ¦ Akımı bul
+- \frac{\partial}{\partial t}(\psi^*\psi)=\psi^*\dot\psi+\dot\psi^*\psi ## Product rule. ¦ Çarpım kuralı.
+- \dot\psi=\frac{i\hbar}{2m}\psi''-\frac i\hbar V\psi ## Schrödinger, freed for the change in time. ¦ Schrödinger, zamandaki değişim yalnız bırakılmış.
+- =\frac{i\hbar}{2m}\left(\psi^*\psi''-\psi\,\psi^{*\prime\prime}\right) ## Put it in. The terms with V cancel because V is real. ¦ Yerine koy. V gerçek olduğu için V’li terimler birbirini götürür.
+- =-\frac{\partial}{\partial x}\left[\frac{\hbar}{m}\text{Im}(\psi^*\psi')\right] ## What is left is a slope of something. That something is j. ¦ Kalan, bir şeyin eğimidir. O şey j’dir.
+E A plain wave ¦ Düz bir dalga
+- $\psi=Ae^{ikx}$: $\psi^*\psi'=ik|A|^2$, so $j=\frac{\hbar k}{m}|A|^2$: speed times density. With speed 5 and density 0.2: $j=\ans{1}$. ¦ $\psi=Ae^{ikx}$: $\psi^*\psi'=ik|A|^2$; $j=\frac{\hbar k}{m}|A|^2$: hız çarpı yoğunluk. Hız 5, yoğunluk 0,2 ise $j=\ans{1}$.
+- A standing wave $\cos kx$ is real everywhere, so $j=\ans{0}$. ¦ Duran dalga $\cos kx$ her yerde gerçektir, $j=\ans{0}$.
+Ki <b>A corkscrew drives, a flat wave stands.</b> Without winding there is no flow. ¦ <b>Tirbuşon ilerletir, düz dalga durur.</b> Sarım yoksa akış yoktur.
+Kf Current = speed × density, exactly as with cars on a road. ¦ Akım = hız × yoğunluk, tıpkı yoldaki arabalar gibi.
+I Chance is never lost, it moves. The current sits in the winding of the phase. ¦ Olasılık kaybolmaz, yer değiştirir. Akım, fazın sarımındadır.
+X Zero current does not mean no motion. In a standing wave two equal currents run against each other. ¦ Sıfır akım hareketsizlik demek değildir. Duran dalgada iki eşit akım karşı karşıya koşar.
+> qm-6.9 Reflected and passed share are ratios of currents. ¦ Yansıyan ve geçen paylar akımların oranıdır.
+Q1 Density 0.5 per nm, speed 4 nm/fs. What is j, per fs? ¦ Yoğunluk 0,5 1/nm, hız 4 nm/fs. j kaç 1/fs? => 2 => Density times speed. ¦ Yoğunluk çarpı hız.
+Q2 On the left the current in is 0.8, on the right out 0.5 (per s). How fast does the chance in between grow, per s? ¦ Soldan giren akım 0,8, sağdan çıkan 0,5 (1/s). Aradaki olasılık saniyede ne kadar artar? => 0.3 => In minus out. ¦ Giren eksi çıkan.
+Q3 $\psi=e^{ikx}+0.5\,e^{-ikx}$. What is j in units of $\hbar k/m$? ¦ $\psi=e^{ikx}+0.5\,e^{-ikx}$. j, $\hbar k/m$ biriminde kaçtır? => 0.75 => $1-0.25$: what comes minus what goes back. ¦ $1-0.25$: gelen eksi dönen.
+V A state of definite energy in a box has ¦ Kutuda belirli enerjili bir durumda => no current anywhere ¦ hiçbir yerde akım yoktur // a current to the right ¦ sağa doğru akım vardır // a current that changes in time ¦ zamanla değişen akım vardır => Its density never changes, and nothing can leave through the walls. ¦ Yoğunluğu hiç değişmez, duvarlardan da bir şey çıkamaz.
+V What would a complex V do? ¦ Karmaşık bir V ne yapardı? => create or swallow chance ¦ olasılık yaratır ya da yutardı // turn the axes ¦ eksenleri çevirirdi // nothing ¦ hiçbir şey => The terms with V would not cancel. Physicists use it to describe absorption. ¦ V’li terimler birbirini götürmezdi. Fizikçiler soğurmayı böyle anlatır.
+N $j=3$ and speed 6. What is the density? ¦ $j=3$, hız 6. Yoğunluk kaçtır? => 0.5 => $j/v$. ¦ $j/v$.
+@lesson qm-6.5
+T An electron on a ring ¦ Halkada bir elektron
+S Bend the box into a circle. The wave must bite its own tail, and that alone gives levels. ¦ Kutuyu çember yap. Dalga kendi kuyruğunu ısırmak zorundadır; yalnız bu bile düzeyler verir.
+< qm-3.3 The box with two walls. ¦ İki duvarlı kutu.
+< qm-1.4 Does the wave close on itself? ¦ Dalga kendi üstüne kapanıyor mu?
+P A bead on a circular wire has no walls to bounce from. Yet it cannot have any energy it likes. After one round the wave must come back to itself, or it would cancel itself out. ¦ Dairesel bir teldeki boncuğun çarpacağı duvar yoktur. Yine de istediği enerjiye sahip olamaz. Bir turdan sonra dalga kendisiyle buluşmalıdır, yoksa kendini siler.
+F
+M \psi_m=\frac{1}{\sqrt{2\pi}}\,e^{im\varphi},\qquad E_m=\frac{\hbar^2m^2}{2MR^2},\quad m=0,\pm1,\pm2,\dots
+Y The wave winds m times round the ring. The energy grows with m squared. ¦ Dalga halkanın çevresinde m kez sarılır. Enerji m’nin karesiyle büyür.
+W m ; how often the phase turns in one round; the sign is the direction ¦ bir turda fazın kaç kez döndüğü; işareti yöndür
+W R ; radius of the ring ¦ halkanın yarıçapı ; m
+W M ; mass of the particle ¦ parçacığın kütlesi ; kg
+G E_m | = | \frac{\hbar^2}{2M} | \frac{m^2}{R^2}
+L cone j=2 i=1
+R Only from closing the circle ¦ Yalnızca çemberi kapatarak
+- -\frac{\hbar^2}{2MR^2}\frac{d^2\psi}{d\varphi^2}=E\psi ## Schrödinger with the way $x=R\varphi$. ¦ Yol $x=R\varphi$ iken Schrödinger.
+- \psi=e^{im\varphi} ## The functions whose second slope is themselves, times $-m^2$. ¦ İkinci eğimi kendisi çarpı $-m^2$ olan fonksiyonlar.
+- e^{im2\pi}=1 ## Once round, same place, same value. So m is a whole number. ¦ Bir tur, aynı yer, aynı değer. O hâlde m tam sayıdır.
+- L_z=-i\hbar\frac{d}{d\varphi}\ \Rightarrow\ L_z=m\hbar ## Momentum times radius: angular momentum comes in whole portions of $\hbar$. ¦ Momentum çarpı yarıçap: açısal momentum tam $\hbar$ porsiyonlarıyla gelir.
+E The ring of benzene ¦ Benzen halkası
+- Take $R=0.139$ nm. Then $\frac{\hbar^2}{2MR^2}=0.0381/0.0193=\ans{1.97}$ eV. ¦ $R=0.139$ nm al. $\frac{\hbar^2}{2MR^2}=0.0381/0.0193=\ans{1.97}$ eV.
+- Six electrons fill $m=0,\pm1$. The jump to $\pm2$ costs $(4-1)\times1.97=\ans{5.91}$ eV, about 210 nm. Benzene really absorbs near there. ¦ Altı elektron $m=0,\pm1$’i doldurur. $\pm2$’ye sıçrama $(4-1)\times1.97=\ans{5.91}$ eV, yaklaşık 210 nm ister. Benzen gerçekten bu civarda soğurur.
+Ki <b>A snake that bites its tail</b> must have a whole number of stripes. ¦ <b>Kuyruğunu ısıran yılanın</b> desen sayısı tam olmalıdır.
+Kl Box: $n=1,2,3$. Ring: $m=0,\pm1,\pm2$. Here zero is allowed, and all others come in pairs. ¦ Kutu: $n=1,2,3$. Halka: $m=0,\pm1,\pm2$. Burada sıfır serbesttir, ötekiler çifttir.
+I Closing the circle is enough to make steps. The pairs $\pm m$ are left and right turning. ¦ Basamak için çemberin kapanması yeter. $\pm m$ çiftleri sola ve sağa dönüştür.
+X The lowest state has energy zero and this breaks no law: the angle is completely open. ¦ En düşük durumun enerjisi sıfırdır ve bu hiçbir yasayı bozmaz: açı tamamen belirsizdir.
+> dyn-2.1 From the ring to all turns in space. ¦ Halkadan uzaydaki bütün dönüşlere.
+Q1 How much more energy has $m=3$ than $m=1$ (factor)? ¦ $m=3$’ün enerjisi $m=1$’inkinin kaç katıdır? => 9 => $m^2$. ¦ $m^2$.
+Q2 How many electrons fit into all states up to $|m|=2$, with two spins? ¦ $|m|=2$’ye kadar bütün durumlara iki spinle kaç elektron sığar? => 10 => Five states times two. ¦ Beş durum çarpı iki.
+Q3 The ring becomes twice as large. By which factor does the energy of a step fall? ¦ Halka iki kat büyürse basamak enerjisi kaç kat azalır? => 4 => $1/R^2$. ¦ $1/R^2$.
+V $\psi=\cos2\varphi$ on the ring. What does a measurement of $L_z$ give? ¦ Halkada $\psi=\cos2\varphi$. $L_z$ ölçümü ne verir? => $+2\hbar$ or $-2\hbar$, equally often ¦ $+2\hbar$ ya da $-2\hbar$, eşit sıklıkta // always 0 ¦ hep 0 // always $2\hbar$ ¦ hep $2\hbar$ => The cosine is the sum of both directions. ¦ Kosinüs iki yönün toplamıdır.
+V Why is m a whole number? ¦ m neden tam sayıdır? => after one round ψ must be the same again ¦ bir turdan sonra ψ yine aynı olmalıdır // because charge comes in portions ¦ çünkü yük porsiyonlarla gelir // because the ring has walls ¦ çünkü halkanın duvarları vardır => One place, one value. ¦ Tek yer, tek değer.
+N $m=-4$. How large is $|L_z|$ in $\hbar$? ¦ $m=-4$. $|L_z|$ kaç $\hbar$? => 4 => The sign is only the direction. ¦ İşaret yalnızca yöndür.
+@lesson qm-6.6
+T A trap with soft walls ¦ Yumuşak duvarlı tuzak
+S Real wells are finite. The wave leaks a little into the wall, and only a few levels are left. ¦ Gerçek kuyular sonludur. Dalga duvara biraz sızar ve yalnız birkaç düzey kalır.
+< qm-3.3 The perfect box. ¦ Kusursuz kutu.
+< qm-3.5 The wave inside a wall fades. ¦ Dalga duvarın içinde söner.
+P No wall on earth is endless. An electron in a chip is held by a step of perhaps 0.3 eV, not more. How many levels does such a shallow trap have, and is there always at least one? ¦ Yeryüzünde sonsuz duvar yoktur. Çipteki bir elektronu belki 0,3 eV’lik bir basamak tutar. Böyle sığ bir tuzakta kaç düzey vardır ve en az bir tane hep bulunur mu?
+F
+M k\tan(ka)=\kappa,\qquad k^2+\kappa^2=\frac{2mV_0}{\hbar^2}
+Y Inside a wave, outside a fading tail. At the wall value and slope must fit. ¦ İçeride dalga, dışarıda sönen kuyruk. Duvarda değer ve eğim uymalıdır.
+W k ; how fast ψ swings inside ¦ ψ’nin içeride ne kadar hızlı salındığı ; 1/m
+W \kappa ; how fast it fades outside ¦ dışarıda ne kadar hızlı söndüğü ; 1/m
+W a ; half the width of the well ¦ kuyunun yarı genişliği ; m
+W V_0 ; depth of the well ¦ kuyunun derinliği ; J, eV
+G k | \tan(ka) | = | \kappa
+L tank land=well k=1 v=-3
+R Fit two pieces together ¦ İki parçayı birleştir
+- \psi_{\text{in}}=\cos kx,\quad\psi_{\text{out}}=Ce^{-\kappa x} ## The lowest state is the same left and right, so a cosine. Outside only the falling piece is allowed. ¦ En düşük durum sağ ve solda aynıdır, yani kosinüs. Dışarıda yalnız azalan parçaya izin vardır.
+- \cos ka=Ce^{-\kappa a},\quad k\sin ka=\kappa Ce^{-\kappa a} ## At the wall no jump and no kink: value and slope agree. ¦ Duvarda sıçrama ve köşe yok: değer ve eğim eşit.
+- k\tan ka=\kappa ## Divide the two lines: C is gone. ¦ İki satırı böl: C gider.
+- z\tan z=\sqrt{z_0^2-z^2},\quad z_0=\frac{a}{\hbar}\sqrt{2mV_0} ## With $z=ka$: a curve that rises from zero and a quarter circle. They always meet once. ¦ $z=ka$ ile: sıfırdan yükselen bir eğri ve çeyrek çember. Hep en az bir kez kesişirler.
+E How many levels? ¦ Kaç düzey?
+- The number is $z_0$ divided by $\pi/2$, rounded up. For $z_0=4$: $4/1.571=\ans{2.546}$. ¦ Sayı, $z_0$ bölü $\pi/2$’nin yukarı yuvarlanmışıdır. $z_0=4$ için: $4/1.571=\ans{2.546}$.
+- So there are $\ans{3}$ levels. ¦ Demek ki $\ans{3}$ düzey vardır.
+Ki <b>Fingers over the edge</b>: the particle holds on to the wall a little outside the well. ¦ <b>Kenardan taşan parmaklar</b>: parçacık kuyunun biraz dışına tutunur.
+Kr Leaking makes the box wider, so the energies are a bit lower than with hard walls. ¦ Sızma kutuyu genişletir; bu yüzden enerjiler sert duvarlıdan biraz düşüktür.
+I Few levels, waves that leak, and in one dimension always at least one bound state. ¦ Az düzey, sızan dalgalar ve tek boyutta her zaman en az bir bağlı durum.
+X In three dimensions this last promise fails. A well that is too shallow holds nothing. ¦ Üç boyutta bu son söz tutmaz. Fazla sığ bir kuyu hiçbir şey tutamaz.
+= The colours of a quantum-dot television are set by the width of such wells. ¦ Kuantum noktalı televizyonların renklerini böyle kuyuların genişliği belirler.
+> qm-6.7 Make the well narrower and deeper: a needle. ¦ Kuyuyu daraltıp derinleştir: iğne.
+Q1 $z_0=1$. How many bound states? ¦ $z_0=1$. Kaç bağlı durum? => 1 => $1/1.57$ is below one: rounded up, one. ¦ $1/1.57$ birden küçük: yukarı yuvarlanınca bir.
+Q2 The well becomes four times deeper. By which factor does $z_0$ grow? ¦ Kuyu dört kat derinleşirse $z_0$ kaç kat büyür? => 2 => A root. ¦ Karekök.
+Q3 $\kappa=2$ per nm. How far outside has $|\psi|^2$ fallen by a factor $e$, in nm? ¦ $\kappa=2$ 1/nm. $|\psi|^2$ dışarıda kaç nm sonra $e$ kat azalır? => 0.25 => $1/(2\kappa)$. ¦ $1/(2\kappa)$.
+V Compared with hard walls, the ground energy of a finite well is ¦ Sonlu kuyunun taban enerjisi, sert duvarlıya göre => lower ¦ daha düşüktür // higher ¦ daha yüksektir // the same ¦ aynıdır => The wave has more room. ¦ Dalganın yeri daha çoktur.
+V A level lies just below the edge of the well. Its wave ¦ Kuyunun kenarının hemen altındaki düzeyin dalgası => reaches far outside ¦ dışarıya çok uzanır // stays strictly inside ¦ tam içeride kalır // has no nodes ¦ düğümsüzdür => $\kappa$ is small there. ¦ Orada $\kappa$ küçüktür.
+N $z_0=7$. How many levels? ¦ $z_0=7$. Kaç düzey? => 5 => $7/1.571=4.46$, rounded up. ¦ $7/1.571=4.46$, yukarı yuvarla.
+@lesson qm-6.7
+T A needle as a trap ¦ Tuzak olarak iğne
+S The simplest well has no width at all. One kink, one level, and a first model of a bond. ¦ En basit kuyunun hiç genişliği yoktur. Tek köşe, tek düzey ve bir bağın ilk modeli.
+< math-6.5 The needle with area one. ¦ Alanı bir olan iğne.
+< qm-6.6 The well with soft walls. ¦ Yumuşak duvarlı kuyu.
+P Press the well together until it has no width, but keep depth times width. The wave no longer notices any inside. All it feels is a kink. ¦ Kuyuyu genişliği kalmayana kadar sıkıştır, ama derinlik çarpı genişliği koru. Dalga artık bir içeri fark etmez. Hissettiği tek şey bir köşedir.
+F
+M V=-g\,\delta(x):\qquad\psi=\sqrt\kappa\,e^{-\kappa|x|},\quad\kappa=\frac{mg}{\hbar^2},\quad E=-\frac{mg^2}{2\hbar^2}
+Y One state: a tent that falls off on both sides. Its energy goes with the square of the strength. ¦ Tek durum: iki yana inen bir çadır. Enerjisi gücün karesiyle gider.
+W g ; strength of the needle: depth times width ¦ iğnenin gücü: derinlik çarpı genişlik ; eV·nm
+W \kappa ; how fast the tent falls ¦ çadırın ne kadar hızlı indiği ; 1/nm
+G E | = | - | \frac{m}{2\hbar^2} | g^2
+L molecule R=2.5 s=1
+R The kink rule ¦ Köşe kuralı
+- -\frac{\hbar^2}{2m}\psi''-g\,\delta(x)\psi=E\psi ## Schrödinger with the needle. ¦ İğneli Schrödinger.
+- \int_{-\epsilon}^{\epsilon}:\quad-\frac{\hbar^2}{2m}\left[\psi'(0^+)-\psi'(0^-)\right]=g\,\psi(0) ## Take the area over a tiny stretch. Everything finite vanishes, the needle stays. ¦ Minicik bir aralıkta alan al. Sonlu her şey kaybolur, iğne kalır.
+- \psi'(0^+)-\psi'(0^-)=-2\kappa\,\psi(0) ## For the tent the slope jumps from $+\kappa$ to $-\kappa$. ¦ Çadırda eğim $+\kappa$’dan $-\kappa$’ya sıçrar.
+- \kappa=\frac{mg}{\hbar^2} ## Compare. One solution, so exactly one bound state. ¦ Karşılaştır. Tek çözüm, yani tam bir bağlı durum.
+E Two needles make a molecule ¦ İki iğne bir molekül yapar
+- $\hbar^2/m=0.0762$ eV·nm², $g=0.5$ eV·nm: $\kappa=0.5/0.0762=\ans{6.56}$ per nm. ¦ $\hbar^2/m=0.0762$ eV·nm², $g=0.5$ eV·nm: $\kappa=0.5/0.0762=\ans{6.56}$ 1/nm.
+- $E=-\tfrac12\times0.5\times6.56=\ans{-1.64}$ eV. With a second needle nearby the tents overlap: one state goes lower, one higher. A bond. ¦ $E=-\tfrac12\times0.5\times6.56=\ans{-1.64}$ eV. Yakına ikinci bir iğne konunca çadırlar örtüşür: biri alçalır, biri yükselir. Bu bir bağdır.
+Ki <b>One nail, one tent.</b> The stronger the nail, the steeper the cloth. ¦ <b>Tek çivi, tek çadır.</b> Çivi ne kadar güçlüyse bez o kadar diktir.
+I A needle does nothing but fix the kink of ψ. From the kink follow the width and the energy. ¦ İğne yalnızca ψ’nin köşesini belirler. Genişlik ve enerji köşeden çıkar.
+X ψ itself never jumps. Only its slope does, and only at an endless needle. ¦ ψ’nin kendisi asla sıçramaz. Yalnız eğimi sıçrar, o da yalnız sonsuz bir iğnede.
+> atom-2.1 The real molecule with two protons. ¦ İki protonlu gerçek molekül.
+Q1 g doubles. By which factor does the binding energy grow? ¦ g iki katına çıkarsa bağlanma enerjisi kaç kat büyür? => 4 => $g^2$. ¦ $g^2$.
+Q2 $\kappa=2$ per nm. What is $\langle|x|\rangle=1/(2\kappa)$, in nm? ¦ $\kappa=2$ 1/nm. $\langle|x|\rangle=1/(2\kappa)$ kaç nm? => 0.25 => One quarter. ¦ Dörtte bir.
+Q3 The chance to be farther than $x$ on either side is $e^{-2\kappa x}$. For $\kappa=1$, $x=1$? ¦ İki yanda $x$’ten uzakta olma olasılığı $e^{-2\kappa x}$. $\kappa=1$, $x=1$ için? => 0.135 => $e^{-2}$. ¦ $e^{-2}$.
+V How many bound states has a single attractive needle? ¦ Çeken tek bir iğnenin kaç bağlı durumu vardır? => exactly one ¦ tam bir // none ¦ hiç // endlessly many ¦ sonsuz => Only one $\kappa$ fits the kink. ¦ Köşeye yalnız bir $\kappa$ uyar.
+V The needle pushes instead of pulling ($g<0$). It has ¦ İğne çekmek yerine iterse ($g<0$) => no bound state, but reflects waves ¦ bağlı durumu yoktur, ama dalgayı yansıtır // one bound state ¦ bir bağlı durumu vardır // no effect ¦ etkisi yoktur => A tent with a valley instead of a peak would grow outwards. ¦ Tepe yerine çukurlu bir çadır dışarı doğru büyürdü.
+N The slope of $e^{-3|x|}$ just right of zero? ¦ $e^{-3|x|}$’in sıfırın hemen sağındaki eğimi? => -3 => And +3 on the left. ¦ Solda +3.
+@lesson qm-6.8
+T Climbing without solving ¦ Çözmeden tırmanmak
+S Two small machines, one that lifts and one that lowers, give all levels of the spring. No differential equation needed. ¦ Biri çıkaran, biri indiren iki küçük makine yayın bütün düzeylerini verir. Diferansiyel denklem gerekmez.
+< qm-3.6 The quantum spring and its equal steps. ¦ Kuantum yayı ve eşit basamakları.
+< qm-4.4 Order matters: $xp-px=i\hbar$. ¦ Sıra önemlidir: $xp-px=i\hbar$.
+P The energy of a spring is $p^2+x^2$, up to units. As numbers you would write $(x-ip)(x+ip)$. Dirac did just that with operators and found a ladder. ¦ Yayın enerjisi, birimler dışında $p^2+x^2$’dir. Sayılarla $(x-ip)(x+ip)$ yazardın. Dirac aynısını işlemcilerle yaptı ve bir merdiven buldu.
+F
+M \hat H=\hbar\omega\left(\hat a^\dagger\hat a+\tfrac12\right),\quad\hat a^\dagger|n\rangle=\sqrt{n+1}\,|n+1\rangle,\quad\hat a|n\rangle=\sqrt n\,|n-1\rangle
+Y The energy counts portions, plus one half. a-dagger adds a portion, a takes one away. ¦ Enerji porsiyonları sayar, artı yarım. a hançer bir porsiyon ekler, a bir porsiyon alır.
+W \hat a^\dagger ; the step up ¦ yukarı basamak
+W \hat a ; the step down ¦ aşağı basamak
+W \hat a^\dagger\hat a ; the counter: it reads n ¦ sayaç: n’yi okur
+G \hat H | = | \hbar\omega | (\hat a^\dagger | \hat a | + | \tfrac12)
+L tank land=bowl k=2 v=4
+R Why it is a ladder ¦ Neden bir merdiven
+- \hat a=\frac{1}{\sqrt2}(X+iP),\quad\hat a\hat a^\dagger-\hat a^\dagger\hat a=1 ## X and P are place and momentum in natural units. The order costs exactly one. ¦ X ve P doğal birimlerde yer ve momentumdur. Sıra değiştirmek tam bire mal olur.
+- \hat H\hat a^\dagger=\hat a^\dagger(\hat H+\hbar\omega) ## Move H past $\hat a^\dagger$: one portion appears. ¦ H’yi $\hat a^\dagger$’nın ötesine geçir: bir porsiyon belirir.
+- \hat H(\hat a^\dagger\psi)=(E+\hbar\omega)(\hat a^\dagger\psi) ## So $\hat a^\dagger$ makes a new state, exactly one step higher. ¦ Demek ki $\hat a^\dagger$ tam bir basamak yukarıda yeni bir durum yapar.
+- \hat a|0\rangle=0\ \Rightarrow\ E_0=\tfrac12\hbar\omega ## Energy cannot fall for ever. There is a lowest step, and only the half is left there. ¦ Enerji sonsuza dek düşemez. En alt basamak vardır, orada yalnız yarım kalır.
+P Mix the steps in the right way and you get a lump that swings like a real pendulum without spreading: a coherent state. Laser light is such a state. ¦ Basamakları doğru karıştır; yayılmadan gerçek bir sarkaç gibi salınan bir tümsek elde edersin: eşevreli durum. Lazer ışığı böyle bir durumdur.
+E Up and down ¦ Yukarı ve aşağı
+- $\hat a^\dagger|3\rangle=c|4\rangle$ with $c=\sqrt4=\ans{2}$. ¦ $\hat a^\dagger|3\rangle=c|4\rangle$, $c=\sqrt4=\ans{2}$.
+- $\hat a^\dagger\hat a|7\rangle$ gives the number $\ans{7}$. ¦ $\hat a^\dagger\hat a|7\rangle$ şu sayıyı verir: $\ans{7}$.
+Ki <b>Dagger = up</b>: a dagger points up. Its root is that of the <b>larger</b> number. ¦ <b>Hançer = yukarı</b>: hançerin ucu yukarı bakar. Kökün içinde <b>büyük</b> sayı vardır.
+Kr First down, then up: $\sqrt n\sqrt n=n$. The counter. ¦ Önce aşağı, sonra yukarı: $\sqrt n\sqrt n=n$. Sayaç.
+I From one rule, $\hat a\hat a^\dagger-\hat a^\dagger\hat a=1$, follow all levels. ¦ Bütün düzeyler tek kuraldan, $\hat a\hat a^\dagger-\hat a^\dagger\hat a=1$’den çıkar.
+X $\hat a|0\rangle=0$ is not the state $|0\rangle$. It is nothing at all: no state. ¦ $\hat a|0\rangle=0$, $|0\rangle$ durumu değildir. Hiçbir şeydir: durum yoktur.
+> dyn-2.1 The same trick for angular momentum. ¦ Aynı numara açısal momentum için.
+> force-4.3 Portions of a field: photons. ¦ Bir alanın porsiyonları: fotonlar.
+Q1 $\hat a|9\rangle=c|8\rangle$. What is c? ¦ $\hat a|9\rangle=c|8\rangle$. c kaçtır? => 3 => $\sqrt9$. ¦ $\sqrt9$.
+Q2 Energy of $|4\rangle$ in $\hbar\omega$? ¦ $|4\rangle$’ün enerjisi kaç $\hbar\omega$? => 4.5 => $4+\tfrac12$. ¦ $4+\tfrac12$.
+Q3 $(\hat a^\dagger)^3|0\rangle=c|3\rangle$. What is c? ¦ $(\hat a^\dagger)^3|0\rangle=c|3\rangle$. c kaçtır? => 2.449 => $\sqrt1\sqrt2\sqrt3=\sqrt6$. ¦ $\sqrt1\sqrt2\sqrt3=\sqrt6$.
+V Why does the ladder have a lowest step? ¦ Merdivenin neden en alt basamağı var? => the energy of a spring cannot be negative ¦ yayın enerjisi eksi olamaz // the spring breaks ¦ yay kopar // n is counted from one ¦ n birden sayılır => $p^2$ and $x^2$ are never below zero on average. ¦ $p^2$ ve $x^2$’nin ortalaması hiç sıfırın altına inmez.
+V A coherent state is ¦ Eşevreli durum nedir? => a mixture of many steps that swings like a pendulum ¦ sarkaç gibi salınan, birçok basamağın karışımı // the state $|0\rangle$ with more mass ¦ kütlesi artmış $|0\rangle$ // a state of fixed energy ¦ enerjisi belli bir durum => A state of fixed energy never swings. ¦ Enerjisi belli bir durum hiç salınmaz.
+N $\hat a\hat a^\dagger|2\rangle$ gives which number? ¦ $\hat a\hat a^\dagger|2\rangle$ hangi sayıyı verir? => 3 => First up, then down: $n+1$. ¦ Önce yukarı, sonra aşağı: $n+1$.
+@lesson qm-6.9
+T Steps, walls and sudden windows ¦ Basamaklar, duvarlar ve ani pencereler
+S Waves are thrown back where the ground changes, and sometimes a wall becomes perfectly clear. ¦ Zemin değiştiğinde dalgalar geri döner; bazen de duvar tamamen saydam olur.
+< qm-3.5 Through a wall. ¦ Duvarın içinden.
+< qm-6.4 Shares are ratios of currents. ¦ Paylar akımların oranıdır.
+P A window at dusk shows you the street and yourself. Part of the light passes, part comes back, although the glass is no obstacle at all. Matter waves do the same at every change of the ground, even downhill. ¦ Alacakaranlıkta pencere hem sokağı hem seni gösterir. Cam hiç engel olmasa da ışığın bir kısmı geçer, bir kısmı döner. Madde dalgaları zeminin her değişiminde, yokuş aşağı bile, aynısını yapar.
+F
+M R=\left(\frac{k_1-k_2}{k_1+k_2}\right)^2,\qquad T=1-R
+Y At a step the share that comes back is the difference of the wave numbers over their sum, squared. ¦ Basamakta geri dönen pay, dalga sayılarının farkı bölü toplamı, karesidir.
+W k_1,k_2 ; wave numbers before and behind the step ¦ basamaktan önceki ve sonraki dalga sayıları ; 1/m
+W R,T ; shares that return and pass ¦ dönen ve geçen paylar
+G R | = | (k_1-k_2)^2 | / | (k_1+k_2)^2
+L tank land=step k=3 v=2.5
+R Fit the waves at the step ¦ Dalgaları basamakta birleştir
+- e^{ik_1x}+r\,e^{-ik_1x}\ \big|\ t\,e^{ik_2x} ## In front: what comes and what returns. Behind: only what passes. ¦ Önde gelen ve dönen, arkada yalnız geçen.
+- 1+r=t,\qquad k_1(1-r)=k_2t ## No jump and no kink at the step. ¦ Basamakta sıçrama ve köşe yok.
+- r=\frac{k_1-k_2}{k_1+k_2} ## Two equations, two unknowns. ¦ İki denklem, iki bilinmeyen.
+P Two steps make a wall or a hollow, and now the returning waves can cancel each other. When a whole number of half waves fits inside, nothing comes back. Ramsauer saw it in 1921: slow electrons pass through argon gas as if it were not there. ¦ İki basamak bir duvar ya da çukur yapar ve artık dönen dalgalar birbirini silebilir. İçeriye tam sayıda yarım dalga sığınca hiçbir şey geri dönmez. Ramsauer 1921’de gördü: yavaş elektronlar argon gazının içinden yokmuş gibi geçer.
+E A step down ¦ Aşağı bir basamak
+- $k_1=1$, $k_2=3$: $R=(\tfrac{2}{4})^2=\ans{0.25}$. A quarter returns from a cliff! ¦ $k_1=1$, $k_2=3$: $R=(\tfrac{2}{4})^2=\ans{0.25}$. Dörtte biri uçurumdan geri döner!
+- A hollow of length $L=1$ nm lets everything pass for $k_2=\pi/L=\ans{3.14}$ per nm. ¦ $L=1$ nm’lik çukur, $k_2=\pi/L=\ans{3.14}$ 1/nm iken her şeyi geçirir.
+Ki <b>Every change is a mirror.</b> Two mirrors at the right distance make a window. ¦ <b>Her değişim bir aynadır.</b> Doğru aralıktaki iki ayna bir pencere yapar.
+Kr Same k on both sides: no mirror, $R=0$. ¦ İki yanda k aynıysa ayna yoktur, $R=0$.
+I Reflection comes from change, not from height. Resonance comes from half waves that fit. ¦ Yansıma yükseklikten değil, değişimden gelir. Rezonans, sığan yarım dalgalardan gelir.
+X T is not $|t|^2$ at a step. The speed behind it is different, so the currents must be compared. ¦ Basamakta T, $|t|^2$ değildir. Arkada hız farklıdır; akımları karşılaştırmak gerekir.
+= Coated glasses use a layer of a quarter wave: the two returning waves cancel. ¦ Kaplamalı gözlük camı çeyrek dalgalık bir katman kullanır: dönen iki dalga birbirini siler.
+> adv-4.2 Scattering in three dimensions. ¦ Üç boyutta saçılma.
+Q1 $k_1=3$, $k_2=1$. What is R? ¦ $k_1=3$, $k_2=1$. R kaçtır? => 0.25 => The same as downhill. ¦ Yokuş aşağıyla aynı.
+Q2 $k_1=5$, $k_2=4$. What is T? ¦ $k_1=5$, $k_2=4$. T kaçtır? => 0.988 => $1-(1/9)^2$. ¦ $1-(1/9)^2$.
+Q3 Take $k_1=10$, $k_2=9.8$. What is R in percent? ¦ $k_1=10$, $k_2=9.8$ olsun. R yüzde kaçtır? => 0.0102 => $(0.2/19.8)^2$. Fast particles hardly notice. ¦ $(0.2/19.8)^2$. Hızlı parçacıklar pek fark etmez.
+V When is a hollow perfectly clear? ¦ Bir çukur ne zaman tam saydamdır? => when a whole number of half waves fits into it ¦ içine tam sayıda yarım dalga sığınca // when it is deep ¦ derin olunca // never ¦ hiçbir zaman => Then the waves from both edges cancel. ¦ O zaman iki kenardan dönen dalgalar birbirini siler.
+V A ball rolls over a step down. Classical physics says ¦ Bir top aşağı basamaktan yuvarlanır. Klasik fizik der ki => it never comes back ¦ asla geri dönmez // a quarter comes back ¦ dörtte biri döner // it stops ¦ durur => That is the difference. ¦ Fark budur.
+N $R=0.3$. What is T? ¦ $R=0.3$. T kaçtır? => 0.7 => Together one. ¦ Birlikte bir.
+@lesson qm-6.10
+T Where Newton hides in Schrödinger ¦ Schrödinger’in içindeki Newton
+S Averages of quantum states obey the old laws. So footballs fly as they always did. ¦ Kuantum durumlarının ortalamaları eski yasalara uyar. Futbol topları bu yüzden hep uçtuğu gibi uçar.
+< qm-3.4 A lump on the move. ¦ Hareket eden tümsek.
+< qm-4.4 The order of two operators. ¦ İki işlemcinin sırası.
+P If ψ rules the world, why did Newton’s laws work for 250 years? A theory that is new must explain why the old one was so good. Paul Ehrenfest found the bridge in 1927, in four lines. ¦ Dünyayı ψ yönetiyorsa Newton’un yasaları neden 250 yıl işledi? Yeni bir kuram, eskisinin neden o kadar iyi olduğunu açıklamalıdır. Paul Ehrenfest köprüyü 1927’de dört satırda buldu.
+F
+M \frac{d\langle A\rangle}{dt}=\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle,\qquad m\frac{d^2\langle x\rangle}{dt^2}=-\langle V'(x)\rangle
+Y The average of A changes only if A and the energy do not commute. For the place this gives Newton’s law of averages. ¦ A’nın ortalaması ancak A ile enerji sırası değiştirilemiyorsa değişir. Yer için bu, ortalamaların Newton yasasını verir.
+W [\hat H,\hat A] ; $\hat H\hat A-\hat A\hat H$, the price of changing the order ¦ $\hat H\hat A-\hat A\hat H$, sırayı değiştirmenin bedeli
+W \langle V'(x)\rangle ; average slope of the energy, the mean force with a minus ¦ enerjinin ortalama eğimi, eksiyle ortalama kuvvet ; N
+G m | \frac{d^2\langle x\rangle}{dt^2} | = | - | \langle V'(x)\rangle
+L tank land=bowl k=2.4 v=4
+R The bridge ¦ Köprü
+- \frac{d}{dt}\langle\psi|\hat A|\psi\rangle=\langle\dot\psi|\hat A|\psi\rangle+\langle\psi|\hat A|\dot\psi\rangle ## Only the state moves, the question A stays. ¦ Yalnız durum hareket eder, A sorusu aynı kalır.
+- |\dot\psi\rangle=-\frac i\hbar\hat H|\psi\rangle ## Schrödinger, used on both sides. ¦ Schrödinger, iki tarafta da kullanılır.
+- [\hat H,\hat x]=-\frac{i\hbar}{m}\hat p\ \Rightarrow\ \frac{d\langle x\rangle}{dt}=\frac{\langle p\rangle}{m} ## Average speed is average momentum over mass. ¦ Ortalama hız, ortalama momentum bölü kütledir.
+- [\hat H,\hat p]=i\hbar V'\ \Rightarrow\ \frac{d\langle p\rangle}{dt}=-\langle V'\rangle ## And the average momentum follows the average force. ¦ Ortalama momentum da ortalama kuvveti izler.
+E When is it really Newton? ¦ Ne zaman gerçekten Newton?
+- For a spring $V'=kx$, so $\langle V'\rangle=k\langle x\rangle$ exactly. The lump swings with $\omega=\sqrt{k/m}$; for $k=9$, $m=1$: $\ans{3}$. ¦ Yayda $V'=kx$, yani $\langle V'\rangle=k\langle x\rangle$ tamdır. Tümsek $\omega=\sqrt{k/m}$ ile salınır; $k=9$, $m=1$ için $\ans{3}$.
+- For $V'=x^3$ and results $x=1$ and $x=3$, equally often: $\langle x^3\rangle=\ans{14}$, but $\langle x\rangle^3=8$. Newton fails for wide lumps. ¦ $V'=x^3$ ve eşit sıklıkta $x=1$, $x=3$: $\langle x^3\rangle=\ans{14}$, oysa $\langle x\rangle^3=8$. Geniş tümseklerde Newton tutmaz.
+Ki <b>The crowd obeys Newton, the single one does not.</b> ¦ <b>Kalabalık Newton’a uyar, tek kişi uymaz.</b>
+Kl If $[\hat H,\hat A]=0$, then A is conserved. This is how conservation laws look here. ¦ $[\hat H,\hat A]=0$ ise A korunur. Korunum yasaları burada böyle görünür.
+I Newton’s law is the law of the averages, good as long as the lump is small against the landscape. ¦ Newton yasası ortalamaların yasasıdır; tümsek araziye göre küçük kaldıkça iyidir.
+X $\langle V'(x)\rangle$ is not $V'(\langle x\rangle)$. The two agree only for springs, steady forces and narrow lumps. ¦ $\langle V'(x)\rangle$, $V'(\langle x\rangle)$ değildir. İkisi yalnız yayda, sabit kuvvette ve dar tümseklerde aynıdır.
+> dyn-1.1 Who moves: the state or the question? ¦ Kim hareket eder: durum mu, soru mu?
+Q1 $\langle p\rangle=6$, $m=2$. How fast does $\langle x\rangle$ change? ¦ $\langle p\rangle=6$, $m=2$. $\langle x\rangle$ ne hızla değişir? => 3 => $p/m$. ¦ $p/m$.
+Q2 $V=5x$. How does $\langle p\rangle$ change per second? ¦ $V=5x$. $\langle p\rangle$ saniyede ne kadar değişir? => -5 => A steady force. ¦ Sabit kuvvet.
+Q3 $x$ is 0 or 2, equally often. What is $\langle x^2\rangle-\langle x\rangle^2$? ¦ $x$ eşit sıklıkta 0 ya da 2. $\langle x^2\rangle-\langle x\rangle^2$ kaçtır? => 1 => $2-1$. ¦ $2-1$.
+V $[\hat H,\hat p]=0$ holds for ¦ $[\hat H,\hat p]=0$ hangisinde geçerlidir? => a free particle: momentum is conserved ¦ serbest parçacıkta: momentum korunur // a spring ¦ yayda // hydrogen ¦ hidrojende => No landscape, no force. ¦ Arazi yoksa kuvvet yoktur.
+V Why does a football not spread out like an electron? ¦ Futbol topu neden elektron gibi yayılmaz? => its mass is so large that spreading takes longer than the age of the universe ¦ kütlesi o kadar büyüktür ki yayılması evrenin yaşından uzun sürer // it is not made of waves ¦ dalgalardan yapılmamıştır // air holds it together ¦ hava onu bir arada tutar => The spreading time goes with m times width squared. ¦ Yayılma süresi m çarpı genişliğin karesiyle gider.
+N A lump in a bowl with $\omega=2$: how many swings in $2\pi$ seconds? ¦ $\omega=2$’lik kâsede bir tümsek: $2\pi$ saniyede kaç salınım? => 2 => Period $\pi$. ¦ Periyot $\pi$.

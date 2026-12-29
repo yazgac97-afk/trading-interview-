@@ -1,0 +1,420 @@
+# atom-1.1
+Bir atomun içi
+Neredeyse hiçliğin ortasında neredeyse hiçlik; yine de bir duvarın içinden geçemezsin.
+Onu artı ile eksinin elektrik çekimi bir arada tutar.
+Heisenberg çökmesini önler.
+Ernest Rutherford’un iki genç yardımcısı 1909’da birkaç yüz atom kalınlığında bir altın yaprağa helyum çekirdekleri attı. Beklendiği gibi neredeyse hepsi dosdoğru geçti. Ama birkaç binde biri <b>geri geldi</b>. Rutherford sonradan bunun, ince bir kâğıda top mermisi atıp merminin geri dönerek sana çarpması gibi olduğunu söyledi.
+Tek bir açıklaması vardı. Bütün artı yük ve kütlenin neredeyse tamamı ortadaki minicik bir noktada durur: <b>çekirdekte</b>.
+Parça
+Yük
+Kütle
+Nerede
+proton
+938,3 MeV
+çekirdek
+nötron
+939,6 MeV
+çekirdek
+elektron
+0,511 MeV
+çevresinde
+Bir hidrojen atomunun boyu
+Bohr yarıçapı, h-bar kare bölü elektron kütlesi çarpı k e karedir.
+Bohr yarıçapı, bir atomun doğal boyu
+Planck: elektronu merkezden uzak tutar
+elektronun kütlesi: daha ağırı daha yakın otururdu
+kg
+çekimin gücü, 1,44 eV·nm
+Atomların neden bir boyu vardır
+İki bedel. Elektronu §1 yarıçapına hapsetmek hareket enerjisine mal olur (Heisenberg). Çekirdeğe yakın olmak enerji kazandırır (Coulomb).
+Küçük §1’de ilk terim, büyük §2’de ikincisi kazanır.
+§3 küçülünce §1, §2’den hızlı büyür. Demek ki çöküş yok. §4 olmasa ilk terim olmazdı ve atom bir nokta olurdu.
+En ucuz yer eğimin sıfır olduğu yerdir. Geri koyarsan §1 eV çıkar. Tam değeri tutturan bir tahmin: biraz şans, çok gerçek.
+Boş, ama yumuşak değil
+Çekirdek bir stadyumun ortasında bir bilye olsaydı elektronlar stadyumu doldururdu. Öyleyse elini neden masanın içinden geçiremezsin? Yolda “madde” olduğu için değil. Senin elektronların, masanın elektronlarının zaten olduğu yere gidemez: <b>dışarlama ilkesi</b>, artı elektrik itmeleri. Bir kuantum mekaniği yasasının üstünde oturuyorsun.
+Örnek: Ne kadar boş?
+Atom: §1 m. Çekirdek: §2 m. Oran §3. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Hacimce bu §1. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> Çekirdek milyon kere milyarda bir yer kaplar.
+Hidrojende kütledeki payı ise: §1.
+<b>Katedralde bir sinek</b>: çekirdek sinektir ve katedralden bin kat ağır çeker.
+§1, üstünde sıfır yazan bir <b>ağaç palamududur</b> (a): maddenin en küçük tohumu.
+§1 ne yöne etki eder? Daha ağır parçacık aynı belirsizlikte daha az hareket eder, demek ki daha yakın oturabilir. Kütle altta.
+Kütle ve artı yük minik bir çekirdektedir. Atomun boyunu, hapsedilmiş hareketi çekimi dengeleyen elektron belirler.
+Yörüngelerde gezegenli resim yanlıştır. Yol yoktur, yalnız bir merkezin çevresinde duran dalgalar vardır.
+Sonra en basit atomu tam olarak çözeceksin.
+Müon elektrondan 207 kat ağırdır ve hidrojende onun yerini alabilir. Bu atom §1 biriminde ne kadar büyüktür (protonun hareketini göz ardı et)?
+Kütle paydadadır: §1.
+Bir altın çekirdeğinin çapı yaklaşık §1 m, atomunki §2 m. Atom kaç kat büyüktür?
+Geri seken birkaç helyum çekirdeği neyi kanıtladı?
+altın atomlarının bütün yeri dolduran sert toplar olduğunu
+yük ile kütlenin minik bir merkezde toplandığını
+elektronların onları geri atacak kadar ağır olduğunu
+atomların olmadığını
+İnce yayılmış bir yük böyle hızlı ve ağır bir parçacığı asla geri atamazdı.
+§1 daha büyük olsaydı atomlar
+daha küçük olurdu
+aynı büyüklükte olurdu
+daha ağır olurdu
+daha büyük olurdu
+§1, §2 ile büyür.
+26 protonlu, elektrikçe yüksüz bir atomun kaç elektronu vardır?
+Proton kadar: 26. Bu demirdir.
+# atom-1.2
+Hidrojen, çözülmüş
+Tam olarak hesaplanabilen tek atom. Dalgalarının üç kuantum sayısı vardır, enerjilerine ise biri yeter.
+§1; bu kez §2 hunisiyle.
+Tahmin etmek zorunda kaldığı Bohr düzeyleri.
+Schrödinger 1926 baharında elektrik hunisini yeni denklemine koydu. Tek bir bahis olmadan Bohr’un enerjileri çıktı. Başlık “Bir özdeğer problemi olarak kuantumlanma”ydı. Tam sayılar <b>bir merkezin çevresindeki dalganın sığması gerektiği için</b> belirir; teldeki gibi, yalnız üç yönde.
+Hidrojen
+Enerjiler bir bölü n kare gibi gider. En alt dalga, e üzeri eksi r bölü a sıfır gibi düşer.
+§1 düzeyinin enerjisi
+eV
+baş kuantum sayısı, 1, 2, 3 ...
+çekirdeğe uzaklık
+Bohr yarıçapı, 0,0529 nm
+Taban durumunu kendin denetle
+Yalnız uzaklığa bağlı bir dalga için Schrödinger denklemi. Fazladan §1 terimi geometridir: dışarı gittikçe küreler büyür.
+§1 dene. O zaman §2 ve §3.
+Üstel kendi eğimidir. Elde tutulabilir kalan bir tahmin. Uzakta da sönmelidir.
+§1 her yerde durur ve sadeleşir.
+§1’li terimler birbirini götürmeli: §2, demek ki §3.
+§1 her yerde aynıdır; hiçbir şey §2’ye bağlı olamaz. Atomun boyunu bu koşul belirler.
+Kalan enerjidir. Az önce hidrojeni çözdün.
+Elektron nerede?
+Dalga en çok <b>çekirdekte</b> güçlüdür. Yine de “onu en sık hangi <i>uzaklıkta</i> bulurum?” dersen cevap §1’dır. Çelişki değil: merkeze yakın yer azdır. §2 uzaklığındaki kabuğun yüzeyi §3’dir, uzaklık başına olasılık §4 olur.
+Örnek: Taban durumuna üç soru
+En olası uzaklık §1’ın en büyük olduğu yerdir: §2 nm. Tam Bohr’un çemberi.
+Elektronu §1’dan <i>daha uzakta</i> bulma olasılığı §2. Zamanın üçte ikisinde dışarıdadır.
+Onu §1’den §2’e kaldırmanın enerjisi: §3 eV.
+Taban durumu yoğun kalpli, kenarsız <b>yuvarlak bir sistir</b>.
+§1: “<b>r</b> kadar uzaklaş, <b>a</b>ğaç palamudundan uzakta sönerim”.
+§1 çarpanı: topun yüzeyi. “Bu uzaklıkta kaç yer var?”
+Schrödinger denklemi hidrojenin düzeylerini tahminsiz verir. Elektron bir buluttur; en sık §1 yakınında bulunur, ama sınırı yoktur.
+“En olası yer” ile “en olası uzaklık” ayrı sorulardır. İlkinin cevabı merkez, ikincisininki §1’dır.
+Sırada dalgaların biçimleri var.
+§1, §2’da merkeze göre kaç katına düşmüştür?
+§1’in enerjisi kaç eV’dir?
+§1 eV.
+Hidrojendeki tam sayılar nereden gelir?
+dalganın merkezin çevresine sığması ve uzakta sönmesi koşulundan
+önce elle konması gereken, Bohr’un çembersel yörünge kuralından
+Bohr’un dehasından
+elektronunkinin tam katı olan proton kütlesinden
+Tel ve kutudaki gibi, çözümleri ayıklayan kenarlardır.
+Helyum iyonu He⁺ bir elektron ve iki kat yüklü bir çekirdek taşır. Enerjileri
+iki kat derindir
+aynıdır
+dört kat derindir
+yarı derinliktedir
+Çekim iki katına çıkar, elektron da iki kat yakın oturur: §1. Genel olarak §2.
+He⁺’nın taban durumu enerjisi kaç eV’dir?
+§1 eV.
+# atom-1.3
+Orbitaller ve kuantum sayıları
+Üç boyutta duran dalgalar: toplar, halterler, yoncalar. Her birine dört sayı ad verir.
+Bir çözüm yuvarlak bir sisti. Sonsuz tane daha var.
+Açısal momentum: biçimleri sıralar.
+Metal bir levhaya kum serp ve keman yayıyla sür. Kum desenlere sıçrar: yıldızlar, halkalar, haçlar. Her sesin kendi deseni vardır. Atom aynısını üç boyutta yapar ve desenlerine <b>orbital</b> denir.
+Dört sayı
+n boy ve enerji, l biçim, m yön, s spindir.
+baş sayı: enerji ve boy
+açısal momentum, biçim. 0 = s (top), 1 = p (halter), 2 = d (yonca), 3 = f
+0 ile §1 arası
+biçimin baktığı yön. Burada kütle değil!
+§1 olanak
+spin, yukarı ya da aşağı
+2 olanak
+Bir kabuğa kaç elektron sığar
+Her §1 için §2 yön vardır.
+Topun bir, halterin üç (§1), yoncanın beş yönü vardır.
+Kabuğun bütün biçimlerini topla. İlk §1 tek sayının toplamı hep bir karedir. Paraları kare biçiminde diz, her seferinde L biçimli bir kenar ekle; görürsün.
+Her biri için iki spin. Demek ki kabuklar 2, 8, 18, 32 elektron alır.
+Sayıları çevir ve desendeki deseni ara. <b>Dalganın sıfır olduğu yüzeylerin</b> sayısı hep §1’dir. Çoğaldıkça daha çok bükülme, daha çok hareket enerjisi ve daha yüksek düzey demektir. Yine tel.
+Harf
+Biçim
+Yön
+Elektron
+top
+halter
+yonca
+çiçek
+Örnek: Üçüncü kabuk
+§1, §2’ye izin verir. Orbital sayısı §3.
+İki spinle: §1 elektron.
+3d orbitalinde §1. Açısal momentumu §2 §3.
+Bir <b>adres</b>: §1 <b>sokak</b>, §2 <b>evin</b> türü, §3 <b>daire</b>, §4 <b>yataktır</b> (üst ya da alt).
+s, p, d, f: “<b>S</b>akın <b>P</b>istte <b>D</b>üşme <b>F</b>atma”. Koltuklar: 2, 6, 10, 14; hep 4 fazla.
+§1 kabuğu §2 tane alır. Denetle: §3, 2 verir; helyum doludur.
+Orbitaller, adları §1 olan duran dalgalardır. Spinle birlikte her adres tam bir elektron alır.
+Orbital bir yol değildir, bir kap da değildir. Dalganın biçiminin kendisidir.
+Bu biçimleri elektronlarla doldur, element tablosu belirir.
+§1’te kaç elektrona yer vardır?
+Bir f orbitalinin (§1) kaç farklı yönü vardır?
+Hangi orbital yoktur?
+§1 yalnız §2 ve §3’e izin verir. d için §4, yani en az §5 gerekir.
+§1 sana ne söyler?
+orbitalin uzaydaki yönünü
+içindeki elektronun enerjisini
+içine sığan elektron sayısını
+elektron sayısını
+Manyetik alan yokken bütün yönlerin enerjisi aynıdır. Adil olan da budur: uzayın gözdesi yoktur.
+4s orbitalinin §1 olan kaç yüzeyi vardır?
+# atom-1.4
+Periyodik tablo
+Koltuklar için bir kural, sıra için bir kural. Bütün kimya çıkar.
+Bir koltuk, bir elektron.
+Koltuk listesi: s 2, p 6, d 10, f 14.
+Mendeleyev 1869’da elementleri ağırlığa göre dizdi ve karakterlerinin yinelendiğini fark etti. Bilinmeyenlere boşluk bıraktı ve özelliklerini öngördü. Haklıydı ve nedenini hiç bilmiyordu. “Neden” için elektronu, spinini ve Pauli’nin yalnızlarını beklemek gerekti.
+Alttan doldur
+§1 protonlu bir çekirdek al ve §2 elektronu tek tek, hep en ucuz boş koltuğa koyarak ekle.
+Hidrojende 2s ile 2p aynı yüksekliktedir. Öteki bütün atomlarda iç elektronlar çekirdeği <b>perdeler</b>. s elektronu merkeze kadar dalar ve daha çok yük hisseder; bu yüzden p’den, p de d’den alçaktadır. Sıra bu yüzden biraz burkuktur:
+<b>3d’den önce 4s</b>; skandiyumdan çinkoya kadar olan metallerin tabloya bir blok hâlinde girmesinin nedeni budur.
+Bir elektronu koparma enerjisi
+İyonlaşma enerjisi yaklaşık 13,6 elektronvolt çarpı elektronun hâlâ hissettiği yükün karesi bölü n karedir.
+en dıştaki elektronu koparma enerjisi
+eV
+çekirdeğin yükü eksi ötekilerin perdelemesi
+en dıştaki elektronun kabuğu
+Bir atomun karakterini son kabuğundan oku
+<b>Neon:</b> 2, 8. Bütün kabuklar dolu. Bir elektron koparmak 21,6 eV ister.
+Aynı kabuktaki elektronlar birbirini kötü perdeler. Neonun dıştakileri güçlü bir çekim hisseder. Fazladan bir elektron ise çok dışarıya, §1’e gitmek zorunda kalırdı. Demek ki neon hiçbir şey istemez: bir soy gaz.
+<b>Sodyum:</b> 2, 8, 1. Sonuncusu yalnız 5,1 eV’ye gider.
+Üçüncü kabukta tek başına, on tanesinin perdesinde oturur. Neredeyse serbesttir. Sodyum bu yüzden metaldir ve şiddetle tepkir.
+<b>Klor:</b> 2, 8, 7. Çekirdeğe yakın bir koltuk boş.
+Dışarıdan gelen elektron orada ucuz bir koltuk bulur. Klor ne bulursa alır. Sodyumla kloru bir araya getir, sofra tuzu olur.
+Örnek: Bir elementi yerleştir
+Oksijende §1: §2. Dış kabukta kaç elektron var? §3.
+Orada kaç koltuk hâlâ boş? §1. Oksijen bu yüzden iki hidrojen atomu bağlar: H₂O.
+Sodyumun son elektronu (§1) 5,14 eV’ye mal olur. Hissettiği yük: 11 yerine §2. İyi perdeleme.
+Bir <b>tiyatro</b>: koltuklar ön sıradan dolar. Gecenin heyecanlı geçip geçmeyeceğine son sıradakiler karar verir.
+~Soy gazlar, kapalı gişe: 2, 10, 18, 36, 54, 86: <b>He</b>, <b>Ne</b>, <b>Ar</b>, <b>Kr</b>, <b>Xe</b>, <b>Rn</b>: “<b>He</b>r <b>Ne</b> <b>Ar</b>asan <b>Kr</b>alda, <b>X</b> <b>R</b>afında”.
+Tablonun bloklarının genişliği koltuklardır: 2 (s), 6 (p), 10 (d), 14 (f). Tablo, orbital listesinin <i>ta kendisidir</i>.
+Elektronlar en ucuz boş koltukları doldurur, adres başına bir tane. Bir elementin karakterine en dış kabuk karar verir.
+Atomlar dolu kabuk “istemez”. İstek yoktur. Dolu kabuklar yalnızca en düşük enerjili diziliştir.
+Atomların birbirinden ne istediği en dıştaki elektronlarından çıkar.
+Silisyumun (§1) dış kabuğunda kaç elektron vardır?
+İçeride §1, dışarıda §2.
+Potasyumda §1. Son elektronu hangi §2 kabuğundadır?
+Argondan (18) sonra 3d değil 4s gelir. Demek ki §1.
+Lityum, sodyum ve potasyum neden benzer davranır?
+çekirdeklerinin çevresinde aynı sayıda kabuk vardır
+proton sayıları eşittir
+çekirdeklerinde aynı sayıda nötron vardır
+her birinin dış kabuğunda tek bir elektron vardır
+Kimya dışarıda olur. Orada ikizdirler.
+Dışarlama ilkesi olmasaydı
+atomlar giderek büyürdü ve kimya çok daha zengin olurdu
+bütün elektronlar 1s’te otururdu ve bildiğimiz kimya olmazdı
+her kabuk yalnız bir elektron alırdı, bütün elementler metal olurdu
+hiçbir şey değişmezdi
+Kabuk yok, tablo yok, hayat yok.
+Bir atomun dizilişi §1. §2 kaçtır?
+§1, klor.
+# atom-1.5
+Atomlar ve ışık: soğurma, yayma, lazerler
+Işık elektronları kaldırır, elektronlar ışık yapar. Çok sayıda atoma bunu uyum içinde yapmayı öğret; lazerin olur.
+§1: atlamanın bedelini foton öder.
+Fotonlar bozondur: kalabalığı severler.
+Yapraklar neden yeşil, neon tabelalar kırmızı, sokak lambaları sarıdır? Cevap hep aynı: elektronlar basamak değiştirir, fark foton olarak gelir ya da gider. Bunun tam üç yolu vardır.
+<b>Soğurma.</b> Doğru enerjili bir foton kaybolur, elektron yukarı çıkar.
+<b>Kendiliğinden yayma.</b> Elektron rastgele bir anda kendi başına düşer, foton herhangi bir yöne uçar.
+<b>Uyarılmış yayma.</b> Doğru enerjili bir foton geçer, elektron düşer ve artık <i>iki</i> foton vardır: aynı renk, aynı yön, <b>aynı faz</b>. Einstein 1917’de öngördü.
+Bir lazerin dengesi
+Yukarıdaki atomlar aşağıdakilerden çoksa ışık güçlenir.
+üst durumdaki atom sayısı
+alt durumdaki atom sayısı
+Lazer için neden yukarıda daha çok atom gerekir
+Geçen bir foton, alttaki atom tarafından yutulur, üstteki tarafından ikiye katlanır; olasılıklar eşittir.
+Einstein iki sürecin birbirinin ayna görüntüsü olduğunu gösterdi. Doğa birini yeğlemez.
+Isıl dengede, ne kadar ısınırsa ısınsın, aşağıda hep daha çok vardır. Bu Boltzmann’dır. Demek ki sıradan madde ışığı yutar.
+Öyleyse <i>hile</i> yapmalıyız: atomları başka bir yoldan, üçüncü bir düzey üzerinden yukarı pompala.
+Onları, uzun süre dinlendikleri bir düzeye çabucak düştükleri bir düzeye kaldır. Orada birikirler. Buna <b>nüfus terslenmesi</b> denir ve artık ışık çığ gibi büyür.
+Örnek: Lazer kalemi
+Yeşil bir kalem 532 nm’dir. Bir foton §1 eV taşır.
+Joule olarak: §1 J.
+5 mW’ta saniyede hepsi uyum içinde §1 foton yollar. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Sıradan bir lamba <b>istasyondaki kalabalıktır</b>. Lazer bir <b>bandodur</b>.
+~LASER: <b>L</b>ight <b>A</b>mplification by <b>S</b>timulated <b>E</b>mission of <b>R</b>adiation, yani “ışımanın uyarılmış yayılmasıyla ışığın güçlendirilmesi”. Kelime kendi açıklamasıdır.
+Üç yol: fotonla yukarı, tek başına aşağı, eşlikle aşağı.
+Foton ya yutulur, ya rastgele dışarı atılır, ya kopyalanır. Yukarıda aşağıdan çok atom varsa kopyalama kazanır ve lazerin olur.
+Lazer yalnızca parlak ışık değildir. Onu özel yapan, bütün fotonlarının uygun adım yürümesidir.
+Bir çip kristalinde aynı atlamalar LED’leri ve güneş pillerini verir.
+Sodyum lambası 589 nm’de parlıyor. Basamak kaç eV’dir?
+§1 eV.
+§1 sıcaklığında dengede, iki düzey §2 aralıklı. §3 kaçtır?
+Uyarılmış yaymanın özelliği nedir?
+bir çarpışmayla başlar, tetiklemek için ışık gerekmez
+yeni foton geçenin kopyasıdır ve onunla uyum içindedir
+yeni fotonun enerjisi geçeninkinin iki katıdır
+yalnız karanlıkta çalışır
+Aynı enerji, yön ve faz. Bozonlar kendi türüne katılır.
+Yalnız ısı lazer yapabilir mi?
+evet, atomların yarısından çoğu yukarı çıkınca
+evet, ama yalnız yeterince seyrek bir gazda
+yalnız hidrojenle
+hayır, yukarıdaki atomlar asla aşağıdakilerden çok olmazdı
+Boltzmann çarpanı hep birden küçüktür.
+Tek fotonla başlayıp uyarılmış yaymayla 10 kez ikiye katlanınca kaç foton olur?
+# atom-2.1
+Atomlar neden birbirine tutunur
+İki dalga fonksiyonu örtüşür ve paylaşmak daha az enerjiye mal olur. Kimyasal bağ budur.
+Üst üste binme: elektron solda <i>artı</i> sağda.
+Daha çok yer, daha az hareket enerjisi demektir.
+Birbirinden uzak iki hidrojen atomu: her elektronun kendi protonu var. Yaklaştır. Artık her elektron <b>ikisine</b> birden ait olabilir. Ne kazanır?
+İki şey. Daha çok yeri vardır, dalgası daha az bükülür: daha az hareket enerjisi. İki protonun arasında da iki yandan çekilir.
+İki atomdan iki durum
+Artı birleşimi t kadar aşağıda, eksi birleşimi t kadar yukarıdadır.
+A atomundaki, B atomundaki elektron
+elektronun birinden ötekine ne kadar kolay atladığı. Yakınlaştıkça büyür
+eV
+tek atomdaki enerji
+eV
+Artı neden bağlar, eksi neden ayırır
+Tepe tepeye ya da tepe vadiye. İki atom arasında girişim.
+Artı, iki artı çekirdeğin arasına eksi yük koyar.
+Elektronlar tutkal görevi görür: her çekirdek ortaya çekilir.
+Eksinin bir düğümü vardır, bu yüzden daha keskin bükülür.
+Daha çok bükülme, daha çok hareket enerjisi. O durum daha yukarıdadır.
+Alttakine zıt spinli iki elektron sığar.
+Pauli ilkesi ikisine izin verir. Üçüncüsü üst kata çıkmak zorunda kalırdı. H₂ bu yüzden vardır, sözü edilmeye değer bir He₂ ise yoktur: helyum iki düzeyi de doldurur ve hiçbir şey kazanılmazdı.
+kovalent bağ
+Elektronlar paylaşılır. H₂, su, elmas, sen.
+iyonik bağ
+Bir atom elektron verir, öteki alır; artı eksiyi çeker. Sofra tuzu.
+metalik bağ
+Dış elektronlar bütün atomlara birden aittir. Bakır, altın.
+hidrojen bağı
+Azıcık artı bir hidrojenle azıcık eksi bir komşu arasında zayıf bir çekim. Suyu ve DNA’nın iki ipliğini bir arada tutar.
+van der Waals kuvveti
+Uyum içinde titreyen bulutlar birbirini zayıfça çeker. Geko tavanda böyle yürür.
+Örnek: Hidrojen molekülü
+Ayrı iki atom §1 eV’dir.
+Molekül 4,48 eV daha derindedir: §1 eV. Bu fark bağın gücüdür.
+Oda sıcaklığı onu koparabilir mi? §1 çarpı §2. Asla. Moleküller basamaklar büyük olduğu için kararlıdır.
+İki komşu bahçeleri arasındaki <b>çiti</b> söker. İkisinin de yeri çoğalır, bu yüzden kalırlar.
+“<b>Artı yapıştırır, eksi ayırır.</b>”
+Hangisi aşağıda? Düğümü olmayan: daha az bükülme, daha az enerji. Hep.
+Bağ, iki atoma ait bir elektronun enerjisi tek atoma ait olanınkinden düşük olduğu için kurulur.
+Atomların küçük kancaları yoktur, bağ da bir çubuk değildir. Modellerdeki çubuklar yalnızca çizimdir.
+Aynısını §1 atomla yap, metalin ya da çipin olur.
+§1 eV ve §2 eV. Alttaki durum kaç eV’dedir?
+§1 eV.
+Alttaki durumda iki elektron oturuyor. Tek iki atoma göre ne kadar enerji kazanıldı (§1 eV)?
+Her biri 2 eV kazanır: 4 eV.
+Helyum neden hidrojen gibi bir He₂ molekülü kurmaz?
+dört elektronu alt <i>ve</i> üst durumu doldurur, hiçbir şey kazanılmaz
+iki çekirdeği bir elektron çiftinin tutamayacağı kadar ağırdır
+helyumun elektronu yoktur
+elektronlarının hepsinin spini aynıdır, hiçbiri alt durumda oturamaz
+İkisi alçalır, ikisi yükselir. Toplam sıfırdır, hatta biraz kötüsü.
+§1 durumunun ortasında ne vardır?
+en büyük yoğunluğu
+bir proton
+bir düğüm, elektron yoğunluğu yok
+yoğunluğun yarısı
+Simetriden iki katkı orada eşit büyüktür ve birbirini siler.
+§1 ve §2 durumlarına birlikte en çok kaç elektron sığar?
+İkişer spinli iki durum: 4.
+# atom-2.2
+Katılar: bakır neden iletir, cam neden iletmez
+Yan yana çok sayıda atom keskin düzeyleri bantlara çevirir. Bir malzemenin ne yapabileceğine aradaki boşluk karar verir.
+İki atom iki düzey verir. §1 atom §2 düzey verir.
+Yalnızlar düzeyleri alttan doldurur.
+Bir atomun bir düzeyi vardır. İki atom onu ikiye böler. Üçü üçe. §1 atomlu bir kristal onu §2 düzeye böler; o kadar sıktırlar ki sürekli bir <b>bant</b> olurlar. Bantların arasında <b>boşluklar</b> vardır: bu kristalde hiçbir elektronun sahip olamayacağı enerjiler.
+Şimdi elektronları alttan, düzey başına iki tane doldur ve nerede bittiğine bak.
+<b>Bant yarı dolu.</b> Son elektronun hemen üstünde boş koltuklar var. En ufak itiş onu harekete geçirir. Bir <b>metal</b>.
+<b>Bant tam dolu, üstündeki boşluk geniş.</b> Kimse kıpırdayamaz: dolu bir otopark gibi bütün yerler tutulmuştur. Bir <b>yalıtkan</b>.
+<b>Aynısı, ama boşluk küçük.</b> Biraz ısı ya da ışık bazı elektronları karşıya kaldırır. Bir <b>yarı iletken</b>.
+Boşluğu kaçı aşar?
+Serbest elektron sayısı, e üzeri eksi boşluk bölü iki k T gibi düşer.
+hareket edebilen elektron sayısı
+hacim başına
+boşluk: silisyum 1,1 eV, elmas 5,5 eV
+eV
+harçlığın iki katı. 2, her atlamanın iki taşıyıcı yaratmasından gelir: elektron ve ardında bıraktığı boş yer (deşik)
+eV
+Deşik neden artı yük gibi hareket eder
+Dolu bir otoparkta kimse kıpırdayamaz. Bir araba çıkar.
+Tamamen dolu bir bantla başla. Akım mümkün değildir.
+Komşu boşluğa girer, sonra onun arkasındaki.
+Her elektron yalnız küçük bir adım atar.
+Yukarıdan bakınca <b>boş yer</b> ters yöne dolaşır.
+Tek bir deşiği izlemek §1 arabayı izlemekten çok daha kolaydır. Fizikçiler onu artı yüklü bir parçacık sayar.
+Çipin numarası
+Saf silisyum neredeyse hiç iletmez. Milyonda bir atomu fosforla (bir dış elektron <i>fazla</i>) değiştir, serbest elektronlar belirir: <b>n tipi</b>. Bor koy (bir <i>eksik</i>), deşikler belirir: <b>p tipi</b>. n ile p’yi yan yana koy, akım tek yönde akar: bir <b>diyot</b>. Akışı bırakan ya da durduran bir kapı ekle: bir <b>transistör</b>. Telefonunda milyarlarcası vardır; her biri uygulamalı kuantum mekaniğinin küçük bir parçası.
+Örnek: Silisyum ve ışık
+Silisyumun boşluğu 1,12 eV’dir. §1 nm’ye kadar ışık soğurabilir. Demek ki bütün görünen renkleri görür: koyudur ve güneş pili yapar.
+5,47 eV’lik elmas yalnız §1 nm’nin altını soğurur. Bütün görünen ışık geçer: saydam.
+450 nm’lik mavi bir LED, boşluğu yaklaşık §1 eV olan bir kristal ister. Parlak yananını büyütmek 1990’ları buldu.
+<b>Yine tiyatro</b>: yarı dolu bir sıra herkesi hareket ettirir (metal), dolusu kimseyi (yalıtkan); alçak bir balkon varsa bazıları tırmanır (yarı iletken).
+~n: <b>n</b>egatif elektronlar, p: <b>p</b>ozitif deşikler.
+Büyük boşluk az taşıyıcı vermeli: üste eksi. Isı yardım eder: §1 altta.
+Çok atom düzeyleri banda çevirir. Metal mi yalıtkan mı olduğuna, son elektronun hemen üstünde boş yer olup olmadığı karar verir.
+Yalıtkanlarda da metallerdeki kadar elektron vardır. Eksik değillerdir. Yalnızca gidecek yerleri yoktur.
+Çok düşük sıcaklıklarda ise işler gerçekten tuhaflaşır.
+Bir kristalin boşluğu 2,0 eV. Soğurduğu en uzun dalga boyu kaç nm’dir?
+§1 nm. Kırmızı ışık geçer, yeşil ve mavi geçmez: kristal kırmızı görünür.
+Boşluk §2 büyürse §1 kaç katına iner?
+Cam neden saydamdır?
+ışığı alabilecek elektronu yoktur
+çok incedir
+boşluğu görünen fotonların enerjisinden büyüktür
+atomları o kadar seyrektir ki ışık aradan kayar
+2 ile 3 eV’lik fotonlar hiçbir elektronu kaldıramaz, bu yüzden geçip giderler.
+Bir yarı iletken ısıtılıyor. Direnci
+düşer, çünkü boşluğu daha çok elektron aşar
+artar, çünkü atomlar daha çok titrer
+camdaki gibi aynı kalır
+sonsuz olur
+Metalde ısı yalnız rahatsız eder. Burada taşıyıcı yaratır.
+620 nm’lik ışık için bir LED kaç eV’lik boşluk ister?
+§1 eV.
+# atom-2.3
+Kuantum maddesi: dirençsiz akım
+Bazı şeyleri yeterince soğut, milyarlarca parçacık tek bir dalgayı paylaşır. O zaman sürtünme biter.
+Bozonlar tek duruma doluşur. Elektronlar fermiyondur, ama çift hâlinde bozon gibi davranırlar.
+§1: soğuk yavaş, yavaş uzun dalga demektir.
+Kamerlingh Onnes 1911’de cıvayı 4,2 kelvine soğutup direncini ölçtü. Küçülmedi. <b>Yok olmuştu</b>. Üstün iletken bir halkadaki akım pilsiz yıllarca döner. Klasik fizikte hiçbir şey “bedavaya” böyle bir şey yapmaz.
+Nedeni, kuantum mekaniğinin <i>büyümüş</i> olmasıdır. Milyarlarca parçacık için tek dalga fonksiyonu.
+Madde dalgaları örtüşünce
+Isıl dalga boyu komşuya uzaklığa ulaşınca parçacıklar ayrı varlıklarını yitirir.
+§1 sıcaklığındaki de Broglie dalga boyu
+parçacığın kütlesi
+kg
+sıcaklık
+Soğuktan tek dalgaya
+Daha soğuk parçacıklar daha yavaştır. Isı, gizli hareketti.
+Yavaş, daha uzun dalga demektir. Oda sıcaklığında dalgalar minik noktalardır, derecenin milyonda birinde komşuya uzaklıktan geniştirler.
+Dalgalar örtüşür ve bozonların hepsi en alt duruma iner.
+Ayırt edilemeyen özdeş parçacıklar ve kalabalık sevgisi. Bu bir <b>Bose–Einstein yoğuşmasıdır</b>: 1925’te öngörüldü, 1995’te yapıldı.
+Elektronlar bunu çift hâlinde yapar
+Elektronlar fermiyondur ve bir durumu paylaşamaz. Ama soğuk bir kristalde bir elektron örgüyü azıcık büker ve ikincisi çukura çekilir. İkisi bir <b>Cooper çifti</b> olur, çiftler ise bozondur. Bütün çiftler tek ortak durumda yürür. Birini rahatsız etmek için onu ayırman gerekir; bu da soğuk bir kristalde bulunmayan en az bir enerjiye mal olur. Demek ki onları hiçbir şey frenleyemez.
+Örnek: Ne kadar soğuk?
+100 nanokelvinde rubidyum atomları (§1 kg): §2 m. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Oda sıcaklığında (300 K) §1 kat küçüktür.
+Yoğuşmada atomlar yaklaşık 0,2 μm aralıklıdır. Demek ki dalgalar örtüşür: 0,59, 0,2’den §1 kat büyüktür.
+Hastanelerdeki MR cihazları sıvı helyumla soğutulan üstün iletken mıknatıslar kullanır; CERN’deki LHC’nin mıknatısları da öyle.
+Yürüyen bir kalabalık her şeye çarpar. <b>Uygun adım bir dans topluluğu</b> çarpmaz: kimse tek başına tökezleyemez.
+Cooper <b>çifti</b>: iki yalnız bir <b>çift</b> olur ve çiftler aynı pistte dans edebilir.
+Soğuk → yavaş → uzun dalga → örtüşme → tek durum.
+Madde dalgaları örtüşünce bozonlar ortak tek bir duruma düşer. Sonuç sürtünmesiz akıştır.
+“Sıfır direnç”, “çok küçük direnç” değildir. Gerçekten sıfırdır; bu durum manyetik alanları da dışarı iter.
+Higgs alanı, üstün iletkenlerden ödünç alınmış bir fikirdir.
+Şimdiye kadar çekirdek yalnızca yüklü bir noktaydı. Şimdi aç onu.
+Sıcaklık 100 kat düşüyor. Isıl dalga boyu kaç kat büyür?
+§1 ile gider: §2.
+Bir Cooper çifti §1 biriminde ne kadar yük taşır?
+İki elektron: 2.
+Elektron çiftleri bir durumu neden paylaşabilir de tek elektronlar paylaşamaz?
+çift iki kat ağırdır, bu yüzden daha yavaş gider
+çiftte iki elektronun yükleri birbirini götürür
+kristal onları zorlar
+çiftin spini tam sayıdır ve bozon gibi davranır
+½ ile ½, 0 ya da 1 eder. İki çifti değiştirmek iki fermiyonu iki kez değiştirir: iki eksi artı verir.
+Soğutulan atomların dalga boyuna ne olur?
+küçülür
+büyür
+aynı kalır
+sıfır olur
+Daha az momentum, daha uzun dalga.
+Isıl dalga boyu 1 K’de 400 K’dekinden kaç kat uzundur?

@@ -1,0 +1,463 @@
+# qm-1.1
+Planck’ın kuantumu
+Kızgın bir fırın sonsuz enerjiyle parlamalıydı. Parlamaz, çünkü ışığın bedeli porsiyonla ödenir.
+Boltzmann kuralı: §1’den çok pahalı olan şey neredeyse hiç satın alınmaz. Burada dünyayı kurtarır.
+Bir demir parçasını ısıt. Önce kırmızı, sonra turuncu, sonra beyaz parlar. Her demirci bilir. 1900’de fizik bunu açıklayamıyordu ve başarısızlık görkemliydi: kuram, sen dahil her ılık cismin çoğu morötesinde olmak üzere <b>sonsuz</b> enerjiyle parlaması gerektiğini söylüyordu. Buna morötesi felaketi dediler.
+Akıl yürütme kusursuz görünüyordu. Fırındaki ışık bir dalga kalabalığıdır. Dalgalar kısaldıkça çeşitleri çoğalır. Isı her çeşide aynı payı, §1’yi verir. Sonsuz çeşit, her birine bir pay: sonsuz enerji.
+Çaresizlik hamlesi
+Planck her şeyi denedi. Sonunda kendisinin de inanmadığı bir şeyi varsaydı: §1 frekanslı bir dalga <i>herhangi</i> bir miktarda enerji alamaz. Yalnız tam porsiyonlar.
+Planck’ın porsiyonu
+Bir porsiyonun enerjisi Planck sabiti çarpı frekanstır. Ya da h-bar çarpı omega.
+bir porsiyonun, bir <b>kuantumun</b> enerjisi
+J ya da eV
+Planck sabiti, §1 J·s: doğanın en küçük madeni parasının boyu
+frekans
+Hz
+h-bar, §1: radyanla sayanlar için aynı sabit
+Porsiyonlar felaketi nasıl durdurur
+Yavaş bir dalganın porsiyonları küçüktür, §1.
+Bozuk paraları, ısının dağıttığı harçlıktan küçüktür. İstediği kadar alır ve tam payını elde eder. Burada eski kuram haklıdır.
+Hızlı bir dalganın porsiyonları devasadır, §1.
+100’lük para ister, 1’lik harçlık alır. Bunun ne sıklıkla olduğunu Boltzmann söyler: §1, neredeyse hiç.
+Porsiyonlu ortalama budur. Küçük §1’de §2 olur, büyük §3’de ölür. Sonsuz toplam sonlu olur ve eğri Dünya’daki her fırına uyar.
+Sıcaklığı sürükle. Tepe büyür ve kısa dalgalara kayar: kor kırmızı, sonra akkor. Kesikli çizgi eski kuramın istediğidir.
+Tepenin zirvesi nerede
+En parlak dalga boyu, bir sabit bölü sıcaklıktır.
+tepenin zirvesindeki dalga boyu
+sıcaklık
+Örnek: Güneş ne kadar sıcak?
+Güneş en çok 502 nm civarında parlar. §1 K. Bir yıldız için yalnız renkten yapılmış bir termometre.
+Bu dalga boyunda bir porsiyon: §1 eV·nm ile §2 eV.
+Oradaki harçlık: §1 eV. Porsiyon beş kat pahalıdır. Tepe burada aşağı döner.
+Enerji musluktan akan su değil, <b>makineden çıkan bozuk paradır</b>. Mavi paralar büyük, kırmızılar küçüktür.
+§1 bir <b>sandalyedir</b>: yukarı en küçük basamak. §2 <b>kemerli</b> bir sandalyedir, çember çevresine bir kez dolanmış: §3’ye bölünmüş.
+§1: <b>kartal</b>, elinde <b>bayrakla</b> bir <b>sandalyede</b> oturur. Bayrak ne kadar hızlı çırpınırsa kartalın enerjisi o kadar yükselir.
+Birimler: J = J·s × 1/s.
+§1 frekansındaki enerji yalnız §2 porsiyonlarıyla gelir. Pahalı porsiyonlar satılmaz; sonsuzluğu dizginleyen budur.
+Porsiyonlar frekansa aittir. Büyük genlik daha büyük porsiyon demek değildir, yalnız daha çok porsiyondur.
+Planck porsiyonları bir hesap hilesi sandı. Einstein sözünü ciddiye aldı.
+§1 Hz’lik ışığın bir porsiyonu kaç eV’dir? §2 eV·s kullan.
+§1 eV.
+Derin yaklaşık 305 K. En çok hangi dalga boyunda, kaç mikrometrede parlarsın?
+§1 m §2 μm, kızılötesi. Isı kameraları bunu görür.
+Çok kısa dalgalar neden neredeyse hiç ısı enerjisi taşımaz?
+duvarlardan yansırlar ve fırın onları hiç soğuramaz
+kısa dalgalar ısı alışverişine katılamayacak kadar yavaş gider
+bir porsiyon §1’den çok daha pahalıdır, bu yüzden neredeyse hiç ödenmez
+hızları daha düşüktür
+§1 porsiyonu Boltzmann çarpanının üssünde durur.
+Planck gerçekte ne varsaydı?
+enerji yalnız tam §1 porsiyonlarıyla alınıp verilir
+ışık uzayda küçük parçacıklar akımı olarak ilerler
+atomlar yoktur
+kısa dalgalar sıcak bir fırının içinde hiç var olamaz
+Buna çaresizlik hamlesi dedi. Ona 1918 Nobel Ödülü’nü kazandırdı.
+Bir yıldız en çok 290 nm’de parlıyor. Kaç kelvindir?
+§1 K. Güneş’ten daha mavi ve daha sıcak.
+# qm-1.2
+Fotoelektrik olay
+Işık metalden elektron söker. Parlaklık değil, renk karar verir. Demek ki ışık parça parça gelir.
+Planck’ın porsiyonları. Einstein der ki: yalnız fırınlarda yoklar. Işığın kendisi porsiyonlarla uçar.
+Dalga olarak ışık. Şimdi bu resim, sağ çıkamayacağı bir deneyle karşılaşıyor.
+Metal levhaya ışık tut, elektronlar fırlar. Güzel: ışık enerji taşır, elektronlar alır. Şimdi ışığı parlaklaştır. Dalgadan daha sert tekmeler beklersin. Aldığın şey <b>daha çok elektrondur, her birinin enerjisi eskisi gibidir</b>.
+Peki çinkoda kırmızı ışık? Hiçbir şey. Mumla da, stadyum projektörüyle de olmaz, bir yıl beklesen de olmaz. Zayıf bir morötesi lamba: anında elektronlar.
+Einstein’ın cevabı, 1905
+Işık paketlerle gelir; bugün adları <b>fotondur</b>. Her birinin enerjisi §1’dir. Bir foton bir elektronla karşılaşır: ya hep ya hiç. Elektronun metalden çıkması için belli bir miktar gerekir. Foton daha azını getirirse yazık olur; bir milyon zayıf foton da işe yaramaz. Daha çoğunu getirirse artanı elektron alır.
+Einstein’ın hesabı
+Elektron, fotonun enerjisi eksi çıkış ücretiyle ayrılır.
+çıkan elektronların en büyük hareket enerjisi
+eV
+bir fotonun enerjisi
+eV
+iş fonksiyonu: metalin çıkış ücreti
+eV
+Fotonlarla ömür boyu kullanacağın bir kestirme:
+Dalga boyundan foton enerjisi
+Elektronvolt olarak enerji, 1240 bölü nanometre olarak dalga boyudur.
+bir fotonun enerjisi
+eV
+dalga boyu
+nm
+1240 nereden gelir
+Planck enerjiyi frekanstan, dalga formülü frekansı dalga boyundan verir. Laboratuvarda dalga boyu okursun; öyleyse §1’den kurtul.
+Birini ötekine koy.
+İki sabiti bir kez, insanların gerçekten kullandığı birimlerde hesapla.
+Sınırı bul: her metal için ötesinde hiçbir şeyin olmadığı bir renk vardır. Sonra parlaklığı aç ve neyin <i>değişmediğini</i> izle.
+Örnek: Sodyumda mor ışık
+400 nm’lik fotonda §1 eV vardır.
+Sodyumun çıkış ücreti 2,46 eV’dir. Elektron §1 eV ile ayrılır.
+Hâlâ işe yarayan en uzun dalga boyu: §1 nm, yeşil. Kırmızı ışık istediği kadar parlasın.
+Tek tür para kabul eden bir <b>içecek makinesi</b>. Para yeterince büyük olmalı. Bin küçük para, ne kadar hızlı atarsan at, işe yaramaz.
+§1, elektronun tırmanması gereken bir <b>duvardır</b>.
+§1: <b>eline kalan, getirdiğin eksi giriş ücretidir</b>.
+1240: “<b>12:40</b>, fotonların öğle arası”. Enerji çarpı dalga boyu hep 12:40’tır.
+Bir foton, bir elektron. Renk tekme başına enerjiyi, parlaklık tekme sayısını belirler.
+Daha parlak ışık daha hızlı elektron yapmaz. Bu tek cümle ışığın <i>yalnızca</i> dalga olduğu fikrini bitirdi.
+Dalgalar parçacık gibi davranıyorsa parçacıklar da dalga gibi davranabilir mi?
+620 nm’lik bir fotonun enerjisi kaç eV’dir?
+§1 eV.
+200 nm’lik morötesi ışık bakıra (§1 eV) düşüyor. En hızlı elektronlar kaç eV ile çıkar?
+§1 ve §2 eV.
+Mor lambanın parlaklığını iki katına çıkarıyorsun. Çıkan elektronlar
+aynı sayıda, iki kat enerjilidir
+daha hızlı ve daha çoktur
+sayıca ve enerjice değişmez
+iki kat sayıda, aynı enerjidedir
+İki kat foton, her biri eskisi kadar güçlü.
+Einstein’a Nobel Ödülü hangi çalışması için verildi?
+1905’in özel görelilik kuramı
+fotoelektrik olayın yasası
+kütle ile enerji arasındaki ünlü §1 bağıntısı
+kütleçekim kuramı
+1921 ödülü fotoelektrik olayın adını anar. Göreliliğin adı hiç geçmez.
+Bir metal yalnız 310 nm’nin altında elektron veriyor. İş fonksiyonu kaç eV’dir?
+§1 eV.
+# qm-1.3
+Tayf çizgileri ve Bohr atomu
+Her atom yalnız kendi renklerinde parlar. Demek ki elektronları yalnız belli basamaklarda oturabilir.
+Bir foton §1 eV taşır. Şimdi bir atomun renklerini enerji olarak oku.
+Açısal momentumun birimi §1’ninkiyle aynıdır. Bohr onun porsiyonlarla geldiğine bahse girer.
+Güneş ışığını prizmayla ayır, bütün renkleri görürsün. Parlayan hidrojenin ışığını ayır, <b>dört ince çizgi</b> görürsün: kırmızı, mavi-yeşil, mavi, mor. Hep bu dördü; laboratuvarda da en uzak galakside de. Doğanın barkodu.
+Daha derin bir dert de vardı. Çekirdeğin çevresinde dönen elektron sürekli ışık yaymalı, enerji kaybetmeli ve saniyenin yüz milyarda birinde çekirdeğe çakılmalıydı. 1911’in en iyi fiziğine göre <b>var olamazdın</b>.
+Yokuş yerine basamaklar
+Bohr düğümü 1913’te kesti. Elektron yalnız belli basamaklarda oturabilir. Basamaktayken ışımaz, nokta. Aşağı atlayınca farkı <i>tek</i> bir foton götürür.
+Hidrojenin basamakları
+n’inci basamağın enerjisi eksi 13,6 elektronvolt bölü n karedir. Farkı foton alır.
+§1’inci basamağın enerjisi. Eksi: elektron yakalanmıştır
+eV
+basamağın numarası, <b>kuantum sayısı</b>
+fotonun enerjisi
+eV
+Bohr onu nasıl buldu
+Çemberde kalmak için merkeze doğru bir çekim gerekir. Bunu elektrik çekimi sağlar. Buraya kadar sıradan fiziktir ve her yarıçap serbesttir.
+<b>Bahis.</b> Açısal momentum tam §1 porsiyonlarıyla gelir. Bohr’un işe yaramasından başka gerekçesi yoktu. Gerekçe on yıl sonra geldi: elektron, kendi üstüne kapanması gereken bir dalgadır.
+İki denklem, iki bilinmeyen (§1 ve §2). §3’yi yok et. Birden atomun bir boyu olur, hem de doğru olanı.
+Hareket artı yer, §1. İlk satırla toplam, potansiyel enerjinin yarısıdır. §2’i koy, §3 paydaya geçer.
+İki basamak seç ve fotonu gör. 2. basamakta biten bütün atlamalar görünen dört çizgiyi verir.
+Örnek: Hidrojenin kırmızı çizgisi
+3. basamak §1 eV’dir.
+2. basamak §1 eV’dir.
+Foton §1 eV taşır.
+Dalga boyu: §1 nm. Kırmızı ve tam astronomların gördüğü yerde.
+Atom, <b>basamakları eğri bir merdivendir</b>: altta seyrek, yukarıda giderek sık. Fotonlar atlamalardır.
+~1, 2, 3’te biten atlamaların adı <b>L</b>yman, <b>B</b>almer, <b>P</b>aschen’dir: “<b>L</b>ale <b>B</b>ahçede <b>P</b>arlar”. Yalnız Balmer’inkiler görünür.
+§1: <b>13,6</b> neredeyse evrenin milyar yıl olarak yaşıdır (13,8). Eksi, çünkü elektron bir çukurda oturur.
+En alt basamak en derin olmalı, çok yüksek basamaklar sıfıra, serbestliğe varmalıdır. İkisini de §1 yapar.
+Atomlardaki elektronlar basamaklarda oturur. Fotonun rengi, atlamanın yüksekliğidir.
+Bohr’un küçük çemberleri yanlıştır. Elektron bir yörüngede koşmaz. Enerjiler doğrudur, resim bir geçiş taşıdır.
+Schrödinger daha sonra aynı düzeyleri hiç bahis yapmadan bulur.
+En alt basamaktan elektronu koparmak kaç eV ister?
+§1’dan 0’a: 13,6 eV.
+2’den 1’e atlayışın fotonu kaç nm’dir?
+§1 eV ve §2 nm, morötesi.
+Atomlar neden gökkuşağı değil de keskin çizgiler yayar?
+atomları renkleri karıştıramayacak kadar yavaştır
+yalnız sabit basamaklar arasında atlama mümkündür
+hava ışıklarının öteki renklerini süzer
+elektronlar yalnız dört rengi sever
+Sabit basamakların farkları da sabittir; her fark bir renktir.
+Hidrojenin yüksek basamakları
+eşit aralıklıdır
+giderek uzaklaşır
+aynı yüksekliktedir
+giderek yaklaşır
+§1: 1’den 2’ye 10,2 eV, 2’den 3’e yalnız 1,9 eV.
+4. basamağın enerjisi kaç eV’dir?
+§1 eV.
+# qm-1.4
+De Broglie: madde bir dalgadır
+Işık parçacık olabiliyorsa elektron neden dalga olmasın? Öyledir. Sen de öylesin.
+Dalgalar parçacık gibi davranıyor. Bir öğrenci cümleyi ters çevirir.
+Bir denklemi ters çevirmek; hem de tarihin en kârlısı.
+1924’te bir Fransız prensi tek bir çılgın fikirle doktora tezi verdi. Fotonun momentumu vardır, §1. Bu neden yalnız ışık için geçerli olsun? <b>Her şey</b> için geçerli olsun.
+Hocaları ne yapacaklarını bilemeyip Einstein’a sordu. O, genç adamın büyük örtünün bir ucunu kaldırdığını yazdı.
+Madde dalgası
+Dalga boyu, Planck sabiti bölü momentumdur. Ya da: momentum, h-bar çarpı dalga sayısıdır.
+parçacığın dalga boyu
+Planck sabiti
+momentum, yavaş parçacıklarda §1
+kg·m/s
+dalga sayısı, §1
+Oraya giden yol
+Işık için: §1 ve §2.
+İlki Planck ile Einstein’dan. İkincisi Maxwell’den gelir: ışık iter ve itişi enerji bölü §1’dir.
+Eşitle, §1 kullan. Işık hızı sadeleşir!
+Şimdi bunu bütün madde için ileri sür.
+§1 gidince formülde ışıkla ilgili olduğunu hatırlatan hiçbir şey kalmaz. Son adım kanıt değildir. Bir tahmindir ve son sözü deney söyledi: 1927’de nikel kristaline atılan elektronlar tam bu dalga boyunda bir dalga deseni yaptı.
+Bohr’un bahsinin açıklaması
+Elektron dalgasını çekirdeğin çevresine sar. Bir turdan sonra kendi üstüne oturmalıdır, yoksa kendini siler. Demek ki tur, tam sayıda dalga boyudur:
+İşte Bohr’un havadan çekip çıkardığı kural. Tam sayılar, çünkü dalganın sığması gerekir. Bunu daha önce bir gitar telinde gördün.
+Örnek: Bir elektron ve bir futbol topu
+100 volt geçen elektronda 100 eV vardır; bu §1 J’dür. §2 içindeki kökün altında §3 durur; demek ki §4 kg·m/s. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+§1 m. Bu bir atomun boyudur; kristaller bu yüzden iyi birer ızgaradır.
+0,43 kg’lık bir futbol topu 30 m/s ile: §1 m. Protondan yirmi onluk basamak küçük. Futbol topları bu yüzden kalecinin çevresinden bükülmez.
+<b>Hızlı, kısadır.</b> Acele eden elektronun dalgası kısa, tembelinki uzundur.
+§1 dalgasının üstündeki bir <b>sörfçüdür</b>, §2 sana doğru uçan bir <b>rakettir</b>.
+§1: <b>sörfçü</b>, bir <b>raketin</b> üstüne atılmış bir <b>sandalyeye</b> eşittir. Raket büyüdükçe sörfçü küçülür.
+Daha çok momentum daha kısa dalga demek olmalı; demek ki §1 alttadır.
+Hareket eden her şeyin §1 dalga boyu vardır. Ancak minik şeylerde fark edilecek kadar büyüktür.
+Elektron dalgalı bir yol boyunca <i>kıvrılarak</i> gitmez. Dalga, nerede bulunabileceğini anlatır. Neyin dalgalandığını sonraki bölümde öğreneceksin.
+“Dalgaysa bir dalga denklemi olmalı,” dedi biri bir seminerde. Schrödinger gitti ve onu buldu.
+2000 m/s ile giden bir nötronun (§1 kg) dalga boyu kaç metredir?
+Bir elektronun hızı üç katına çıkıyor. Dalga boyu kaç katı olur?
+§1 üç katına çıkar, §2 eskisinin §3 katı olur.
+Elektron mikroskopları neden ışık mikroskoplarından daha ince ayrıntı görür?
+hızlı elektronların dalga boyu ışığınkinden çok daha kısadır
+elektronlar daha parlaktır, her noktaya daha çoğu ulaşır
+elektronlar fotonlardan küçüktür, daha dar aralıklara sığar
+elektronların merceğe ihtiyacı yoktur
+Baktığın dalga boyundan kabaca daha küçük ayrıntıları göremezsin.
+Hepsi aynı hızdaysa hangisinin dalga boyu en uzundur?
+bir protonun
+bir helyum atomunun
+bir elektronun
+bir toz tanesinin
+Aynı hız, en küçük kütle, en küçük momentum, en uzun dalga.
+§1 nm. §2, §3 kg·m/s biriminde kaçtır?
+# qm-1.5
+Çift yarık
+Tek tek elektronlar, iki yarık ve şeritler. Kuantum mekaniğinin tek gizemi burada oturur.
+Dalgalar toplanır. Tepe tepeye, tepe vadiye.
+Young’ın ışıkla yaptığı şeritler. Şimdi tek tek parçacıklarla.
+Richard Feynman bu deneyin kuantum mekaniğinin <i>tek gizemini</i> içerdiğini söyledi. Acele etme ve onu normal bulan kimseye güvenme.
+İki yarıklı bir duvara elektron at. Arkasında, elektronun vardığı yerde parlayan bir ekran var.
+<b>Önce gördüğün:</b> bir nokta. Hep tam bir nokta, asla yarısı değil. Elektronlar parçacıktır.
+<b>Binlerce noktadan sonra gördüğün:</b> şeritler. Aydınlık, karanlık, aydınlık, karanlık. Noktalar bir dalga deseninde birikir. Elektronlar dalgadır.
+<b>Saatte bir tane yollarsan gördüğün:</b> aynı şeritler. Demek ki elektronlar birbirini rahatsız etmiyor. <i>Her biri kendisiyle girişiyor.</i>
+Hile girişimi
+Peki hangi yarıktan geçiyor? Yarıklara bir dedektör koy. Hep der ki: soldakinden ya da sağdakinden. Asla ikisi birden. Ama ekrana bak: <b>şeritler gitti.</b> İki sade yığın kaldı.
+Dedektörü kapat, şeritler geri gelir.
+Önce topla, sonra karesini al
+Yollar ayırt edilemiyorsa okları topla, sonra karesini al. Edilebiliyorsa önce karesini al, sonra topla.
+1. yarıktan ve 2. yarıktan geçen yolun okları (karmaşık sayılar)
+ekranın bu noktasına varma olasılığı
+Şeritler nereden gelir
+Uzunluğun karesi, yıldızlısı çarpı kendisidir. Okların kuralı buydu.
+Çarpımı aç. İki terim sade olasılıklardır. Karışık iki terim birleşip oklar arasındaki §1 açısının kosinüsü olur.
+Ekran boyunca ilerledikçe §1 büyür.
+Yollardan biri uzar, oku daha çok döner. Kosinüs inip çıkar; şeritlerin budur. Yalnız karışık terimde yaşarlar.
+Birinin dedektöre <i>bakıp</i> bakmadığı önemsizdir. Önemli olan, yolun bilgisinin dünyada herhangi bir yerde <b>var olup olmadığıdır</b>: bir dedektörde, seken bir fotonda, yerinden oynamış tek bir atomda. İnsan gözü gerekmez.
+Örnek: Ekranın bir noktasında
+İki okun da uzunluğu 1 (sade sayılar). Ortada iki yol eşit uzunluktadır, §1: §2.
+Biraz yanda §1: §2. Oraya hiç elektron düşmez, oysa her yarık <i>tek başına</i> birkaç tane yollardı. İkinci bir kapı açmak varmayı imkânsız kıldı.
+Dedektör açıkken her yerde: §1. 4 ile 0’ın ortalaması. Hiçbir şey kaybolmaz, yalnız başka türlü paylaşılır.
+2019’da Viyana’da bir ekip bu şeritleri 2.000 atoma kadar olan moleküllerle, Ocak 2026’da ise binlerce atomdan oluşan minik metal topaklarıyla gördü. Doğanın bunu yapmayı bıraktığı bir boyu kimse bulmadı.
+<b>İki kapı, bir sır.</b> Hangi kapı olduğunu kimse bilemediği sürece ikisi de sayılır. Sırrı söyle, desen ölür.
+“<b>Bilmiyorsan: topla, sonra karesini al. Biliyorsan: karesini al, sonra topla.</b>”
+Yalnız kareden <i>önce</i> toplamak iki şeyin birbirini silmesine izin verir. Demek ki girişim için toplam çizgilerin içinde olmalıdır.
+İki yoldan gidebilen parçacık, ok olarak ikisinden de gider. Hiçbir iz yolu söylemediği sürece oklar toplanır.
+Elektron ikiye bölünmez. Her dedektör tam bir tane bulur. İki yoldan giden, olanakların dalgasıdır.
+İki yarıktan bir şey geçiyor. Bir ad alacak: dalga fonksiyonu.
+Okların uzunluğu 0,6’şar ve uyum içinde buluşuyorlar. §1 kaçtır?
+§1. (Bunu gerçek bir olasılık yapmak için normlamak gerekir; sonraki bölümün konusu.)
+Aynı iki ok, ama yol biliniyor. §1 kaçtır?
+§1, yarısı kadar.
+Elektronlar saatte bir tane yollanıyor. Günler sonra ekran ne gösterir?
+iki yığın
+her yerde yalnızca rastgele noktalar
+çok elektronla olduğu gibi şeritler
+ortada tek yığın
+Her elektron kendisiyle girişir. Eşlik istemez.
+Dedektör çalışıyor ama kimse okumuyor. Şeritler
+kaybolmuştur
+hâlâ oradadır
+iki kat parlaktır
+yalnız gündüz vardır
+İz dünyada vardır, bu yeter. Bilincin rolü yoktur.
+Ok uzunlukları 1 ve 1, faz farkı §1. §2 kaçtır?
+# qm-2.1
+Dalga fonksiyonu ψ
+Uzayın her noktasında bir ok. Parçacık hakkında bilinebilecek her şeyi tutar.
+İki yarıktan bir şey geçti. İşte adı ve doğası.
+Boyu ve fazı olan bir ok, bir karmaşık sayı.
+Su dalgası inip çıkan sudur. Ses dalgası sıkışan havadır. Elektron dalgasında inip çıkan nedir? Bir süre kimse bilmedi; denklemini yazan Schrödinger bile.
+Kesin konuşalım. Her §1 yerine ve her §2 anına bir karmaşık sayı, §3 aittir. <b>Uzayın her noktasında bir ok.</b> Elektron bir yük bulutuna dağılmış değildir. Oklar yeni bir şeydir: bir olanaklar haritası.
+Serbest bir parçacığın dalgası
+x yerinde ve t anında psi, A çarpı e üzeri i, k x eksi omega t’dir.
+psi, dalga fonksiyonu
+tek boyutta §1
+okların uzunluğu
+aynı
+§1 boyunca yürüdükçe okun ne kadar hızlı döndüğü: momentum, §2
+bekledikçe okun ne kadar hızlı döndüğü: enerji, §1
+Yavaş oku, çünkü her şey içinde. Uzayda <b>yürü</b>, oklar döner: ne kadar hızlı dönerlerse momentum o kadar büyüktür. <b>Dur</b> ve saate bak: önündeki ok döner; ne kadar hızlı dönerse enerji o kadar büyüktür.
+<i>Momentum, uzayda dönmektir. Enerji, zamanda dönmektir.</i> Bu kurstan tek bir cümle alıp gideceksen bunu al.
+Neden sade bir sinüs değil de karmaşık sayılar
+§1’i dene, sıradan bir dalga.
+Sıfır olduğu yerler vardır. Yani elektronun asla bulunamayacağı yerler olurdu. Oysa momentumu belli serbest bir elektronun bir yerden ötekinden çok kaçınması için neden yoktur.
+Her yerde aynı güçte olan ama yine de <i>ilerleyen</i> ve <i>dalga boyu olan</i> bir dalga gerekir.
+Birbiriyle çelişir gibi görünen iki istek.
+Dönen, uzunluğu sabit bir ok ikisini de karşılar. Uzunluk “her yerde eşit olasılık”, dönüş “dalga boyu” der. §1 bunun içindir.
+Örnek: Bir dalga fonksiyonunu oku
+§1, §2 nm cinsinden. Dalga sayısı nm başına 5’tir. Dalga boyu §3 nm.
+Momentum: §1 kg·m/s. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+§1 ters yöne döner. Momentumun büyüklüğü aynı, yönü zıttır: §2.
+§1 bir <b>üç dişli mızraktır</b>. Dalgaları Poseidon yönetir, bu da onun işaretidir.
+<b>Her sokak köşesinde bir saat</b> düşün. İbrenin boyu ve yönü vardır. Hızlı dönen saatlerin yanından yürü: büyük momentum. Dur ve hızlı bir ibreyi izle: büyük enerji.
+Momentum uzaya (§1, §2 ile), enerji zamana (§3, §4 ile) aittir. Ömürlük eştirler.
+§1 her yerde bir oktur. Uzayda nasıl döndüğü momentum, zamanda nasıl döndüğü enerjidir.
+§1 elektronun yolu değildir, yük yoğunluğu da değildir. Bir noktada §2’nin kendisini asla ölçemezsin, yalnız ondan çıkanı ölçersin.
+Oktan olasılığa nasıl geçilir? Bu, Born kuralıdır.
+§1, §2 nm cinsinden. Dalga boyu kaç nm’dir?
+§1 nm.
+§1 eV’lik bir elektronun oku ne hızla döner? §2’yı 1/s olarak ver; §3 eV·s.
+§1 1/s.
+İki serbest elektron: A’nın okları §1 boyunca B’ninkilerden hızlı dönüyor. O hâlde A’nın
+kütlesi daha büyüktür
+dalga boyu daha uzundur
+boyu daha büyüktür
+momentumu daha büyüktür
+Uzayda hızlı dönmek büyük §1 demektir, §2.
+§1 sana doğrudan ne söyler?
+kimse aramadan önce elektronun bulunduğu tam yeri
+§1 yeri için, boyu ve yönü bir olanağı anlatan bir oku
+elektronun yükünün şu anda §1 yerinde ne kadarının durduğunu
+elektronun §1’teki hızını
+Bir olanaklar haritasıdır. Olasılıklar sonraki derste ondan çıkar.
+nm başına §1. Dalga boyu kaç nm’dir?
+§1 nm.
+# qm-2.2
+Born kuralı: oktan olasılığa
+Okun uzunluğunun karesi olasılık yoğunluğudur. Hepsinin toplamı birdir.
+Yoğunluk: metre başına olasılık, toplam alanı bir.
+§1 hep gerçektir ve asla eksi değildir.
+Kuantum mekaniğinin en önemli kuralı bir <b>dipnotta</b> yayımlandı. Max Born 1926’da dalganın olasılığı verdiğini yazdı ve makale matbaadayken alta ekledi: daha doğrusu olasılık <i>karesiyle</i> orantılıdır. Nobel Ödülü için 1954’e kadar bekledi.
+Born kuralı
+Olasılık yoğunluğu psi karedir, okun uzunluğunun karesi. Bir aralığın olasılığı onun altındaki alandır.
+yoğunluk: parçacığı §1’te bulmanın metre başına olasılığı
+§1’si §2 yapılmış psi
+onu §1 ile §2 arasında bulma olasılığı
+0 ile 1 arası
+Normlama
+Parçacık bir yerde olmak zorundadır. Bütün alan birdir.
+%100: her yere bakarız ve tam bir parçacık buluruz
+Neden okun kendisi değil de karesi?
+§1 oku her yöne bakabilir ve içinde §2 vardır. Olasılık ise 0 ile 1 arasında sade bir sayıdır.
+Demek ki yönü unutan bir şey gerekir. Uzunluk bunu yapar.
+Neden uzunluğun kendisi değil? Çünkü toplam sonsuza dek %100 kalmalıdır.
+Zaman geçtikçe oklar döner, yayılır ve girişir. <i>Uzunlukların karelerinin toplamı</i> sabit kalır, tıpkı §1 gibi. Uzunlukların toplamı kalmaz.
+Yine Pisagor. Ve her deneyde sınanan bir doğa kuralı. Daha basit bir şeyden herkesi ikna edecek biçimde türeten olmadı.
+Örnek: Bir dalgayı normla
+0’dan §2 nm’ye bir kutuda §1, dışarıda sıfır. §3’yı bul. Toplam §4’dir.
+Sinüsün karesi ortalama ½’dir. Alan §1 olur; §2 ile §3.
+1 olmalı; demek ki §2 biriminde §1.
+Ortada yoğunluk nm başına §1. Orada 0,1 nm’lik bir aralığın olasılığı yaklaşık 0,1’dir.
+§1 <b>ekmekteki tereyağıdır</b>: kalın tereyağı, iyi şans. Bütün tereyağı birlikte 1 gelir.
+“<b>Born kare alır</b>”: Born kuralı <b>karedir</b>. Üç dişli mızrak iki duvar | | arasına sıkıştırılır, sonra karesi alınır.
+Olasılık artı ve gerçek olmalıdır. §1 ikisi de değildir, §2 ikisi de olur.
+Parçacığı bulma olasılığı okun uzunluğunun karesidir. Toplam bir olmalıdır.
+İşin içinde §3 varsa §1 ile §2 aynı değildir. §4 için ilki −1, ikincisi 1’dir.
+Kutudaki dalgaları tam yukarıdaki adımlarla normlayacaksın.
+Bir noktada §1 (birimi §2). Oradaki yoğunluk nm başına kaçtır?
+nm başına §1.
+Bir kutuda §1 nm. §2 çarpanı §3 biriminde kaçtır?
+§1 her yerde §2 ile çarpılıyor. Ölçüm için ne değişir?
+bütün olasılıklar eksi olur
+hiçbir şey
+parçacık geri döner
+parçacık yok olur
+§1. Bütün okların ortak fazı görünmez. Faz <i>farkı</i> görünür.
+Bir noktada §1. O hâlde
+parçacık orada duruyordur
+parçacığın enerjisi yoktur
+dalga fonksiyonu yanlıştır
+parçacık orada bulunmaz
+Uzunluk yok, olasılık yok. Böyle yerlere düğüm denir.
+3 nm’lik bir aralıkta nm başına §1. Orada bulma olasılığı kaçtır?
+# qm-2.3
+Üst üste binme
+Toplanan iki çözüm yine çözümdür. Bir parçacık durumların karışımında olabilir ve bu “bilmiyoruz” demekle aynı şey değildir.
+Denklem doğrusaldır: çözümlerin toplamı çözümdür.
+İlk örnek iki yarığın birden olmasıydı.
+Elektrik düğmesi ya açık ya kapalıdır. Fincanın altındaki para ya yazı ya turadır; yalnız hangisi olduğunu bilmezsin. Kuantum durumu <b>açık artı kapalı</b> olabilir. O “artı” tam aritmetikteki gibi kastedilir.
+Üst üste binme
+Psi, c bir çarpı psi bir artı c iki çarpı psi ikidir. c’lerin uzunluklarının karelerinin toplamı birdir.
+kesinlikle ayırt edilebilen iki durum
+karmaşık sayılar: karışımda her birinden ne kadar ve hangi fazla
+ölçümün 1. durumu bulma olasılığı
+0 ile 1 arası
+“İkisi” demek “ikisinden biri” demek değildir
+Fincanın altında para: %50 yazı, %50 tura.
+Fincanı kaldır. Baştan beri yazıy<i>dı</i>. Bilgisizliğin bitti, para değişmedi.
+Kuantum durumunda üçüncü bir terim vardır. Bilgisizlik asla üçüncü terim üretmez; para yığınları birbirini silmez.
+Üçüncü terimi <i>görürüz</i>: ekranda şeritler, çalkalanan elektronlar, atan atomlar.
+Demek ki üst üste binme yalnız kafamızda değil, dünyadaki bir şeydir. Sınama hep aynıdır: iki parçayı bir araya getir ve girişim ara.
+Kutunun en alt iki durumunu karıştır ve Oynat’a bas. Her biri tek başına dururdu. Birlikte bir yandan öbür yana <b>çalkalanırlar</b>. Kuantum mekaniğinde bütün hareket böyle yapılır: kıpırdamayan şeylerin üst üste binmesiyle.
+Örnek: Karışımdan olasılıklar
+§1. 1. durumun olasılığı §2.
+2. durumunki §1.
+Toplam §1. Güzel, durum normlanmış.
+1. durum 1 eV, 2. durum 4 eV ise 1 ya da 4 ölçersin, asla arada bir şey değil. Çok sayıda denemenin ortalaması §1 eV’dir.
+<b>Piyanoda bir akor</b>. Do ile Mi birlikte çınlar. “Ya Do ya Mi, hangisi bilmiyorum” değildir. Akoru duyarsın.
+~“<b>c kare olasılıktır</b>”: <b>c</b> harfi olasılığın kendisi değildir, ancak <b>karesi</b> alınınca olur.
+Olasılıklar toplamda bir olmalı, demek ki §1. Bir uzunluğundaki oklar için Pisagor’dur.
+Kuantum durumu, durumların gerçek bir toplamı olabilir. Karışım sayılarının kareleri olasılıkları, fazları girişimi yapar.
+“Elektron aynı anda iki yerde” bir gazete başlığıdır, ifade değil. Durum bir toplamdır. Ölçünce onu tek bir yerde bulursun.
+Kuantum biti mümkün olan en küçük üst üste binmedir ve kuantum bilgisayarlarının temelidir.
+§1, §2. §3 kaçtır?
+§1 ve §2. 2. durumun olasılığı kaçtır?
+§1. §2 fazı değiştirir, bu olasılığı değil.
+Bir deney, durumun gizli bir “ya o ya bu” değil üst üste binme olduğunu nasıl gösterebilir?
+parçalar arasındaki girişimle
+tek bir çok dikkatli ölçümle
+aynı kopyayı yeniden ölçerek
+bu imkânsızdır
+Karışık terim yalnız gerçek bir toplamda vardır.
+Bir durum %50 1 eV, %50 3 eV enerjide. Tek bir ölçüm ne verir?
+2 eV
+4 eV
+1 eV ya da 3 eV
+1 ile 3 eV arasında herhangi bir değer
+2 eV çoğunun ortalamasıdır. Tek sonuç hep izinli değerlerden biridir.
+§1 ve §2. 2. durumun olasılığı kaçtır?
+# qm-2.4
+Heisenberg belirsizliği
+Yer ne kadar keskinse momentum o kadar bulanıktır. Bu, beceriksiz aletlerin değil, dalgaların özelliğidir.
+Momentum dalga boyudur. Demek ki “keskin momentum”, “tek bir dalga boyu” demektir.
+Farklı uzunlukta dalgaları toplamak bazı yerlerde onları siler.
+Bir nota ne kadar uzundur? On saniye çalarsan herkes perdesini duyar. Saniyenin binde biri kadar çalarsan bir <i>tık</i> duyarsın. Hangi nota olduğunu kimse söyleyemez. Kulağının suçu değildir. <b>Tıkın perdesi yoktur.</b> Perdesi olması için bir dalganın zamana ihtiyacı vardır.
+Elektronlarda da aynıdır; yalnız yer ve momentumla.
+Belirsizlik bağıntısı
+Yerdeki yayılma çarpı momentumdaki yayılma en az h-bar bölü ikidir.
+konumun yayılması (§1)
+momentumun yayılması
+kg·m/s
+Planck sabiti bölü §1
+Dalgalardan Heisenberg’e
+Tek saf dalga §1’in tek kesin momentumu vardır ve her yerde eşit güçlüdür.
+§1, ama §2 sonsuzdur. Birinin kusursuz bilgisi, ötekinin hiç bilgisi.
+Tek bir yerde oturan bir dalga yapmak için çok sayıda dalga boyunu topla.
+Bir nokta dışında her yerde birbirini silmeleri gerekir. Bunun için <i>farklı</i> olanlar gerekir ve her dalga boyu başka bir momentumdur.
+Dalgaların saf matematiği; ses, su ve radyo için de doğru: dar bir paket geniş bir karışım ister. En iyisini çan eğrisi yapar ve tam ½’ye ulaşır.
+Fizik ancak burada girer, §1 ile. §2 ile çarp, bitti. Heisenberg’in tamamı, de Broglie artı dalga matematiğidir.
+Atomlar neden çökmez
+Şimdi eski bir bilmece çözülüyor. Elektron neden çekirdeğe düşmez? Çünkü çekirdeğin üstünde oturmak minicik bir §1 demektir. O zaman §2 ve onunla birlikte hareket enerjisi §3 devasa olur. <b>Hapsedilmek enerjiye mal olur.</b> Atomun boyu, “çekirdeğe yakın” ile “fazla sıkışık değil” arasındaki en iyi uzlaşmadır.
+Örnek: Atoma hapsedilmiş bir elektron
+Ona §1 nm ver. O zaman §2 kg·m/s. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Buna eşlik eden hareket enerjisi: §1 J.
+Elektronvolt olarak: §1 eV. Uzayın üç yönüyle yaklaşık üç katıdır. Hiç denklem çözmeden atom enerjilerinin boyu budur.
+<b>Yumruğundaki balon</b>: buradan sıkarsın, oradan şişer. Boyu §1’dir.
+§1 bir <b>çadırdır</b>: o şeyin ne kadar geniş yayıldığı.
+<b>İki çadıra en az yarım kemerli sandalye gerekir</b>: §1.
+Birimler: m × kg·m/s = J·s, §1’ın birimi. “En az”, çünkü her zaman daha azını bilebilirsin.
+Dar bir yer çok dalga boyu ister, çok dalga boyu da bulanık momentum demektir. Çarpım asla §1’nin altına inmez.
+“Ölçüm elektronu rahatsız eder” demek değildir. Ölçülsün ya da ölçülmesin, elektronun aynı anda keskin bir yeri ve keskin bir momentumu <i>yoktur</i>.
+Kökünü orada bulacaksın: sırası önemli olan iki makine.
+Bir elektronun konumu 1 nm’ye kadar biliniyor. Momentumdaki en küçük yayılma §1 kg·m/s biriminde kaçtır?
+§1 kg·m/s.
+Bir parçacığı yerinin dörtte birine sıkıştırıyorsun. <i>En küçük hareket enerjisi</i> kaç kat büyür?
+§1 4 kat büyür, enerji karesiyle gider: §2.
+Arabada neden belirsizlik görülmez?
+arabalar dalgalardan yapılmamıştır
+konumu çok daha iyi aletlerle ölçülür
+§1, momentumu çarpı boyunun yanında minicik kalır
+bağıntı yalnız elektron gibi yüklü parçacıklar için geçerlidir
+Milimetrenin binde birine kadar bilinen 1000 kg’da hız §1 m/s kadar bulanıktır. Vardır, ama umutsuzca küçüktür.
+Elektron neden çekirdeğe düşmez?
+küçük bir yere hapsedilmek hareket enerjisine mal olur
+fazla yaklaşır yaklaşmaz çekirdek onu iter
+o kadar hızlı döner ki sürekli dışarı savrulur
+çekim yoktur
+Küçük §1, büyük §2’yi zorunlu kılar.
+§1 yarıya iniyor. En küçük §2 kaç kat büyümelidir?
+Çarpım sabittir, §1 iki katına çıkar: 2.

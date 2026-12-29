@@ -1,0 +1,206 @@
+@add phys
+@sec
+T The physics behind quantum mechanics ¦ Kuantum mekaniğinin arkasındaki fizik
+S Least action, phase space, light as a field, and why heat has an arrow. The roots of everything that follows. ¦ En küçük eylem, faz uzayı, alan olarak ışık ve ısının neden bir yönü olduğu. Sonrakilerin hepsinin kökü.
+@lesson phys-3.1
+T The laziest path ¦ En tembel yol
+S Nature compares all ways from here to there and takes the one where the action stands still. ¦ Doğa buradan oraya giden bütün yolları karşılaştırır ve eylemin durağan olduğu yolu seçer.
+< phys-1.4 Energy of motion and energy of place. Now their difference counts. ¦ Hareket enerjisi ve yer enerjisi. Şimdi farkları önemli.
+< math-3.2 The bottom of a valley: slope zero. ¦ Bir vadinin dibi: eğim sıfır.
+P Throw a ball to a friend. Of all the curves it could fly, it takes one. Newton explains it push by push. Lagrange asked the ball a different question: what is special about the whole curve? ¦ Arkadaşına bir top at. Uçabileceği bütün eğrilerden birini seçer. Newton bunu itme itme açıklar. Lagrange topa başka bir soru sordu: eğrinin bütünü neden özel?
+F
+M S=\int_{t_1}^{t_2}(T-V)\,dt,\qquad\delta S=0
+Y The action is the sum over time of energy of motion minus energy of place. For the true path a small change of the path does not change it. ¦ Eylem, hareket enerjisi eksi yer enerjisinin zaman boyunca toplamıdır. Gerçek yolda, yolu azıcık değiştirmek onu değiştirmez.
+W S ; the action ¦ eylem ; J·s
+W T-V ; the Lagrangian L ¦ Lagrange fonksiyonu L ; J
+W \delta S=0 ; the action stands still, like the ground at a valley bottom ¦ eylem durağandır, vadi dibindeki zemin gibi
+G S | = | \int | (T | - | V) | dt
+L paths h=0.1 w=3
+R From the action back to Newton ¦ Eylemden Newton’a dönüş
+- x(t)\to x(t)+\epsilon(t) ## Bend the true path a little, with both ends held. ¦ Gerçek yolu, iki ucu sabit, azıcık bük.
+- \delta S=\int\left(m\dot x\dot\epsilon-V'\epsilon\right)dt ## Only first-order changes matter: the rest is much smaller. ¦ Yalnız birinci mertebe değişim önemli: gerisi çok daha küçük.
+- \delta S=-\int\left(m\ddot x+V'\right)\epsilon\,dt ## Move the time derivative from $\epsilon$ to $x$. The ends give nothing. ¦ Zaman türevini $\epsilon$’dan $x$’e aktar. Uçlar bir şey vermez.
+- m\ddot x=-V'(x) ## This must vanish for every $\epsilon$, so the bracket is zero. Newton again. ¦ Her $\epsilon$ için sıfır olmalı, o hâlde parantez sıfırdır. Yine Newton.
+E Compare two ways ¦ İki yolu karşılaştır
+- A free 1 kg mass goes 2 m in 2 s. Evenly: $T=\tfrac12\times1^2$, so $S=0.5\times2=\ans{1}$ J·s. ¦ Serbest 1 kg’lık bir kütle 2 s’de 2 m gidiyor. Düzgün giderse: $T=\tfrac12\times1^2$, $S=0.5\times2=\ans{1}$ J·s.
+- First second at rest, then 2 m/s: $S=0+\tfrac12\times4\times1=\ans{2}$ J·s. The uneven way costs more. ¦ İlk saniye dur, sonra 2 m/s: $S=0+\tfrac12\times4\times1=\ans{2}$ J·s. Düzensiz yol daha pahalı.
+Ki Nature is <b>an accountant, not a pusher</b>: it checks the bill of the whole journey. ¦ Doğa <b>iten biri değil, muhasebecidir</b>: bütün yolculuğun hesabına bakar.
+Kf Action = <b>motion minus place, summed over time</b>. Unit: that of $h$. This is no accident. ¦ Eylem = <b>hareket eksi yer, zaman boyunca toplam</b>. Birimi $h$’ninki. Bu rastlantı değildir.
+I The true path is where small detours cost nothing. ¦ Gerçek yol, küçük sapmaların bir şeye mal olmadığı yoldur.
+X “Least” is a habit of speech. The action stands still; sometimes that is a saddle and not a minimum. ¦ “En küçük” bir alışkanlıktır. Eylem durağandır; bazen bu bir minimum değil, eyerdir.
+= Feynman turned it round: a quantum particle takes all ways, and the arrows cancel except near this one. ¦ Feynman bunu tersine çevirdi: kuantum parçacığı bütün yolları alır, oklar bu yolun çevresi dışında birbirini siler.
+> phys-3.2 The same physics with momentum instead of speed. ¦ Aynı fizik, hız yerine momentumla.
+> force-4.1 All ways at once: the path integral. ¦ Bütün yollar birden: yol integrali.
+Q1 $T=5$ J and $V=2$ J, constant for 3 s. What is the action, in J·s? ¦ $T=5$ J ve $V=2$ J, 3 s boyunca sabit. Eylem kaç J·s? => 9 => $(5-2)\times3=9$. ¦ $(5-2)\times3=9$.
+Q2 A free 2 kg mass goes evenly 6 m in 3 s. What is S, in J·s? ¦ Serbest 2 kg’lık kütle 3 s’de düzgün 6 m gidiyor. S kaç J·s? => 12 => $\tfrac12\times2\times4\times3=12$. ¦ $\tfrac12\times2\times4\times3=12$.
+Q3 The action of a flying ball is about 1 J·s. How many times $\hbar=1.05\times10^{-34}$ J·s is that, as a power of ten? ¦ Uçan bir topun eylemi yaklaşık 1 J·s. Bu, $\hbar=1.05\times10^{-34}$ J·s’nin kaç katıdır, onun kuvveti olarak? => 34 => About $10^{34}$. That is why a ball looks classical. ¦ Yaklaşık $10^{34}$. Top bu yüzden klasik görünür.
+V Why does a free particle fly evenly? ¦ Serbest parçacık neden düzgün gider? => any change of speed raises the action ¦ hızdaki her değişim eylemi büyütür // it saves energy ¦ enerji tasarrufu yapar // it has no mass ¦ kütlesi yoktur => The average of $v^2$ is smallest when v is constant. ¦ $v^2$’nin ortalaması, v sabitken en küçüktür.
+V The unit of the action is also the unit of ¦ Eylemin birimi aynı zamanda neyin birimidir? => angular momentum ¦ açısal momentumun // power ¦ gücün // force ¦ kuvvetin => kg·m²/s is J·s. ¦ kg·m²/s, J·s’dir.
+N $L=T-V$ with $T=7$, $V=10$ (J). What is L? ¦ $L=T-V$, $T=7$, $V=10$ (J). L kaçtır? => -3 => It may be negative. ¦ Eksi olabilir.
+@lesson phys-3.2
+T The map of all motions ¦ Bütün hareketlerin haritası
+S Draw place against momentum, and every motion becomes a curve on a map. Energy steers. ¦ Yeri momentuma karşı çiz; her hareket haritada bir eğriye dönüşür. Dümende enerji vardır.
+< phys-3.1 The action uses speed. Here momentum takes its place. ¦ Eylem hızı kullanır. Burada yerini momentum alır.
+< phys-1.5 The spring: our first map. ¦ Yay: ilk haritamız.
+P A photo of a swing tells you where the child is, but not where it is going. Add the momentum, and one point contains the whole future. The plane of all such points is called phase space. ¦ Salıncağın fotoğrafı çocuğun nerede olduğunu söyler, nereye gittiğini söylemez. Momentumu da ekle; tek bir nokta bütün geleceği içerir. Bu noktaların düzlemine faz uzayı denir.
+F
+M \frac{dx}{dt}=\frac{\partial H}{\partial p},\qquad\frac{dp}{dt}=-\frac{\partial H}{\partial x}
+Y Place changes with the slope of the energy along p. Momentum changes against the slope along x. ¦ Yer, enerjinin p boyunca eğimiyle değişir. Momentum, x boyunca eğimin tersine.
+W H(x,p) ; the energy written with place and momentum: the Hamiltonian ¦ yer ve momentumla yazılmış enerji: Hamilton fonksiyonu ; J
+W x,p ; one point on the map ¦ haritadaki tek nokta
+G \frac{dx}{dt} | = | \frac{\partial H}{\partial p}
+L tank land=bowl k=0 v=4
+R Check it with a spring ¦ Yayla denetle
+- H=\frac{p^2}{2m}+\frac12kx^2 ## Energy of motion plus energy of the spring. ¦ Hareket enerjisi artı yayın enerjisi.
+- \dot x=\frac pm ## The slope along p. It is just the speed. ¦ p boyunca eğim. Bildiğin hız.
+- \dot p=-kx ## The slope along x, with a minus. It is the force. ¦ x boyunca eğim, eksiyle. Bu da kuvvet.
+- \frac{dH}{dt}=\frac{\partial H}{\partial x}\dot x+\frac{\partial H}{\partial p}\dot p=0 ## Put both rules in: the two terms cancel. The point stays on its line of equal energy. ¦ İki kuralı yerine koy: terimler birbirini götürür. Nokta kendi eşit enerji çizgisinde kalır.
+E One round on the map ¦ Haritada bir tur
+- $m=1$, $k=4$, $E=8$. The largest x is $\sqrt{2E/k}=\ans{2}$. ¦ $m=1$, $k=4$, $E=8$. En büyük x $\sqrt{2E/k}=\ans{2}$.
+- The largest p is $\sqrt{2mE}=\ans{4}$. ¦ En büyük p $\sqrt{2mE}=\ans{4}$.
+- The area of the ellipse is $\pi\times2\times4=\ans{25.13}$. Planck’s idea: this area comes in steps of $h$. ¦ Elipsin alanı $\pi\times2\times4=\ans{25.13}$. Planck’ın fikri: bu alan $h$ basamaklarıyla gelir.
+Ki A <b>ship’s chart</b>: energy lines are the coasts, and every ship follows its line for ever. ¦ Bir <b>deniz haritası</b>: enerji çizgileri kıyılardır ve her gemi kendi çizgisini sonsuza kadar izler.
+Kr Which one has the minus? The force pushes <b>down</b> the energy: $\dot p=-\partial H/\partial x$. ¦ Eksi hangisinde? Kuvvet enerjide <b>aşağı</b> iter: $\dot p=-\partial H/\partial x$.
+I Energy as a function of place and momentum steers everything. In quantum mechanics this H becomes the operator $\hat H$. ¦ Yer ve momentumun fonksiyonu olarak enerji her şeyi yönetir. Kuantum mekaniğinde bu H, $\hat H$ işlemcisi olur.
+X Phase space is not the room. A point resting in the room can still sit at a high momentum on the map only if it moves. ¦ Faz uzayı oda değildir. Odada duran bir nokta haritada $p=0$ çizgisindedir; yalnız hareket eden yukarıda olabilir.
+> qm-3.1 The same H, with a hat, in Schrödinger’s equation. ¦ Aynı H, şapkalı hâliyle, Schrödinger denkleminde.
+> adv-2.2 The area on the map, counted in steps of h: WKB. ¦ Haritadaki alan, h basamaklarıyla sayılır: WKB.
+Q1 $H=p^2/2m$ with $m=2$, $p=6$. What is $\dot x$? ¦ $H=p^2/2m$, $m=2$, $p=6$. $\dot x$ kaçtır? => 3 => $p/m$. ¦ $p/m$.
+Q2 $H=\tfrac12p^2+5x$. What is $\dot p$? ¦ $H=\tfrac12p^2+5x$. $\dot p$ kaçtır? => -5 => A steady force, like gravity. ¦ Sabit bir kuvvet, yerçekimi gibi.
+Q3 One quantum state takes the area $h$ of the map. How many states fit into an area of $20h$? ¦ Bir kuantum durumu haritada $h$ alanı kaplar. $20h$’lik alana kaç durum sığar? => 20 => Area divided by h. ¦ Alan bölü h.
+V Two curves of different motions on the map ¦ Haritada iki farklı hareketin eğrileri => never cross ¦ asla kesişmez // cross once in every round ¦ her turda bir kez kesişir // are always circles ¦ hep çemberdir => One point has only one future. ¦ Bir noktanın yalnız tek bir geleceği vardır.
+V A cloud of starting points moves along the map. Its area ¦ Bir başlangıç noktaları bulutu haritada ilerler. Alanı => stays the same ¦ aynı kalır // shrinks ¦ küçülür // grows ¦ büyür => Liouville’s theorem. The shape may twist, the area may not change. ¦ Liouville teoremi. Biçim bükülebilir, alan değişemez.
+N $H=\tfrac12p^2+\tfrac12x^2$ at $x=3$, $p=4$. What is the energy? ¦ $H=\tfrac12p^2+\tfrac12x^2$, $x=3$, $p=4$. Enerji kaçtır? => 12.5 => $\tfrac12(16+9)$. ¦ $\tfrac12(16+9)$.
+@lesson phys-3.3
+T Four laws make light ¦ Dört yasa ışığı yapar
+S Charges make fields, changing fields make each other, and what runs away is light. ¦ Yükler alan yapar, değişen alanlar birbirini yapar ve kaçıp giden şey ışıktır.
+< phys-2.1 The electric field of charges. ¦ Yüklerin elektrik alanı.
+< phys-2.3 The magnetic field of moving charges. ¦ Hareketli yüklerin manyetik alanı.
+P Shake a rope and a wave runs along it. Shake a charge, and the field around it gets the news late. The news itself travels. In 1865 Maxwell calculated how fast, found the speed of light, and understood what light is. ¦ Bir ipi salla, üzerinde dalga koşar. Bir yükü salla; çevresindeki alan haberi geç alır. Yolda olan, haberin kendisidir. Maxwell 1865’te hızını hesapladı, ışık hızını buldu ve ışığın ne olduğunu anladı.
+F
+M \nabla\cdot\vec E=\frac{\rho}{\varepsilon_0}\quad\nabla\cdot\vec B=0\quad\nabla\times\vec E=-\frac{\partial\vec B}{\partial t}\quad\nabla\times\vec B=\mu_0\vec\jmath+\frac1{c^2}\frac{\partial\vec E}{\partial t}
+Y Charges are springs of E. B has no springs. A changing B makes E curl. Currents and a changing E make B curl. ¦ Yükler E’nin kaynağıdır. B’nin kaynağı yoktur. Değişen B, E’yi kıvırır. Akımlar ve değişen E, B’yi kıvırır.
+W \nabla\cdot\vec E ; how much field comes out of a point ¦ bir noktadan ne kadar alan çıktığı
+W \nabla\times\vec E ; how strongly the field runs round a point ¦ alanın bir nokta çevresinde ne kadar döndüğü
+W \rho,\ \vec\jmath ; charge and current per volume and area ¦ hacim başına yük, alan başına akım
+L emwave d=0 a=90
+R Light out of the last two laws ¦ Son iki yasadan ışık
+- \frac{\partial E}{\partial x}=-\frac{\partial B}{\partial t},\qquad\frac{\partial B}{\partial x}=-\frac1{c^2}\frac{\partial E}{\partial t} ## Empty space, a wave along x, E up and B sideways. ¦ Boş uzay, x boyunca bir dalga, E yukarı, B yana.
+- \frac{\partial^2E}{\partial x^2}=-\frac{\partial}{\partial t}\frac{\partial B}{\partial x} ## Take the slope along x of the first one. ¦ İlkinin x boyunca eğimini al.
+- \frac{\partial^2E}{\partial x^2}=\frac1{c^2}\frac{\partial^2E}{\partial t^2} ## Put the second one in: the wave equation. It runs with the speed c. ¦ İkinciyi yerine koy: dalga denklemi. c hızıyla koşar.
+- c=\frac1{\sqrt{\varepsilon_0\mu_0}} ## Two numbers from the workbench give the speed of light. ¦ Laboratuvar masasında ölçülen iki sayı ışık hızını verir.
+E The speed from two constants ¦ İki sabitten hız
+- $\varepsilon_0=8.854\times10^{-12}$ and $\mu_0=1.2566\times10^{-6}$. The product is $1.1126\times10^{-17}$. Its root is $3.336\times10^{-9}$, so $c=\ans{2.998}\times10^8$ m/s. ¦ $\varepsilon_0=8.854\times10^{-12}$ ve $\mu_0=1.2566\times10^{-6}$. Çarpım $1.1126\times10^{-17}$, karekökü $3.336\times10^{-9}$; $c=\ans{2.998}\times10^8$ m/s.
+- In a light wave $B=E/c$. For $E=600$ V/m: $B=\ans{2}$ µT. ¦ Işık dalgasında $B=E/c$. $E=600$ V/m için $B=\ans{2}$ µT.
+Kl <b>Spring, no spring, whirl, whirl.</b> E has springs, B has none, and each whirls when the other changes. ¦ <b>Kaynak, kaynaksız, girdap, girdap.</b> E’nin kaynağı var, B’nin yok; biri değişince öteki girdap yapar.
+Ki Two dancers: whenever one moves, the other must follow. So they run on without a floor. ¦ İki dansçı: biri kıpırdayınca öteki izlemek zorunda. Bu yüzden zemin olmadan koşup giderler.
+I Light is an electric and a magnetic field that keep making each other, without any medium. ¦ Işık, ortam gerekmeden birbirini durmadan yapan bir elektrik ve bir manyetik alandır.
+X E and B do not take turns. In a running light wave both are largest at the same place and time. ¦ E ile B sırayla gelmez. İlerleyen ışık dalgasında ikisi aynı yerde ve anda en büyüktür.
+> phys-3.4 Two such waves meet: interference. ¦ Böyle iki dalga karşılaşır: girişim.
+> force-4.3 This field, quantized, is made of photons. ¦ Bu alan kuantumlanınca fotonlardan oluşur.
+Q1 $E=300$ V/m in a light wave. What is B, in µT? ($c=3\times10^8$ m/s) ¦ Işık dalgasında $E=300$ V/m. B kaç µT? ($c=3\times10^8$ m/s) => 1 => $300/(3\times10^8)=10^{-6}$ T. ¦ $300/(3\times10^8)=10^{-6}$ T.
+Q2 A radio wave of 100 MHz: how long is it, in m? ¦ 100 MHz’lik radyo dalgası kaç metre uzunluğundadır? => 3 => $c/f=3\times10^8/10^8$. ¦ $c/f=3\times10^8/10^8$.
+Q3 A closed surface around a magnet. How many field lines leave it, net? ¦ Bir mıknatısı saran kapalı yüzey. Net kaç alan çizgisi çıkar? => 0 => What leaves at the north comes back at the south. ¦ Kuzeyden çıkan güneyden geri girer.
+V $\nabla\cdot\vec B=0$ says ¦ $\nabla\cdot\vec B=0$ ne der? => there are no single magnetic poles ¦ tek başına manyetik kutup yoktur // magnets are weak ¦ mıknatıslar zayıftır // B is zero ¦ B sıfırdır => Break a magnet and you get two whole ones. ¦ Mıknatısı kırınca iki bütün mıknatıs elde edersin.
+V What did Maxwell add to the known laws? ¦ Maxwell bilinen yasalara ne ekledi? => a changing E makes B, even without a current ¦ değişen E, akım olmadan da B yapar // charges attract ¦ yükler çeker // light has mass ¦ ışığın kütlesi vardır => Without this term there would be no light. ¦ Bu terim olmasa ışık olmazdı.
+N Light needs how many ns for 3 m? ¦ Işık 3 m’yi kaç ns’de alır? => 10 => $3/(3\times10^8)=10^{-8}$ s. ¦ $3/(3\times10^8)=10^{-8}$ s.
+@lesson phys-3.4
+T Filters and half mirrors ¦ Süzgeçler ve yarı aynalar
+S With two kinds of glass you can add, cancel and turn light. The same table later carries single photons. ¦ İki tür camla ışığı toplayabilir, silebilir ve çevirebilirsin. Aynı masa sonra tek tek fotonları taşır.
+< phys-2.4 Light as a wave, and two slits. ¦ Dalga olarak ışık ve iki yarık.
+< phys-3.3 The electric field swings across the ray. ¦ Elektrik alanı ışına dik salınır.
+P Hold two pairs of polarised sunglasses behind each other and turn one. The world goes dark. Now slide a third filter between them, slanted, and light comes back. Adding an obstacle has opened the way. ¦ İki polarize gözlüğü arka arkaya tut ve birini çevir. Dünya kararır. Şimdi aralarına eğik üçüncü bir süzgeç sok; ışık geri gelir. Bir engel eklemek yolu açtı.
+F
+M I=I_0\cos^2\theta,\qquad I_{1,2}=I_0\,\frac{1\pm\cos\varphi}{2}
+Y A filter passes cosine squared. An interferometer shares the light by the phase between its two ways. ¦ Süzgeç kosinüs kare kadarını geçirir. Girişimölçer ışığı iki yolun faz farkına göre paylaştırır.
+W \theta ; angle between the light and the filter ¦ ışıkla süzgeç arasındaki açı
+W \varphi ; delay between the two ways, as an angle ¦ iki yol arasındaki gecikme, açı olarak
+W I ; energy per area and time ¦ alan ve zaman başına enerji ; W/m² ¦ W/m²
+G I | = | I_0 | \cos^2 | \theta
+L optics ph=60 b2=1 bomb=0
+R Two half mirrors ¦ İki yarı ayna
+- \text{each way: }\tfrac12\text{ of the arrow} ## At each half mirror an arrow is divided by $\sqrt2$, twice in all. ¦ Her yarı aynada ok $\sqrt2$’ye bölünür, toplam iki kez.
+- A_1=\tfrac12(1+e^{i\varphi}),\quad A_2=\tfrac12(1-e^{i\varphi}) ## At one exit the ways add, at the other one of them has an extra half turn from its reflections. ¦ Bir çıkışta yollar toplanır, ötekinde yansımalar yüzünden biri fazladan yarım dönüş yapmıştır.
+- |A_1|^2=\cos^2\tfrac\varphi2,\quad|A_2|^2=\sin^2\tfrac\varphi2 ## Square the arrows. The two always give one together: no light is lost. ¦ Okların karesini al. İkisi birlikte hep bir eder: ışık kaybolmaz.
+E The third filter ¦ Üçüncü süzgeç
+- Light stands upright. A crossed filter at 90° passes $\cos^290^\circ=\ans{0}$. ¦ Işık dik salınıyor. 90°’deki çapraz süzgeç $\cos^290^\circ=\ans{0}$ geçirir.
+- With one at 45° between them: $\tfrac12\times\tfrac12=\ans{0.25}$ gets through. ¦ Araya 45°’lik bir süzgeç koyunca $\tfrac12\times\tfrac12=\ans{0.25}$ geçer.
+Ki A filter does not sort light, it <b>makes it new</b>: whatever comes out stands along the filter. ¦ Süzgeç ışığı ayıklamaz, <b>yeniden yapar</b>: çıkan her şey süzgeç yönündedir.
+Kf Half mirror plus half mirror = <b>question and answer</b>: the first splits, the second compares. ¦ Yarı ayna artı yarı ayna = <b>soru ve cevap</b>: ilki böler, ikincisi karşılaştırır.
+I Add the arrows first, square afterwards. A delay of half a wave turns “all here” into “all there”. ¦ Önce okları topla, sonra karesini al. Yarım dalgalık gecikme “hepsi burada”yı “hepsi orada”ya çevirir.
+X Dark at one exit does not mean that light was destroyed. It has gone to the other exit. ¦ Bir çıkışın karanlık olması ışığın yok olduğu anlamına gelmez. Öteki çıkışa gitmiştir.
+= The detectors of gravitational waves are such tables with arms of 4 km. ¦ Kütleçekim dalgası dedektörleri, kolları 4 km olan böyle masalardır.
+> qm-6.3 Send one photon at a time through this table. ¦ Bu masaya fotonları tek tek gönder.
+Q1 Light at 60° to a filter. Which share passes? ¦ Süzgece 60° açılı ışık. Ne kadarı geçer? => 0.25 => $\cos^260^\circ$. ¦ $\cos^260^\circ$.
+Q2 $\varphi=90^\circ$. Which share reaches exit 1? ¦ $\varphi=90^\circ$. Çıkış 1’e ne kadarı ulaşır? => 0.5 => $\cos^245^\circ$. ¦ $\cos^245^\circ$.
+Q3 Nine filters, each turned 10° further, from 0° to 90°. Which share passes ($0.9698^9$)? ¦ Her biri 10° daha çevrilmiş dokuz süzgeç, 0°’den 90°’ye. Ne kadarı geçer ($0.9698^9$)? => 0.759 => $\cos^210^\circ=0.9698$. Many small turns lose little. ¦ $\cos^210^\circ=0.9698$. Çok sayıda küçük dönüş az kaybettirir.
+V One arm gets longer by half a wavelength. What happens at the exits? ¦ Kollardan biri yarım dalga boyu uzarsa çıkışlarda ne olur? => they swap ¦ yer değiştirirler // both get dark ¦ ikisi de kararır // nothing ¦ hiçbir şey => $\varphi$ grows by 180°. ¦ $\varphi$ 180° büyür.
+V Unpolarised light meets one filter. Which share passes? ¦ Polarize olmayan ışık bir süzgece gelir. Ne kadarı geçer? => one half ¦ yarısı // all ¦ hepsi // a quarter ¦ dörtte biri => The average of $\cos^2$ over all angles. ¦ $\cos^2$’nin bütün açılardaki ortalaması.
+N An arm grows by 100 nm and light passes it twice. $\lambda=800$ nm. Which phase in degrees? ¦ Bir kol 100 nm uzuyor, ışık onu iki kez geçiyor. $\lambda=800$ nm. Faz kaç derece? => 90 => $200/800$ of a turn. ¦ Turun $200/800$’ü.
+@lesson phys-3.5
+T Why time has an arrow ¦ Zamanın neden bir yönü var
+S Nothing pushes heat from hot to cold. There are just many more ways to be mixed. ¦ Isıyı sıcaktan soğuğa iten bir şey yoktur. Yalnızca karışık olmanın çok daha fazla yolu vardır.
+< math-5.4 Chance: one throw and ten thousand. ¦ Şans: bir atış ve on bin atış.
+< phys-2.5 Heat as energy per piece, $k_BT$. ¦ Parça başına enerji olarak ısı, $k_BT$.
+P Milk mixes into coffee and never comes out again. Yet film a single milk molecule, run the film backwards, and nobody notices. Where does the arrow of time come from, if no part of the world has one? ¦ Süt kahveye karışır ve bir daha ayrılmaz. Oysa tek bir süt molekülünü filme çek, filmi tersten oynat, kimse fark etmez. Dünyanın hiçbir parçasının yönü yoksa zamanın oku nereden gelir?
+F
+M S=k_B\ln\Omega
+Y Entropy is Boltzmann’s constant times the logarithm of the number of ways. ¦ Entropi, Boltzmann sabiti çarpı yolların sayısının logaritmasıdır.
+W S ; entropy ¦ entropi ; J/K
+W \Omega ; in how many ways the small parts can make the same large picture ¦ küçük parçaların aynı büyük resmi kaç yolla yapabildiği
+W k_B ; $1.38\times10^{-23}$ joule per kelvin ¦ $1.38\times10^{-23}$ joule bölü kelvin ; J/K
+G S | = | k_B | \ln | \Omega
+L gas N=200 open=0
+R Why a logarithm ¦ Neden logaritma
+- \Omega_{12}=\Omega_1\,\Omega_2 ## Two boxes: each way of the first goes with each way of the second. Ways multiply. ¦ İki kutu: birincinin her yolu ikincinin her yoluyla eşleşir. Yollar çarpılır.
+- S_{12}=S_1+S_2 ## But twice the coffee should have twice the entropy. It must add. ¦ Ama iki kat kahvenin entropisi iki kat olmalı. Toplanmalı.
+- \ln(\Omega_1\Omega_2)=\ln\Omega_1+\ln\Omega_2 ## Only the logarithm turns times into plus. ¦ Çarpmayı toplamaya yalnız logaritma çevirir.
+E Four particles ¦ Dört parçacık
+- Two on each side: $\Omega=\frac{4!}{2!\,2!}=\ans{6}$ ways. ¦ Her tarafta ikişer: $\Omega=\frac{4!}{2!\,2!}=\ans{6}$ yol.
+- All on the left: $\ans{1}$ way. Mixed is six times as likely, and with $10^{23}$ particles it is certain. ¦ Hepsi solda: $\ans{1}$ yol. Karışık olmak altı kat olasıdır; $10^{23}$ parçacıkta ise kesindir.
+Ki A <b>tidy desk</b> has one arrangement, a messy desk has a million. Shake it and see. ¦ <b>Düzenli masanın</b> tek dizilişi vardır, dağınık masanın bir milyon. Salla ve gör.
+Kr Forgot which is larger? Count ways, not beauty. ¦ Hangisi büyük, unuttun mu? Güzelliği değil, yolları say.
+I The total entropy grows because the large picture drifts to where most of the ways are. ¦ Toplam entropi büyür, çünkü büyük resim yolların çoğunun bulunduğu yere kayar.
+X Entropy may fall in one place. A fridge does it, but it warms the kitchen by more. ¦ Entropi bir yerde azalabilir. Buzdolabı bunu yapar, ama mutfağı daha fazla ısıtır.
+> phys-3.6 The same count tells how energy is shared. ¦ Aynı sayım enerjinin nasıl paylaşıldığını da söyler.
+> dyn-3.3 Entropy of quantum states: the density matrix. ¦ Kuantum durumlarının entropisi: yoğunluk matrisi.
+Q1 Three coins. How many ways give exactly two heads? ¦ Üç para. Tam iki tura kaç yolla gelir? => 3 => The tail is the first, second or third coin. ¦ Yazı birinci, ikinci ya da üçüncü paradadır.
+Q2 $\Omega$ doubles. By how much does $S/k_B$ grow? ¦ $\Omega$ iki katına çıkarsa $S/k_B$ ne kadar artar? => 0.693 => $\ln2$. ¦ $\ln2$.
+Q3 Ten particles. What is the chance that all are in the left half? ¦ On parçacık. Hepsinin sol yarıda olma olasılığı? => 0.000977 => $(1/2)^{10}=1/1024$. ¦ $(1/2)^{10}=1/1024$.
+V Why does a broken cup not mend itself? ¦ Kırık fincan neden kendiliğinden onarılmaz? => it is allowed, but only one arrangement of a huge number would do it ¦ yasak değildir, ama sayısız dizilişten yalnız biri bunu yapar // energy would not be kept ¦ enerji korunmazdı // glue is missing ¦ yapıştırıcı yoktur => The laws of the parts allow both directions. ¦ Parçaların yasaları iki yöne de izin verir.
+V Free expansion of a gas into empty space. Its energy ¦ Gazın boşluğa serbestçe genleşmesi. Enerjisi => stays, its entropy grows ¦ aynı kalır, entropisi artar // falls with its entropy ¦ entropisiyle birlikte azalır // grows ¦ artar => Nothing is pushed, so no work is done. ¦ Bir şey itilmez, iş yapılmaz.
+N Two dice: in how many ways does the sum 7 come? ¦ İki zar: toplam 7 kaç yolla gelir? => 6 => 1+6, 2+5, 3+4 and back. ¦ 1+6, 2+5, 3+4 ve tersleri.
+@lesson phys-3.6
+T How energy is shared ¦ Enerji nasıl paylaşılır
+S One small exponential decides which states are filled, from air to stars. ¦ Havadan yıldızlara, hangi durumların dolu olduğuna küçük bir üstel fonksiyon karar verir.
+< phys-3.5 Count the ways. ¦ Yolları say.
+< math-3.3 The function that fades by equal shares. ¦ Eşit paylarla sönen fonksiyon.
+P Give a crowd some coins and let everybody swap at random. Soon a few own much and many own little, although the rules are fair. Energy among molecules does the same, and the curve is always the same one. ¦ Bir kalabalığa para dağıt ve herkes rastgele değiş tokuş yapsın. Kurallar adil olduğu hâlde kısa sürede az kişide çok, çok kişide az para olur. Moleküller arasında enerji de böyledir ve eğri hep aynıdır.
+F
+M P_i=\frac{e^{-E_i/k_BT}}{Z},\qquad Z=\sum_ie^{-E_i/k_BT}
+Y The chance of a state falls with its energy, measured in portions of kT. Z makes the sum one. ¦ Bir durumun olasılığı, kT porsiyonlarıyla ölçülen enerjisiyle azalır. Z toplamı bir yapar.
+W E_i ; energy of the state ¦ durumun enerjisi ; J, eV
+W k_BT ; what heat has to give per portion; 0.025 eV in a room ¦ ısının porsiyon başına verebildiği; odada 0,025 eV ; eV
+W Z ; the sum over all states: the partition function ¦ bütün durumlar üzerinden toplam: bölüşüm fonksiyonu
+G P_i | = | \frac{e^{-E_i/k_BT}}{Z}
+L gas N=600 T=600 open=1
+R Where the exponential comes from ¦ Üstel nereden gelir
+- P\propto\Omega_{\text{bath}}(E_{\text{tot}}-E_i) ## A small part takes $E_i$ from a huge bath. The bath then has fewer ways left. ¦ Küçük bir parça, dev bir banyodan $E_i$ alır. Banyoya daha az yol kalır.
+- \ln\Omega(E_{\text{tot}}-E_i)\approx\ln\Omega-\frac{E_i}{k_BT} ## Taylor, first piece. The slope of entropy with energy is what we call $1/T$. ¦ Taylor, ilk parça. Entropinin enerjiyle eğimine $1/T$ deriz.
+- P_i\propto e^{-E_i/k_BT} ## Undo the logarithm. ¦ Logaritmayı geri al.
+E Is the atom excited? ¦ Atom uyarılmış mı
+- Hydrogen needs 10.2 eV for $n=2$. In a room: $10.2/0.025=\ans{408}$ portions, and $e^{-408}$ is nothing. ¦ Hidrojen $n=2$ için 10,2 eV ister. Odada: $10.2/0.025=\ans{408}$ porsiyon; $e^{-408}$ hiçtir.
+- A molecule that turns needs 0.005 eV: $e^{-0.2}=\ans{0.819}$. Turning is always awake, atoms sleep. ¦ Dönen bir molekül 0,005 eV ister: $e^{-0.2}=\ans{0.819}$. Dönme hep uyanıktır, atomlar uyur.
+Ki <b>A tax per step</b>: every portion $k_BT$ costs a factor of 2.7. ¦ <b>Basamak başına vergi</b>: her $k_BT$ porsiyonu 2,7 kat azaltır.
+Ks Two families: fermions $\frac1{e^{x}+1}$ (never above one), bosons $\frac1{e^{x}-1}$ (as many as they like). ¦ İki aile: fermiyonlar $\frac1{e^{x}+1}$ (asla birden fazla değil), bozonlar $\frac1{e^{x}-1}$ (istedikleri kadar).
+I Divide the energy by $k_BT$. Much larger than one: empty. Much smaller: freely filled. ¦ Enerjiyi $k_BT$’ye böl. Birden çok büyükse boş, çok küçükse serbestçe doludur.
+X A higher level can hold more particles than the lowest one if there are many states at that height. ¦ O yükseklikte çok durum varsa, üst bir düzey en alttakinden daha çok parçacık taşıyabilir.
+= Planck’s oven, the light of stars and the current in a chip all use this one line. ¦ Planck’ın fırını, yıldızların ışığı ve çipteki akım, hepsi bu tek satırı kullanır.
+> qm-1.1 Planck’s curve is this rule with portions of light. ¦ Planck eğrisi, ışık porsiyonlarıyla bu kuraldır.
+> atom-3.1 Electrons in a metal: the plus one matters. ¦ Metaldeki elektronlar: artı bir önemlidir.
+Q1 Two states, 0 and $k_BT$. How large is $P_2/P_1$? ¦ İki durum, 0 ve $k_BT$. $P_2/P_1$ kaçtır? => 0.368 => $e^{-1}$. ¦ $e^{-1}$.
+Q2 Two states, 0 and $k_BT\ln3$. What is the chance of the lower one? ¦ İki durum, 0 ve $k_BT\ln3$. Alttakinin olasılığı? => 0.75 => $1/(1+\tfrac13)$. ¦ $1/(1+\tfrac13)$.
+Q3 $\hbar\omega=k_BT$ for a quantum spring. What is the average number of portions $\frac1{e-1}$? ¦ Bir kuantum yayında $\hbar\omega=k_BT$. Ortalama porsiyon sayısı $\frac1{e-1}$ kaçtır? => 0.582 => $1/1.718$. ¦ $1/1.718$.
+V The temperature goes to infinity. All states become ¦ Sıcaklık sonsuza giderse bütün durumlar => equally likely ¦ eşit olasılıkta olur // empty ¦ boşalır // fermions ¦ fermiyon olur => $e^{0}=1$ for each. ¦ Hepsi için $e^{0}=1$.
+V Why is the air not lying on the floor? ¦ Hava neden yerde yatmıyor? => lifting a molecule by a metre costs far less than $k_BT$ ¦ bir molekülü bir metre kaldırmak $k_BT$’den çok ucuzdur // air has no weight ¦ havanın ağırlığı yoktur // the floor is warm ¦ zemin sıcaktır => It takes about 8 km for a factor of 2.7. ¦ 2,7 kat azalmak için yaklaşık 8 km gerekir.
+N A state lies $2k_BT$ above another. How many times rarer is it? ¦ Bir durum ötekinden $2k_BT$ yukarıda. Kaç kat seyrektir? => 7.39 => $e^2$. ¦ $e^2$.

@@ -1,0 +1,261 @@
+@add force
+@sec
+T Quantum fields ¦ Kuantum alanları
+S One idea behind all particles and all forces, from Feynman’s sum over ways to the questions nobody can answer yet. ¦ Bütün parçacıkların ve kuvvetlerin arkasındaki tek fikir; Feynman’ın yollar toplamından henüz kimsenin cevaplayamadığı sorulara.
+@lesson force-4.1
+T All ways at once ¦ Bütün yollar birden
+S A particle does not choose a way. Every way gives a small arrow, and the sum decides. ¦ Parçacık yol seçmez. Her yol küçük bir ok verir, kararı toplam verir.
+< phys-3.1 The action, which stands still on the true path. ¦ Gerçek yolda durağan olan eylem.
+< qm-1.5 Two slits, two ways. ¦ İki yarık, iki yol.
+P Two slits: add two arrows. Three slits: three arrows. Now cut slit after slit into the wall until no wall is left, and put up endless many such walls. Feynman asked this as a student. The answer: then you add an arrow for every way there is. ¦ İki yarık: iki oku topla. Üç yarık: üç ok. Şimdi duvara, duvar kalmayana kadar yarık aç ve böyle sonsuz sayıda duvar dik. Feynman bunu öğrenciyken sordu. Cevap: o zaman var olan her yol için bir ok toplarsın.
+F
+M K(B,A)=\sum_{\text{ways}}e^{iS[\text{way}]/\hbar}
+Y The arrow from A to B is the sum over all ways, each turned by its action over h-bar. ¦ A’dan B’ye ok, her biri eylemi bölü h çizgi kadar dönmüş bütün yolların toplamıdır.
+W K ; the arrow for getting from A to B ¦ A’dan B’ye varmanın oku
+W S ; the action of this way ¦ bu yolun eylemi ; J·s
+W \hbar ; how much action makes one radian of turn ¦ bir radyan dönmek için gereken eylem ; J·s
+G K | = | \sum | e^{iS/\hbar}
+L paths h=0.35 w=3
+R Why the world looks like Newton ¦ Dünya neden Newton gibi görünür
+- S[\text{true}+\epsilon]=S[\text{true}]+O(\epsilon^2) ## Near the true path the action hardly changes, so these arrows point the same way and add up. ¦ Gerçek yolun yakınında eylem pek değişmez; bu oklar aynı yöne bakar ve toplanır.
+- S[\text{far}]:\ \text{turns wildly} ## Far away, neighbours differ by many turns. They cancel. ¦ Uzakta komşular birçok tur farklıdır. Birbirini silerler.
+- S\gg\hbar\ \Rightarrow\ \text{only one path is left} ## For a football $S/\hbar$ is $10^{34}$. The tube of ways that count is thinner than anything. ¦ Futbol topunda $S/\hbar$ $10^{34}$’tür. Sayılan yolların tüpü her şeyden incedir.
+E An electron and a ball ¦ Bir elektron ve bir top
+- An electron, 1 eV, over 1 nm in 1.7 fs: $S=1.6\times10^{-19}\times1.7\times10^{-15}$ J·s, so $S/\hbar=\ans{2.6}$. All ways count. ¦ 1 eV’lik elektron 1 nm’yi 1,7 fs’de alır: $S=1.6\times10^{-19}\times1.7\times10^{-15}$ J·s; $S/\hbar=\ans{2.6}$. Bütün yollar sayılır.
+- Two ways differ by $\Delta S=\pi\hbar$: their sum is $\ans{0}$. ¦ İki yol $\Delta S=\pi\hbar$ farklıysa toplamları $\ans{0}$.
+Ki <b>A choir</b>: near the melody all sing together, far from it everybody sings something else and you hear nothing. ¦ <b>Bir koro</b>: ezginin yakınında herkes birlikte söyler, uzağında herkes başka söyler ve hiçbir şey duyulmaz.
+I Schrödinger’s equation and this sum say the same. The sum is the better start for fields. ¦ Schrödinger denklemi ile bu toplam aynı şeyi söyler. Alanlar için toplam daha iyi bir başlangıçtır.
+X The particle does not run along all ways and try them out. The ways are terms of a sum, not trips. ¦ Parçacık bütün yolları koşup denemez. Yollar bir toplamın terimleridir, yolculuk değil.
+> force-4.3 A sum over all shapes of a field. ¦ Bir alanın bütün biçimleri üzerinden toplam.
+Q1 $S/\hbar=2\pi$ more on way 2. The length of the sum of two unit arrows? ¦ 2. yolda $S/\hbar$ $2\pi$ fazla. İki birim okun toplamının boyu? => 2 => A whole turn changes nothing. ¦ Tam tur bir şeyi değiştirmez.
+Q2 The difference is $\pi/2$. The length of the sum? ¦ Fark $\pi/2$. Toplamın boyu? => 1.414 => Right angle: $\sqrt2$. ¦ Dik açı: $\sqrt2$.
+Q3 And the chance compared with one way alone? ¦ Tek yola göre olasılık kaç kat? => 2 => The square. ¦ Karesi.
+V Let $\hbar$ shrink towards zero. Then ¦ $\hbar$ sıfıra doğru küçülürse => only the classical path is left ¦ yalnız klasik yol kalır // all ways count equally ¦ bütün yollar eşit sayılır // nothing moves ¦ hiçbir şey kıpırdamaz => Smaller $\hbar$, wilder turning, better cancelling. ¦ $\hbar$ küçüldükçe dönme artar, silme iyileşir.
+V Which ways enter the sum? ¦ Toplama hangi yollar girer? => all, also silly ones ¦ hepsi, saçma olanlar da // only straight ones ¦ yalnız düz olanlar // only those slower than light ¦ yalnız ışıktan yavaşlar => The silly ones cancel by themselves. ¦ Saçma olanlar kendiliğinden silinir.
+N Three unit arrows, each turned by 120° against the last. Their sum? ¦ Her biri öncekinden 120° dönmüş üç birim ok. Toplam? => 0 => A closed triangle. ¦ Kapalı bir üçgen.
+@lesson force-4.2
+T Dirac’s equation ¦ Dirac denklemi
+S Make quantum mechanics obey Einstein, and spin and antimatter fall out by themselves. ¦ Kuantum mekaniğini Einstein’a uydur; spin ve antimadde kendiliğinden çıkar.
+< cosmos-1.3 $E^2=p^2c^2+m^2c^4$. ¦ $E^2=p^2c^2+m^2c^4$.
+< math-5.2 Matrices need not commute. ¦ Matrislerin sırası değişmeyebilir.
+P Schrödinger’s equation treats time and space differently, and Einstein forbids that. In 1928 Paul Dirac wanted an equation of first order in both. For that he needed the root of $p^2+m^2$, without a root sign. With numbers it cannot be done. ¦ Schrödinger denklemi zamana ve uzaya farklı davranır; Einstein bunu yasaklar. Paul Dirac 1928’de ikisinde de birinci mertebe bir denklem istedi. Bunun için $p^2+m^2$’nin köküne, kök işareti olmadan ihtiyacı vardı. Sayılarla olmaz.
+F
+M i\hbar\frac{\partial\psi}{\partial t}=\left(c\,\vec\alpha\cdot\hat{\vec p}+\beta\,mc^2\right)\psi
+Y The energy is linear in momentum and in mass, but its coefficients are matrices. ¦ Enerji momentumda ve kütlede doğrusaldır, ama katsayıları matristir.
+W \vec\alpha,\beta ; four matrices of size 4 × 4 ¦ 4 × 4 boyutunda dört matris
+W \psi ; now four numbers at every place ¦ artık her yerde dört sayı
+G i\hbar\frac{\partial\psi}{\partial t} | = | (c\,\vec\alpha\cdot\hat{\vec p} | + | \beta\,mc^2) | \psi
+L light v=0.6 x=0.8 t=2
+R The root without a root ¦ Köksüz karekök
+- (\alpha p+\beta m)^2=p^2+m^2\ ? ## In one dimension, with $c=1$. We want this for all p. ¦ Tek boyutta, $c=1$ ile. Bunu her p için istiyoruz.
+- \alpha^2=1,\quad\beta^2=1,\quad\alpha\beta+\beta\alpha=0 ## Multiply out and compare. The mixed term must vanish: no ordinary numbers do that. ¦ Çarp ve karşılaştır. Karışık terim sıfır olmalı: sıradan sayılar bunu yapamaz.
+- \text{matrices do; in three dimensions at least }4\times4 ## So ψ has four parts: two directions of spin, times two signs of the energy. ¦ Matrisler yapar; üç boyutta en az $4\times4$. O hâlde ψ’nin dört parçası vardır: spinin iki yönü çarpı enerjinin iki işareti.
+P The minus energies would not go away. Dirac dared to take them seriously: there must be a twin of the electron with positive charge. Four years later Carl Anderson saw its track, bent the wrong way. ¦ Eksi enerjiler bir türlü gitmedi. Dirac onları ciddiye almaya cesaret etti: elektronun artı yüklü bir ikizi olmalıydı. Dört yıl sonra Carl Anderson onun ters yöne bükülen izini gördü.
+E The price of a pair ¦ Bir çiftin fiyatı
+- A photon needs $2m_ec^2=\ans{1.022}$ MeV to make an electron and a positron. ¦ Bir fotonun elektron ve pozitron yapması için $2m_ec^2=\ans{1.022}$ MeV gerekir.
+- When a slow pair meets, two photons of $\ans{0.511}$ MeV fly apart. ¦ Yavaş bir çift buluşunca $\ans{0.511}$ MeV’lik iki foton ayrı yönlere uçar.
+Ki <b>The root of a square is a matrix with two faces</b>: matter and antimatter. ¦ <b>Karenin kökü iki yüzlü bir matristir</b>: madde ve antimadde.
+Kl Falls out for free: spin one half, $g=2$, the fine structure, antimatter. ¦ Bedavadan çıkanlar: yarım spin, $g=2$, ince yapı, antimadde.
+I Quantum mechanics plus relativity demands spin and antimatter. Nobody put them in by hand. ¦ Kuantum mekaniği artı görelilik, spini ve antimaddeyi zorunlu kılar. Kimse onları elle koymadı.
+X Antimatter has positive energy and falls down like everything else. Only its charges are reversed. ¦ Antimaddenin enerjisi artıdır ve her şey gibi aşağı düşer. Yalnız yükleri terstir.
+= PET scanners in hospitals catch exactly these pairs of 0.511 MeV photons. ¦ Hastanelerdeki PET cihazları tam bu 0,511 MeV’lik foton çiftlerini yakalar.
+> force-4.3 Particles that come and go need a field. ¦ Gelip giden parçacıklar bir alan ister.
+> force-4.7 Where has the antimatter gone? ¦ Antimadde nereye gitti?
+Q1 $p=0$. Which two energies does the equation give for the electron? Give the lower one, in MeV. ¦ $p=0$. Denklem elektron için hangi iki enerjiyi verir? Düşüğü kaç MeV? => -0.511 => $\pm mc^2$. ¦ $\pm mc^2$.
+Q2 A photon of 1.5 MeV makes a pair. How much energy of motion is left, in MeV? ¦ 1,5 MeV’lik foton bir çift yapar. Geriye kaç MeV hareket enerjisi kalır? => 0.478 => $1.5-1.022$. ¦ $1.5-1.022$.
+Q3 $\sigma_x\sigma_z+\sigma_z\sigma_x=$ ? ¦ $\sigma_x\sigma_z+\sigma_z\sigma_x=$ ? => 0 => Pauli matrices do what Dirac needs. ¦ Pauli matrisleri Dirac’ın istediğini yapar.
+V How did Anderson know that the track was not an electron? ¦ Anderson izin elektron olmadığını nasıl anladı? => it bent the other way in the magnet ¦ mıknatısta öteki yöne büküldü // it was thicker ¦ daha kalındı // it glowed ¦ parlıyordu => A lead plate showed the direction of flight. ¦ Kurşun levha uçuş yönünü gösterdi.
+V Why four components? ¦ Neden dört bileşen? => two spins, each for particle and antiparticle ¦ iki spin, her biri parçacık ve karşı parçacık için // four dimensions ¦ dört boyut için // four forces ¦ dört kuvvet için => The number four is a coincidence with space-time. ¦ Dört sayısının uzay-zamanla ilgisi rastlantıdır.
+N Charge of the antiproton, in units of e? ¦ Karşı protonun yükü kaç e? => -1 => Reversed. ¦ Ters.
+@lesson force-4.3
+T Fields made of portions ¦ Porsiyonlardan yapılan alanlar
+S Take a field, treat each of its notes as a quantum spring, and particles appear. ¦ Bir alan al, her notasına kuantum yayı gibi davran; parçacıklar belirir.
+< qm-6.8 The ladder of the spring. ¦ Yayın merdiveni.
+< phys-3.3 Light as a wave of fields. ¦ Alanların dalgası olarak ışık.
+< part-2.5 The field as a mattress. ¦ Şilte olarak alan.
+P Why are all electrons in the universe exactly alike? No factory is that good. The answer is that there is only one electron field. Each electron is a smallest portion of it, as each note C on a piano comes from the same string. ¦ Evrendeki bütün elektronlar neden tıpatıp aynıdır? Hiçbir fabrika bu kadar iyi değildir. Cevap: yalnızca tek bir elektron alanı vardır. Her elektron onun en küçük porsiyonudur; piyanodaki her do sesinin aynı telden çıkması gibi.
+F
+M \hat H=\sum_k\hbar\omega_k\left(\hat a_k^\dagger\hat a_k+\tfrac12\right),\qquad\omega_k=\sqrt{c^2k^2+m^2c^4/\hbar^2}
+Y The field is a sum of springs, one for each wave k. The number of portions in a spring is the number of particles. ¦ Alan, her k dalgası için bir yay olan yayların toplamıdır. Yaydaki porsiyon sayısı parçacık sayısıdır.
+W \hat a_k^\dagger ; makes one particle with momentum ħk ¦ momentumu ħk olan bir parçacık yapar
+W \hat a_k^\dagger\hat a_k ; counts the particles in wave k ¦ k dalgasındaki parçacıkları sayar
+W \omega_k ; frequency of the wave; not zero at rest if there is mass ¦ dalganın frekansı; kütle varsa durağanken sıfır değildir
+L quanta m=0
+R From springs to particles ¦ Yaylardan parçacıklara
+- \ddot\phi=c^2\phi''-\frac{m^2c^4}{\hbar^2}\phi ## A mattress: pulled by its neighbours, and for a mass also by springs to the floor. ¦ Bir şilte: komşuları çeker, kütle varsa zemine bağlı yaylar da çeker.
+- \phi=\sum_kq_k(t)\,e^{ikx}:\quad\ddot q_k=-\omega_k^2q_k ## Take it apart into waves. Each wave swings like one spring, alone. ¦ Dalgalara ayır. Her dalga tek bir yay gibi, tek başına salınır.
+- E_k=\hbar\omega_k\left(n_k+\tfrac12\right) ## Quantize each spring. $n_k$ is a whole number. ¦ Her yayı kuantumla. $n_k$ tam sayıdır.
+- (\hbar\omega_k)^2=(\hbar k)^2c^2+m^2c^4 ## One portion has exactly Einstein’s energy for momentum $\hbar k$ and mass m. It is a particle. ¦ Bir porsiyonun enerjisi tam olarak Einstein’ın $\hbar k$ momentumu ve m kütlesi için verdiği enerjidir. O bir parçacıktır.
+E Laser and radio ¦ Lazer ve radyo
+- A 1 mW laser at 620 nm (2 eV) sends $10^{-3}/(2\times1.6\times10^{-19})=\ans{3.1}\times10^{15}$ portions per second. ¦ 620 nm’lik (2 eV) 1 mW lazer saniyede $10^{-3}/(2\times1.6\times10^{-19})=\ans{3.1}\times10^{15}$ porsiyon yollar.
+- In the lowest state, all $n_k=0$, each spring still has $\ans{0.5}$ $\hbar\omega$. The empty space is not quiet. ¦ En düşük durumda bütün $n_k=0$; her yayda yine $\ans{0.5}$ $\hbar\omega$ vardır. Boş uzay sessiz değildir.
+Ki <b>One piano, many notes.</b> A particle is a struck key, not a little piano. ¦ <b>Tek piyano, çok nota.</b> Parçacık basılmış bir tuştur, küçük bir piyano değil.
+I Particles are the countable portions of fields. That is why equals are perfectly equal, and why they can be born and die. ¦ Parçacıklar alanların sayılabilir porsiyonlarıdır. Bu yüzden eş olanlar tam eştir ve doğup ölebilirler.
+X The field is not made of particles. It is the other way round. ¦ Alan parçacıklardan yapılmamıştır. Tersidir.
+= Two metal plates very close together attract each other, because fewer waves fit between them: the Casimir effect. ¦ Çok yakın iki metal levha birbirini çeker, çünkü aralarına daha az dalga sığar: Casimir etkisi.
+> force-4.4 Fields that touch: collisions. ¦ Birbirine değen alanlar: çarpışmalar.
+Q1 $\hat a^\dagger$ acts on a wave with 8 photons. The factor $\sqrt{n+1}$? ¦ $\hat a^\dagger$, 8 fotonlu bir dalgaya etki eder. $\sqrt{n+1}$ çarpanı? => 3 => So more light calls for more light. The laser. ¦ Işık arttıkça daha çok ışık çağırır. Lazer.
+Q2 A field quantum with $m c^2=3$ and $pc=4$ (GeV). Its energy? ¦ $m c^2=3$, $pc=4$ (GeV) olan bir alan kuantumu. Enerjisi? => 5 => Einstein’s triangle. ¦ Einstein’ın üçgeni.
+Q3 Radio at 100 MHz: one photon has how many $10^{-7}$ eV ($4.136\times10^{-15}$ eV·s)? ¦ 100 MHz radyo: bir foton kaç $10^{-7}$ eV ($4.136\times10^{-15}$ eV·s)? => 4.136 => So tiny that radio looks like a smooth wave. ¦ O kadar küçük ki radyo düzgün bir dalga gibi görünür.
+V Why is each electron equal to every other? ¦ Her elektron neden ötekilerin aynısıdır? => all are portions of one field ¦ hepsi tek bir alanın porsiyonudur // they come from one star ¦ aynı yıldızdan gelirler // nature is precise ¦ doğa titizdir => Not copies, but the same thing twice. ¦ Kopya değil, aynı şeyin iki kez olması.
+V Which springs may hold only 0 or 1 portion? ¦ Hangi yaylar yalnız 0 ya da 1 porsiyon alır? => those of fermion fields ¦ fermiyon alanlarınınki // those of light ¦ ışığınki // heavy ones ¦ ağır olanlar => The exclusion rule, now as arithmetic. ¦ Dışlama kuralı, bu kez aritmetik olarak.
+N How many photons has the vacuum on average? ¦ Boşlukta ortalama kaç foton vardır? => 0 => Energy one half, but no portion to take out. ¦ Yarım enerji var, ama alınacak porsiyon yok.
+@lesson force-4.4
+T Reading Feynman diagrams ¦ Feynman diyagramı okumak
+S Each little drawing is a number. Rules turn lines and corners into factors. ¦ Her küçük çizim bir sayıdır. Kurallar çizgileri ve köşeleri çarpanlara çevirir.
+< force-1.2 A heavy messenger flies short. ¦ Ağır haberci kısa uçar.
+< adv-3.1 The golden rule needs a number for “how strongly”. ¦ Altın kural “ne kadar güçlü” için bir sayı ister.
+P Before 1948 a single calculation of colliding electrons filled a notebook. Then Feynman drew small pictures on the blackboard. They look like children’s drawings, and each stands for one page of the notebook. ¦ 1948’den önce çarpışan elektronların tek bir hesabı bir defter doldururdu. Sonra Feynman tahtaya küçük resimler çizdi. Çocuk çizimi gibidirler ve her biri defterin bir sayfasının yerini tutar.
+F
+M \mathcal M=\underbrace{e}_{\text{corner}}\cdot\underbrace{\frac{1}{q^2-m^2c^2}}_{\text{inner line}}\cdot\underbrace{e}_{\text{corner}}\ +\ \dots,\qquad\text{rate}\propto|\mathcal M|^2
+Y Each corner gives a charge, each inner line one over q squared minus m squared. Add all pictures, then square. ¦ Her köşe bir yük, her iç çizgi bir bölü q kare eksi m kare verir. Bütün resimleri topla, sonra karesini al.
+W e ; strength of the corner ¦ köşenin gücü
+W q ; momentum that the inner line carries ¦ iç çizginin taşıdığı momentum ; GeV/c
+W m ; mass of the messenger ¦ habercinin kütlesi ; GeV/c²
+L quanta m=2.5
+R From the picture to Coulomb ¦ Resimden Coulomb’a
+- \mathcal M\propto\frac{e^2}{q^2} ## Two corners, one photon line with $m=0$. ¦ İki köşe, $m=0$ olan bir foton çizgisi.
+- V(r)=\int\frac{e^2}{q^2}e^{iqr/\hbar}d^3q\ \propto\ \frac{e^2}{r} ## Fourier back to space: the oldest law of electricity. ¦ Fourier ile uzaya dön: elektriğin en eski yasası.
+- \frac{1}{q^2+m^2c^2}\ \to\ \frac{e^{-mcr/\hbar}}{r} ## With a mass the force dies out. That is why the weak force is weak and short. ¦ Kütle varsa kuvvet söner. Zayıf kuvvet bu yüzden zayıf ve kısadır.
+E How good is the first picture? ¦ İlk resim ne kadar iyi?
+- Each further photon line brings two corners, that is a factor $\alpha=1/137=\ans{0.0073}$. ¦ Her yeni foton çizgisi iki köşe, yani $\alpha=1/137=\ans{0.0073}$ çarpanı getirir.
+- Weak against electric at $q=1$ GeV: $\frac{1}{80^2}$ against $\frac11$, a factor of $\ans{6400}$. ¦ $q=1$ GeV’de zayıf ve elektrik: $\frac{1}{80^2}$’ye karşı $\frac11$, $\ans{6400}$ kat.
+Kl <b>Corner</b> = charge. <b>Inner line</b> = 1/(q² − m²). <b>Loop</b> = sum over what you do not see. ¦ <b>Köşe</b> = yük. <b>İç çizgi</b> = 1/(q² − m²). <b>Halka</b> = görmediğin üzerinden toplam.
+Ki <b>A knitting pattern</b>: small signs, and a rule for each. ¦ <b>Örgü deseni</b>: küçük işaretler ve her biri için bir kural.
+Kr At every corner charge, energy and momentum are kept. If not, the picture is worth zero. ¦ Her köşede yük, enerji ve momentum korunur. Korunmuyorsa resim sıfır eder.
+I Add the arrows of all pictures with the same start and end. Few corners count most. ¦ Başı ve sonu aynı olan bütün resimlerin oklarını topla. En çok, az köşeliler sayılır.
+X The lines are not tracks. The drawing has no scale and shows no place. ¦ Çizgiler iz değildir. Çizimin ölçeği yoktur ve yer göstermez.
+> force-4.6 Pictures with loops, and a trouble. ¦ Halkalı resimler ve bir dert.
+Q1 A picture with 4 corners against one with 2: which power of α in the chance ($e^2\propto\alpha$)? ¦ 4 köşeli resim, 2 köşeliye göre: olasılıkta α’nın kaçıncı kuvveti fazladır ($e^2\propto\alpha$)? => 2 => One α in the arrow, squared. ¦ Okta bir α, karesi.
+Q2 A Z boson has 91 GeV. At which q in GeV is its line largest? ¦ Z bozonu 91 GeV. Çizgisi hangi q’da (GeV) en büyüktür? => 91 => The bottom becomes zero: a resonance. ¦ Payda sıfıra gider: rezonans.
+Q3 $q^2$ doubles for photon exchange. By which factor does the chance fall? ¦ Foton değiş tokuşunda $q^2$ iki katına çıkarsa olasılık kaç kat azalır? => 4 => $1/q^4$: Rutherford’s law. ¦ $1/q^4$: Rutherford yasası.
+V Which corner exists in nature? ¦ Doğada hangi köşe vardır? => electron, electron, photon ¦ elektron, elektron, foton // electron, muon, photon ¦ elektron, müon, foton // photon, photon, electron ¦ foton, foton, elektron => The photon never changes the kind of a particle. ¦ Foton parçacığın türünü hiç değiştirmez.
+V Two pictures have the same start and end. You ¦ İki resmin başı ve sonu aynıysa => add first, square afterwards ¦ önce toplar, sonra karesini alırsın // square first ¦ önce karesini alırsın // take the larger one ¦ büyüğünü alırsın => They interfere, like two slits. ¦ İki yarık gibi girişirler.
+N How many corners has the simplest picture of two electrons that repel? ¦ İki elektronun itişmesinin en basit resminde kaç köşe vardır? => 2 => One photon between them. ¦ Aralarında bir foton.
+@lesson force-4.5
+T Why there are forces at all ¦ Kuvvetler neden var
+S Demand that everyone may choose his own zero of phase, and light becomes necessary. ¦ Herkes fazının sıfırını kendi seçebilsin de; ışık zorunlu olur.
+< adv-4.1 Phase and potential. ¦ Faz ve potansiyel.
+< dyn-3.1 Symmetry. ¦ Simetri.
+P Every town once had its own time. That was no problem until trains came. Then one needed a table that said how much clocks differ from town to town. The table is not a clock. It is a new thing, the price of free choice. In physics this table is called a field. ¦ Bir zamanlar her şehrin kendi saati vardı. Trenler gelene kadar sorun değildi. Sonra saatlerin şehirden şehre ne kadar farklı olduğunu söyleyen bir çizelge gerekti. Çizelge saat değildir. Yeni bir şeydir, serbest seçimin bedeli. Fizikte bu çizelgeye alan denir.
+F
+M \psi\to e^{iq\chi(x,t)/\hbar}\,\psi,\qquad\vec A\to\vec A+\nabla\chi,\qquad\hat{\vec p}\to\hat{\vec p}-q\vec A
+Y Turn the phase differently at every place. Nothing changes, if A changes along with it. ¦ Fazı her yerde farklı döndür. A da birlikte değişirse hiçbir şey değişmez.
+W \chi(x,t) ; your free choice of the phase at every place ¦ her yerdeki fazı serbestçe seçmen
+W \vec A ; the table of differences: the electromagnetic field ¦ farklar çizelgesi: elektromanyetik alan
+W q ; how strongly the phase answers: the charge ¦ fazın ne kadar güçlü cevap verdiği: yük ; C
+L bloch th=90 ph=40
+R The field is forced on us ¦ Alan bize dayatılır
+- \nabla\left(e^{i\chi}\psi\right)=e^{i\chi}\left(\nabla\psi+i(\nabla\chi)\psi\right) ## Slopes notice the choice: an extra piece appears. ¦ Eğimler seçimi fark eder: fazladan bir parça belirir.
+- \left(\nabla-iA\right)\psi ## Introduce a helper A that changes by $\nabla\chi$ and swallows the extra piece. ¦ $\nabla\chi$ kadar değişen ve fazlalığı yutan bir yardımcı A tanıt.
+- \vec E,\vec B=\text{what no choice can remove} ## From A one can build exactly two things that no longer depend on the choice. ¦ A’dan, seçime bağlı olmayan tam iki şey kurulabilir.
+- m_{\text{photon}}=0 ## A mass term $m^2A^2$ would depend on the choice. So it is forbidden. ¦ $m^2A^2$ kütle terimi seçime bağlı olurdu. O hâlde yasaktır.
+P Now take more than a phase. If each place may choose which mixture of up and down it calls “up”, you need three helpers: the W and Z family. With three colours you need eight: the gluons. The whole Standard Model is written in one line: U(1) × SU(2) × SU(3). ¦ Şimdi fazdan fazlasını al. Her yer, “yukarı”ya hangi karışım diyeceğini seçebilirse üç yardımcı gerekir: W ve Z ailesi. Üç renkle sekiz gerekir: gluonlar. Standart Model’in tamamı tek satırdır: U(1) × SU(2) × SU(3).
+E Count the messengers ¦ Habercileri say
+- For N colours there are $N^2-1$: with $N=3$ that is $\ans{8}$ gluons. ¦ N renk için $N^2-1$: $N=3$’te $\ans{8}$ gluon.
+- With $N=2$: $\ans{3}$, which became W⁺, W⁻ and part of Z. ¦ $N=2$: $\ans{3}$; bunlar W⁺, W⁻ ve Z’nin bir parçası oldu.
+Ki <b>Local clocks need a timetable.</b> The timetable is the photon. ¦ <b>Yerel saatler bir tarife ister.</b> Tarife fotondur.
+I Freedom of choice at every place forces a field into being. Forces are the price of local symmetry. ¦ Her yerde seçim özgürlüğü bir alanı zorunlu kılar. Kuvvetler yerel simetrinin bedelidir.
+X This is not a symmetry like that of a snowflake. It says that two descriptions mean the same world. ¦ Bu, kar tanesininki gibi bir simetri değildir. İki anlatımın aynı dünyayı anlattığını söyler.
+> part-2.6 How W and Z get their mass after all. ¦ W ile Z yine de nasıl kütle kazanır.
+> force-4.8 Is there one larger symmetry? ¦ Daha büyük tek bir simetri var mı?
+Q1 A theory with 5 colours: how many messengers? ¦ 5 renkli bir kuram: kaç haberci? => 24 => $5^2-1$. ¦ $5^2-1$.
+Q2 $\chi$ is the same everywhere. What is $\nabla\chi$? ¦ $\chi$ her yerde aynı. $\nabla\chi$ kaçtır? => 0 => Then no helper is needed. This one gives the conservation of charge. ¦ O zaman yardımcı gerekmez. Bu, yükün korunumunu verir.
+Q3 How many messengers has the Standard Model in all ($8+3+1$)? ¦ Standart Model’de toplam kaç haberci var ($8+3+1$)? => 12 => 8 gluons, W⁺, W⁻, Z, photon. ¦ 8 gluon, W⁺, W⁻, Z, foton.
+V Why may the photon have no mass? ¦ Fotonun neden kütlesi olamaz? => a mass would betray the free choice of phase ¦ kütle, fazın serbest seçimini bozardı // it is too small ¦ çok küçüktür // it moves too fast ¦ çok hızlı gider => The term $A^2$ is not the same after the change. ¦ $A^2$ terimi değişimden sonra aynı kalmaz.
+V Gluons, unlike photons, ¦ Gluonlar fotonlardan farklı olarak => carry the charge they pass on ¦ taşıdıkları yükün kendisine de sahiptir // have mass ¦ kütlelidir // are slow ¦ yavaştır => Turns in three colours do not commute, so the messengers feel each other. ¦ Üç renkteki dönüşler yer değiştirmez; haberciler birbirini hisseder.
+N How many helpers does a free phase need? ¦ Serbest bir faz kaç yardımcı ister? => 1 => The photon. ¦ Foton.
+@lesson force-4.6
+T Taming infinity ¦ Sonsuzu ehlileştirmek
+S Loops give infinite answers. The cure taught us that what you measure depends on how closely you look. ¦ Halkalar sonsuz cevap verir. Çaresi, ölçtüğün şeyin ne kadar yakından baktığına bağlı olduğunu öğretti.
+< force-4.4 Pictures with loops. ¦ Halkalı resimler.
+< force-2.1 The strength α grows at short distance. ¦ α kısa uzaklıkta büyür.
+P How long is the coast of Britain? With a ruler of 100 km you get one number, with a ruler of 1 km a larger one. The question has no answer without the ruler. The charge of the electron is like this coast. ¦ Britanya’nın kıyısı ne kadar uzundur? 100 km’lik cetvelle bir sayı, 1 km’lik cetvelle daha büyüğü çıkar. Cetvel söylenmeden sorunun cevabı yoktur. Elektronun yükü de bu kıyı gibidir.
+F
+M \alpha(Q)=\frac{\alpha(\mu)}{1-\frac{2\alpha(\mu)}{3\pi}\ln\frac{Q}{\mu}}
+Y Know the strength at one scale and you can calculate it at any other. ¦ Gücü bir ölçekte biliyorsan başka her ölçekte hesaplayabilirsin.
+W Q ; how closely you look: large Q, short distance ¦ ne kadar yakından baktığın: büyük Q, kısa uzaklık ; GeV
+W \mu ; the scale at which you have measured ¦ ölçtüğün ölçek ; GeV
+W \alpha ; strength of the electric force ¦ elektrik kuvvetinin gücü
+L field q1=3 q2=0
+R From infinity to a prediction ¦ Sonsuzdan öngörüye
+- \alpha_{\text{eff}}(Q)=\alpha_0\left(1-\frac{2\alpha_0}{3\pi}\ln\frac{\Lambda}{Q}+\dots\right) ## The loop is summed up to a highest momentum $\Lambda$. Without it, infinite. ¦ Halka en yüksek $\Lambda$ momentumuna kadar toplanır. O olmasa sonsuz çıkar.
+- \text{measure at }\mu:\ \alpha(\mu) ## The bare $\alpha_0$ nobody has ever seen. What we know is the measured value. ¦ Çıplak $\alpha_0$’ı kimse görmedi. Bildiğimiz ölçülen değerdir.
+- \alpha(Q)-\alpha(\mu)=\frac{2\alpha^2}{3\pi}\ln\frac Q\mu ## Subtract: $\Lambda$ drops out. Differences are finite and can be tested. ¦ Çıkar: $\Lambda$ kaybolur. Farklar sonludur ve sınanabilir.
+E The best number in science ¦ Bilimin en iyi sayısı
+- The first loop makes the electron’s magnet stronger by $\frac{\alpha}{2\pi}=\ans{0.00116}$. ¦ İlk halka elektronun mıknatısını $\frac{\alpha}{2\pi}=\ans{0.00116}$ kadar güçlendirir.
+- Measured: 0.001159652. With more loops theory and experiment agree in about twelve digits. The light leptons alone already make α grow; with all particles it is measured at 91 GeV to be $1/\ans{128}$. ¦ Ölçülen: 0,001159652. Daha çok halkayla kuram ve deney yaklaşık on iki basamak uyuşur. Yalnız hafif leptonlar bile α’yı büyütür; bütün parçacıklarla 91 GeV’de ölçülen değer $1/\ans{128}$’dir.
+Ki <b>The coast and the ruler.</b> Always say how closely you looked. ¦ <b>Kıyı ve cetvel.</b> Ne kadar yakından baktığını hep söyle.
+Kl Electric: stronger when close. Strong force: weaker when close. ¦ Elektrik: yakında güçlenir. Güçlü kuvvet: yakında zayıflar.
+I Constants run with the scale. What we do not know about tiny distances hides in a few measured numbers. ¦ Sabitler ölçekle değişir. Minik uzaklıklar hakkında bilmediğimiz, birkaç ölçülen sayıda saklanır.
+X Nothing infinite is swept away. The infinite part never was a thing one could measure. ¦ Sonsuz olan halının altına süpürülmez. Sonsuz kısım hiçbir zaman ölçülebilir bir şey değildi.
+= The Lamb shift: 2s and 2p of hydrogen differ by 1057 MHz because of these loops. ¦ Lamb kayması: hidrojenin 2s ve 2p’si bu halkalar yüzünden 1057 MHz ayrılır.
+> force-4.8 Follow the running strengths to the end. ¦ Değişen güçleri sonuna kadar izle.
+Q1 $1/137$ and $1/128$: by how many percent is the force stronger at 91 GeV? ¦ $1/137$ ve $1/128$: kuvvet 91 GeV’de yüzde kaç güçlüdür? => 7.03 => $137/128$. ¦ $137/128$.
+Q2 Fold: $\ln\frac Q\mu$ for a factor 1000 in scale? ¦ Ölçek 1000 kat değişirse $\ln\frac Q\mu$? => 6.91 => So everything runs very slowly. ¦ Bu yüzden her şey çok yavaş değişir.
+Q3 $\frac{2\alpha}{3\pi}\times6.91$ with $\alpha=1/137$, in percent? ¦ $\frac{2\alpha}{3\pi}\times6.91$, $\alpha=1/137$, yüzde kaç? => 1.07 => For one kind of charged particle. ¦ Tek tür yüklü parçacık için.
+V Why does the electric charge look larger from close by? ¦ Elektrik yükü yakından neden daha büyük görünür? => pairs in the field screen it from far away ¦ alandaki çiftler onu uzaktan perdeler // it shrinks with distance ¦ uzaklıkla küçülür // the electron splits ¦ elektron bölünür => Come closer and you are inside the screen. ¦ Yaklaşınca perdenin içine girersin.
+V When is a theory “renormalizable”? ¦ Bir kuram ne zaman “renormalize edilebilir”? => a few measured numbers fix everything else ¦ birkaç ölçülen sayı geri kalan her şeyi belirler // all loops are zero ¦ bütün halkalar sıfırsa // it has no charge ¦ yükü yoksa => For gravity this fails: every loop asks for new numbers. ¦ Kütleçekimde olmaz: her halka yeni sayı ister.
+N The simple Dirac value of g for the electron? ¦ Elektron için Dirac’ın basit g değeri? => 2 => Loops add 0.00232. ¦ Halkalar 0,00232 ekler.
+@lesson force-4.7
+T Why is there anything left? ¦ Neden bir şeyler kaldı?
+S Matter and antimatter should have wiped each other out. One in a billion survived, and that is us. ¦ Madde ile antimadde birbirini yok etmeliydi. Milyarda biri kaldı; biz oyuz.
+< force-3.1 What is allowed and what is forbidden. ¦ Neye izin var, ne yasak.
+< force-4.2 Every particle has a twin. ¦ Her parçacığın bir ikizi vardır.
+P Whenever energy turns into matter, it makes exactly as much antimatter. So the young universe should have had equal amounts, and today there should be only light. Yet here you are. Somewhere nature makes a tiny difference between the twins. ¦ Enerji ne zaman maddeye dönüşse tam o kadar antimadde de yapar. Genç evrende eşit miktarda olmalıydı ve bugün yalnız ışık kalmalıydı. Oysa buradasın. Doğa bir yerde ikizler arasında minicik bir ayrım yapıyor.
+F
+M \frac{n_{\text{matter}}-n_{\text{anti}}}{n_\gamma}\approx6\times10^{-10},\qquad\text{CPT}=\text{exact},\quad\text{CP}\ne\text{exact}
+Y For each particle of matter that is left there are about 1.6 billion photons. Charge-and-mirror is a broken symmetry. ¦ Kalan her madde parçacığına yaklaşık 1,6 milyar foton düşer. Yük-ve-ayna kırık bir simetridir.
+W C ; swap matter and antimatter ¦ madde ile antimaddeyi değiştir
+W P ; look in the mirror ¦ aynaya bak
+W T ; run the film backwards ¦ filmi tersten oynat
+L detector w=6 p=6
+R Three steps of a fall ¦ Bir düşüşün üç adımı
+- \text{1956: P is broken} ## Wu cooled cobalt in a magnet: the electrons flew out mostly on one side. The mirror image does not exist in nature. ¦ Wu kobaltı mıknatısta soğuttu: elektronlar çoğunlukla bir yandan çıktı. Ayna görüntüsü doğada yoktur.
+- \text{1964: CP is broken} ## Cronin and Fitch: about two in a thousand long-lived kaons decay in the forbidden way. ¦ Cronin ve Fitch: uzun ömürlü kaonların yaklaşık binde ikisi yasak yoldan bozunur.
+- \text{three families are needed} ## Kobayashi and Maskawa: with only two families of quarks all phases can be chosen away. With three, one phase remains. ¦ Kobayashi ve Maskawa: yalnız iki kuark ailesiyle bütün fazlar seçimle yok edilebilir. Üç aileyle bir faz kalır.
+E Count the phases ¦ Fazları say
+- With N families there are $\frac{(N-1)(N-2)}{2}$ phases. $N=2$: $\ans{0}$. ¦ N aileyle $\frac{(N-1)(N-2)}{2}$ faz vardır. $N=2$: $\ans{0}$.
+- $N=3$: $\ans{1}$. This single phase explains all CP breaking seen with quarks so far. ¦ $N=3$: $\ans{1}$. Bu tek faz, kuarklarda bugüne dek görülen bütün CP kırılmasını açıklar.
+P But it is far too small to explain why we exist. By a factor of about ten billion. Neutrinos may hide another phase. Large experiments in Japan, China and the United States are looking for it. ¦ Ama neden var olduğumuzu açıklamak için çok küçüktür. Yaklaşık on milyar kat. Nötrinolar başka bir faz saklıyor olabilir. Japonya, Çin ve ABD’deki büyük deneyler onu arıyor.
+Ki <b>A billion duels, one survivor.</b> Everything you see is the survivors. ¦ <b>Bir milyar düello, tek sağ kalan.</b> Gördüğün her şey sağ kalanlardır.
+Kl Sakharov’s three wishes: baryons may vanish, CP is broken, no thermal balance. ¦ Sakharov’un üç şartı: baryonlar kaybolabilsin, CP kırık olsun, ısıl denge olmasın.
+I We are the leftover of a tiny asymmetry whose main source is still unknown. ¦ Asıl kaynağı hâlâ bilinmeyen minik bir asimetrinin artığıyız.
+X Antimatter galaxies are not hiding somewhere. At the border there would be a bright gamma glow, and nobody sees it. ¦ Bir yerlerde saklanan antimadde galaksileri yok. Sınırda parlak bir gama ışıması olurdu; kimse görmüyor.
+> force-4.8 Other hints that something is missing. ¦ Bir şeyin eksik olduğunu gösteren başka ipuçları.
+Q1 With 4 families, how many phases? ¦ 4 aileyle kaç faz? => 3 => $3\times2/2$. ¦ $3\times2/2$.
+Q2 1,000,000,001 particles meet 1,000,000,000 antiparticles. How many are left? ¦ 1.000.000.001 parçacık 1.000.000.000 karşı parçacıkla buluşur. Kaçı kalır? => 1 => The rest is light. ¦ Gerisi ışıktır.
+Q3 One gram of antimatter meets one gram of matter. The energy in $10^{14}$ J? ¦ Bir gram antimadde bir gram maddeyle buluşur. Enerji kaç $10^{14}$ J? => 1.8 => $0.002\times9\times10^{16}$. ¦ $0.002\times9\times10^{16}$.
+V CPT holds exactly. If CP is broken, then ¦ CPT tam geçerli. CP kırıksa => T is broken too ¦ T de kırıktır // T holds ¦ T geçerlidir // C holds ¦ C geçerlidir => One break must repair the other. ¦ Bir kırılma ötekini onarmalıdır.
+V What did Wu see? ¦ Wu ne gördü? => nature tells left from right ¦ doğa solu sağdan ayırır // electrons have mass ¦ elektronların kütlesi vardır // cobalt is magnetic ¦ kobalt manyetiktir => Only the weak force does that. ¦ Bunu yalnız zayıf kuvvet yapar.
+N How many families of quarks are known? ¦ Kaç kuark ailesi bilinir? => 3 => And CP breaking needs them. ¦ CP kırılması bunu ister.
+@lesson force-4.8
+T Beyond the Standard Model ¦ Standart Model’in ötesi
+S What the best theory of all time leaves open, and which ideas are tested now. ¦ Bütün zamanların en iyi kuramının açık bıraktıkları ve şimdi sınanan fikirler.
+< force-3.2 Three lines that nearly meet. ¦ Neredeyse buluşan üç çizgi.
+< cosmos-3.2 Most matter is dark. ¦ Maddenin çoğu karanlıktır.
+P The Standard Model has passed every test in particle colliders for fifty years. And yet it cannot be the end. It needs about nineteen numbers that nobody can explain, it gives neutrinos no mass, and it says nothing about gravity or about five sixths of all matter. ¦ Standart Model elli yıldır çarpıştırıcılardaki her sınavı geçti. Yine de son olamaz. Kimsenin açıklayamadığı yaklaşık on dokuz sayı ister, nötrinolara kütle vermez, kütleçekim ve bütün maddenin altıda beşi hakkında susar.
+F
+M M_X\sim10^{15\text{–}16}\text{ GeV},\qquad\tau_p\sim\frac{M_X^4}{\alpha^2m_p^5}\gtrsim10^{34}\text{ years}
+Y If one large symmetry stands behind all, the proton must decay, extremely rarely. ¦ Hepsinin arkasında tek büyük bir simetri varsa proton bozunmalıdır, son derece seyrek.
+W M_X ; mass of a messenger between quarks and leptons ¦ kuarklarla leptonlar arasındaki habercinin kütlesi ; GeV/c²
+W \tau_p ; lifetime of the proton ¦ protonun ömrü ; years ¦ yıl
+L quanta m=3
+R A scale from three lines ¦ Üç çizgiden bir ölçek
+- \frac{1}{\alpha_i(Q)}=\frac{1}{\alpha_i(\mu)}-b_i\ln\frac Q\mu ## Each strength runs as a straight line in the logarithm. ¦ Her güç, logaritmada düz bir çizgidir.
+- \text{they nearly meet near }10^{15}\text{ GeV} ## Not exactly in the Standard Model. New particles would bend the lines. ¦ Standart Model’de tam değil. Yeni parçacıklar çizgileri bükerdi.
+- \text{one force}\Rightarrow\text{quark}\leftrightarrow\text{electron} ## If quarks and electrons are parts of one family, a proton can turn into light and a positron. ¦ Kuarklarla elektronlar tek ailenin üyesiyse proton ışığa ve pozitrona dönüşebilir.
+E Wait for a proton ¦ Bir protonu beklemek
+- 50,000 tons of water hold about $1.7\times10^{34}$ protons. With a lifetime of $10^{34}$ years: about $\ans{1.7}$ decays per year. ¦ 50.000 ton suda yaklaşık $1.7\times10^{34}$ proton vardır. Ömür $10^{34}$ yılsa yılda yaklaşık $\ans{1.7}$ bozunma.
+- Super-Kamiokande has watched for decades: $\ans{0}$ clear events so far. ¦ Super-Kamiokande onlarca yıldır izliyor: şimdiye dek açık $\ans{0}$ olay.
+P Four open doors. <b>Dark matter</b>: particles nobody has caught. <b>Neutrino masses</b>: perhaps tiny because a heavy partner sits on the other end of the seesaw. <b>The light Higgs</b>: why is it not pulled up to the Planck scale? <b>Gravity</b>: strings and loops are attempts, without any experiment yet. ¦ Dört açık kapı. <b>Karanlık madde</b>: kimsenin yakalamadığı parçacıklar. <b>Nötrino kütleleri</b>: belki tahterevallinin öteki ucunda ağır bir eş oturduğu için küçüktür. <b>Hafif Higgs</b>: neden Planck ölçeğine çekilmiyor? <b>Kütleçekim</b>: sicimler ve halkalar birer denemedir, henüz deney yok.
+Ki <b>A perfect map with a white edge.</b> The map is right. The edge is where you want to go. ¦ <b>Kenarı beyaz, kusursuz bir harita.</b> Harita doğrudur. Gitmek istediğin yer kenardır.
+I The Standard Model is not wrong. It is a very good description up to the energies we can reach. ¦ Standart Model yanlış değildir. Ulaşabildiğimiz enerjilere kadar çok iyi bir anlatımdır.
+X “Only a theory” is no objection, and “beautiful” is no proof. Supersymmetry was beautiful, and the LHC has not found it. ¦ “Yalnızca kuram” bir itiraz, “güzel” de bir kanıt değildir. Süpersimetri güzeldi, LHC onu bulamadı.
+> cosmos-3.4 The place where both theories meet. ¦ İki kuramın buluştuğu yer.
+Q1 The seesaw: $m_\nu=\frac{(100\text{ GeV})^2}{10^{15}\text{ GeV}}$. In eV? ¦ Tahterevalli: $m_\nu=\frac{(100\text{ GeV})^2}{10^{15}\text{ GeV}}$. Kaç eV? => 0.01 => $10^{-11}$ GeV. ¦ $10^{-11}$ GeV.
+Q2 $M_X$ becomes ten times larger. By which factor does the proton live longer? ¦ $M_X$ on kat büyürse proton kaç kat uzun yaşar? => 10000 => Fourth power. ¦ Dördüncü kuvvet.
+Q3 Of 6 parts of matter 5 are dark. Which share is ordinary, in percent? ¦ Maddenin 6 parçasından 5’i karanlık. Sıradan pay yüzde kaç? => 16.7 => $1/6$. ¦ $1/6$.
+V How can one test a scale of $10^{15}$ GeV without such a collider? ¦ Böyle bir çarpıştırıcı olmadan $10^{15}$ GeV ölçeği nasıl sınanır? => wait for very rare decays in a very large tank ¦ çok büyük bir tankta çok seyrek bozunmaları bekleyerek // look through a better microscope ¦ daha iyi bir mikroskopla // it is impossible in principle ¦ ilke olarak imkânsızdır => Rare events are messages from high energies. ¦ Seyrek olaylar yüksek enerjilerden gelen mesajlardır.
+V Which finding already goes beyond the simplest Standard Model? ¦ Hangi bulgu en basit Standart Model’i şimdiden aşar? => neutrinos have mass ¦ nötrinoların kütlesi vardır // the Higgs exists ¦ Higgs vardır // quarks have colours ¦ kuarkların rengi vardır => Seen by their oscillation. ¦ Salınımlarından görüldü.
+N How many forces of nature does the Standard Model describe? ¦ Standart Model doğanın kaç kuvvetini anlatır? => 3 => All but gravity. ¦ Kütleçekim dışında hepsini.

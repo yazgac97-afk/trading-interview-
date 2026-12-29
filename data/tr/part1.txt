@@ -1,0 +1,219 @@
+# part-1.1
+Protonlar, nötronlar, izotoplar
+Elementi proton sayısı yapar. Yaşayıp yaşamayacağına nötron sayısı karar verir.
+Rutherford’un minik merkezi. Şimdi büyüteçle.
+Altını altın yapan nedir? Rengi değil, ağırlığı değil. Tek bir sayı: çekirdekteki <b>79 proton</b>. Birini al, platin olur. Simyacılar yanlış yere baktı. Elektronları karıştırdılar, oysa altın çekirdekte yapılır.
+Bir çekirdeğin adı
+A, Z artı N’dir: bütün nükleonlar, protonlar artı nötronlar.
+proton sayısı: hangi element olduğunu belirler
+tam sayı
+nötron sayısı
+tam sayı
+kütle numarası: hepsi birlikte
+tam sayı
+§1’si aynı, §2’si farklı çekirdeklere <b>izotop</b> denir: aynı kimya, farklı ağırlık, çoğu zaman farklı bir yazgı. Karbon-12 kararlıdır. İki nötronu fazla olan karbon-14 bozunur.
+Bir çekirdek ne kadar büyüktür?
+Yarıçap 1,2 femtometre çarpı A’nın küpköküdür.
+çekirdeğin yarıçapı
+fm, §1 m
+nükleon sayısı
+Neden küpkök
+Hacim nükleon sayısıyla büyür: §1.
+Ölçümler gösterir: her nükleon aynı yeri ister. Filedeki portakallar ya da su damlasındaki moleküller gibi yan yana dururlar.
+Hacim yarıçapın küpüyle gider. Sekiz kat nükleon, çekirdeği ancak iki kat genişletir.
+Halat çekme
+Protonlar birbirini elektrikle korkunç bir güçle iter: bu uzaklıkta, tek bir protonun üstünde altı kiloluk bir halterin ağırlığı kadar! Daha güçlü bir şey olmalı. Bu <b>güçlü kuvvettir</b> ve yalnız en yakın komşulara uzanır. Nötronlar itme katmadan tutkal katar. Ağır çekirdekler bu yüzden protondan çok nötron ister ve kurşundan (§1) sonrası bu yüzden artık kararlı değildir.
+Örnek: Çekirdeğin içindeki itiş
+Aralarında 2 fm olan iki proton: §1 N.
+Bir altın çekirdeğinin yarıçapı (§1): §2 fm.
+Uranyum-238’de §1 nötron vardır.
+~§1 <b>zikzak dişli bir fermuardır</b>: elementin değişmez kimliği (Almanca “Zahl”, sayı). §2 <b>yüksüz</b> bir <b>konuktur</b>. §3, <b>hepsinin</b> içinde olduğu bir evdir (A).
+Nötronlar, birbirinden nefret eden protonlar arasında <b>arabulucudur</b>.
+§1 bütündür, demek ki toplamdır.
+Elementi §1, izotopu §2 yapar. Onları elektrik itmesine karşı güçlü kuvvet tutar.
+İzotoplar kendiliğinden radyoaktif demek değildir. Çevrendeki elementlerin çoğu birkaç kararlı izotopun karışımıdır.
+Bir çekirdeği tart, bir şeyin eksik olduğunu göreceksin.
+Karbon-14’te (§1) kaç nötron vardır?
+Bir çekirdekte §1. Yarıçapı kaç fm’dir?
+§1, demek ki §2 fm.
+İki atomun proton sayısı aynı, nötron sayısı farklı. Bunlar
+farklı elementlerdir
+bir elementin izotoplarıdır
+aynı çekirdektir
+karşı maddedir
+Elementi yalnız §1 belirler.
+Ağır çekirdekler neden protondan çok nötron ister?
+nötronlar daha hafiftir
+nötronlar eksidir ve protonları götürür
+çünkü elektronlar onları içeri iter
+nötronlar elektrik itmesi olmadan çekim katar
+Her proton <i>bütün</i> ötekilerce itilir, ama yalnız komşularınca tutulur.
+26 protonlu, 30 nötronlu çekirdek için §1 kaçtır?
+§1, demir-56.
+# part-1.2
+Bağlanma enerjisi: eksik kütle
+Çekirdek parçalarından hafiftir. Fark, onu bir arada tutan ve yıldızları parlatan şeydir.
+Protonlar ve nötronlar, bu kez çok hassas bir terazide.
+İki proton ile iki nötronu teraziye koy. Şimdi bir helyum çekirdeği kursunlar, yeniden tart. <b>Yüzde 0,8’i gitmiş.</b> Enerjiden başka hiçbir şey uçup gitmedi. Kütle enerjidir, <i>enerjinin ta kendisi</i>; birleşirken verilen şimdi eksiktir.
+Bağlanma enerjisi
+Bağlanma enerjisi, parçaların kütlesi eksi bütünün kütlesi, çarpı c karedir.
+bağlanma enerjisi: onu tamamen ayırmak için ödemen gereken
+MeV
+protonun kütlesi, §1 MeV/§2
+MeV/§1
+nötronun kütlesi, §1 MeV/§2
+MeV/§1
+biten çekirdeğin kütlesi
+MeV/§1
+Parçacık fizikçilerinin bir alışkanlığı: kütleleri enerji olarak verirler. “Proton 938 MeV’dir”, §1 demektir. Çok sıfır yazmaktan kurtarır.
+Bağlı bir şey neden daha hafiftir
+Onu ayırmak için içine enerji koymalısın.
+“Bağlı” bu demektir. Parçaları çukurdan çekip çıkarmak iş ister.
+Demek ki ayrı parçaların enerjisi bütününkinden çoktur.
+Enerji korunur. Koyduğun şimdi parçalardadır.
+Daha çok enerji daha çok kütledir: §1.
+Demek ki parçalar daha ağırdır. Bu her bağ için doğrudur; su için de, Dünya ile Ay için de. Yalnız çekirdeklerde teraziye yetecek kadar büyüktür.
+Bu eğri bütün bilimin en önemlilerinden biridir. <b>Nükleon başına</b> bağlanma enerjisini gösterir. Dik tırmanır, zirvesine <b>demir ve nikel</b> civarında, yaklaşık 8,8 MeV’de ulaşır ve uranyumda yavaşça 7,6 MeV’ye düşer. Her şey zirveye gitmek ister. Hafif çekirdekler birleşerek, ağırlar parçalanarak varır.
+Örnek: Helyumu tart
+Parçalar: §1 MeV.
+Helyum çekirdeği: 3727,38 MeV. Fark: §1 MeV.
+Nükleon başına: §1 MeV.
+Kütleye oranı: §1. Güneş’i bu %0,75 yakar.
+<b>Aynı eve taşınmak kira tasarrufu sağlar.</b> Tasarruf edilen para evden gitmiştir: ışınlanıp gitti.
+“<b>Parçalar eksi bütün</b>, çarpı <b>c</b> kare.”
+Zirve: “<b>Demir</b> son duraktır.” Demirden hiçbir yönde enerji kazanılmaz.
+Tutunan bir şey için §1 artı olmalıdır. Parçalar daha ağırdır, demek ki parçalar eksi bütün.
+Bağlı çekirdek parçalarından hafiftir. Eksik kütle çarpı §1 onun bağlanma enerjisidir ve nükleon başına en çok demirin yakınındadır.
+Yüksek bağlanma enerjisi “alınacak çok enerji var” demek değildir. Tersidir: çoktan verilmiştir.
+Hem bölünmenin hem kaynaşmanın neden enerji verdiğini yukarıdaki eğriden okursun.
+§1’nin nereden geldiği. Burada onu yalnız kullanıyorsun.
+Döteronun (bir proton, bir nötron) kütlesi 1875,613 MeV. Bağlanma enerjisi kaç MeV’dir?
+§1 MeV.
+§1 olan bir çekirdekte nükleon başına 8,79 MeV var. Bütün bağlanma enerjisi kaç MeV’dir?
+§1 MeV.
+En sıkı bağlı çekirdekler eğrinin neresindedir?
+demir ve nikelin yakınında
+hidrojende
+uranyumda
+her yerde aynı
+Tutkal ile itme arasındaki denge orada en iyidir.
+İki hafif çekirdek kaynaşıp eğride yukarı çıkıyor. Enerji
+harcanır
+ne harcanır ne çıkar
+açığa çıkar
+yok olur
+Daha çok bağlanma daha az kütledir, gerisi uçup gider.
+Trityumun (bir proton, iki nötron) kütlesi 2808,921 MeV. §1 kaç MeV’dir?
+§1 MeV.
+# part-1.3
+Radyoaktif bozunma
+<i>Bu</i> atomun ne zaman bozunacağını kimse bilmez. Yarısının ne zaman bozunacağını herkes bilir.
+§1 ve yarı ömür.
+Bir alfa parçacığı çekirdekten, kendisine fazla yüksek bir duvarın içinden çıkar.
+Bir uranyum atomu 4,5 milyar yıldan uzun süredir zerre değişmeden duruyor. Bir sonraki saniyede bozunabilir. Ya da on milyar yıl sonra. Yaşlanmaz, yorulmaz, içinde saat yoktur. <b>Bir sonraki saniyedeki olasılığı hep aynıdır.</b> Bu, en saf hâliyle kuantum şansıdır.
+Bozunma yasası
+Kalan, başlangıç çarpı yarım üzeri zaman bölü yarı ömürdür.
+kalan atom sayısı
+başlangıçtaki sayı
+yarı ömür: ondan sonra yarısı kalır
+s, gün, yıl
+bozunma sabiti: saniye başına bozunma olasılığı. Burada dalga boyu değil!
+“Bellek yok”tan üstele
+Her atomun sonraki §2 anında bozunma olasılığı §1’dir.
+Tek varsayım: olasılık, atomun kaç yaşında olduğuna bağlı değildir.
+§1 atomda §2 kat bozunma. Eksi, çünkü sayı azalır.
+“Kendimle orantılı değişirim.” Bu ilanı tanıyorsun. Tek çözüm üsteldir.
+Yarısının ne zaman kaldığını sor ve logaritmayla ters çevir.
+Dağılmanın üç yolu
+Ad
+Ne çıkar
+Çekirdeğe ne olur
+Onu ne durdurur
+alfa, α
+bir helyum çekirdeği
+bir yaprak kâğıt
+beta, β
+bir elektron ve bir antinötrino
+§1, §2 aynı kalır: bir nötron proton oldu
+birkaç milimetre metal
+gama, γ
+yüksek enerjili bir foton
+hiçbir şey değişmez, yalnızca yatışır
+santimetrelerce kurşun
+<b>Alfa bozunması tünellemedir.</b> Helyum çekirdeği, güçlü kuvvetle elektrik kuvvetinden yapılmış bir duvarın arkasında oturur ve enerjisi tırmanmaya yetmez. Duvara saniyede yaklaşık §1 kez çarpar. Uranyum-238’de milyarlarca yılda bir başarır. Biraz fazla enerji, biraz ince bir duvar; yarı ömür milyarlarca yıldan mikrosaniyelere iner. Fizikte başka hiçbir formülün böyle bir erimi yoktur.
+Örnek: Kemik kaç yaşında?
+Canlılar karbon-14 alır (§1 yıl). Ölümden sonra yalnız bozunur. Bir kemikte %30’u kalmış. §2. Logaritma al: §3.
+Yaş: §1 yıl.
+10 yarı ömür, yani 57.300 yıl sonra yalnız §1 kalır. Ötesinde yöntem hiçbir şey görmez. Dinozorların yaşı bununla ölçülemez.
+<b>Patlamış mısır</b>: sıradaki tanenin hangisi olacağını söyleyemezsin. Ama yarısının ne zaman patladığını duyabilirsin.
+α, β, γ: ağır, hafif, ışıktan ibaret. Durduran: <b>kâğıt, levha, kurşun</b>.
+Bir yarı ömür ½ vermeli. §1. İkisi ¼ verir.
+Bozunma olasılığı her saniyede aynıdır. Üstel ve yarı ömür bundan çıkar.
+Üç yarı ömrü sağ atlatmış bir atomun “sırası gelmiş” değildir. Belleği yoktur.
+Beta bozunması, kendine ait bir kuvvetin, zayıf kuvvetin işidir.
+İyot-131’in yarı ömrü 8,02 gündür. 32,08 gün sonra ne kadarı kalır?
+Dört yarı ömür: §1.
+Uranyum-238 (§1) bir alfa parçacığı yayıyor. Yeni §2 ve §3 kaçtır?
+§1 ve §2: toryum-234.
+Beta bozunmasında çekirdeğe ne olur?
+iki proton ile iki nötronu tek parça hâlinde dışarı atar ve dört birim hafifler
+yalnız ışık yayar
+bir nötron protona dönüşür, bir elektronla bir antinötrino uçar
+baştan beri çekirdeğin içinde oturan bir elektron serbest kalır
+Elektron önceden içeride değildi. Bozunmada yaratılır.
+Hangi atom önce bozunur: bugün yapılan mı, bir milyar yıl önce yapılan mı?
+kimse söyleyemez, ikisinin olasılığı aynıdır
+yaşlı olan, çünkü daha az zamanı kaldı
+genç olan, çünkü daha az kararlıdır
+ikisi aynı anda
+Atomlar yaşlanmaz.
+Kobalt-60’ın yarı ömrü 5,27 yıldır. Kaç yıl sonra dörtte biri kalır?
+İki yarı ömür: 10,54 yıl.
+# part-1.4
+Bölünme ve kaynaşma
+Ağır bir çekirdeği kır ya da iki hafifi birleştir. İkisi de eğride tırmanır ve ikisi de ateşten milyon kat çok verir.
+Zirvesi demirde olan eğri. Buradaki her şey ondan çıkar.
+Ateş elektronları yeniden dizer: atom başına birkaç elektronvolt. Bölünme ile kaynaşma nükleonları yeniden dizer: <b>milyonlarca</b> elektronvolt. Bir kömür parçasını elektrik santralinden, çatapatı bombadan ayıran bu milyonluk çarpandır.
+Bölünme: ağır olanı kır
+Uranyum-235’e yavaş bir nötron çarptır. Onu yutar, su damlası gibi sallanır, ortadan boğulur ve kopar. İki yarı, elektrik itmesiyle, iki üç yeni nötronla birlikte uçar. Bunlar başka çekirdekleri bölebilir. Ortalama <i>birden çoğu</i> başarırsa çığ olur.
+Zincirleme tepkime
+g kuşaktan sonra k üzeri g bölünme vardır.
+yeni nötronlardan kaçının yeni bir bölünmeye yol açtığı. 1: düzgün çalışan reaktör. 1’in üstü: büyüme. 1’in altı: söner
+kuşak sayısı
+Kaynaşma: hafifleri birleştir
+Dört hidrojen çekirdeği bir helyum çekirdeği olur: Güneş budur. Dünya’da hidrojenin ağır kardeşleriyle denenir:
+Güçlük: ikisi de artıdır. Değmek için itmeye karşı birkaç femtometreye kadar yaklaşmaları gerekir. Bu yaklaşık 100 milyon derece ister.
+Güneş fazla soğuk olduğu hâlde neden yanar
+Güneş’in çekirdeğinde 15 milyon derece vardır, demek ki §1 keV.
+Orada bir protonun harçlığı budur.
+İki proton arasındaki duvar yaklaşık 1000 keV yüksektir.
+Yaklaşık bir femtometre uzaklıkta Coulomb enerjisi: §1 MeV.
+§1 pratikte sıfırdır.
+Bütün Güneş’te üstünden tırmanacak enerjisi olan tek bir proton yoktur.
+Tünellerler.
+Hızlı protonlar yaklaşır ve oradan dalga duvarın kalanından sızar. Çok seyrek; tek bir proton için milyarlarca yılda yalnız bir kez. <b>Güneş bu yüzden bu kadar uzun dayanır. Tünel etkisi olmasa karanlık olurdu.</b>
+Örnek: Uranyuma karşı kömür
+D + T: önce kütleler §1 MeV.
+Sonra: §1 MeV. Açığa çıkan: §2 MeV.
+Uranyum-235’in bir bölünmesi yaklaşık 200 MeV verir. Bir kilogramda §1 atom vardır: §2 J. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Kömür kilogram başına yaklaşık §1 J verir. Çarpan: §2. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+~Eğri, <b>tepesinde demir olan bir dağdır</b>. Soldan (<b>kaynaşma</b>: kaynak yap, birleştir) ya da sağdan (<b>bölünme</b>: böl, çatlat) tırmanabilirsin.
+~§1: “bir <b>k</b>uşaktan ötekine çoğalan, <b>g</b> kez”.
+Hangi yön enerji verir? Hep demire götüren.
+Ağır çekirdekleri bölmek de hafifleri birleştirmek de demire götürür ve yakmaktan yaklaşık milyon kat çok enerji çıkarır.
+Kaynaşma, “kütle kayboluyor” diye bir şeyi çiğnemez. Kütle ile enerji birlikte korunur.
+Her yıldız demire giden yolda bir kaynaşma reaktörüdür.
+§1. 10. kuşakta kaç bölünme olur?
+D + D → ³He + n. Kütleler: D 1875,613, ³He 2808,392, n 939,565 MeV. Kaç MeV enerji çıkar?
+§1 MeV.
+Demir çekirdeklerini kaynaştırarak neden enerji elde edilemez?
+demir çekirdekleri bir araya getirilemeyecek kadar ağırdır
+demir manyetiktir
+demirin verecek nötronu kalmamıştır
+demir zaten eğrinin zirvesindedir
+Demirin ötesinde birleşmek enerjiye mal olur. Her büyük kütleli yıldızın sonu budur.
+Bir nükleer reaktör, §1 ne iken düzgün çalışır?
+tam 1
+Her bölünme tam bir yenisine yol açar. Onu orada kontrol çubukları tutar.
+Bir bölünmede 200 MeV çıkıyor ve çekirdekte 236 nükleon var. Nükleon başına kaç MeV’dir?
+§1 MeV. Bu tam eğrideki yükseklik farkıdır.

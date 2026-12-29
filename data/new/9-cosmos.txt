@@ -1,0 +1,204 @@
+@add cosmos
+@sec
+T Space-time in earnest ¦ Uzay-zaman, ciddi olarak
+S The tools of relativity, turning black holes, and the first light of the universe. ¦ Göreliliğin araçları, dönen kara delikler ve evrenin ilk ışığı.
+@lesson cosmos-4.1
+T A map of events ¦ Olayların haritası
+S Draw time upwards, and all riddles of relativity become geometry. One number is the same for everybody. ¦ Zamanı yukarı çiz; göreliliğin bütün bilmeceleri geometri olur. Bir sayı herkes için aynıdır.
+< cosmos-1.2 Moving clocks run slow. ¦ Hareketli saatler yavaş işler.
+< math-5.2 Turning the axes. ¦ Eksenleri çevirmek.
+P Two people look at a stick, one from the front, one from the side. They disagree about its width and its depth, but not about its length. Einstein’s riddles are the same: space and time are only width and depth of something. ¦ İki kişi bir sopaya bakar; biri önden, biri yandan. Genişliği ve derinliği konusunda anlaşamazlar, uzunluğu konusunda anlaşırlar. Einstein’ın bilmeceleri de böyledir: uzay ve zaman bir şeyin yalnızca genişliği ve derinliğidir.
+F
+M s^2=c^2t^2-x^2=c^2t'^2-x'^2,\qquad x'=\gamma(x-vt),\quad t'=\gamma\left(t-\frac{vx}{c^2}\right)
+Y Time squared minus space squared is the same for everybody. ¦ Zamanın karesi eksi uzayın karesi herkes için aynıdır.
+W s^2 ; the interval between two events ¦ iki olay arasındaki aralık ; m²
+W \gamma ; $1/\sqrt{1-v^2/c^2}$ ¦ $1/\sqrt{1-v^2/c^2}$
+W x',t' ; place and time seen from the train ¦ trenden görülen yer ve zaman
+G s^2 | = | c^2t^2 | - | x^2
+L light v=0.6 x=1.5 t=1
+R From one demand ¦ Tek bir istekten
+- x'=\gamma(x-vt),\quad x=\gamma(x'+vt') ## Nobody is special: back is the same rule with $-v$. ¦ Kimse özel değildir: dönüş, $-v$ ile aynı kuraldır.
+- x=ct\ \Leftrightarrow\ x'=ct' ## A flash of light has the speed c for both. ¦ Işık çakması ikisi için de c hızındadır.
+- c^2tt'=\gamma^2(c-v)(c+v)\,tt' ## Put the flash into both and multiply. ¦ Çakmayı ikisine de koy ve çarp.
+- \gamma=\frac{1}{\sqrt{1-v^2/c^2}} ## Divide by $tt'$. ¦ $tt'$’ye böl.
+E Lightning at both ends ¦ İki uçta şimşek
+- Two flashes at the same time, 300 m apart. From a train with $0.6c$, $\gamma=\ans{1.25}$. ¦ Aynı anda, 300 m arayla iki şimşek. $0.6c$’lik trenden $\gamma=\ans{1.25}$.
+- They are apart in time by $\gamma vx/c^2=1.25\times0.6\times1$ µs $=\ans{0.75}$ µs. “At the same time” depends on the train. ¦ Zamanda $\gamma vx/c^2=1.25\times0.6\times1$ µs $=\ans{0.75}$ µs ayrıdırlar. “Aynı anda” trene bağlıdır.
+Ki <b>Scissors</b>: with speed the axes of time and space close towards the line of light. ¦ <b>Makas</b>: hızla zaman ve uzay eksenleri ışık çizgisine doğru kapanır.
+Kl $s^2>0$: cause possible. $s^2=0$: light. $s^2<0$: no contact. ¦ $s^2>0$: sebep olabilir. $s^2=0$: ışık. $s^2<0$: bağlantı yok.
+I What all agree on is the interval. The rest is a matter of view. ¦ Herkesin anlaştığı şey aralıktır. Gerisi bakış açısıdır.
+X Relativity does not say that everything is relative. It searches for what is not. ¦ Görelilik her şeyin göreli olduğunu söylemez. Göreli olmayanı arar.
+> cosmos-4.2 Arrows in this world. ¦ Bu dünyadaki oklar.
+Q1 $t=5$, $x=3$ (with $c=1$). What is $s$? ¦ $t=5$, $x=3$ ($c=1$). $s$ kaçtır? => 4 => $\sqrt{25-9}$. ¦ $\sqrt{25-9}$.
+Q2 $v=0.8c$. What is γ? ¦ $v=0.8c$. γ kaçtır? => 1.667 => $1/0.6$. ¦ $1/0.6$.
+Q3 $x=0$, $t=2$ on the platform, $v=0.6$. What is $t'$? ¦ Peronda $x=0$, $t=2$; $v=0.6$. $t'$ kaçtır? => 2.5 => $\gamma t$. ¦ $\gamma t$.
+V Two events with $s^2<0$. Their order in time ¦ $s^2<0$ olan iki olayın zaman sırası => depends on who looks ¦ bakana bağlıdır // is the same for all ¦ herkes için aynıdır // does not exist for light ¦ ışık için yoktur => No signal joins them, so no harm is done. ¦ Onları hiçbir sinyal bağlamaz, zararı yoktur.
+V The twin who travels is younger because ¦ Yolculuk eden ikiz neden daha gençtir? => a bent way in space-time has less time in it ¦ uzay-zamanda bükülen yolun içinde daha az zaman vardır // rockets are unhealthy ¦ roketler sağlıksızdır // clocks break ¦ saatler bozulur => The minus sign turns “shortest” into “longest”. ¦ Eksi işareti “en kısa”yı “en uzun”a çevirir.
+N $x=ct$. How large is $s^2$? ¦ $x=ct$. $s^2$ kaçtır? => 0 => The path of light. ¦ Işığın yolu.
+@lesson cosmos-4.2
+T Arrows with four parts ¦ Dört parçalı oklar
+S Energy and momentum are one arrow. With it every collision becomes two lines. ¦ Enerji ile momentum tek bir oktur. Onunla her çarpışma iki satır olur.
+< cosmos-4.1 The interval. ¦ Aralık.
+< cosmos-1.3 The triangle of energy. ¦ Enerji üçgeni.
+P At the LHC protons with 6800 GeV meet head-on. Why build two beams and not simply shoot one at a wall? The four-arrows give the answer in two lines, and it saves a ring as large as the orbit of the Earth. ¦ LHC’de 6800 GeV’lik protonlar kafa kafaya çarpışır. Neden iki demet yapılır da biri duvara atılmaz? Dörtlü oklar cevabı iki satırda verir ve Dünya’nın yörüngesi kadar büyük bir halkadan kurtarır.
+F
+M p=\left(\frac Ec,\,\vec p\right),\qquad p\cdot p=\frac{E^2}{c^2}-\vec p\,^2=m^2c^2
+Y The square of the four-momentum is the mass squared, the same for everybody. ¦ Dörtlü momentumun karesi kütlenin karesidir, herkes için aynıdır.
+W E/c ; the time part ¦ zaman parçası ; kg·m/s
+W \vec p ; the space part ¦ uzay parçası ; kg·m/s
+W m ; the length of the arrow ¦ okun boyu ; kg
+G \frac{E^2}{c^2} | - | \vec p\,^2 | = | m^2c^2
+L detector w=3 p=8
+R One beam or two ¦ Bir demet mi, iki mi
+- M^2c^4=(E_1+E_2)^2-(\vec p_1+\vec p_2)^2c^2 ## The largest mass that can be made is the length of the summed arrow. ¦ Yapılabilecek en büyük kütle, toplam okun boyudur.
+- \text{two beams: }\vec p_1+\vec p_2=0\ \Rightarrow\ Mc^2=2E ## Head-on, nothing is wasted on motion. ¦ Kafa kafaya: harekete hiçbir şey harcanmaz.
+- \text{wall: }M^2c^4=2m^2c^4+2E\,mc^2\ \Rightarrow\ Mc^2\approx\sqrt{2E\,mc^2} ## Most of the energy must fly on. Only the root is left. ¦ Enerjinin çoğu yoluna devam etmek zorundadır. Yalnız karekök kalır.
+E LHC against a wall ¦ LHC ve duvar
+- Two beams: $\ans{13600}$ GeV. ¦ İki demet: $\ans{13600}$ GeV.
+- One beam on a proton at rest: $\sqrt{2\times6800\times0.938}=\ans{113}$ GeV. Not even one Higgs. ¦ Duran protona tek demet: $\sqrt{2\times6800\times0.938}=\ans{113}$ GeV. Tek bir Higgs bile etmez.
+Ki <b>Two cars head-on</b>, against one car into a parked one that rolls along. ¦ <b>Kafa kafaya iki araba</b>, park edilmiş ve sürüklenip giden arabaya çarpan tek arabaya karşı.
+Kr Always look for the square of an arrow. It is the same in every frame, so choose the easiest frame. ¦ Hep bir okun karesini ara. Her çerçevede aynıdır; en kolay çerçeveyi seç.
+I Mass is the length of the energy-momentum arrow. Two photons together can have mass, although one has none. ¦ Kütle, enerji-momentum okunun boyudur. Tek foton kütlesizken iki foton birlikte kütleli olabilir.
+X Masses do not add. A hydrogen atom weighs less than its proton and its electron. ¦ Kütleler toplanmaz. Hidrojen atomu, protonu ile elektronunun toplamından hafiftir.
+= The Higgs was found this way: the length of the sum of two photon arrows was again and again 125 GeV. ¦ Higgs böyle bulundu: iki foton okunun toplamının boyu tekrar tekrar 125 GeV çıktı.
+> cosmos-4.3 What if the map itself is bent? ¦ Ya haritanın kendisi bükükse?
+Q1 $E=5$, $p=4$ (GeV). The mass? ¦ $E=5$, $p=4$ (GeV). Kütle? => 3 => $\sqrt{25-16}$. ¦ $\sqrt{25-16}$.
+Q2 Two photons of 62.5 GeV fly apart in opposite directions. Their common mass in GeV? ¦ 62,5 GeV’lik iki foton zıt yönlere uçar. Ortak kütleleri kaç GeV? => 125 => A Higgs at rest. ¦ Duran bir Higgs.
+Q3 Two photons of 10 GeV fly in the same direction. Their common mass? ¦ 10 GeV’lik iki foton aynı yöne uçar. Ortak kütleleri? => 0 => $E=20$, $p=20$. ¦ $E=20$, $p=20$.
+V Why can a single photon not turn into a pair in empty space? ¦ Tek foton boş uzayda neden çifte dönüşemez? => its arrow has length zero, that of a pair at least $2m_e$ ¦ okunun boyu sıfırdır, çiftinki en az $2m_e$’dir // it has no charge ¦ yükü yoktur // it is too fast ¦ çok hızlıdır => A nucleus nearby must take some momentum. ¦ Yakındaki bir çekirdek momentum almalıdır.
+V The fourfold beam energy against a wall makes masses that are ¦ Duvara karşı dört kat demet enerjisi kütleyi kaç kat artırır? => twice as large ¦ iki kat // four times as large ¦ dört kat // the same ¦ aynı => The root. ¦ Karekök.
+N Length of the four-arrow of an electron at rest, in MeV/c²? ¦ Duran bir elektronun dörtlü okunun boyu kaç MeV/c²? => 0.511 => Its mass. ¦ Kütlesi.
+@lesson cosmos-4.3
+T Straight lines in a bent world ¦ Bükük dünyada düz çizgiler
+S Falling is going straight. The metric tells what a ruler and a clock show at every place. ¦ Düşmek, dümdüz gitmektir. Cetvelin ve saatin her yerde ne göstereceğini metrik söyler.
+< cosmos-2.2 Bent space. ¦ Bükük uzay.
+< cosmos-4.1 The interval as a length. ¦ Uzunluk olarak aralık.
+< phys-3.1 Paths where a sum stands still. ¦ Bir toplamın durağan olduğu yollar.
+P An aeroplane from Istanbul to New York flies over the far north. On the map it looks like a detour. On the globe it is the straightest way. The Earth around the Sun does the same, in space-time. ¦ İstanbul’dan New York’a uçak kuzeyin üzerinden gider. Haritada dolambaçlı görünür. Kürede en düz yoldur. Dünya da Güneş’in çevresinde, uzay-zamanda, aynısını yapar.
+F
+M ds^2=\left(1-\frac{r_s}{r}\right)c^2dt^2-\frac{dr^2}{1-r_s/r}-r^2d\Omega^2,\qquad\delta\int ds=0
+Y Near a mass clocks run slower and radial rulers show more. Free bodies follow the longest own time. ¦ Kütlenin yakınında saatler yavaşlar, ışınsal cetveller fazla gösterir. Serbest cisimler en uzun kendi zamanını izler.
+W r_s ; $2GM/c^2$: 3 km for the Sun, 9 mm for the Earth ¦ $2GM/c^2$: Güneş için 3 km, Dünya için 9 mm ; m
+W ds ; own time between two near events, times c ¦ yakın iki olay arasındaki kendi zamanı çarpı c ; m
+W d\Omega ; step in the angles ¦ açılardaki adım
+L hole rs=1 b=4
+R Newton hides in the time part ¦ Newton zaman parçasında saklıdır
+- ds\approx c\,dt\sqrt{1-\frac{r_s}r-\frac{v^2}{c^2}} ## Slow body, weak field. ¦ Yavaş cisim, zayıf alan.
+- \approx c\,dt\left(1-\frac{GM}{rc^2}-\frac{v^2}{2c^2}\right) ## Taylor, first piece. ¦ Taylor, ilk parça.
+- \int ds=\text{const}-\frac{1}{mc}\int\left(\tfrac12mv^2+\frac{GMm}{r}\right)dt ## That is energy of motion minus energy of place. The longest own time is the least action. ¦ Bu, hareket enerjisi eksi yer enerjisidir. En uzun kendi zamanı, en küçük eylemdir.
+P So an apple falls because time runs a little faster at its top than at its bottom. No force pulls it. The bend of time, not of space, holds you on the ground. ¦ Demek ki elma, tepesinde zaman dibinden azıcık hızlı aktığı için düşer. Onu çeken bir kuvvet yoktur. Seni yerde tutan uzayın değil, zamanın bükülmesidir.
+E Mercury ¦ Merkür
+- The orbit does not close: per round it turns by $\frac{6\pi GM}{c^2a(1-e^2)}$. With $\frac{GM}{c^2}=1.477$ km and $a(1-e^2)=5.546\times10^7$ km: $\ans{5.02}\times10^{-7}$ rad. ¦ Yörünge kapanmaz: her turda $\frac{6\pi GM}{c^2a(1-e^2)}$ döner. $\frac{GM}{c^2}=1.477$ km ve $a(1-e^2)=5.546\times10^7$ km ile $\ans{5.02}\times10^{-7}$ rad.
+- 415 rounds in a century, 206265 seconds of arc per rad: $\ans{43}$ seconds of arc. Exactly the riddle of 1859. ¦ Yüzyılda 415 tur, radyan başına 206265 yay saniyesi: $\ans{43}$ yay saniyesi. Tam 1859’un bilmecesi.
+Ki <b>The flight path on the globe</b>: straight on the ball, bent on the paper. ¦ <b>Küredeki uçuş yolu</b>: topta düz, kâğıtta eğri.
+I Mass bends space-time, and free bodies simply go straight on in it. ¦ Kütle uzay-zamanı büker; serbest cisimler onun içinde yalnızca dümdüz gider.
+X At $r=r_s$ the formula blows up, but nothing happens to somebody who falls through. The coordinates fail there, not space. ¦ $r=r_s$’de formül patlar, ama oradan düşen birine bir şey olmaz. Bozulan koordinatlardır, uzay değil.
+= Navigation satellites: their clocks gain 38 microseconds a day, and phones correct for it. ¦ Konum uyduları: saatleri günde 38 mikrosaniye ileri gider ve telefonlar bunu düzeltir.
+> cosmos-4.4 Let the mass turn. ¦ Kütleyi döndür.
+Q1 Clock at $r=4r_s$: $\sqrt{1-1/4}$? ¦ $r=4r_s$’deki saat: $\sqrt{1-1/4}$? => 0.866 => 13% slower. ¦ %13 yavaş.
+Q2 Light just passes the Sun: $\frac{2r_s}{b}$ with 2.95 km and 696,000 km. In $10^{-6}$ rad? ¦ Işık Güneş’i sıyırır: $\frac{2r_s}{b}$, 2,95 km ve 696.000 km. Kaç $10^{-6}$ rad? => 8.48 => 1.75 seconds of arc. ¦ 1,75 yay saniyesi.
+Q3 On the globe: how many degrees has a triangle with three right angles? ¦ Kürede üç dik açılı bir üçgenin açıları toplamı kaç derece? => 270 => The surplus measures the bend. ¦ Fazlalık bükülmeyi ölçer.
+V What do you feel while falling freely? ¦ Serbest düşerken ne hissedersin? => nothing ¦ hiçbir şey // your full weight ¦ bütün ağırlığını // half your weight ¦ ağırlığının yarısını => Weight is the floor that pushes you off the straight line. ¦ Ağırlık, seni düz çizgiden saptıran zemindir.
+V What holds the planets on their way? ¦ Gezegenleri yolunda tutan nedir? => mostly the bend of time ¦ en çok zamanın bükülmesi // ropes of space ¦ uzayın ipleri // the pull of light ¦ ışığın çekimi => They are slow, so the time part counts most. ¦ Yavaştırlar; en çok zaman parçası sayılır.
+N The Schwarzschild radius of 10 suns, in km ($2.953$ each)? ¦ 10 Güneş’in Schwarzschild yarıçapı kaç km (her biri $2.953$)? => 29.5 => It grows with the mass. ¦ Kütleyle büyür.
+@lesson cosmos-4.4
+T Black holes that turn and glow ¦ Dönen ve parlayan kara delikler
+S A spinning hole drags space along. And quantum mechanics makes every hole shine, very faintly. ¦ Dönen delik uzayı da sürükler. Kuantum mekaniği ise her deliği, çok sönük de olsa, parlatır.
+< cosmos-2.4 The horizon. ¦ Olay ufku.
+< phys-3.5 Entropy counts ways. ¦ Entropi yolları sayar.
+P Throw a book into a black hole. All that is written in it seems lost, and with it its entropy. That would break the law that entropy never falls. Jacob Bekenstein said: then the hole itself must have entropy. And what has entropy and energy has a temperature. And what is warm, shines. ¦ Bir kara deliğe kitap at. İçinde yazan her şey, onunla birlikte entropisi de kaybolmuş gibidir. Bu, entropinin azalmadığı yasayı bozardı. Jacob Bekenstein dedi ki: o hâlde deliğin kendisinin entropisi olmalı. Entropisi ve enerjisi olanın sıcaklığı vardır. Sıcak olan da parlar.
+F
+M T_H=\frac{\hbar c^3}{8\pi GMk_B},\qquad S=\frac{k_Bc^3A}{4G\hbar}
+Y The smaller the hole, the hotter. Its entropy is a quarter of its surface in Planck units. ¦ Delik ne kadar küçükse o kadar sıcaktır. Entropisi, Planck biriminde yüzeyinin dörtte biridir.
+W T_H ; Hawking temperature ¦ Hawking sıcaklığı ; K
+W A ; surface of the horizon ¦ ufkun yüzeyi ; m²
+W M ; mass of the hole ¦ deliğin kütlesi ; kg
+G T_H | = | \frac{\hbar c^3}{8\pi Gk_B} | \frac1M
+L hole rs=1.2 disk=1 bend=1
+R The temperature by a rough estimate ¦ Kaba bir tahminle sıcaklık
+- \lambda\sim r_s=\frac{2GM}{c^2} ## The only length around is the size of the hole. Waves that leave it have about this length. ¦ Ortadaki tek uzunluk deliğin boyudur. Ondan çıkan dalgalar yaklaşık bu boydadır.
+- k_BT\sim\frac{\hbar c}{r_s}\sim\frac{\hbar c^3}{GM} ## Energy of such a wave. Hawking’s exact work gives the number $1/8\pi$. ¦ Böyle bir dalganın enerjisi. Hawking’in tam hesabı $1/8\pi$ sayısını verir.
+- dS=\frac{c^2dM}{T}\ \Rightarrow\ S\propto M^2\propto A ## From heat follows entropy: a surface, not a volume. ¦ Isıdan entropi çıkar: hacim değil, yüzey.
+P If a hole turns, space around it turns along. Close to it nobody can stand still. Such holes have been weighed and timed by their gravitational waves, and many spin at a large part of the limit. ¦ Delik dönerse çevresindeki uzay da döner. Yakınında kimse duramaz. Böyle delikler kütleçekim dalgalarıyla tartıldı ve ölçüldü; çoğu sınırın büyük bir kısmıyla döner.
+E Cold giants, hot dwarfs ¦ Soğuk devler, sıcak cüceler
+- One sun: $T_H=\ans{6.2}\times10^{-8}$ K. Far colder than the sky at 2.7 K, so today it only grows. ¦ Bir Güneş: $T_H=\ans{6.2}\times10^{-8}$ K. 2,7 K’lik gökyüzünden çok soğuk; bugün yalnız büyür.
+- Half the mass, $\ans{2}$ times the temperature. In the end it goes very fast. ¦ Yarı kütle, $\ans{2}$ kat sıcaklık. Sonunda çok hızlanır.
+Ki <b>A black body that shrinks and gets hotter as it shines</b>, unlike any stove. ¦ <b>Parladıkça küçülen ve ısınan bir kara cisim</b>; hiçbir sobaya benzemez.
+Kl Three numbers describe every hole: mass, spin, charge. ¦ Her deliği üç sayı anlatır: kütle, dönme, yük.
+I In one formula stand $\hbar$, c, G and $k_B$. It is the only bridge between all great theories so far. ¦ Tek formülde $\hbar$, c, G ve $k_B$ durur. Bütün büyük kuramlar arasındaki şimdiye dek tek köprüdür.
+X Nobody has seen Hawking’s light yet. It is accepted because several quite different calculations agree. ¦ Hawking ışığını henüz kimse görmedi. Bambaşka birkaç hesap uyuştuğu için kabul edilir.
+> cosmos-3.4 Does the book’s story come out again? ¦ Kitaptaki hikâye geri çıkar mı?
+Q1 A hole of 10 suns. Its temperature in $10^{-9}$ K? ¦ 10 Güneş’lik delik. Sıcaklığı kaç $10^{-9}$ K? => 6.2 => A tenth. ¦ Onda biri.
+Q2 Two equal holes merge (no loss). By which factor does the entropy of one grow to the entropy of the whole? ¦ İki eşit delik kayıpsız birleşir. Bütünün entropisi, birininkinin kaç katıdır? => 4 => $M^2$. ¦ $M^2$.
+Q3 The surface after a merger must be at least the sum. For two equal masses 1: the smallest final mass? ¦ Birleşmeden sonra yüzey en az toplam kadar olmalı. Kütleleri 1 olan iki eşit delik: en küçük son kütle? => 1.414 => $M^2\ge2$. So up to 29% can become waves. ¦ $M^2\ge2$. Yani %29’a kadarı dalga olabilir.
+V Does a hole of one sun lose mass today? ¦ Bir Güneş kütleli delik bugün kütle kaybeder mi? => no, it swallows more from the warm sky than it sends ¦ hayır, ılık gökyüzünden yaydığından çoğunu yutar // yes, quickly ¦ evet, hızla // it stays exactly the same ¦ tam aynı kalır => Heat flows from 2.7 K to nearly zero. ¦ Isı 2,7 K’den neredeyse sıfıra akar.
+V What is surprising about the entropy of a hole? ¦ Deliğin entropisinde şaşırtıcı olan nedir? => it grows with the surface, not with the volume ¦ hacimle değil, yüzeyle büyür // it is zero ¦ sıfırdır // it falls ¦ azalır => As if everything inside were written on the wall. ¦ Sanki içerideki her şey duvarda yazılıdır.
+N How many numbers describe a black hole completely? ¦ Kara deliği tam olarak kaç sayı anlatır? => 3 => Mass, spin, charge. ¦ Kütle, dönme, yük.
+@lesson cosmos-4.5
+T The first light ¦ İlk ışık
+S The sky still glows from the time when the universe became clear. Its spots tell us what the world is made of. ¦ Gökyüzü, evrenin saydamlaştığı zamandan beri hâlâ parlar. Lekeleri dünyanın neyden yapıldığını söyler.
+< cosmos-3.1 The universe grows and cools. ¦ Evren büyür ve soğur.
+< phys-3.6 When do atoms fall apart by heat? ¦ Atomlar ısıyla ne zaman dağılır?
+< dyn-2.2 Patterns on a ball. ¦ Küre üzerindeki desenler.
+P In 1964 Penzias and Wilson heard a hiss in their antenna. They cleaned it, chased away the pigeons, and the hiss stayed, day and night, from every side. It was the oldest light there is, 13.8 billion years on its way. ¦ 1964’te Penzias ve Wilson antenlerinde bir hışırtı duydu. Temizlediler, güvercinleri kovdular; hışırtı gece gündüz, her yandan kaldı. Bu, var olan en eski ışıktı; 13,8 milyar yıldır yolda.
+F
+M T(z)=T_0(1+z),\qquad T_0=2.725\text{ K},\quad z_{\text{clear}}\approx1100
+Y The light was 1100 times hotter when it started. Space has stretched its waves. ¦ Işık yola çıktığında 1100 kat sıcaktı. Uzay dalgalarını uzattı.
+W z ; stretching of light since then ¦ o zamandan beri ışığın uzaması
+W T_0 ; temperature of the sky today ¦ gökyüzünün bugünkü sıcaklığı ; K
+G T(z) | = | T_0 | (1+z)
+L harm l=6 m=3 as=s run=0
+R Why at 3000 K and not at 150,000 ¦ Neden 150.000 değil, 3000 K’de
+- \frac{13.6\text{ eV}}{k_B}=158{,}000\text{ K} ## One would guess that hydrogen forms here. ¦ Hidrojenin burada oluşacağını sanırsın.
+- \frac{n_\gamma}{n_b}\approx1.6\times10^9 ## But each atom faces more than a billion photons. ¦ Ama her atomun karşısında bir milyardan çok foton vardır.
+- 10^9\,e^{-13.6\text{ eV}/k_BT}\approx1 ## Even the rare fast ones in the tail are enough to break it, until the exponential wins. ¦ Kuyruktaki seyrek hızlılar bile onu kırmaya yeter; ta ki üstel fonksiyon kazanana dek.
+- T\approx3000\text{ K} ## Then the electrons are bound, light runs free, the fog lifts. About 380,000 years after the start. ¦ O zaman elektronlar bağlanır, ışık serbest kalır, sis kalkar. Başlangıçtan yaklaşık 380.000 yıl sonra.
+P The glow is even to one part in 100,000. The small spots are sound: the young plasma rang like a bell. The size of the loudest tone is about one degree on the sky. From it follows that space is flat, and from the other tones how much ordinary and dark matter there is. ¦ Işıma yüz binde bire kadar düzgündür. Küçük lekeler sestir: genç plazma çan gibi çınladı. En güçlü tonun gökyüzündeki boyu yaklaşık bir derecedir. Buradan uzayın düz olduğu, öteki tonlardan ne kadar sıradan ve karanlık madde bulunduğu çıkar.
+E From orange to microwave ¦ Turuncudan mikrodalgaya
+- At 3000 K the peak lay at $2.898/3000$ m, that is $\ans{966}$ nm. ¦ 3000 K’de tepe $2.898/3000$ m, yani $\ans{966}$ nm’deydi.
+- Today it is 1100 times longer: about $\ans{1.06}$ mm. ¦ Bugün 1100 kat uzun: yaklaşık $\ans{1.06}$ mm.
+Ki <b>Looking at the sky is looking at a wall of fog from inside.</b> ¦ <b>Gökyüzüne bakmak, bir sis duvarına içeriden bakmaktır.</b>
+Kr 1 degree ↔ $l\approx200$: the number of humps around the sky. ¦ 1 derece ↔ $l\approx200$: gökyüzünün çevresindeki tümsek sayısı.
+I One picture of the sky gives the age, the shape and the recipe of the universe. ¦ Gökyüzünün tek bir resmi evrenin yaşını, biçimini ve tarifini verir.
+X The light does not come from one place, the “site of the bang”. It comes from everywhere, because it happened everywhere. ¦ Işık tek bir yerden, “patlamanın yerinden” gelmez. Her yerden gelir, çünkü her yerde oldu.
+> cosmos-4.6 Why is it so even? ¦ Neden bu kadar düzgün?
+Q1 The temperature of the light at $z=9$, in K? ¦ $z=9$’da ışığın sıcaklığı kaç K? => 27.25 => Ten times 2.725. ¦ 2,725’in on katı.
+Q2 About 411 photons per cm³ and 0.25 atoms per m³. How many photons per atom, in $10^9$? ¦ cm³’te 411 foton, m³’te 0,25 atom. Atom başına kaç $10^9$ foton? => 1.64 => $4.11\times10^8/0.25$. ¦ $4.11\times10^8/0.25$.
+Q3 A spot of 1° at a distance of 46 billion light years today: how large, in billion light years? ¦ Bugün 46 milyar ışık yılı uzaktaki 1°’lik leke kaç milyar ışık yılıdır? => 0.803 => Angle in rad times distance. ¦ Radyan açı çarpı uzaklık.
+V Why can we not see farther back with light? ¦ Işıkla neden daha geriyi göremeyiz? => before that the universe was a fog of free electrons ¦ ondan önce evren serbest elektronlardan bir sisti // telescopes are too small ¦ teleskoplar çok küçüktür // there was no light ¦ ışık yoktu => Gravitational waves could pass the fog. ¦ Kütleçekim dalgaları sisi geçebilirdi.
+V The spots would look half as large if space were ¦ Uzay nasıl olsaydı lekeler yarı boyda görünürdü? => bent like a saddle ¦ eyer gibi bükük // bent like a ball ¦ top gibi bükük // flat ¦ düz => In such a space light rays run apart. ¦ Böyle bir uzayda ışınlar birbirinden uzaklaşır.
+N The temperature of the sky today, in K? ¦ Gökyüzünün bugünkü sıcaklığı kaç K? => 2.725 => Measured to one part in several thousand. ¦ Binlerde bir kesinlikle ölçüldü.
+@lesson cosmos-4.6
+T The great stretching: inflation ¦ Büyük germe: şişme
+S Two sides of the sky that never met have the same temperature. An idea that explains it, and how far it is tested. ¦ Hiç karşılaşmamış iki gökyüzü köşesi aynı sıcaklıkta. Bunu açıklayan bir fikir ve ne kadar sınandığı.
+< cosmos-4.5 The even glow. ¦ Düzgün ışıma.
+< qm-3.6 Even the lowest state trembles. ¦ En düşük durum bile titreşir.
+P Two strangers at opposite ends of the world tell the same joke, word for word. Either it is a miracle, or they once sat at the same table. The sky is like that. Its two sides are too far apart to have ever exchanged heat, if the universe always grew as it does now. ¦ Dünyanın iki ucundaki iki yabancı aynı fıkrayı kelimesi kelimesine anlatır. Ya bir mucizedir ya da bir zamanlar aynı masada oturmuşlardır. Gökyüzü böyledir. Evren hep bugünkü gibi büyüdüyse iki yanı ısı alışverişi yapamayacak kadar uzaktır.
+F
+M a(t)\propto e^{Ht},\qquad N=\ln\frac{a_{\text{end}}}{a_{\text{start}}}\gtrsim60
+Y For a tiny moment the size doubles again and again. Sixty e-folds are enough. ¦ Minicik bir an boyunca boy tekrar tekrar iki katına çıkar. Altmış e-kat yeter.
+W a(t) ; size of the universe against today ¦ evrenin bugüne göre boyu
+W H ; how fast it grows ¦ ne kadar hızlı büyüdüğü ; 1/s
+W N ; number of e-folds ¦ e-kat sayısı
+G a(t) | \propto | e^{Ht}
+L quanta m=0
+R What the stretching does ¦ Germe ne yapar
+- H^2=\frac{8\pi G}{3}\rho ## Friedmann’s law. If the density ρ does not thin out, H stays and the growth is exponential. ¦ Friedmann yasası. ρ yoğunluğu seyrelmezse H sabit kalır ve büyüme üsteldir.
+- \text{one table}\to\text{the whole visible sky} ## A region that had long been in balance is blown up beyond everything we see. ¦ Çoktan dengeye gelmiş bir bölge, gördüğümüz her şeyin ötesine şişer.
+- \text{bend}\propto\frac{1}{a^2} ## Every bend is ironed flat, by a factor $e^{120}$. ¦ Her bükülme ütülenir, $e^{120}$ kat.
+- \delta\phi\approx\frac{H}{2\pi} ## The trembling of the quantum field is stretched with it and freezes. From these ripples grew the galaxies. ¦ Kuantum alanının titreşimi de birlikte gerilir ve donar. Galaksiler bu dalgacıklardan büyüdü.
+E Sixty e-folds ¦ Altmış e-kat
+- $e^{60}=10^{\ans{26}}$. A grain of sand becomes larger than our galaxy. ¦ $e^{60}=10^{\ans{26}}$. Bir kum tanesi galaksimizden büyük olur.
+- With $H=10^{36}$ per second this takes $\ans{6}\times10^{-35}$ s. ¦ $H=10^{36}$ 1/s ile bu $\ans{6}\times10^{-35}$ s sürer.
+P How sure is this? The pattern of the spots fits: nearly the same strength on all scales, a little stronger on the large ones, purely random. But nobody knows which field did it, and the gravitational waves that should come with it have not been seen. It is a good idea under test, not a fact like the first light. ¦ Ne kadar kesin? Lekelerin deseni uyuyor: her ölçekte neredeyse aynı güç, büyüklerde biraz fazla, tamamen rastgele. Ama hangi alanın yaptığını kimse bilmiyor ve birlikte gelmesi gereken kütleçekim dalgaları görülmedi. Sınanan iyi bir fikirdir; ilk ışık gibi bir olgu değildir.
+Ki <b>An ironed shirt</b>: pull hard enough and every fold is gone, but the weave of the cloth is seen everywhere. ¦ <b>Ütülü bir gömlek</b>: yeterince çekersen bütün kırışıklar gider, ama kumaşın dokusu her yerde görünür.
+I The largest things in the sky may be stretched quantum trembling. ¦ Gökyüzündeki en büyük şeyler, gerilmiş kuantum titreşimleri olabilir.
+X Nothing flew faster than light through space. Space itself grew, and for that there is no speed limit. ¦ Hiçbir şey uzayın içinde ışıktan hızlı uçmadı. Uzayın kendisi büyüdü ve bunun hız sınırı yoktur.
+> cosmos-3.4 What was before that? Here both theories are needed. ¦ Ondan önce ne vardı? Burada iki kuram da gerekir.
+> qm-1.1 Back to the glowing oven, where everything began. ¦ Her şeyin başladığı parlayan fırına dönüş.
+Q1 How many times does the size double in 60 e-folds ($60/0.693$)? ¦ 60 e-katta boy kaç kez ikiye katlanır ($60/0.693$)? => 86.6 => One e-fold is 1.44 doublings. ¦ Bir e-kat 1,44 ikiye katlamadır.
+Q2 The bend falls with $1/a^2$. By which power of ten after a growth of $10^{26}$? ¦ Bükülme $1/a^2$ ile azalır. $10^{26}$ büyümeden sonra 10’un kaçıncı kuvveti? => -52 => Twice 26. ¦ 26’nın iki katı.
+Q3 $H$ is halved. By which factor does the density fall? ¦ $H$ yarıya inerse yoğunluk kaç kat azalır? => 4 => $\rho\propto H^2$. ¦ $\rho\propto H^2$.
+V What would be the strongest further evidence for inflation? ¦ Şişme için en güçlü yeni kanıt ne olurdu? => the pattern of early gravitational waves in the first light ¦ ilk ışıkta erken kütleçekim dalgalarının deseni // a hotter sky ¦ daha sıcak bir gökyüzü // more galaxies ¦ daha çok galaksi => Several telescopes are searching for it. ¦ Birkaç teleskop bunu arıyor.
+V Why are the spots random? ¦ Lekeler neden rastgeledir? => they come from quantum trembling ¦ kuantum titreşiminden gelirler // the camera is noisy ¦ kamera gürültülüdür // stars disturb them ¦ yıldızlar bozar => Chance at the very beginning, written on the sky. ¦ En başın rastlantısı, gökyüzüne yazılmış.
+N $\ln(10^{26})$? ¦ $\ln(10^{26})$? => 59.9 => $26\times2.303$. ¦ $26\times2.303$.

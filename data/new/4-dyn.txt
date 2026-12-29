@@ -1,0 +1,314 @@
+@book dyn kind=c after=qm
+T Quantum Mechanics II: Turning and Real Atoms ¦ Kuantum Mekaniği II: Dönme ve Gerçek Atomlar
+D1 How states move, angular momentum from three small rules, and the hydrogen atom solved for real. ¦ Durumlar nasıl hareket eder, üç küçük kuraldan açısal momentum ve gerçekten çözülen hidrojen atomu.
+D2 You need the quantum course and the last section of the mathematics. After this course you can say where every quantum number comes from. ¦ Kuantum kursuna ve matematiğin son bölümüne ihtiyacın var. Bu kurstan sonra her kuantum sayısının nereden geldiğini söyleyebilirsin.
+@sec
+T How states move ¦ Durumlar nasıl hareket eder
+S Time as a turn, and how to drive a two-level system from one level to the other. ¦ Bir dönüş olarak zaman ve iki düzeyli bir sistemin bir düzeyden ötekine nasıl sürüleceği.
+@lesson dyn-1.1
+T Time is a turn ¦ Zaman bir dönüştür
+S Each energy turns its own arrow at its own speed. Everything that ever happens is a difference of these speeds. ¦ Her enerji kendi okunu kendi hızıyla döndürür. Olup biten her şey bu hızların farkıdır.
+< math-6.8 Unitary machines keep the length. ¦ Üniter makineler uzunluğu korur.
+< qm-3.1 Schrödinger’s equation. ¦ Schrödinger denklemi.
+P Think of a shop full of clocks. Each runs at its own pace, none ever changes. Yet the pattern of all hands together changes all the time. A quantum state is this shop: energies are the clocks, and what we call “motion” is only the pattern. ¦ Saatlerle dolu bir dükkân düşün. Her biri kendi hızında işler, hiçbiri değişmez. Yine de bütün kolların deseni durmadan değişir. Kuantum durumu bu dükkândır: enerjiler saatlerdir ve “hareket” dediğimiz yalnızca desendir.
+F
+M |\psi(t)\rangle=e^{-i\hat Ht/\hbar}|\psi(0)\rangle=\sum_nc_n\,e^{-iE_nt/\hbar}|n\rangle
+Y Take the state apart into energies, turn each arrow by its energy times time over h-bar, and add again. ¦ Durumu enerjilere ayır, her oku enerjisi çarpı zaman bölü h çizgi kadar çevir ve yeniden topla.
+W c_n ; how much of level n is in the state at the start ¦ başta durumda n düzeyinden ne kadar olduğu
+W E_n/\hbar ; turning speed of this arrow ¦ bu okun dönme hızı ; 1/s
+G |\psi(t)\rangle | = | \sum_n | c_n | e^{-iE_nt/\hbar} | |n\rangle
+L orbital a=0 b=2 in=70
+R Only differences can be seen ¦ Yalnız farklar görünür
+- \psi=c_1e^{-iE_1t/\hbar}\phi_1+c_2e^{-iE_2t/\hbar}\phi_2 ## Two levels, two clocks. ¦ İki düzey, iki saat.
+- |\psi|^2=|c_1\phi_1|^2+|c_2\phi_2|^2+2c_1c_2\phi_1\phi_2\cos\frac{(E_2-E_1)t}{\hbar} ## Square it (real numbers for simplicity). Only the difference of the clocks is left. ¦ Karesini al (kolaylık için gerçek sayılarla). Yalnız saatlerin farkı kalır.
+- f=\frac{E_2-E_1}{h} ## The cloud swings with exactly the frequency of the light it sends out. ¦ Bulut, yaydığı ışığın frekansıyla tam aynı frekansta sallanır.
+P You may also hold the state still and let the questions turn instead: $\hat A(t)=e^{i\hat Ht/\hbar}\hat Ae^{-i\hat Ht/\hbar}$. This is Heisenberg’s picture. All results are the same, just as it does not matter whether the dancer or the room turns. ¦ Durumu sabit tutup soruları da döndürebilirsin: $\hat A(t)=e^{i\hat Ht/\hbar}\hat Ae^{-i\hat Ht/\hbar}$. Buna Heisenberg resmi denir. Bütün sonuçlar aynıdır; dansçının mı odanın mı döndüğü fark etmez.
+E A swinging cloud ¦ Sallanan bulut
+- Two levels 1 eV apart. $f=\frac{1}{4.136\times10^{-15}}=\ans{2.418}\times10^{14}$ per second. ¦ Aralarında 1 eV olan iki düzey. $f=\frac{1}{4.136\times10^{-15}}=\ans{2.418}\times10^{14}$ 1/s.
+- One swing takes $\ans{4.136}$ fs. ¦ Bir sallanma $\ans{4.136}$ fs sürer.
+Ki <b>A shop of clocks.</b> No clock changes, the pattern does. ¦ <b>Saatçi dükkânı.</b> Hiçbir saat değişmez, desen değişir.
+Kl Schrödinger: the state turns. Heisenberg: the question turns. ¦ Schrödinger: durum döner. Heisenberg: soru döner.
+I To move a state in time: take it apart into energies, turn, put it together. ¦ Bir durumu zamanda ilerletmek için: enerjilere ayır, döndür, topla.
+X A single energy state is not frozen. Its arrow turns, but nobody can see it, because there is no second clock. ¦ Tek enerjili durum donmuş değildir. Oku döner, ama ikinci saat olmadığı için kimse göremez.
+> dyn-1.2 Two clocks and a push in the right rhythm. ¦ İki saat ve doğru ritimde bir dürtme.
+Q1 Two levels are 0.5 eV apart. How long is one swing, in fs? ¦ İki düzey 0,5 eV aralıklı. Bir sallanma kaç fs? => 8.27 => $4.136/0.5$. ¦ $4.136/0.5$.
+Q2 $c_1=0.6$, $c_2=0.8$. What is the chance for level 2 after one year without any disturbance? ¦ $c_1=0.6$, $c_2=0.8$. Hiç rahatsız edilmeden bir yıl sonra 2. düzeyin olasılığı? => 0.64 => Turning does not change lengths. ¦ Dönmek uzunluğu değiştirmez.
+Q3 Levels 1, 2 and 4 (eV) are mixed. How many different swing frequencies are there? ¦ 1, 2 ve 4 (eV) düzeyleri karışık. Kaç farklı sallanma frekansı vardır? => 3 => Differences 1, 2 and 3. ¦ Farklar 1, 2 ve 3.
+V All energies are raised by 5 eV. What can be observed? ¦ Bütün enerjiler 5 eV artırılırsa ne gözlenir? => nothing ¦ hiçbir şey // everything swings faster ¦ her şey daha hızlı sallanır // atoms fall apart ¦ atomlar dağılır => Only differences count. ¦ Yalnız farklar sayılır.
+V In Heisenberg’s picture ¦ Heisenberg resminde => the operators change in time ¦ işlemciler zamanla değişir // the results are different ¦ sonuçlar farklıdır // time does not exist ¦ zaman yoktur => And the state stands still. ¦ Durum ise sabittir.
+N $\langle E\rangle$ is 3 eV at the start. What is it an hour later, undisturbed? ¦ $\langle E\rangle$ başta 3 eV. Rahatsız edilmeden bir saat sonra kaç eV? => 3 => The chances of the energies do not change. ¦ Enerjilerin olasılıkları değişmez.
+@lesson dyn-1.2
+T Push in the right rhythm: Rabi ¦ Doğru ritimde it: Rabi
+S A weak push in tune turns a state completely over. This runs MRI scanners, atomic clocks and qubits. ¦ Uyumlu, zayıf bir dürtme durumu tamamen çevirir. MR cihazları, atom saatleri ve kübitler bununla çalışır.
+< dyn-1.1 Two levels, two clocks. ¦ İki düzey, iki saat.
+< qm-5.2 States of a two-level system as places on a globe. ¦ İki düzeyli sistemin durumları, bir kürenin noktaları olarak.
+P You can bring a heavy swing to the top with one finger, if you push in its rhythm. An atom in a light wave is such a swing. In tune, a tiny field moves it all the way up, and then, funnily, all the way down again. ¦ Ağır bir salıncağı, ritmine uyarsan tek parmakla en tepeye çıkarabilirsin. Işık dalgasındaki atom böyle bir salıncaktır. Uyum varsa küçücük bir alan onu en yukarı taşır, sonra da ilginçtir, yeniden en aşağı indirir.
+F
+M P_2(t)=\frac{\Omega^2}{\Omega^2+\Delta^2}\,\sin^2\!\left(\tfrac12\sqrt{\Omega^2+\Delta^2}\;t\right)
+Y The chance for the upper level goes up and down. Out of tune it never reaches one. ¦ Üst düzeyin olasılığı çıkar ve iner. Uyum bozuksa asla bire ulaşmaz.
+W \Omega ; Rabi frequency: how strongly the wave pushes ¦ Rabi frekansı: dalganın ne kadar güçlü ittiği ; 1/s
+W \Delta ; how far the wave is out of tune ¦ dalganın akorttan ne kadar saptığı ; 1/s
+W P_2 ; chance to find the upper level ¦ üst düzeyi bulma olasılığı
+G P_2 | = | \frac{\Omega^2}{\Omega^2+\Delta^2} | \sin^2(\dots)
+L bloch th=0
+R See it on the globe ¦ Kürede gör
+- \text{ride with the wave} ## Turn along with the driving wave. In this frame a wave in tune stands still. ¦ Süren dalgayla birlikte dön. Bu çerçevede uyumlu dalga durur.
+- \text{axis}=(\Omega,0,\Delta) ## What is left is a steady turn about a slanted axis: the push lies flat, the detuning stands upright. ¦ Geriye eğik bir eksen çevresinde düzgün bir dönüş kalır: dürtme yatay, akort farkı dikeydir.
+- \text{speed}=\sqrt{\Omega^2+\Delta^2} ## The length of the axis is the turning speed. ¦ Eksenin uzunluğu dönme hızıdır.
+- \Delta=0:\ P_2=\sin^2\tfrac{\Omega t}2 ## In tune the axis lies flat and the state goes from pole to pole. ¦ Uyumda eksen yataydır ve durum kutuptan kutuba gider.
+E A proton in a scanner ¦ MR cihazındaki bir proton
+- In 1.5 tesla a proton spin turns at $42.58\times1.5=\ans{63.87}$ MHz. The radio wave must have this frequency. ¦ 1,5 teslada proton spini $42.58\times1.5=\ans{63.87}$ MHz ile döner. Radyo dalgası bu frekansta olmalıdır.
+- With $\Omega=2\pi\times500$ per second, a quarter turn takes $\frac{1}{4\times500}=\ans{0.5}$ ms. ¦ $\Omega=2\pi\times500$ 1/s ile çeyrek dönüş $\frac{1}{4\times500}=\ans{0.5}$ ms sürer.
+Ki <b>One finger, right rhythm.</b> Out of rhythm even a strong arm fails. ¦ <b>Tek parmak, doğru ritim.</b> Ritim yanlışsa güçlü kol bile yetmez.
+Kl π pulse: 0 → 1. π/2 pulse: 0 → half and half. 2π: back. ¦ π darbesi: 0 → 1. π/2 darbesi: 0 → yarı yarıya. 2π: geri.
+I Resonance is a matter of tune, not of strength. Strength only sets how long it takes. ¦ Rezonans gücün değil, akordun işidir. Güç yalnızca ne kadar süreceğini belirler.
+X The atom does not climb by collecting energy bit by bit. In between it is in a mixture; looked at, it is either up or down. ¦ Atom enerjiyi azar azar toplayarak tırmanmaz. Arada bir karışımdadır; bakınca ya yukarıda ya aşağıdadır.
+= The second is defined by such a flip: 9,192,631,770 swings of a caesium atom. ¦ Saniye böyle bir çevirmeyle tanımlanır: sezyum atomunun 9.192.631.770 salınımı.
+> info-1.1 Pulses as gates of a computer. ¦ Bir bilgisayarın kapıları olarak darbeler.
+> adv-3.1 What if there are endlessly many upper levels? ¦ Ya sonsuz sayıda üst düzey varsa?
+Q1 In tune, $\Omega t=\pi/2$. What is $P_2$? ¦ Uyumda $\Omega t=\pi/2$. $P_2$ kaçtır? => 0.5 => $\sin^245^\circ$. ¦ $\sin^245^\circ$.
+Q2 $\Delta=\Omega$. What is the largest $P_2$? ¦ $\Delta=\Omega$. $P_2$ en çok kaç olur? => 0.5 => $\frac{1}{1+1}$. ¦ $\frac{1}{1+1}$.
+Q3 $\Omega=2\pi\times10$ MHz. How long is a π pulse, in ns? ¦ $\Omega=2\pi\times10$ MHz. π darbesi kaç ns sürer? => 50 => Half of 100 ns. ¦ 100 ns’nin yarısı.
+V You double the strength of the wave, in tune. The largest $P_2$ ¦ Uyumda dalganın gücünü iki katına çıkarırsan en büyük $P_2$ => stays one, but is reached earlier ¦ yine birdir, ama daha erken ulaşılır // doubles ¦ iki katına çıkar // falls ¦ azalır => One is the limit. ¦ Bir, sınırdır.
+V A pulse lasts twice as long as a π pulse. The atom is ¦ Bir darbe π darbesinin iki katı sürerse atom => back in the lower level ¦ yine alt düzeydedir // surely in the upper one ¦ kesinlikle üst düzeydedir // ionised ¦ iyonlaşmıştır => A whole turn on the globe. ¦ Kürede tam bir tur.
+N The proton spin in 3 tesla: how many MHz ($42.58$ per tesla)? ¦ 3 teslada proton spini kaç MHz (tesla başına $42.58$)? => 127.7 => $3\times42.58$. ¦ $3\times42.58$.
+@sec
+T Turning in space ¦ Uzayda dönmek
+S Three rules about order give all of angular momentum, the shapes of orbitals and the hydrogen atom. ¦ Sıra hakkında üç kural, bütün açısal momentumu, orbitallerin biçimlerini ve hidrojen atomunu verir.
+@lesson dyn-2.1
+T Angular momentum from three rules ¦ Üç kuraldan açısal momentum
+S Turning about x and then y is not turning about y and then x. Everything follows from this. ¦ Önce x, sonra y çevresinde dönmek; önce y, sonra x çevresinde dönmek değildir. Her şey buradan çıkar.
+< qm-6.8 The ladder of the spring. ¦ Yayın merdiveni.
+< phys-1.6 Angular momentum of skaters. ¦ Buz patencisinin açısal momentumu.
+P Take a book. Turn it a quarter forwards, then a quarter to the right. Now start again and do it in the other order. The book lies differently. This small fact of daily life forces angular momentum into steps. ¦ Eline bir kitap al. Çeyrek öne, sonra çeyrek sağa çevir. Baştan başla ve sırayı değiştir. Kitap farklı durur. Gündelik hayattan bu küçük gerçek, açısal momentumu basamaklara zorlar.
+F
+M [\hat J_x,\hat J_y]=i\hbar\hat J_z\ (\text{and round}),\qquad J^2=j(j+1)\hbar^2,\quad J_z=m\hbar
+Y The order of two turns costs a turn about the third axis. Size and height come in steps. ¦ İki dönüşün sırası, üçüncü eksen çevresinde bir dönüşe mal olur. Boy ve yükseklik basamaklıdır.
+W j ; 0, 1/2, 1, 3/2 ... : the size ¦ 0, 1/2, 1, 3/2 ... : boy
+W m ; $-j\dots+j$ in steps of one: the height ¦ $-j\dots+j$, birer basamakla: yükseklik
+W \hat J_\pm ; $\hat J_x\pm i\hat J_y$, one step up or down ¦ $\hat J_x\pm i\hat J_y$, bir basamak yukarı ya da aşağı
+G J^2 | = | j | (j+1) | \hbar^2
+L cone j=2 i=0
+R The ladder with two ends ¦ İki ucu olan merdiven
+- [\hat J_z,\hat J_+]=\hbar\hat J_+ ## From the three rules. So $\hat J_+$ lifts m by one, as with the spring. ¦ Üç kuraldan çıkar. O hâlde $\hat J_+$, yaydaki gibi m’yi bir artırır.
+- J_z^2\le J^2 ## An arrow cannot be higher than it is long. So the ladder ends at the top and at the bottom. ¦ Ok, boyundan yüksek olamaz. Merdiven hem üstte hem altta biter.
+- \hat J_-\hat J_+=\hat J^2-\hat J_z^2-\hbar\hat J_z ## On the top step $m=j$ the left side is zero, so $J^2=j^2+j$ in $\hbar^2$. ¦ En üst basamak $m=j$’de sol taraf sıfırdır; $\hbar^2$ biriminde $J^2=j^2+j$.
+- 2j=0,1,2,3\dots ## From bottom $-j$ to top $j$ in whole steps: $2j$ is a whole number. Half values are allowed! ¦ Alttan $-j$, üstte $j$, tam basamaklarla: $2j$ tam sayıdır. Yarım değerler de olur!
+E The electron and its spin ¦ Elektron ve spini
+- $j=\tfrac12$: size $\sqrt{\tfrac12\cdot\tfrac32}=\ans{0.866}$ $\hbar$, heights $\pm\tfrac12$. ¦ $j=\tfrac12$: boy $\sqrt{\tfrac12\cdot\tfrac32}=\ans{0.866}$ $\hbar$, yükseklikler $\pm\tfrac12$.
+- Angle to the axis: $\cos\theta=0.5/0.866$, so $\theta=\ans{54.7}$ degrees. It never stands upright. ¦ Eksenle açı: $\cos\theta=0.5/0.866$, $\theta=\ans{54.7}$ derece. Asla dik durmaz.
+Ki <b>A staircase in a tower</b>: it has a floor and a roof, the same distance from the middle. ¦ <b>Kuledeki merdiven</b>: zemini ve çatısı vardır, ortaya eşit uzaklıkta.
+Kr Number of steps: $2j+1$. For $j=\tfrac12$ two, as Stern and Gerlach saw. ¦ Basamak sayısı: $2j+1$. $j=\tfrac12$ için iki; Stern ve Gerlach’ın gördüğü gibi.
+I Turns do not swap. From this alone come the steps, the sizes $\sqrt{j(j+1)}$ and spin one half. ¦ Dönüşlerin sırası değişmez. Basamaklar, $\sqrt{j(j+1)}$ boyları ve yarım spin yalnız bundan çıkar.
+X The largest height is $j\hbar$, not $\sqrt{j(j+1)}\hbar$. The missing part keeps x and y uncertain. ¦ En büyük yükseklik $j\hbar$’dir, $\sqrt{j(j+1)}\hbar$ değil. Eksik kısım x ve y’yi belirsiz tutar.
+> dyn-2.2 The shapes that belong to whole j. ¦ Tam j’lere ait biçimler.
+> dyn-2.4 Two angular momenta together. ¦ İki açısal momentum birlikte.
+Q1 How many heights are there for $j=3$? ¦ $j=3$ için kaç yükseklik vardır? => 7 => $2j+1$. ¦ $2j+1$.
+Q2 $J^2=12\hbar^2$. What is j? ¦ $J^2=12\hbar^2$. j kaçtır? => 3 => $3\times4$. ¦ $3\times4$.
+Q3 The size for $j=\tfrac32$, in $\hbar$? ¦ $j=\tfrac32$ için boy kaç $\hbar$? => 1.936 => $\sqrt{3.75}$. ¦ $\sqrt{3.75}$.
+V Which pair can be known together? ¦ Hangi ikili birlikte bilinebilir? => $J^2$ and $J_z$ ¦ $J^2$ ile $J_z$ // $J_x$ and $J_y$ ¦ $J_x$ ile $J_y$ // $J_x$ and $J_z$ ¦ $J_x$ ile $J_z$ => The size commutes with each part, the parts not with each other. ¦ Boy her bileşenle değişir, bileşenler birbiriyle değişmez.
+V Why can the orbit never have $l=\tfrac12$? ¦ Yörünge neden hiç $l=\tfrac12$ olamaz? => a wave in space must close after one round ¦ uzaydaki dalga bir turdan sonra kapanmalıdır // electrons are too heavy ¦ elektronlar çok ağırdır // the rules forbid halves ¦ kurallar yarımları yasaklar => The three rules allow halves, and spin uses them. ¦ Üç kural yarımlara izin verir, spin de onları kullanır.
+N $\hat J_+$ acts on $j=2$, $m=2$. What comes out? ¦ $\hat J_+$, $j=2$, $m=2$’ye etki ederse ne çıkar? => 0 => The top of the stairs. ¦ Merdivenin tepesi.
+@lesson dyn-2.2
+T The notes of a sphere ¦ Kürenin notaları
+S A string has notes, a drum has notes, a ball has them too. They are the shapes of all atoms. ¦ Telin notaları vardır, davulun vardır, topun da vardır. Bütün atomların biçimleri bunlardır.
+< dyn-2.1 The numbers l and m. ¦ l ve m sayıları.
+< math-6.7 The Laplacian splits into distance and direction. ¦ Laplasyen uzaklık ve yön diye ayrılır.
+P Ring a round bell, and its skin swings in patterns: some parts out, others in, with quiet lines between them. On a perfect ball there is a complete list of these patterns. Whoever knows the list knows the outlines of all electrons. ¦ Yuvarlak bir çan çal; yüzeyi desenler hâlinde titrer: bazı yerler dışa, bazıları içe, aralarında sessiz çizgiler. Kusursuz bir kürede bu desenlerin tam bir listesi vardır. Listeyi bilen, bütün elektronların dış hatlarını bilir.
+F
+M \hat L^2Y_l^m=l(l+1)\hbar^2\,Y_l^m,\qquad Y_l^m(\theta,\varphi)\propto P_l^m(\cos\theta)\,e^{im\varphi}
+Y Y-l-m is the note with l quiet lines, m of them through the poles. ¦ Y-l-m, l sessiz çizgisi olan notadır; m tanesi kutuplardan geçer.
+W Y_l^m ; the pattern on the ball ¦ küredeki desen
+W P_l^m ; the part along the angle from the pole ¦ kutuptan açı boyunca kısım
+W e^{im\varphi} ; the wave around the axis, as on the ring ¦ eksen çevresindeki dalga, halkadaki gibi
+L harm l=3 m=2
+R Build them from the top ¦ Yukarıdan başlayarak kur
+- \hat L_+Y_l^l=0 ## On the top step there is no way up. ¦ En üst basamakta yukarı yol yoktur.
+- \left(\frac{\partial}{\partial\theta}-l\cot\theta\right)f=0 ## With $Y=f(\theta)e^{il\varphi}$ this is a simple equation of first order. ¦ $Y=f(\theta)e^{il\varphi}$ ile bu, basit bir birinci mertebe denklemdir.
+- Y_l^l\propto\sin^l\theta\,e^{il\varphi} ## Its solution: a belt around the equator. For large l a narrow one, almost a planet’s orbit. ¦ Çözümü: ekvator çevresinde bir kuşak. Büyük l’de dar, neredeyse bir gezegen yörüngesi.
+- Y_l^{m-1}\propto\hat L_-Y_l^m ## Step down, and you get all others. ¦ Basamak basamak in, ötekilerin hepsi çıkar.
+E Count and check ¦ Say ve denetle
+- $Y_1^0\propto\cos\theta$: a dumbbell along z. Its quiet line lies at $\theta=\ans{90}$ degrees. ¦ $Y_1^0\propto\cos\theta$: z boyunca bir halter. Sessiz çizgisi $\theta=\ans{90}$ derecededir.
+- $|Y_1^0|^2=\frac{3}{4\pi}\cos^2\theta$. At the pole this is $\ans{0.239}$ per unit of solid angle. ¦ $|Y_1^0|^2=\frac{3}{4\pi}\cos^2\theta$. Kutupta katı açı başına $\ans{0.239}$.
+Ki <b>An orange</b>: m cuts through the poles like the segments, the other $l-m$ cuts lie flat like slices. ¦ <b>Bir portakal</b>: m kesik dilimler gibi kutuplardan geçer, kalan $l-m$ kesik halkalar gibi yataydır.
+Kl s, p, d, f are $l=0,1,2,3$ with 1, 3, 5, 7 patterns. ¦ s, p, d, f; $l=0,1,2,3$; sırasıyla 1, 3, 5, 7 desen.
+I The direction part of every round problem is always the same list. Only the distance part differs. ¦ Her yuvarlak problemin yön kısmı hep aynı listedir. Yalnız uzaklık kısmı değişir.
+X The balloon picture shows strength by distance from the middle. It is not the outline of a thing. ¦ Balon resmi, gücü merkezden uzaklıkla gösterir. Bir nesnenin dış çizgisi değildir.
+= The same patterns describe the ripples in the oldest light of the universe and the gravity field of the Earth. ¦ Evrenin en eski ışığındaki dalgalanmaları ve Dünya’nın çekim alanını da aynı desenler anlatır.
+> dyn-2.3 Add the distance, and hydrogen is solved. ¦ Uzaklığı ekle, hidrojen çözülür.
+Q1 How many patterns have $l=4$? ¦ $l=4$’ün kaç deseni vardır? => 9 => $2l+1$. ¦ $2l+1$.
+Q2 $l=5$, $m=2$. How many quiet lines lie flat? ¦ $l=5$, $m=2$. Kaç sessiz çizgi yataydır? => 3 => $l-m$. ¦ $l-m$.
+Q3 The size of L for $l=2$, in $\hbar$? ¦ $l=2$ için L’nin boyu kaç $\hbar$? => 2.449 => $\sqrt6$. ¦ $\sqrt6$.
+V Add $|Y_1^m|^2$ for $m=-1,0,1$. The sum is ¦ $m=-1,0,1$ için $|Y_1^m|^2$’leri topla. Toplam => the same in every direction ¦ her yönde aynıdır // largest at the poles ¦ kutuplarda en büyüktür // zero ¦ sıfırdır => A full shell is perfectly round. ¦ Dolu bir kabuk tam yuvarlaktır.
+V What does m change in $|Y_l^m|^2$ along φ? ¦ m, $|Y_l^m|^2$’de φ boyunca neyi değiştirir? => nothing, the density is even around the axis ¦ hiçbir şeyi, yoğunluk eksen çevresinde düzdür // it makes m humps ¦ m tümsek yapar // it turns the axis ¦ ekseni çevirir => $|e^{im\varphi}|=1$. Humps appear only when $+m$ and $-m$ are mixed. ¦ $|e^{im\varphi}|=1$. Tümsekler ancak $+m$ ile $-m$ karışınca çıkar.
+N $Y_0^0$ is constant. What is $|Y_0^0|^2\times4\pi$? ¦ $Y_0^0$ sabittir. $|Y_0^0|^2\times4\pi$ kaçtır? => 1 => The whole chance. ¦ Bütün olasılık.
+@lesson dyn-2.3
+T Hydrogen, solved for real ¦ Hidrojen, gerçekten çözülmüş
+S The distance part is a box problem with a slope and a wall of spin. Out come the levels nature shows. ¦ Uzaklık kısmı, eğimi ve dönme duvarı olan bir kutu problemidir. Doğanın gösterdiği düzeyler çıkar.
+< dyn-2.2 The direction is done. ¦ Yön kısmı tamam.
+< qm-1.3 The levels $-13.6/n^2$, until now just measured. ¦ $-13.6/n^2$ düzeyleri, şimdiye kadar yalnızca ölçülmüştü.
+P Schrödinger spent the winter of 1925 with this equation and came back with the hydrogen atom. You already have all the tools: the round Laplacian, the angles, and the trick of fitting tails. ¦ Schrödinger 1925 kışını bu denklemle geçirdi ve hidrojen atomuyla döndü. Bütün araçlar sende: yuvarlak Laplasyen, açılar ve kuyrukları uydurma numarası.
+F
+M -\frac{\hbar^2}{2m}\frac{d^2u}{dr^2}+\left[\frac{\hbar^2l(l+1)}{2mr^2}-\frac{k_ee^2}{r}\right]u=E\,u,\qquad u=r\,R(r)
+Y For u the atom is a one-dimensional problem: a pull towards the middle and a wall from turning. ¦ u için atom tek boyutlu bir problemdir: ortaya doğru bir çekim ve dönmeden gelen bir duvar.
+W u ; r times the wave, so $|u|^2$ is the chance per distance ¦ r çarpı dalga; $|u|^2$ uzaklık başına olasılıktır
+W \frac{\hbar^2l(l+1)}{2mr^2} ; the wall of angular momentum ¦ açısal momentumun duvarı ; J, eV
+W -\frac{k_ee^2}{r} ; the pull of the proton ¦ protonun çekimi ; J, eV
+L orbital a=1 cut=1 in=90
+R The levels ¦ Düzeyler
+- u\to r^{l+1}\ (r\to0),\qquad u\to e^{-\kappa r}\ (r\to\infty) ## Near the middle the wall rules, far away nothing but the energy: $E=-\frac{\hbar^2\kappa^2}{2m}$. ¦ Ortaya yakın duvar, uzakta yalnız enerji belirler: $E=-\frac{\hbar^2\kappa^2}{2m}$.
+- u=r^{l+1}e^{-\kappa r}\,(c_0+c_1r+c_2r^2+\dots) ## Between the ends put a polynomial with unknown numbers. ¦ Uçların arasına sayıları bilinmeyen bir polinom koy.
+- c_{k+1}=\frac{2\kappa(k+l+1)-2/a_0}{(k+1)(k+2l+2)}\,c_k ## Put it in, and each number follows from the one before. ¦ Yerine koy; her sayı bir öncekinden çıkar.
+- \kappa=\frac{1}{(k_{\max}+l+1)\,a_0}=\frac1{na_0} ## If the list never ends, u grows like $e^{+\kappa r}$ and explodes. So it must stop. ¦ Liste hiç bitmezse u, $e^{+\kappa r}$ gibi büyüyüp patlar. O hâlde durmalıdır.
+- E_n=-\frac{\hbar^2}{2ma_0^2n^2}=-\frac{13.6\text{ eV}}{n^2} ## The numbers of light, from an equation alone. ¦ Işığın sayıları, yalnızca bir denklemden.
+E The first two ¦ İlk ikisi
+- 1s: $u\propto r\,e^{-r/a_0}$. The most likely distance: slope zero at $r=\ans{1}$ $a_0$. ¦ 1s: $u\propto r\,e^{-r/a_0}$. En olası uzaklık: eğim $r=\ans{1}$ $a_0$’da sıfır.
+- 2s: $u\propto r(1-\frac{r}{2a_0})e^{-r/2a_0}$. It is empty at $r=\ans{2}$ $a_0$. ¦ 2s: $u\propto r(1-\frac{r}{2a_0})e^{-r/2a_0}$. $r=\ans{2}$ $a_0$’da boştur.
+Ki <b>The list must end.</b> The ending makes the whole numbers, as the wall did in the box. ¦ <b>Liste bitmelidir.</b> Tam sayıları bu bitiş yapar; kutuda duvarın yaptığı gibi.
+Kf $n=k_{\max}+l+1$: empty shells plus turning plus one. ¦ $n=k_{\max}+l+1$: boş kabuklar artı dönme artı bir.
+I Three demands (fit in the middle, fit far away, stop the list) give n, l and the energies. ¦ Üç istek (ortada uy, uzakta uy, listeyi bitir) n’yi, l’yi ve enerjileri verir.
+X That 2s and 2p have the same energy is special to the pure $1/r$ pull. In all other atoms s lies lower. ¦ 2s ile 2p’nin aynı enerjide olması yalnız saf $1/r$ çekimine özgüdür. Öteki bütün atomlarda s daha aşağıdadır.
+> dyn-3.1 Why 2s and 2p agree: a hidden symmetry. ¦ 2s ile 2p neden aynı: gizli bir simetri.
+> adv-1.3 The tiny corrections that were left out. ¦ Dışarıda bırakılan minik düzeltmeler.
+Q1 How many empty shells (places with $R=0$) has 4p? ¦ 4p’nin kaç boş kabuğu ($R=0$ olan yer) vardır? => 2 => $n-l-1$. ¦ $n-l-1$.
+Q2 The energy of $n=4$, in eV? ¦ $n=4$’ün enerjisi kaç eV? => -0.85 => $-13.6/16$. ¦ $-13.6/16$.
+Q3 He⁺ has twice the charge. Its ground energy in eV? ¦ He⁺’nın yükü iki katı. Taban enerjisi kaç eV? => -54.4 => $Z^2=4$. ¦ $Z^2=4$.
+V Why must the polynomial stop? ¦ Polinom neden durmalı? => otherwise the wave grows without limit far away ¦ yoksa dalga uzakta sınırsız büyür // to save paper ¦ kâğıttan tasarruf için // because l is finite ¦ çünkü l sonludur => Then no particle would be bound. ¦ O zaman bağlı parçacık olmazdı.
+V The wall $l(l+1)/r^2$ keeps ¦ $l(l+1)/r^2$ duvarı ne yapar? => p, d and f electrons away from the nucleus ¦ p, d ve f elektronlarını çekirdekten uzak tutar // s electrons away from the nucleus ¦ s elektronlarını uzak tutar // photons inside ¦ fotonları içeride tutar => For s it is zero: s electrons reach the nucleus. ¦ s için sıfırdır: s elektronları çekirdeğe ulaşır.
+N Mean distance of 1s in $a_0$: $\tfrac12(3n^2-l(l+1))$? ¦ 1s’in ortalama uzaklığı kaç $a_0$: $\tfrac12(3n^2-l(l+1))$? => 1.5 => Larger than the most likely one. ¦ En olası uzaklıktan büyüktür.
+@lesson dyn-2.4
+T Adding two arrows of angular momentum ¦ İki açısal momentumu toplamak
+S One half and one half make one, or zero. Never anything in between. ¦ Yarım ile yarım bir eder ya da sıfır. Arası olmaz.
+< dyn-2.1 One arrow and its steps. ¦ Tek ok ve basamakları.
+< qm-5.3 Two particles, one state. ¦ İki parçacık, tek durum.
+P Two spins sit in a helium atom, a spin and an orbit in hydrogen. The world outside feels only the sum. Ordinary arrows can add to any length between difference and sum. Quantum arrows can only take the whole steps. ¦ Helyum atomunda iki spin, hidrojende bir spinle bir yörünge vardır. Dış dünya yalnız toplamı hisseder. Bildiğin oklar fark ile toplam arasında her uzunluğu verebilir. Kuantum okları yalnız tam basamakları alır.
+F
+M j=|j_1-j_2|,\ |j_1-j_2|+1,\ \dots,\ j_1+j_2,\qquad m=m_1+m_2
+Y The sum goes from the difference to the sum, one by one. The heights simply add. ¦ Toplam, farktan toplama birer birer gider. Yükseklikler doğrudan toplanır.
+W j_1,j_2 ; the two sizes ¦ iki boy
+W j ; the possible sizes of the sum ¦ toplamın olası boyları
+G m | = | m_1 | + | m_2
+L cone j=1 i=1
+R Two spins, by counting ¦ Sayarak iki spin
+- \uparrow\uparrow,\ \uparrow\downarrow,\ \downarrow\uparrow,\ \downarrow\downarrow ## Four states with heights 1, 0, 0, −1. ¦ Yükseklikleri 1, 0, 0, −1 olan dört durum.
+- \hat J_-\uparrow\uparrow\ \to\ \tfrac{1}{\sqrt2}(\uparrow\downarrow+\downarrow\uparrow)\ \to\ \downarrow\downarrow ## Start at the top and step down: three states with $j=1$, the triplet. ¦ Tepeden başla ve in: $j=1$ olan üç durum, üçlü.
+- \tfrac{1}{\sqrt2}(\uparrow\downarrow-\downarrow\uparrow) ## One is left over, at a right angle to the others: $j=0$, the singlet. It looks the same from all sides. ¦ Ötekilere dik bir tane kalır: $j=0$, tekli. Her yönden aynı görünür.
+- 4=3+1 ## Nothing is lost: the count fits. ¦ Hiçbir şey kaybolmadı: sayım tutar.
+E An electron in a p orbital ¦ p orbitalindeki elektron
+- $l=1$ and $s=\tfrac12$: $j=\tfrac12$ or $\tfrac32$. States: $2+4=\ans{6}$. ¦ $l=1$, $s=\tfrac12$: $j=\tfrac12$ ya da $\tfrac32$. Durumlar: $2+4=\ans{6}$.
+- Check: $(2l+1)(2s+1)=3\times2=\ans{6}$. ¦ Denetle: $(2l+1)(2s+1)=3\times2=\ans{6}$.
+Ki <b>Two magnets in one bag</b>: side by side they show, head to tail they hide. ¦ <b>Bir torbada iki mıknatıs</b>: yan yana görünürler, baş kuyruk saklanırlar.
+Kl Triplet: three, symmetric, $+$. Singlet: single, sign changes, $-$. ¦ Üçlü: üç tane, simetrik, $+$. Tekli: bir tane, işaret değiştirir, $-$.
+I Sizes add in whole steps, heights add as numbers, and the number of states stays. ¦ Boylar tam basamaklarla, yükseklikler sayı gibi toplanır; durum sayısı aynı kalır.
+X $\uparrow\downarrow$ alone is neither triplet nor singlet. It is half of each. ¦ $\uparrow\downarrow$ tek başına ne üçlü ne teklidir. İkisinin yarısıdır.
+= The famous 21 cm radio wave of space: hydrogen falls from triplet to singlet of its two spins. ¦ Uzayın ünlü 21 cm’lik radyo dalgası: hidrojenin iki spini üçlüden tekliye düşer.
+> dyn-3.2 The singlet and triplet of helium. ¦ Helyumun teklisi ve üçlüsü.
+> adv-1.3 Spin and orbit add up in real hydrogen. ¦ Gerçek hidrojende spin ile yörünge toplanır.
+Q1 $j_1=2$, $j_2=1$. What is the smallest j? ¦ $j_1=2$, $j_2=1$. En küçük j? => 1 => The difference. ¦ Fark.
+Q2 $l=2$, $s=\tfrac12$. The largest j? ¦ $l=2$, $s=\tfrac12$. En büyük j? => 2.5 => The sum. ¦ Toplam.
+Q3 Three spins one half. How many states in all? ¦ Üç yarım spin. Toplam kaç durum? => 8 => $2^3$, that is $4+2+2$. ¦ $2^3$, yani $4+2+2$.
+V Which state of two spins looks the same from every direction? ¦ İki spinin hangi durumu her yönden aynı görünür? => the singlet ¦ tekli // $\uparrow\uparrow$ ¦ $\uparrow\uparrow$ // $\uparrow\downarrow$ ¦ $\uparrow\downarrow$ => $j=0$ has no direction at all. ¦ $j=0$’ın hiç yönü yoktur.
+V Two particles with $j_1=j_2=1$ have $m=2$. Then j is ¦ $j_1=j_2=1$ olan iki parçacıkta $m=2$. O hâlde j => 2 ¦ 2 // 1 ¦ 1 // 0 ¦ 0 => Only $j=2$ reaches the height 2. ¦ 2 yüksekliğine yalnız $j=2$ ulaşır.
+N $j_1=j_2=\tfrac12$. How many states has the triplet? ¦ $j_1=j_2=\tfrac12$. Üçlünün kaç durumu vardır? => 3 => $m=1,0,-1$. ¦ $m=1,0,-1$.
+@sec
+T Many and mixed ¦ Çok ve karışık
+S Why levels coincide, why two electrons are more than twice one, and what to do when you do not know the state. ¦ Düzeyler neden çakışır, iki elektron neden bir elektronun iki katından fazladır ve durumu bilmiyorsan ne yaparsın.
+@lesson dyn-3.1
+T Same energy, and why ¦ Aynı enerji ve nedeni
+S Equal levels are never an accident for long. Behind them stands a symmetry. ¦ Eşit düzeyler uzun süre rastlantı kalmaz. Arkalarında bir simetri durur.
+< dyn-2.3 2s and 2p have the same energy. ¦ 2s ile 2p’nin enerjisi aynıdır.
+< qm-6.10 $[\hat H,\hat A]=0$ means A is conserved. ¦ $[\hat H,\hat A]=0$, A korunur demektir.
+P On a square drum the pattern “two by one” and the pattern “one by two” sound the same. Of course: turn the drum by a quarter and one becomes the other. Pull one side longer, and you hear two notes. ¦ Kare bir davulda “ikiye bir” deseni ile “bire iki” deseni aynı sesi verir. Elbette: davulu çeyrek çevir, biri öteki olur. Bir kenarı uzat, iki nota duyarsın.
+F
+M [\hat H,\hat U]=0\ \Rightarrow\ \hat H(\hat U\psi)=E\,(\hat U\psi)
+Y If turning changes nothing in the energy, the turned state has the same energy. ¦ Çevirmek enerjide hiçbir şeyi değiştirmiyorsa çevrilmiş durumun enerjisi aynıdır.
+W \hat U ; the symmetry: a turn, a mirror, a swap ¦ simetri: bir dönüş, ayna ya da yer değiştirme
+W E ; the shared level ¦ ortak düzey
+L box2 n=2 m=1 r=1
+R Two lines are enough ¦ İki satır yeter
+- \hat H\psi=E\psi ## Take any level. ¦ Herhangi bir düzey al.
+- \hat H\hat U\psi=\hat U\hat H\psi=E\,\hat U\psi ## U may be moved past H, because the order does not matter. ¦ Sıra fark etmediği için U, H’nin ötesine geçirilebilir.
+- \hat U\psi\ne\psi\ \Rightarrow\ \text{two states, one level} ## If the turned state is really a new one, the level is shared. ¦ Çevrilmiş durum gerçekten yeniyse düzey paylaşılır.
+P Turning in space explains the $2l+1$ equal levels of each l. But 2s and 2p cannot be turned into each other. Pauli found their secret in 1926: the $1/r$ pull keeps one more arrow fixed, the long axis of Kepler’s ellipse. It is a hidden symmetry in four dimensions. ¦ Uzaydaki dönme, her l’nin $2l+1$ eşit düzeyini açıklar. Ama 2s ile 2p dönerek birbirine dönüşemez. Sırlarını 1926’da Pauli buldu: $1/r$ çekimi bir ok daha korur, Kepler elipsinin uzun ekseni. Bu, dört boyutta gizli bir simetridir.
+E Count hydrogen ¦ Hidrojeni say
+- $n=3$: $1+3+5=\ans{9}$ states with the same energy, without spin. ¦ $n=3$: spin olmadan aynı enerjide $1+3+5=\ans{9}$ durum.
+- In sodium the inner electrons spoil $1/r$: now 3s, 3p, 3d are $\ans{3}$ different levels. ¦ Sodyumda iç elektronlar $1/r$’yi bozar: 3s, 3p, 3d artık $\ans{3}$ farklı düzeydir.
+Ki <b>Twins need a mirror.</b> Find the mirror, and you know why they are alike. ¦ <b>İkizler bir ayna ister.</b> Aynayı bulursan neden benzediklerini bilirsin.
+Kl Symmetry → shared level. Broken symmetry → split level. ¦ Simetri → ortak düzey. Bozulan simetri → ayrılan düzey.
+I Shared energy is a sign of symmetry. To split a level, break the symmetry. ¦ Ortak enerji bir simetri işaretidir. Düzeyi ayırmak için simetriyi boz.
+X Not every symmetry gives twins. The ground state is usually turned into itself. ¦ Her simetri ikiz vermez. Taban durumu çoğunlukla kendine dönüşür.
+> adv-1.2 Break the symmetry on purpose, with a field. ¦ Simetriyi bir alanla bilerek boz.
+> force-4.5 Symmetry that differs from place to place makes forces. ¦ Yerden yere değişen simetri kuvvet doğurur.
+Q1 A cube box: energy $\propto n_x^2+n_y^2+n_z^2$. How many states have the sum 6? ¦ Küp kutu: enerji $\propto n_x^2+n_y^2+n_z^2$. Toplamı 6 olan kaç durum var? => 3 => (2,1,1) and its turns. ¦ (2,1,1) ve dönüşleri.
+Q2 Hydrogen $n=4$ with spin: how many states? ¦ Hidrojen $n=4$, spinle: kaç durum? => 32 => $2n^2$. ¦ $2n^2$.
+Q3 One side of the cube is changed. Into how many levels does the triple (2,1,1) split? ¦ Küpün bir kenarı değiştirilirse (2,1,1) üçlüsü kaç düzeye ayrılır? => 2 => The special side can hold the 2, or one of the two others. ¦ 2 ya özel kenardadır ya da öteki ikisinden birinde.
+V Levels $+m$ and $-m$ on a ring agree because ¦ Halkada $+m$ ile $-m$ düzeyleri aynıdır, çünkü => left and right are mirror images ¦ sol ile sağ ayna görüntüsüdür // m is squared by accident ¦ m rastlantıyla karedir // the ring is small ¦ halka küçüktür => A magnetic field breaks the mirror, and they split. ¦ Manyetik alan aynayı bozar ve ayrılırlar.
+V An even potential $V(x)=V(-x)$ makes states that are ¦ Çift bir potansiyel $V(x)=V(-x)$ hangi durumları verir? => even or odd ¦ çift ya da tek // always positive ¦ hep artı // always twins ¦ hep ikiz => The mirror turns each one into plus or minus itself. ¦ Ayna her birini artı ya da eksi kendisine çevirir.
+N $l=3$: how many equal levels from turning alone? ¦ $l=3$: yalnız dönmeden kaç eşit düzey gelir? => 7 => $2l+1$. ¦ $2l+1$.
+@lesson dyn-3.2
+T Two electrons: helium ¦ İki elektron: helyum
+S They repel each other, and nobody can tell them apart. Both facts are written in the light of helium. ¦ Birbirlerini iterler ve kimse onları ayırt edemez. İkisi de helyumun ışığında yazılıdır.
+< qm-5.5 Loners and party people. ¦ Yalnızlar ve kalabalık sevenler.
+< dyn-2.4 Singlet and triplet. ¦ Tekli ve üçlü.
+P Helium was found in the Sun before it was found on Earth. Its light puzzled everybody: it looked like the light of two different gases, which were called ortho and para helium. There is only one gas. The two sets of lines belong to spins side by side and spins head to tail. ¦ Helyum Dünya’da bulunmadan önce Güneş’te bulundu. Işığı herkesi şaşırttı: orto ve para helyum denen iki ayrı gazın ışığına benziyordu. Tek bir gaz vardır. İki çizgi takımı, yan yana duran ve baş kuyruk duran spinlere aittir.
+F
+M \psi_\pm=\tfrac{1}{\sqrt2}\left[\phi_a(1)\phi_b(2)\pm\phi_b(1)\phi_a(2)\right],\qquad E_\pm=E_a+E_b+J\pm K
+Y Swap the two and the wave keeps or changes its sign. The energies differ by twice the exchange K. ¦ İkisini değiştir; dalga işaretini korur ya da değiştirir. Enerjiler değiş tokuşun iki katı, 2K kadar ayrılır.
+W J ; the ordinary repulsion of two clouds ¦ iki bulutun sıradan itmesi ; eV
+W K ; the exchange: a pure effect of not knowing who is who ¦ değiş tokuş: kimin kim olduğunun bilinmemesinden doğan etki ; eV
+W \pm ; plus with the singlet, minus with the triplet ¦ artı tekliyle, eksi üçlüyle
+G E_\pm | = | E_a | + | E_b | + | J | \pm | K
+L orbital a=1 b=-1 cut=1
+R Why side by side is lower ¦ Yan yana neden daha aşağıda
+- \Psi(1,2)=-\Psi(2,1) ## The rule for electrons: the whole state changes sign. ¦ Elektronların kuralı: durumun tamamı işaret değiştirir.
+- \text{triplet spin }(+)\ \Rightarrow\ \text{space }(-) ## Spins side by side do not change under a swap, so the space part must. ¦ Yan yana spinler değiş tokuşta değişmez; o hâlde uzay kısmı değişmelidir.
+- \psi_-(x,x)=0 ## The minus wave vanishes where both are at the same place. They keep away from each other. ¦ Eksi dalga, ikisinin aynı yerde olduğu noktada sıfırdır. Birbirlerinden uzak dururlar.
+- E_-<E_+ ## Farther apart means less repulsion. No magnetic force is needed for this. ¦ Uzak durmak daha az itme demektir. Bunun için manyetik kuvvet gerekmez.
+E The ground state ¦ Taban durumu
+- Without repulsion: $2\times(-54.4)=\ans{-108.8}$ eV. ¦ İtme olmadan: $2\times(-54.4)=\ans{-108.8}$ eV.
+- First-order repulsion: $J=\tfrac54\times27.2=\ans{34}$ eV. Sum: $-74.8$ eV. Measured: $-79.0$ eV. ¦ Birinci mertebe itme: $J=\tfrac54\times27.2=\ans{34}$ eV. Toplam: $-74.8$ eV. Ölçülen: $-79.0$ eV.
+Ki <b>Two shy guests</b>: with spins side by side they avoid the same spot, and that saves energy. ¦ <b>İki utangaç misafir</b>: spinleri yan yanaysa aynı noktadan kaçınırlar ve bu enerji kazandırır.
+Kr Whole state: minus. Space $-$ with spin $+$, or space $+$ with spin $-$. ¦ Durumun tamamı: eksi. Uzay $-$ ile spin $+$, ya da uzay $+$ ile spin $-$.
+I Exchange is no force. It is the way the minus sign changes how close electrons come. ¦ Değiş tokuş bir kuvvet değildir. Eksi işaretinin, elektronların ne kadar yaklaştığını değiştirmesidir.
+X In the ground state both sit in 1s. Then only the singlet is possible: two equal space parts leave no room for a minus. ¦ Taban durumunda ikisi de 1s’dedir. O zaman yalnız tekli mümkündür: eşit iki uzay kısmı eksiye yer bırakmaz.
+= The same exchange lines up the spins in iron. A magnet on your fridge is held by the exclusion rule. ¦ Demirdeki spinleri aynı değiş tokuş hizalar. Buzdolabındaki mıknatısı dışlama kuralı tutar.
+> adv-2.1 A better number for helium by a clever guess. ¦ Akıllı bir tahminle helyum için daha iyi bir sayı.
+Q1 The triplet lies 0.8 eV below the singlet. What is K, in eV? ¦ Üçlü, teklinin 0,8 eV altında. K kaç eV? => 0.4 => The difference is 2K. ¦ Fark 2K’dır.
+Q2 Li²⁺ has one electron and $Z=3$. Its energy in eV? ¦ Li²⁺’nin tek elektronu var, $Z=3$. Enerjisi kaç eV? => -122.4 => $-13.6\times9$. ¦ $-13.6\times9$.
+Q3 Helium: $-79.0$ eV for both, $-54.4$ eV for He⁺. How much energy removes the first electron, in eV? ¦ Helyum: ikisi için $-79.0$ eV, He⁺ için $-54.4$ eV. İlk elektronu koparmak kaç eV ister? => 24.6 => The difference. ¦ Fark.
+V Why is there no triplet with both electrons in 1s? ¦ İki elektron da 1s’deyken neden üçlü yoktur? => the space part cannot change sign ¦ uzay kısmı işaret değiştiremez // helium is too small ¦ helyum çok küçüktür // the spins repel ¦ spinler birbirini iter => $\phi\phi-\phi\phi=0$. ¦ $\phi\phi-\phi\phi=0$.
+V The space part of the singlet ¦ Teklinin uzay kısmı => stays the same under a swap ¦ değiş tokuşta aynı kalır // changes sign ¦ işaret değiştirir // is zero ¦ sıfırdır => The spin part already carries the minus. ¦ Eksiyi zaten spin kısmı taşır.
+N Two electrons, both in 1s of helium: how many states, counting spin? ¦ Helyumun 1s’indeki iki elektron: spinle birlikte kaç durum? => 1 => Only the singlet. ¦ Yalnız tekli.
+@lesson dyn-3.3
+T When you do not know the state ¦ Durumu bilmiyorsan
+S A coin under a cup is not in a mixture of arrows. The density matrix keeps both kinds of not-knowing apart. ¦ Bardağın altındaki para bir ok karışımında değildir. Yoğunluk matrisi iki tür bilmemeyi ayırır.
+< qm-5.6 The secret leaks out: decoherence. ¦ Sır dışarı sızar: eşevresizlik.
+< phys-3.5 Entropy counts what you do not know. ¦ Entropi bilmediğini sayar.
+P A box sends you spins. Machine A makes each one “up plus down”. Machine B throws a coin and makes it either up or down. Measure up or down: both give half and half. Are they the same? Turn the magnet by 90 degrees and you will see. ¦ Bir kutu sana spin yolluyor. A makinesi her birini “yukarı artı aşağı” yapar. B makinesi yazı tura atıp ya yukarı ya aşağı yapar. Yukarı aşağı ölç: ikisi de yarı yarıya. Aynılar mı? Mıknatısı 90 derece çevir, görürsün.
+F
+M \rho=\sum_ip_i\,|\psi_i\rangle\langle\psi_i|,\qquad\langle A\rangle=\text{Tr}(\rho A)
+Y Rho is the list of all states you might have, with their chances. Every average is the trace of rho times A. ¦ Ro, elinde olabilecek durumların olasılıklarıyla listesidir. Her ortalama, ro çarpı A’nın izidir.
+W p_i ; ordinary chance: what you do not know ¦ sıradan olasılık: bilmediğin şey
+W \rho_{12} ; the corner numbers: can the parts still interfere? ¦ köşe sayıları: parçalar hâlâ girişebilir mi?
+W \text{Tr} ; sum along the diagonal ¦ köşegen boyunca toplam
+G \rho | = | \sum_i | p_i | |\psi_i\rangle\langle\psi_i|
+L doubleslit det=1 rate=200
+R Compare the two machines ¦ İki makineyi karşılaştır
+- \rho_A=\begin{pmatrix}\tfrac12&\tfrac12\\\tfrac12&\tfrac12\end{pmatrix} ## One state $\tfrac{1}{\sqrt2}(|0\rangle+|1\rangle)$, times its own bra. ¦ Tek durum $\tfrac{1}{\sqrt2}(|0\rangle+|1\rangle)$ çarpı kendi bra’sı.
+- \rho_B=\begin{pmatrix}\tfrac12&0\\0&\tfrac12\end{pmatrix} ## Half of “up” plus half of “down”. The corners are empty. ¦ “Yukarı”nın yarısı artı “aşağı”nın yarısı. Köşeler boştur.
+- \text{Tr}\,\rho_A^2=1,\quad\text{Tr}\,\rho_B^2=\tfrac12 ## A simple test: one means a definite state, less than one means ignorance. ¦ Basit bir sınav: bir ise durum belli, birden küçükse bilgisizlik vardır.
+E Half of an entangled pair ¦ Dolanık bir çiftin yarısı
+- Take one particle of the singlet and forget the other: $\rho$ has $\tfrac12,\tfrac12$ on the diagonal and corners $\ans{0}$. ¦ Teklinin bir parçacığını al, ötekini unut: $\rho$’nun köşegeni $\tfrac12,\tfrac12$, köşeleri $\ans{0}$.
+- Its entropy is $\ln2=\ans{0.693}$, although the pair as a whole has none. ¦ Entropisi $\ln2=\ans{0.693}$; oysa çiftin bütününün entropisi sıfırdır.
+Ki <b>Diagonal = coins, corners = waves.</b> Decoherence rubs out the corners. ¦ <b>Köşegen = paralar, köşeler = dalgalar.</b> Eşevresizlik köşeleri siler.
+Kr Always: the trace is one. Pure only if $\rho^2=\rho$. ¦ Her zaman iz birdir. Saf ancak $\rho^2=\rho$ ise.
+I Two kinds of “I do not know”: arrows that are mixed, and mixtures of arrows. The corners tell them apart. ¦ İki tür “bilmiyorum” vardır: karışık oklar ve ok karışımları. Farkı köşeler söyler.
+X Different recipes can give the same $\rho$. Then no experiment at all can tell them apart. ¦ Farklı tarifler aynı $\rho$’yu verebilir. O zaman hiçbir deney onları ayıramaz.
+= Whoever builds a quantum computer watches the corners of $\rho$ fade, microsecond by microsecond. ¦ Kuantum bilgisayar yapanlar $\rho$’nun köşelerinin mikrosaniye mikrosaniye solmasını izler.
+> info-3.3 Noise as fading corners. ¦ Solan köşeler olarak gürültü.
+Q1 $\rho$ has 0.7 in the upper left. What is in the lower right? ¦ $\rho$’nun sol üstü 0,7. Sağ altı kaçtır? => 0.3 => The trace is one. ¦ İz birdir.
+Q2 $\rho=\text{diag}(0.8,0.2)$. What is $\text{Tr}\,\rho^2$? ¦ $\rho=\text{diag}(0.8,0.2)$. $\text{Tr}\,\rho^2$ kaçtır? => 0.68 => $0.64+0.04$. ¦ $0.64+0.04$.
+Q3 For machine A, the chance to find “+” in the turned magnet? ¦ A makinesi için, çevrilmiş mıknatısta “+” bulma olasılığı? => 1 => It is made in this very state. ¦ Zaten tam bu durumda yapıldı.
+V How do you tell machine A from machine B? ¦ A makinesini B’den nasıl ayırırsın? => measure along the turned direction ¦ çevrilmiş yönde ölçerek // measure up or down more often ¦ yukarı aşağı daha çok ölçerek // it is impossible ¦ imkânsızdır => A always gives +, B gives half and half. ¦ A hep + verir, B yarı yarıya.
+V A closed system in a definite state ¦ Belli bir durumdaki kapalı sistem => stays pure for ever ¦ sonsuza kadar saf kalır // becomes mixed by itself ¦ kendiliğinden karışır // has entropy $\ln2$ ¦ entropisi $\ln2$’dir => Mixing comes from parts we do not look at. ¦ Karışma, bakmadığımız parçalardan gelir.
+N The largest entropy of one qubit, in units of $\ln2$? ¦ Tek kübitin en büyük entropisi, $\ln2$ biriminde? => 1 => Half and half without corners. ¦ Köşesiz yarı yarıya.

@@ -1,0 +1,364 @@
+# part-2.1
+Bütün parçacıkların haritası
+Altı kuark, altı lepton, dört tür haberci, bir Higgs. Gördüğün her şey yalnız üçünü kullanır.
+Elektron, proton, nötron. Bu üçünden ikisi temel değildir.
+1950’lerde fizikçiler o kadar çok yeni parçacık buldu ki Willis Lamb Nobel konuşmasında, eskiden yeni parçacık bulana Nobel verildiğini, artık ceza kesilmesi gerektiğini şaka yollu söyledi. Yüzlercesi vardı. Sonra düzen geldi; bugün her şey bir kartpostala sığar.
+Tıklayarak gez. İki tür oyuncu vardır.
+<b>Madde</b>, spini ½ olan yalnızlardan, fermiyonlardan oluşur. Güçlü kuvveti hisseden <b>kuarklar</b> ve hissetmeyen <b>leptonlar</b> vardır.
+<b>Kuvvetleri</b> spini 1 olan bozonlar taşır: foton, gluonlar, W ve Z. Bir de spini 0 olan, kendi sınıfında tek <b>Higgs bozonu</b> vardır.
+1. kuşak
+2. kuşak
+3. kuşak
+Yük
+Kuarklar
+yukarı (u)
+tılsım (c)
+üst (t)
+aşağı (d)
+acayip (s)
+alt (b)
+Leptonlar
+elektron (e)
+müon (μ)
+tau (τ)
+elektron nötrinosu
+müon nötrinosu
+tau nötrinosu
+Bu tablonun en tuhaf yanı şudur. <b>Yalnız ilk sütuna ihtiyacın var.</b> Yukarı ve aşağı kuark protonla nötronu yapar, atomu elektron tamamlar. İkinci ve üçüncü sütun, saniyenin kesirlerinde bozunan daha ağır kopyalardır. Müon bulunduğunda fizikçi Isidor Rabi sordu: “Bunu kim ısmarladı?” Bugün hâlâ kimse bilmiyor.
+Parçacığı parçalarından oku
+Bileşik bir parçacığın yükü, parçalarının yüklerinin toplamıdır.
+bütünün yükü
+§1 biriminde
+parçaların yükleri
+§1 biriminde
+Örnek: Kendini kur
+Nötron udd’dir: §1.
+70 kg’lık bir insanda yaklaşık §1 proton ve nötron vardır. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Her birinde üç kuark: yalnız iki türden §1 kuark. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> İşte sen busun.
+~Hafiften ağıra kuarklar: <b>u</b>, <b>d</b>, <b>s</b>, <b>c</b>, <b>b</b>, <b>t</b>: “<b>U</b>fuk <b>d</b>ün <b>s</b>ahilde <b>c</b>am <b>b</b>ardak <b>t</b>opladı.”
+<b>Üç katlı bir saray</b>. Zemin katta u, d, e ve elektron nötrinosu oturur: gündelik hayat. Birinci ve ikinci katta aynı aileler oturur, yalnız daha şişmandırlar ve hiç uzun kalmazlar.
+Kat başına iki kuark ve iki lepton. Üstteki kuark §1, alttaki §2: fark hep 1’dir, tıpkı nötrino (0) ile elektron (−1) arasındaki gibi.
+Madde altı kuark ve altı leptondan, kuvvetler foton, gluon, W ve Z’den oluşur; kütleyi Higgs verir. Gündelik madde u, d ve e ister.
+“Temel”, şimdiye kadar parçası bulunmadı demektir. Parçası olmadığı kanıtlandı demek değildir.
+Kuarklar kendi derslerini ister.
+Aralarındaki hayaletler, nötrinolar da öyle.
+Üç yukarı kuarktan (uuu) oluşan bir parçacığın yükü kaçtır?
+§1. Vardır: Δ⁺⁺, yaklaşık §2 s boyunca.
+Karşı parçacıkları saymadan kaç tür madde parçacığı vardır?
+6 kuark ve 6 lepton: 12.
+Sıradan bir atomun içinde hangi parçacıklar vardır?
+altı kuarkın hepsi ve elektronlar
+yukarı kuarklar, aşağı kuarklar ve elektronlar
+protonlar, nötronlar ve nötrinolar
+yalnız protonlar
+Bir de onu bir arada tutan gluonlar ve fotonlar.
+Elektron hangi kuvveti <i>hissetmez</i>?
+elektromanyetik kuvveti
+zayıf kuvveti
+yerçekimini
+güçlü kuvveti
+Leptonlar renk yükü taşımaz.
+Bir uds parçacığının yükü §1 biriminde kaçtır?
+§1. Bu Λ ya da Σ⁰’dır.
+# part-2.2
+Kuarklar ve renk
+Tek bir kuarkı hiç kimse görmedi. Neden göremediğimiz doğanın en tuhaf gerçeklerinden biridir.
+Tek durumda üç eş kuark? Gizli bir fark yoksa Pauli bunu yasaklar.
+Δ⁺⁺, spinleri aynı yönde üç yukarı kuarktan oluşur. Aynı durumda üç eş fermiyon. Bu <i>yasaktır</i>. Demek ki ya Pauli yanılıyor ya da üçü aslında eş değil.
+Pauli haklıydı. Kuarkların üç değer alan ek bir özelliği vardır. Adına <b>renk</b> dendi: kırmızı, yeşil, mavi. Gerçek renkle ilgisi yoktur. Ad, tek bir kural yüzünden uyar: <i>tek başına yalnız beyaz var olur.</i>
+Beyaz olmanın iki yolu
+Üç renkten üç kuark ya da bir kuark ile bir karşı kuark.
+kırmızı, yeşil ya da mavi bir kuark
+“q çizgi”, karşı kırmızı, karşı yeşil ya da karşı mavi bir karşı kuark
+baryon
+üç kuark: proton, nötron, Λ
+mezon
+bir kuark ve bir karşı kuark: pionlar, kaonlar, J/ψ
+Kırmızı + yeşil + mavi = beyaz, renkli ışıktaki gibi. Kırmızı + karşı kırmızı da beyazdır. Kuarklardan yapılmış her şeye <b>hadron</b> denir. (Son yıllarda dört ve beş kuarklı birleşimler de görüldü. Onlar da beyazdır.)
+Ağırlığın nereden gelir
+Şimdi bir sürpriz. Proton 938 MeV’dir. Üç kuarkının kütleleri toplamı yaklaşık 9 MeV eder. <b>Gerisi nerede?</b>
+Enerjidir. Kuarklar minicik bir yerde koşturur (Heisenberg: küçük yer, çok hareket), aralarında gluon alanı kaynar. Hepsinin enerjisi vardır, enerjinin de kütlesi. <b>Ağırlığının yüzde doksan dokuzu madde değil, hareket ve alandır.</b> Kelimenin tam anlamıyla hapsedilmiş enerjisin.
+Örnek: Protonu topla
+Kuark kütleleri u 2,16 MeV ve d 4,70 MeV. uud için: §1 MeV.
+Proton kütlesindeki payı: §1, yüzde bir.
+0,84 fm’ye hapsedilmiş bir kuarkın momentumu yaklaşık §1 MeV’dir. Üçü şimdiden 700 MeV verir. Heisenberg kuarklardan ağır çeker.
+Renk <b>kurallı bir trafik ışığıdır</b>: hiçbir lamba kutudan tek başına çıkamaz, yalnız beyaz ışık çıkar.
+~<b>B</b>aryon = <b>b</b>ir üçlü. <b>M</b>ezon = <b>m</b>utlu çift (kuark ve karşı kuark).
+Üç renk gerekir, çünkü üç eş kuark tek durumda oturur. Üç sayısı keyfî değildir, Pauli zorladı.
+Kuarklar renk taşır ve tek başına yalnız beyaz birleşimler var olur: üç kuark ya da kuark ile karşı kuark. Protonun kütlesinin neredeyse tamamı enerjidir.
+Renk görünmez ve ışıkla ilgisi yoktur. Üç değer alan bir yükün adından ibarettir.
+Arkasındaki kuvvetin kendi dersi var.
+π⁺ pionu bir yukarı kuark ile bir karşı aşağı kuarktan oluşur. Yükü kaçtır? (Karşı kuarkın yükü zıttır.)
+Üç acayip kuarktan oluşan Ω⁻’nin yükü kaçtır?
+Kuarkların renge neden ihtiyacı var?
+yoksa paralel spinli uuu gibi parçacıklar Pauli ilkesini bozardı
+yoksa iki yukarı kuark arasındaki elektrik itmesi protonu parçalardı
+çünkü ışık renklidir
+yoksa hepsinin kütlesi aynı olur ve dedektörde ayırt edilemezlerdi
+Üç farklı renk üç kuarkı farklı kılar.
+Protonun kütlesinin çoğu nereden gelir?
+içindeki üç kuarkın kütlelerinden
+elektronlardan
+hareket ve gluon alanı enerjisinden
+elektrondaki gibi yalnız Higgs alanından
+Higgs alanı kuarklara kütlelerini verir, ama bu yalnız yaklaşık %1’dir.
+Bir helyum-4 çekirdeğinde kaç kuark vardır?
+Her birinde 3 kuark olan 4 nükleon: 12.
+# part-2.3
+Leptonlar ve hayalet nötrino
+Her saniye milyarlarcası tırnağının içinden geçer. Bütün ömründe bir tanesini bile fark etmezsin.
+Beta bozunması enerji kaybediyor gibiydi. Nötrino onu kurtarmak için uyduruldu.
+Beta bozunması 1930’da bir skandaldı. Elektron bazen çok, bazen az enerjiyle çıkıyordu ve gerisi eksikti. Niels Bohr enerjinin korunumundan vazgeçmeye hazırdı. Pauli “Sevgili radyoaktif hanımlar ve beyler” diye başlayan bir mektup yazdı ve gerisini götüren görünmez bir parçacık önerdi. Buna çaresiz bir çare dedi; kimsenin asla yakalayamayacağı bir parçacık uydurduğuna pişman olduğu anlatılır.
+Onu yakalamak 26 yıl ve bir nükleer reaktör istedi.
+Beta bozunması
+Bir nötron; bir proton, bir elektron ve bir elektron antinötrinosu olur.
+nötron. Serbestken ortalama yaklaşık 878 s yaşar
+proton
+elektron
+elektron antinötrinosu, “nü e çizgi”
+İki yanda ne tutmalı
+Yük: §1.
+Elektrik yükü asla kaybolmaz. Demek ki proton tek başına gelemez.
+Lepton sayısı: §1.
+Elektron +1 sayılır. Demek ki −1’li bir *karşı* lepton da gelmelidir. Bu yüzden antinötrinodur.
+Enerji: paylaşılacak §1 MeV kalır.
+Üç parçacık bunu çok yoldan paylaşabilir. Elektronun enerjisi bu yüzden her seferinde başkadır ve skandal çözülmüştür.
+Birbirine dönüşen üç tür
+Nötrinolar üç türdür: elektron, müon ve tau. Güneş yalnız ilkini yapar. Dünya’daki dedektörler otuz yıl boyunca bunların yalnız üçte birini buldu. Güneş sağlamdı, dedektörler de. <b>Nötrinolar yolda türlerini değiştirmişti.</b>
+Bu ancak üst üste binmeyle olur: her tür, kütleleri farklı üç durumun karışımıdır. Okları farklı hızlarda döner ve karışım kayar. Bu aynı zamanda nötrinoların kütlesi olduğunu kanıtlar, çünkü farklı kütleler olmadan hiçbir şey kaymazdı. Ne kadar olduğunu henüz kimse bilmiyor. Karlsruhe’deki KATRIN deneyi 2025’te sınırı koydu: 0,45 eV’nin altında, elektronunkinin milyonda birinden az.
+Örnek: Ne kadar hayalet?
+Her saniye santimetrekareden yaklaşık 65 milyar Güneş nötrinosu geçer. Bir günde: §1. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Nötron bozunmasında elektronun alabileceği en büyük enerji: §1 MeV.
+Kütle sınırının elektrona oranı: §1. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+§1 bir <b>hayaletin</b> sivri uçlu çarşafıdır: duvarlardan geçen bir v.
+Elektron, müon, tau: aynı gömleğin <b>S, M, L</b> bedenleri. Her birinin kendi küçük hayaleti vardır.
+Leptonları say: elektron +1, demek ki antinötrino −1. Toplam sıfır kalır.
+Üç yüklü lepton ve üç nötrino vardır. Nötrinolar neredeyse hiç tepkimez, uçarken tür değiştirir, demek ki kütleleri vardır.
+Beta bozunmasının elektronu nötronun içinde saklanmıyordu. Kıvılcım gibi o anda yaratılır.
+Nötrinoların kütlesi vardır ve Standart Model bunu beklemiyordu.
+Müon 105,66 MeV, elektron 0,511 MeV. Müon kaç kat ağırdır?
+Bir müon ortalama 2,197 μs yaşar. 6,59 μs sonra ne kadarı kalır?
+Üç ömür: §1.
+Nötrinolar maddeyle neden bu kadar az tepkir?
+neredeyse ışık hızında uçarlar
+fazla büyüktürler
+yalnız zayıf kuvveti ve yerçekimini hissederler
+elektrik yükleri bunun için çok küçüktür
+Yük yok, renk yok. Onları yalnız en zayıf haberciler tanır.
+Salınan nötrinolar neyi kanıtlar?
+nötrinoların (farklı) kütleleri olduğunu
+ışıktan hızlı olduklarını
+Güneş’in sönmekte olduğunu
+yüklü olduklarını
+Okları farklı hızda yalnız farklı kütleler döndürür.
+μ⁻ → e⁻ + antinötrino + nötrino bozunmasında toplam kaç lepton ve karşı lepton çıkar?
+Elektron, §1 ve §2: 3.
+# part-2.4
+Karşı madde
+Her parçacığın bir ayna ikizi vardır. Karşılaşınca ikisi de saf ışığa dönüşür.
+En saf hâliyle §1. (Önce bu dersi okuyup sonra dönebilirsin.)
+Dirac 1928’de hem kuantum mekaniğine hem göreliliğe uyan bir denklem aradı. Buldu. Ama §1 gibi iki çözümü vardı ve ikincisi <i>artı</i> yüklü bir elektronu anlatıyordu. Başka herkes üstünü çizerdi. Dirac ciddiye aldı. Carl Anderson 1932’de sis odasında yanlış yöne kıvrılan bir iz buldu.
+Yok oluş
+Bir elektron ile bir pozitron, her biri 511 kiloelektronvoltluk iki foton olur.
+pozitron, karşı elektron: aynı kütle, zıt yük
+bir foton
+elektronun durgun enerjisi
+0,511 MeV
+Neden bir değil, iki foton
+Önce: ikisi de neredeyse durgun. Toplam momentum sıfır.
+Hep korunandan başla.
+Tek bir fotonun her zaman momentumu vardır, §1.
+Işık duramaz. Demek ki tek fotonun, önceden olmayan bir momentumu olurdu.
+Zıt yönlerde iki foton: toplam yine sıfır.
+Momentumlar eşit olmak zorunda olduğundan her biri enerjinin tam yarısını, §1’yi alır.
+Hastaneler bunu her gün kullanır. <b>PET taramasında</b> sana pozitron yayan bir şeker verilir. Her pozitron bir milimetre kadar sonra bir elektronla karşılaşır ve iki foton tam sırt sırta uçar. Dedektörler bir çizgi çizer; çok çizginin kesiştiği yerde vücut çok şeker yakıyordur, örneğin bir tümörde.
+Büyük bilmece
+Enerji maddeye dönüştüğünde eşit miktarda madde ve karşı madde belirir. O zaman büyük patlama ikisini eşit yapmış, her şey yok olmuş olmalıydı. Ama sen buradasın. Yaklaşık <b>milyarda bir parçacık</b> artmış olmalı. Neden, kimse bilmiyor. CERN’de karşı hidrojen yapıp hidrojenle karşılaştırıyorlar. Şimdiye kadar fark yok. 2023’te onu bıraktılar: sıradan madde gibi <b>aşağı</b> düşüyor.
+Örnek: Bir gram karşı madde
+1 g karşı madde 1 g maddeyle karşılaşıyor: §1 J. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Büyük bir elektrik santrali saniyede §1 J verir. Bunun için §2 s, yaklaşık §3 saat gerekirdi.
+511 keV’lik bir fotonun dalga boyu: §1 nm.
+<b>Ayna görüntünle el sıkışmak</b>: bir parıltı ve ikisi de gider.
+<b>Üstteki çizgi</b> (§1, §2) ya da zıt işaret (§3) ayna ikizini gösterir.
+Önceki momentum sıfırdır; demek ki sonra en az ikisi ayrı yönlere uçmalıdır.
+Her parçacığın kütlesi aynı, yükleri zıt bir karşı parçacığı vardır. Karşılaşırlarsa kütleleri ışınıma dönüşür.
+Karşı maddenin kütlesi ya da enerjisi eksi değildir. Aşağı düşer ve ağırlığı vardır.
+Neden maddenin karşı maddeden çok olduğu, kırılmış bir simetri bilmecesidir.
+Bir proton ile bir antiproton yaratmak için en az kaç MeV gerekir?
+İki durgun enerji: §1 MeV.
+Bir antiproton karşı u, karşı u, karşı d’den oluşur. Yükü kaçtır?
+Pozitron ile proton arasında ne fark vardır?
+hiç, ikisi de artıdır
+pozitron protonun karşı parçacığıdır, kütlesi aynıdır
+pozitron, yolda nötronlarını yitirmiş bir protondur
+pozitronun kütlesi elektronunkidir ve temel parçacıktır
+Aynı yük, ama 1836 kat az kütle ve bambaşka bir doğa.
+Evren neden boş değil?
+karşı madde yukarı düşer, yaşadığımız bölgeden çok önce ayrıldı
+henüz kimsenin bilmediği nedenlerle minik bir madde fazlası arttı
+karşı madde doğada yoktur
+madde biraz daha kararlıdır, bütün karşı madde ışığa bozundu
+Yaklaşık milyarda biri sağ kaldı. Açıklaması büyük açık sorulardan biridir.
+Durgun bir proton ile antiproton yok olunca kaç MeV enerji açığa çıkar?
+§1 MeV.
+# part-2.5
+Bir parçacık gerçekte nedir: alanlar
+Minik toplar yoktur. Bütün uzayı dolduran alanlar vardır, parçacıklar onların dalgacıklarıdır.
+Eşit basamaklı kuantum yayı. Şimdi uzayın her noktası bir tane alıyor.
+Elektrik alanı, alanın ilk örneğiydi.
+Bütün elektronlar neden <i>tam olarak</i> eştir? Aynı makineden çıkan iki para gibi neredeyse değil. Tam. Elektronlar küçük toplar olsaydı birinin onları çok özenle yapmış olması gerekirdi.
+Cevap resmi baştan değiştirir. §1 elektron yoktur. Her yerde <b>tek bir elektron alanı</b> vardır ve her elektron onda bir dalgacıktır. Aynı göldeki iki dalga benzer su değildir. Aynı göldür.
+Alan bir yay takımıdır
+Bir alanın enerjisi, bütün dalgalarının toplamıdır: n k artı yarım, çarpı h-bar omega k.
+alanın bir dalgasını dalga boyu ve yönüyle adlandırır
+bu dalganın kaç porsiyon tuttuğu: <b>parçacık sayısı budur</b>
+böyle bir parçacığın enerjisi
+eV
+Yataktan parçacığa
+Bir yatak düşün: her yerde yaylar, her biri komşularına bağlı.
+Alanın her yerde bir değeri vardır ve komşu yerler birbirini etkiler. Yatak budur.
+Bir yerdeki itiş dalga olarak uzaklaşır.
+Bağlı yaylar dalga taşır. Elektromanyetik alanda bu dalgalar ışıktır.
+Her dalga, §1 frekanslı <i>tek</i> bir yay gibi salınır.
+Matematik yatağın her hareketini, birbirinden bağımsız saf dalgalara ayırabilir.
+Kuantum yayı yalnız tam porsiyon tutabilir: §1
+Salınıcı dersi buydu. Bir porsiyon fazlası şu demektir: <b>bir parçacık fazla</b>. Foton budur. Her şey budur.
+Şimdi pek çok bilmece tek hamlede çözülür. <i>Bütün elektronlar neden eş?</i> Tek alan. <i>Parçacıklar nasıl belirip kaybolabilir?</i> Bir dalga başlatılıp durdurulabilir. <i>Boşluk nedir?</i> Bütün §1 olan, ama hâlâ §2 ile titreyen bir alan.
+Peki kütle? Kütleli bir alanda dalgacık, hiç kıpırdamasa bile en az bir enerjiye mal olur: §1. Işıkta böyle bir alt sınır yoktur; ne kadar küçük olursa olsun her enerjide foton yapabilirsin.
+Örnek: Işık porsiyonları
+§1 eV’lik bir ışık kipinde §2 foton var. Enerjisi §3 eV.
+Bir foton soğuruluyor. Enerji §1 eV düşer.
+Elektron alanının dalgalanabileceği en küçük frekans: §1 Hz. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> Bunun altında elektron yapılamaz.
+<b>Bir göl, çok dalga.</b> Elektron, elektron gölünün yaptığı bir dalgadır. Foton, ışık gölünde bir dalgadır. Dünya, birbirine değen göllerin üst üste yığınıdır.
+~§1: “<b>n</b>, <b>n</b>e kadar konuk olduğudur”.
+Kuantum yayının formülüdür, önünde bir toplamla.
+Her parçacık türü uzayı dolduran bir alandır. Parçacık, alanının bir porsiyonluk uyarılmasıdır.
+Alan bir şeyden yapılmamıştır. Salınmak için bir esîre ihtiyacı yoktur. Bildiğimiz kadarıyla en dipte <i>alanlar vardır</i>.
+Kuvvetler de dalgacıktır: alanlar arasında bir alışveriş.
+Bir dalgada §1 eV ve 10 foton var. Boşluğun üstündeki enerjisi kaç eV’dir?
+Boşluğun üstünde yalnız porsiyonlar sayılır: §1 eV.
+§1 eV’lik tek bir dalganın sıfır nokta enerjisi kaç eV’dir?
+§1 eV.
+İki elektron neden tam olarak eştir?
+aynı fabrikada yapılmıştır
+ikisi de tek ve aynı alanın dalgacığıdır
+farkı görmek için fazla küçüktürler
+değildirler, yalnızca ölçülemez
+Kütle ve yük gibi özellikler alana aittir.
+Bütün §2 için §1 ne demektir?
+uzayın bu bölgesinde alan yoktur
+enerjisi tam sıfır olan mutlak hiçlik
+sonsuz enerji
+boşluk: parçacık yok, ama alanlar hâlâ titriyor
+Yayların en alt durumu durmak değildir.
+Boşluğunun 16 eV üstünde olan bir dalga 2 eV’lik kaç foton tutar?
+# part-2.6
+Higgs alanı
+Boş uzayda bile sıfır olmayan bir alan. Onu hisseden parçacıkların kütlesi olur.
+Uzayı alanlar doldurur. Ötekilerin hepsi boşlukta sıfırdır. Bu değil.
+Üstün iletkende ışık, kütlesi varmış gibi davranır. Fikir oradan gelir.
+Zayıf kuvvetin kuramında çirkin bir sorun vardı. Bütün parçacıklar <i>kütlesiz</i> oldukça çok güzel işliyordu. Ama W ile Z koca atomlar kadar ağırdır. Kütleleri denklemlere öylece yazılınca her şey çöküyordu.
+Peter Higgs, François Englert, Robert Brout ve başkaları 1964’te çıkış yolunu buldu. Ya kütle parçacıkların değil de içinden uçtukları <b>uzayın</b> bir özelliğiyse?
+Higgs alanının arazisi
+Enerji sıfırda değil, v değerinde en düşüktür.
+Higgs alanının gücü. Burada açı değil!
+GeV
+araziye biçimini veren iki sayı
+GeV, saf sayı
+alanın boş uzayda her yerde aldığı değer, 246 GeV
+GeV
+Alan neden sıfır değil
+Normal bir alan: vadi §1’dadır.
+Alan yoksa enerji de yoktur. Boş, boş demektir.
+Higgs arazisi bir şarap şişesinin dibine benzer: ortada bir tümsek, yanında halka biçiminde bir vadi.
+§1’nin önündeki eksi ortayı kaldırır, §2 dışarıyı yine yukarı büker.
+Demek ki top tümsekten yuvarlanır ve vadide durur.
+Doğa en düşük enerjiyi alır. Bu şu demektir: 246 GeV değerinde bir alan bütün uzayı, senin içindeki uzayı da doldurur.
+Ona bağlanan bir parçacık dururken bile enerji öder: §1.
+Dururkenki enerji <b>kütledir</b>. Güçlü bağlı, çok kütle. Fotonlar hiç bağlanmaz, bu yüzden kütlesiz kalır.
+Bağlanmadan kütle
+Kütle, y bağlanması çarpı v bölü kök ikidir.
+bir kuarkın ya da yüklü bir leptonun kütlesi
+GeV/§1
+parçacığın Higgs alanını ne kadar güçlü hissettiği, saf sayı
+246 GeV
+GeV
+Bir alansa dalgacıkları da olmalıdır. Yeterince sert tekmele, bir parçacık çıkar: <b>Higgs bozonu</b>. Neredeyse elli yıl süren bir arayıştan sonra CERN’de iki ekip onu 4 Temmuz 2012’de, 125 GeV’de buldu.
+Örnek: Bağlanmalar
+Üst kuark 172,6 GeV’dir. §1. Neredeyse tam 1. Rastlantı mı, ipucu mu? Kimse bilmiyor.
+Elektron 0,000511 GeV’dir: §1. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i> Alanı neden bu kadar zayıf hissettiğini de kimse bilmiyor.
+<b>Gazeteci dolu bir oda</b>. Bir yabancı hızla geçer (foton). Bir yıldızın çevresi hemen sarılır ve güçlükle ilerler (üst kuark). Higgs bozonu, ortada yıldız yokken kalabalıkta dolaşan bir dedikodudur.
+Burada §1, tümseğin yanındaki <b>vadidir</b>.
+Bağlanma yoksa kütle yok: §1, §2 ile orantılıdır.
+Higgs alanının her yerde, boş uzayda bile bir değeri vardır. Bir parçacık onu ne kadar güçlü hissederse kütlesi o kadar büyüktür.
+Higgs alanı parçacıkları şurup gibi frenlemez. Şurup şeyleri durdururdu. Alan onlara eylemsizlik verir ve sabit hızda hiçbir şey yavaşlamaz. Ayrıca <i>senin</i> kütlenin yalnız yaklaşık %1’ini verir: gerisi protonların içindeki enerjidir.
+Higgs alanı olmasaydı zayıf kuvvet ile elektromanyetik kuvvet eşit olurdu.
+Bir parçacığın bağlanması §1 (alt kuark gibi). §2 ile kütlesi kaç GeV’dir?
+§1 GeV.
+Higgs bozonu (125,1 GeV) bir protondan (0,938 GeV) kaç kat ağırdır?
+§1 kat.
+Fotonun neden kütlesi yoktur?
+Higgs alanına bağlanmaz
+yavaşlatılamayacak kadar hızlı gider
+kendi karşı parçacığıdır
+fazla erken keşfedildi
+Kütleyi alandan yalnız onu hisseden alır.
+Higgs bozonu nedir?
+öteki her parçacığın içinde taşıdığı parçacık
+yerçekiminin parçacığı
+Higgs alanının bir dalgacığı
+ağır bir elektron
+Kütleyi alan verir. Bozon yalnızca alanın var olduğunun kanıtıdır.
+Higgs alanı iki kat güçlü olsaydı elektronun kütlesi kaç katı olurdu?
+§1, demek ki 2 kat. Atomlar o zaman yarı büyüklükte olurdu.
+# part-2.7
+Hızlandırıcılar ve dedektörler
+Küçük şeyleri görmek kısa dalga ister, kısa dalga da enerjiye mal olur. Demek ki en küçük şeyler en büyük makineleri ister.
+§1: yüksek momentum, kısa dalga, ince ayrıntı.
+§1: momentumu kıvrımdan oku.
+Bir bakteriyi görmek için mikroskop gerekir. Bir kuarkı görmek için 27 kilometrelik bir halka. Nesne <i>küçülünce</i> alet neden <i>büyür</i>? Cevabı zaten biliyorsun: dalga boyundan ince ayrıntılar görülemez. Kısa dalga da büyük momentum demektir.
+Verilen bir ayrıntı için enerji
+Gereken enerji, h-bar c bölü görmek istediğin boydur.
+sondanın enerjisi (neredeyse ışık hızında giderken)
+MeV
+ayrıntının boyu
+fm
+kullanışlı bir sabit: 197 MeV·fm
+MeV·fm
+Parçacıklar neden kafa kafaya çarpışır
+Enerji, momentum ve kütle birlikte gider. (Fazlası görelilik kursunda.)
+Hızlı bir proton duran bir protona çarpar: enerjinin çoğu, enkazın uçmaya devam etmesine gider.
+Momentum korunmalıdır. Parçalar ileri gitmek zorundadır ve o enerji yeni parçacıklara kalmaz.
+Kafa kafaya çarpışmada toplam momentum sıfırdır.
+O zaman hiçbir şeyin ilerlemesi gerekmez. Enerjinin <i>tamamı</i> yeni kütle olabilir. İki demetin karşı karşıya koşturulması bu yüzdendir.
+CERN’deki <b>LHC</b>’de protonlar zıt yönlerde döner; her demet 6,8 TeV, birlikte 13,6 TeV. Bir proton saniyede yaklaşık 11.000 tur atar. Demetlerin kesiştiği yerlerde katedral büyüklüğünde, soğan gibi kat kat dedektörler durur: içeride manyetik alanda bir iz dedektörü (hangi momentum?), sonra kalorimetreler (hangi enerji?), dışarıda müon odaları (müonlar her şeyden geçer). Toplamda eksik kalan bir nötrinodur ya da henüz kimsenin bilmediği bir şey.
+Örnek: LHC’nin sayıları
+0,001 fm’lik ayrıntılar hangi enerjide görülür? §1 MeV, 197 GeV.
+Saniyedeki tur sayısı: §1.
+6,8 TeV’lik bir protonun enerjisi durgun enerjisinin §1 katıdır.
+Bu enerji kaç joule’dür? §1 J. Birkaç uçan sivrisineğin taşıdığı enerji, tek bir protona sıkıştırılmış. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+<b>Boks eldiveniyle bir parayı hissedemezsin.</b> İnce ayrıntılar ince parmak, yani kısa dalga ister.
+§1: “<b>200 bölü femto</b>”: 1 fm için 200 MeV.
+Daha küçük ayrıntı, daha çok enerji: §1 altta.
+Küçük ayrıntılar kısa dalga, yani yüksek enerji ister. Çarpışan demetler hareketi yeni parçacıklara çevirir; dedektörler onları izlerden ve enerjiden okur.
+Yeni parçacıklar protonların içinde değildi. Çarpışmanın enerjisinden yapılırlar; kırılınca iki tane olan bir saat gibi.
+Orada bulunan, kuvvetlerin bir haritasıdır.
+Oyuncuları tanıyorsun. Şimdi birbirlerini çekme, itme ve değiştirme kurallarını öğren.
+0,5 fm’yi görmek için kaç MeV gerekir?
+§1 MeV.
+Her biri 62,5 GeV olan iki demet kafa kafaya çarpışıyor. Bununla yapılabilecek en ağır tek parçacık kaç GeV’dir?
+Enerjinin tamamı kütle olabilir: 125 GeV, bir Higgs’e ancak yeter.
+Bir dedektör, bütün izlerin momentumlarının toplamının sıfır olmadığını buluyor. Olası açıklama:
+bu kadar yüksek enerjili çarpışmalarda momentum korunmaz
+dedektör baş aşağıdır
+nötrino gibi görünmez bir parçacık gerisini götürdü
+iki protondan birinde ötekinden çok kuark vardı
+Pauli nötrinoyu tam böyle, kâğıt üstünde buldu.
+Aynı alanda iki iz: A neredeyse düz, B çok kıvrık. Yükler eşitse A’nın
+momentumu daha büyüktür
+momentumu daha küçüktür
+kütlesi daha küçüktür
+yükü yoktur
+§1: büyük yarıçap, büyük momentum.
+1970 MeV’lik bir sonda kaç fm’lik ayrıntı çözer (§1)?
+§1 fm.

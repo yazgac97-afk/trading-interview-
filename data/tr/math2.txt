@@ -1,0 +1,434 @@
+# math-3.1
+Türev: ne kadar hızlı değişiyor
+Bir eğrinin tek bir noktadaki eğimi. En bilinen örneği hızdır.
+Doğrunun tek eğimi vardır. Eğrinin her noktada başka bir eğimi vardır.
+Arabanın yol sayacı iki saat sonra 100 km gösteriyor. Ortalama hız 50 km/sa’ydi. Ama hız göstergesi hep 50 demedi. Hızını <b>tam o anda</b> gösterdi. Bir anda hiç yol almazken, bir anlık hız nasıl olabilir?
+Bu soru matematiği iki bin yıl durdurdu. Cevap, giderek küçülen adımlarla yapılan bir numaradır.
+Adımı küçült
+Bir eğri üzerinde iki nokta al. Aralarındaki eğim <i>yükselme bölü ilerlemedir</i>, §1. Şimdi ikinci noktayı yaklaştır. Eğim değişir, ama belli bir değere oturur. O değer <b>türevdir</b>.
+Türev
+f’nin x’teki eğimi, ilerleme istediğin kadar küçülünce yükselme bölü ilerlemedir.
+türev, “f üssü x”
+§2 birimi başına §1 birimi
+aynı şey, “d f bölü d x”: minik bir yükselme bölü minik bir ilerleme
+aynı
+adım, §1’te küçük bir değişim
+§1’in birimi
+“oturduğu değer”
+§1’nin eğimi
+Fonksiyonu tanıma koy. Yükselme üstte, ilerleme altta.
+Kareyi aç. İki §1 birbirini götürür; bu iyidir: eğim yalnız değişime bağlı olmalı.
+Üstteki her parçada bir §1 var, ona bölebiliriz. Henüz sıfır değildi, bu yüzden izin var.
+Ancak şimdi adımı hiçe indir. Kalan eğimdir: §1’de 2, §2’te 6.
+Bunu her seferinde yapman gerekmez. Bütün kursa bir avuç eğim yeter:
+§1. Üs öne atlar ve bir eksilir.
+bir sabit
+§1. Değişmeyen şeyin eğimi yoktur.
+§1. Öndeki sayı yalnızca bekler.
+§1. Eğimler toplanır.
+Örnek: Düşen bir taş
+Bir taş §2 saniyede §1 metre düşer. Hızı türevdir: §3.
+1 saniye sonra hızı §1 m/s’dir.
+3 saniye sonra §1 m/s, yani 108 km/sa.
+Hızın eğimi §1. Hız her saniye aynı miktarda büyür: yerçekimi budur.
+Türev, her eğri için bir <b>hız göstergesidir</b>.
+§1, §2’nın <b>cüce</b> hâlidir: zar zor görülecek kadar küçük bir değişim. §3: cüce bir adım yukarı bölü cüce bir adım yana.
+§1: üs <b>çatıdan aşağı atlar</b> ve atladıktan sonra bir kısalır.
+§1 için: §2’da sinüs en dik çıkışındadır ve §3. Tepenin üstünde eğim 0’dır, orada §4.
+Türev, eğrinin tek bir noktadaki eğimidir. Dik hızlı değişim, düz ise hiç değişmeme demektir.
+Eğimin sıfır olması değerin sıfır olması demek değildir. Tepenin zirvesinde eğim sıfırdır ve yükseklik en büyüktür.
+Hız, konumun türevidir. Hız göstergesine her baktığında türev kullandın.
+§1’ün §2’deki eğimi kaçtır?
+Türev §1’dir; 2’de §2.
+Konum §1 (metre, saniye). §2’de hız kaçtır?
+§1’in eğimi nerede sıfırdır?
+eğrinin sıfır çizgisini kestiği yerde
+hiçbir yerde
+tepelerinde ve vadilerinde
+yalnız §1’da, başlangıç noktasında
+Tepede ya da vadide eğri bir an düzdür. Sıfırı kestiği yerde en diktir.
+Her yerde §1. §2 nedir?
+bir sabit
+sıfır
+yükselen bir doğru
+bir parabol
+Hiç değişmez. Yalnız sıfırda değil, herhangi bir yükseklikte sabit olabilir.
+§1’nin §2’deki eğimi kaçtır?
+§1; §2’de 12 eder.
+# math-3.2
+İkinci türev: nasıl büküldüğü
+Eğimin eğimini al. Bir eğrinin nasıl büküldüğünü söyler ve Schrödinger denkleminin kalbinde durur.
+Bir türev eğimi verir. Bir daha al, bükülme çıkar.
+Arabada gözlerin kapalı oturuyorsun. Sabit hızda, ne kadar hızlı olursa olsun hiçbir şey hissetmezsin. Sürücü fren yapınca hemen hissedersin. Bedenin hızı fark etmez. <b>Hızın değişimini</b> fark eder.
+İkinci türev budur: değişim hızının değişme hızı.
+İkinci türev
+d kare f bölü d x kare: eğimin eğimi.
+bükülme, “f iki üssü x”
+(§2 birimi)² başına §1 birimi
+Artı: eğri bir <b>gülümseme</b> gibi, su tutan bir kâse gibi bükülür. Eksi: <b>asık surat</b> gibi, suyun aktığı bir tepe gibi. Sıfır: o noktada düz.
+Bükülme gerçekte neyi ölçer
+Bunu görmenin ikinci bir yolu vardır; fizikçilerin cebinde taşıdığı da budur. <b>İkinci türev bir noktayı komşularıyla karşılaştırır.</b>
+Karşılaştırma olarak bükülme
+Sağa doğru eğimi al, sola doğru eğimi çıkar, adıma böl. Küçük §1 adımlarıyla “eğimin eğimi” budur.
+Yeniden grupla. İki komşu birlikte, ortalamalarının iki katıdır.
+Komşularımın altındaysam §1 artıdır. Üstlerine çıkıyorsam eksidir.
+İşareti oku. §1 tek bir soru sorar: “çevremdekilerden yüksek miyim, alçak mı?” Isı bu soruyla akar, davullar bununla titreşir, elektronlar bununla hareket eder.
+Kendine karşı bükülen eğri
+Sinüs k x’in ikinci türevi, eksi k kare çarpı aynı sinüstür.
+dalga sayısı: kısa dalgada büyük
+Çerçeveletilecek satır budur. Sinüsün iki kez türevini al; <b>aynı sinüs geri gelir</b>, yalnızca §1 ile çarpılmış olarak. Buradan iki şey çıkar. Dalga hep eksene doğru bükülür. Kısa dalga da (büyük §2) çok daha fazla bükülür: metre başına iki kat dalga, dört kat bükülme demektir.
+Örnek: Eğimin eğimi
+§1 al. Eğimi §2, onun eğimi §3’tir. §4’de bükülme §5: bir gülümseme.
+§1’de bükülme §2: asık bir surat.
+§1 dalgasını al. Sinüsün 1 olduğu tepede bükülme §2.
+§1 <b>gülümseme ölçerdir</b>. Artı gülümser, eksi surat asar.
+§1 için: “<b>iki yolculuk, bir eksi, k iki kez çıkar</b>”. Her türev bir §2 çıkarır; sinüs → kosinüs → eksi sinüs.
+Tepesindeki sinüs aşağı bükülmek zorundadır; demek ki bir eksi olmalı.
+İkinci türev, bir eğrinin nasıl büküldüğünü ve bir noktanın komşularından ne kadar farklı olduğunu söyler. Dalgada §1 çarpı dalganın kendisidir.
+§1 eğimin karesi değildir. Küçük 2, kaç kez türev aldığını sayar.
+Schrödinger denkleminde ikinci türev hareket enerjisinin <i>ta kendisidir</i>. Keskin bükülen dalga, hızlı giden elektrondur.
+§1’nin ikinci türevi nedir?
+Önce §1, sonra 10. Parabol her yerde aynı bükülür.
+Dalga boyu üçte bire indirilirse §1’in bükülmesi kaç kat büyür?
+§1 üç katına çıkar, bükülme §2 ile gider: §3.
+Bir noktada eğri, komşularının ortalamasının altında. Oradaki ikinci türev
+eksidir
+sıfırdır
+bilinemez
+artıdır
+Komşuların altında olmak, eğrinin kâse yapması demektir: gülümseme, artı.
+Bir araba sabit 130 km/sa ile gidiyor. Konumunun ikinci türevi
+sıfırdır
+büyük artı bir sayıdır
+eksi bir sayıdır
+Hız değişmez, hızın eğimi sıfırdır. Hiçbir şey hissetmezsin.
+§1’ün §2’deki ikinci türevi kaçtır?
+Önce §1, sonra §2; §3’de 12 eder.
+# math-3.3
+e sayısı ve büyüme
+Eğimi kendisi olan tek bir fonksiyon vardır. Doğa onu büyümede, bozunmada ve tünel etkisinde kullanır.
+Eğim alabiliyorsun. Şimdi sor: hangi fonksiyon kendi eğiminin <i>ta kendisidir</i>?
+Faizdeki para, sütteki bakteriler, bir dedikodu. Hepsinin ortak bir özelliği vardır: <b>ne kadar çoksa o kadar hızlı büyür</b>. Bunu yazmayı dene: eğim, değerle orantılıdır.
+Eğimi her yerde değerine <i>tam</i> eşit olan bir fonksiyon var mı? Var ve tek bir ailedir. §1; ayağında tuhaf bir sayı durur.
+Kendi eğimi olan fonksiyon
+e üzeri x’in eğimi e üzeri x’tir. Üste k koyarsan k öne çıkar.
+Euler sayısı, 2,71828...
+saf sayı
+büyüme hızı. Artı büyütür, eksi söndürür
+1 / §1 birimi
+2,718 nereden gelir
+Yılda %100 veren bir bankaya 1 koy. Bir yıl sonra 2’n olur.
+En basit durumla başla: faiz tek seferde ödenir.
+Faizi iki yarıda iste: §1. On iki parçada: §2.
+Erken ödenince faizin kendisi de faiz kazanır. Daha çok adım, daha çok büyüme.
+Sonsuz minik adımda toplam patlamaz. Oturur. §1, hiç durmayan büyümenin vardığı yerdir.
+Bozunma: aynı eğri, geri geri yürünen
+Eksi işaretiyle fonksiyon her eşit adımda aynı <b>oranda</b> küçülür. Sıfıra asla ulaşmaz. Yalnızca yaklaşır.
+Bozunma ve yarı ömür
+Kalan, başlangıç çarpı e üzeri eksi t bölü tau’dur. Yarı ömür, tau çarpı ikinin doğal logaritmasıdır.
+§1 süresinden sonra ne kadar kaldığı
+herhangi
+başta ne kadar olduğu
+aynı
+tau, ömür: ondan sonra %37 kalır
+s ya da herhangi bir süre
+yarı ömür: ondan sonra yarısı kalır
+aynı süre birimi
+0,693; 2 elde etmek için §1’nin yükseltildiği kuvvet
+saf sayı
+<b>Doğal logaritma</b> §1 soruyu tersinden sorar: “§2 üzeri kaç bu sayıyı verir?” §3. Bir üssü elinle ulaşabileceğin bir şeye çevirir.
+Örnek: Azalan bir doz
+Bir ilaç kandan §1 saatlik ömürle çıkıyor. 4 saat sonra kalan pay §2.
+12 saat sonra: §1, yaklaşık %5.
+Yarı ömür §1 saattir.
+§1 bir <b>salyangoz kabuğudur</b>: kendi biçimiyle büyür. §2 sıranı beklediğin bir <b>masadır</b>: bekleme süresi.
+§1: salyangoz evine dokunmaz, yalnızca §2’yı kapıdan <b>dışarı</b> tekmeler.
+§1: 2,7’den sonra iki kez 1828 yılı, sonra bir üçgenin açıları 45°, 90°, 45°.
+Bozunma eksi ister, çünkü §1’nin büyüyen artı kuvveti patlar.
+§1, değişimi kendisiyle orantılı olan eğridir. Eşit adımlar onu eşit çarpanlarla çarpar.
+“5 günde yarısı”, “10 günde bitti” demek değildir. 10 gün sonra dörtte biri kalır.
+Radyoaktif atomlar tam bu eğri boyunca kaybolur.
+Elektron duvarın içinde bu eğriyle söner; böyle tüneller.
+Bir numunenin yarı ömrü 6 saat. 24 saat sonra ne kadarı kalır?
+24 saat dört yarı ömürdür: §1.
+§1’in §2’daki eğimi kaçtır?
+§1, 0’da §2.
+Bir eğri §1 gibi sönüyor. İki §2 uzunluğundan sonra kalan yaklaşık
+§1. Bir uzunluk %37 bırakır, %37’nin %37’si %14’tür.
+§1 hangi soruyu cevaplar?
+§1 çarpı §2 kaçtır?
+§1’in eğimi nedir?
+§1’in kaç basamağı vardır?
+§1 üzeri kaç §2’i verir?
+Logaritma üsteli geri alır: §1.
+Ömür 10 s. Yarı ömür kaç saniyedir?
+# math-3.4
+İntegral: toplamak
+Bir şeyi ince dilimlere kes ve topla. Eğrinin altındaki alan bir toplamdır.
+Türev bir eğriyi eğimlere ayırır. İntegral onu yeniden birleştirir.
+Üç saat araba sürüyorsun, bazen hızlı, bazen yavaş. Ne kadar gittin? Her minik zaman parçasında yol, hız × zamandır. <b>Bütün parçaları topla</b>, cevap elindedir.
+Hızı zamana karşı çiz. Her parça ince bir şerittir: yüksekliği hız, genişliği azıcık zamandır. Alanı bir uzaklıktır. Demek ki toplam yol, <b>eğrinin altındaki alandır</b>.
+İntegral
+a’dan b’ye f x d x integrali: yüksekliği f, genişliği d x olan bütün şeritleri topla.
+uzun bir S, “summa” yani toplam için
+toplamanın başladığı ve bittiği yer
+§1’in birimi
+§1’teki şeridin yüksekliği
+herhangi
+şeridin genişliği, istediğin kadar ince
+§1’in birimi
+Sembole bir daha bak. §1 uzatılmış bir <b>S</b>’dir; Leibniz onu <i>summa</i> için çizdi. S’yi görünce bütün ifade kendini okur: <i>yükseklik çarpı genişliklerin toplamı</i>.
+İkisi arasındaki köprü
+Eğimler ve alanlar ilgisiz görünür. Oysa birbirinin geri al düğmesidirler.
+İntegral türevi neden geri alır
+§1, başlangıçtan §2’e kadar toplanan alan olsun.
+İstediğin şeye bir ad ver, sonra nasıl değiştiğini sor.
+Minicik bir adım daha at. Alan ince bir şerit kadar büyür: yükseklik §1, genişlik §2.
+§1’e böl. Alanın eğimi, eğrinin yüksekliğidir. O hâlde alan bulmak için eğimi §2 olan bir fonksiyon ara.
+§1’ye kadar toplanan eksi §2’ya kadar toplanan. Arada kalan budur.
+Fonksiyon
+Eğimi bu olan bir fonksiyon
+Örnek: Parabolün altındaki alan
+§1’i bul. Eğimi §2 olan bir fonksiyon §3’tür.
+Üst uçta: §1.
+Alt uçta §1. Alan §2.
+Kaba bir tahminle denetle. Çevreleyen kutu 3 geniş, 9 yüksek; alanı 27. Üçte biri eğrinin altında. Doğru görünüyor.
+§1 bir <b>kuğu boynudur</b>, ya da <b>S</b>umma’nın uzun S’si.
+§1: <b>ekmek</b> dilimleri. §2 dilimin yüksekliği, §3 ne kadar ince olduğu. İntegral bütün somundur.
+Türev almak üssü azaltır ve onunla çarpar. Geri dönerken üssü artır ve ona böl.
+İntegral sonsuz sayıda ince şeridi toplar. Türevi geri alır.
+Eksenin altındaki alan eksi sayılır. Eğri sıfır olmadığı hâlde §1. Kuantum mekaniği dalganın önce karesini bu yüzden alır.
+Olasılık yoğunluğunda eğrinin altındaki alan, olasılığın ta kendisidir.
+Eğimi §1 olan bir fonksiyon §2’tür. §3.
+Bir araba §1 m/s ile gidiyor. İlk 5 saniyede ne kadar yol alır?
+§1, 5’te §2 m.
+Zamana karşı hız grafiğinin altındaki alan nedir?
+alınan yol
+ivme
+ortalama hız
+süre
+Yükseklik × genişlik, hız × zamandır; bu da bir uzaklıktır.
+§1, §2 ile karşılaştırılınca nedir?
+ikisi de 0’dır
+ikisi de §1’dir
+ilki §1, ikincisi 0’dır
+ilki 0, ikincisi §1’dir
+Sinüs artı olduğu kadar eksidir, birbirini götürür. Karesi hiç eksi olmaz ve §1 uzunluğunda ortalaması ½’dir.
+§1 kaçtır?
+§1, 1’de 0,5 eder. Tabanı 1, yüksekliği 1 olan üçgenin alanı da budur.
+# math-3.5
+Diferansiyel denklemler: değişimin yasaları
+Fizik yasaları şeylerin nerede olduğunu söylemez. Nasıl değiştiklerini söyler. Gerisi bundan çıkar.
+§1’yi bükülme olarak okuyabiliyorsun. Diferansiyel denklem, o bükülme hakkında bir kuraldır.
+Haritaya nerede olduğunu sor, sana bir yer verir. Bir fizik yasasına sor, sana <b>sonraki adımın</b> kuralını verir: <i>buradaysan ve böyle hareket ediyorsan, az sonra şurada olursun</i>. Kuralı bir milyon kez tekrarla; bir gezegenin yörüngesi eline geçer.
+Böyle bir kurala <b>diferansiyel denklem</b> denir: bilinmeyeni bütün bir fonksiyon olan ve türevlerinin geçtiği bir denklem.
+Bu kursu üç denklem taşır
+Sözle kural
+Denklem
+Çözümü
+Kendimle orantılı değişirim
+§1, büyüme ya da sönme
+Kendime <b>karşı</b> bükülürüm
+§1, bir dalga
+Eksenden <b>uzağa</b> bükülürüm
+§1, sönme ya da patlama
+Son ikisine bak. Sonsuza dek süren dalga ile sönen eğri arasında tek bir işaret karar verir. Kuantum mekaniğinde bu işaret şudur: <i>elektronun burada olmaya yetecek enerjisi var mı?</i> Evet dalga verir. Hayır sönen bir kuyruk verir.
+Salınan denklem
+Bükülme eksi k kare çarpı değerse, fonksiyon sinüsle kosinüsün karışımıdır.
+ne kadar güçlü geri büküldüğü: dalga sayısı
+1 / §1 birimi
+başlangıcın belirlediği iki serbest sayı
+§1’nin birimi
+kappa, sönen durum için aynısı: ne kadar hızlı söndüğü
+1 / §1 birimi
+Nasıl çözülür: tahmin et ve denetle
+İki türevden sonra, eksi işaretiyle kendisi olarak dönen bir fonksiyon arıyoruz.
+Denklemi aranıyor ilanı gibi oku. Şüphelinin hangi özellikleri olmalı?
+Bu şüpheliyle üç ders önce tanıştık. Yerine koy: iki taraf uyuşuyor.
+§1 de olur, ikisinin her karışımı da.
+Denklemde §1 yalnız birinci kuvvetle geçer. Bu yüzden çözümlerin toplamı yine çözümdür. Kuantum süperpozisyonu buradan gelecek.
+Geriye iki serbest sayı, §1 ve §2 kalır.
+İki türev iki geri alma demektir, her biri bir sayıyı açık bırakır. Onları başlangıç ya da kenarlar belirler.
+Örnek: Sığması gereken bir tel
+Bir fonksiyon §1’ye uyuyor ve §2 ile §3’de sıfır olmalı. §4’da kosinüs 1’dir; demek ki §5, §6 olmalıdır.
+Kalan §1’tir. §2’de sıfır olmalı; o hâlde §3, §4’nin katı olmalıdır. En küçüğü §5.
+Sonraki §1. Arada hiçbir şeye izin yok. Kenarlar, pürüzsüz bir denklemden tam sayılar çıkardı.
+Diferansiyel denklem bir <b>aranıyor ilanıdır</b>: fonksiyonun adını vermez, nasıl davrandığını anlatır.
+<b>Eksi müzik yapar, artı çıkıp gider.</b> §1 salınır; §2 uzaklaşır.
+Bir yay düşün: çekersen geri çekilir. “Karşı” eksi demektir, gidip gelmek de dalga demektir.
+Fizik yasası bir değişim kuralıdır. Çözümü bir fonksiyondur; hangisi olduğunu kenarlar seçer.
+§1’nin sonsuz çözümü vardır. Başlangıç ya da kenar yoksa “çözüm” henüz yoktur.
+Schrödinger denklemi bunlardan biridir ve burada öğrendiklerinle onu bir kutuda çözebileceksin.
+§1 ve §2. §3 kaçtır?
+§1, o hâlde §2.
+Bir dalga §1’ye uyuyor. Dalga boyu nedir?
+§1, demek ki §2 ve §3.
+§1. Çözümler nasıl davranır?
+§1 ve §2 gibi sonsuza dek salınırlar
+eğimi 3 olan doğrulardır
+§1 ya da §2 gibi söner ya da patlarlar
+sabittirler
+§1’in iki türevi artıyla §2 verir. Sinüs eksi getirirdi.
+§1’nin çözümleri neden toplanabilir?
+çünkü §1 yalnız birinci kuvvetle geçer
+çünkü §1 bir sabittir
+çünkü sinüs bir dalgadır
+çünkü denklemde eksi işareti vardır
+Böyle bir denkleme doğrusal denir. Toplamın türevi türevlerin toplamıdır; iki taraf temizce ayrılır.
+§1, §2 ve §3. En küçük artı §4 kaçtır?
+§1 ilk kez §2’de olur.
+# math-4.1
+i sayısı
+Karesi eksi bir olan bir sayı. Gizemli değil: çeyrek dönüştür.
+Dönen oku biliyorsun. §1, “onu çeyrek çevir” talimatıdır.
+§1. Dene: §2, §3 de öyle. Doğru üzerindeki hiçbir sayı eksi bir vermez. Yüzyıllarca “çözümü yok” deyip geçtiler.
+Sonra biri daha iyi bir soru sordu. −1 ile çarpmak <i>ne demektir</i>? 3’ü al, −1 ile çarp: −3’e, sıfırın öteki yanına varırsın. <b>Yarım çember döndürüldün.</b>
+Demek ki −1 ile iki kez çarpmak tam turdur, eski yerine dönersin. Şimdi bilmece kendini çözer. <i>Neyi iki kez yaparsam yarım dönüş olur?</i> <b>Çeyrek dönüşü.</b> Ona §1 de.
+Çeyrek dönüş
+i kare eksi birdir. İki çeyrek dönüş yarım dönüş eder.
+sanal birim: “saat yönünün tersine 90° çevir”
+saf sayı
+Adım adım git: §1. Dört çeyrek dönüş ve evdesin.
+“Sanal” adı Descartes’ın bir hakaretiydi ve yapıştı kaldı. Bu sayılar eksi sayılar kadar gerçektir. −3 elmayı da elinde tutamazsın.
+İki parçalı sayılar
+İkinci bir yön olunca bir sayının her yönde bir parçası olabilir. §1 şu demektir: üç adım sağa, iki adım yukarı. Bu bir <b>karmaşık sayıdır</b>: tek sayı, düzlemde tek nokta.
+Toplama ve çarpma
+Parça parça topla. Her şeyi her şeyle çarp, sonra i karenin yerine eksi bir yaz.
+gerçek kısımlar: sağa adımlar
+saf sayılar
+sanal kısımlar: yukarı adımlar
+saf sayılar
+§1’deki eksi nereden gelir
+Herkes herkesle el sıkışır. Parantezlerin bildiğin kuralı.
+Bütün karmaşık aritmetiğin tek yeni bilgisi.
+§1 içermeyen parçaları bir yana, içerenleri öteki yana topla.
+Örnek: İki oku çarp
+§1. Gerçek kısım §2.
+Sanal kısım §1.
+Çarpım §1. Bunun oklara ne yaptığını sonraki derste göreceksin.
+§1 bir <b>mumdur</b>. Yanından geçince seni çeyrek sola döndürür.
+§1: iki mum ve <b>ters</b> yöne bakıyorsun.
+Ayağa kalk. Sola dön, bir daha sola dön. Arkaya bakıyorsun. Eksi bir budur.
+§1 ile çarpmak 90° döndürür. İki kez yapınca ters yöne bakarsın; §2’in söylediği yalnızca budur.
+§1, −2 değildir. §2’dir, çünkü §3.
+Schrödinger denkleminin ilk harfi bir §1’dir. O olmasa atomlar zaman içinde kararlı kalmazdı.
+§1 nedir? §2’nin önündeki sayıyı ver.
+§1, sayı −1’dir. Üç çeyrek dönüş aşağıya bakar.
+§1. Sanal kısımlar birbirini götürür. Bu numara sonraki derste geri gelecek.
+§1 ile çarpmak bir oka ne yapar?
+180° döndürür, böylece eksi olur
+yok eder
+boyunu iki katına çıkarır, yönünü korur
+90° döndürür, boyuna dokunmaz
+§1 bir dönme talimatıdır. Uzunluk değişmez.
+§1 neye eşittir?
+Dört çeyrek dönüş tam çemberdir. Yeniden 1’desin.
+§1’nin gerçek kısmı kaçtır?
+# math-4.2
+Boyu ve fazı olan oklar
+Karmaşık sayı bir oktur: ne kadar uzun ve hangi yöne. Kuantum mekaniğinde uzunluk olasılığı verir, büyüyü yön yapar.
+Düzlem elinde. Şimdi bir noktayı sağa ve yukarı adımlar yerine uzunluk ve yönle anlat.
+Arkadaşına bir kafenin yerini tarif et. “300 metre doğu, 400 metre kuzey.” Ya da: “500 metre, şu tarafa.” İkisi de doğru. İkincisi çoğu zaman daha iyidir; kuantum mekaniğinde ise <i>her zaman</i>.
+Uzunluk ve eşlenik
+z’nin uzunluğu, a kare artı b karenin köküdür. Uzunluğun karesi z yıldız çarpı z’dir.
+okun uzunluğu, “z’nin modülü”
+saf sayı, asla eksi değil
+“z yıldız”, eşlenik: eksenin altındaki ayna görüntüsü, §1, §2 olur
+karmaşık sayı
+faz: okun yönü
+radyan
+Yıldız neden gerekli
+Önce akla geleni dene: karesini al. Sonuçta §1 vardır ve eksi olabilir. Bu bir uzunluk değildir.
+Çarpmadan önce birini ters yöne çevir. İki dönüş birbirini götürür, geriye yalnız uzunluğun karesi kalır.
+Hep gerçektir ve asla eksi değildir; olasılığın olması gerektiği gibi. Kuantum mekaniğinin neden yıldızlarla dolu olduğunu artık biliyorsun.
+Çarpmak döndürmek ve germektir
+Okların kuralı
+İki oku çarpınca uzunlukları çarpılır, açıları toplanır.
+iki uzunluk
+saf sayılar
+iki faz
+radyan
+Toplamak başkadır. Oklar uç uca toplanır. 1 uzunluğunda iki ok 2 (aynı yön), 0 (zıt) ya da arada herhangi bir şey edebilir. <b>Girişim budur</b>; dalgalar dersindeki hikâyenin oklarla anlatımı.
+Örnek: İki oktan olasılık
+Bir elektron bir noktaya iki yoldan ulaşabilir. Her yolun oku 0,5 uzunluğunda. İkisi aynı yöne bakarsa toplamın uzunluğu §1.
+Olasılık uzunluğun karesidir: §1.
+Zıt yönlere bakarlarsa toplam 0, olasılık §1.
+Biri çeyrek dönüş ilerideyse toplamın uzunluğu §1, olasılık §2.
+§1: yıldız <b>zemindeki bir aynadır</b>. Ok kendini baş aşağı görür.
+§1: dansçı ve <b>ayna görüntüsü</b> birbirinin dönüşünü götürür. Yalnız boy kalır.
+Gerçek ve artı bir şeye ihtiyacın var. §1’yi yok eden tek şey ayna görüntüsüyle çarpmaktır.
+Karmaşık sayı bir oktur. Uzunluğun karesi bir olasılık olacak. Faz kendini yalnız oklar toplanınca gösterir.
+§1, §2 değildir. İkisinin farkı kuantum girişiminin tamamıdır.
+Bir parçacığı bulma olasılığı böyle bir okun uzunluğunun karesidir. Kuralın adı vardır: Born.
+§1’nin uzunluğu kaçtır?
+§1. §2 kaçtır?
+Uzunlukları 2 ve 3 olan iki ok çarpılıyor. Fazları 0,4 ve 1,1. Çarpımın
+uzunluğu 5, fazı 1,5
+uzunluğu 6, fazı 1,5
+uzunluğu 6, fazı 0,44
+uzunluğu 5, fazı 0,7
+Uzunluklar çarpılır, fazlar toplanır.
+§1 oku 40° döndürülüyor. §2’ye ne olur?
+büyür
+küçülür
+eksi olur
+hiçbir şey
+Döndürmek yalnız yönü değiştirir. Tek bir dalga fonksiyonunun fazı bu yüzden görülemez.
+§1 ve §2 okları toplanıyor. Toplamın uzunluğunun karesi kaçtır?
+Toplam §1 ve §2.
+# math-4.3
+Euler formülü
+§1, §2, sinüs ve kosinüs tek bir şey çıkar. Bu satır kuantum mekaniğinin motorudur.
+§1, eğimi §2 çarpı kendisi olan fonksiyondur. §3, §4 olursa ne olur?
+İki gölgesi kosinüs ve sinüs olan dönen ok.
+Büyüme der ki: <i>baktığın yönde değiş</i>. Giderek uzarsın. Bu §1’ti.
+Şimdi üsse bir §1 koy. Kural şu olur: <i>baktığın yöne <b>dik</b> değiş</i>. Tasmasına hep dik koşan bir köpeğe ne olur? Uzaklaşmaz. <b>Çember çizer.</b>
+Euler formülü
+e üzeri i teta, kosinüs teta artı i sinüs tetadır: teta açısına bakan, uzunluğu bir olan ok.
+§1 açısına bakan, 1 uzunluğunda bir ok
+karmaşık sayı
+açı ya da faz
+radyan
+Neden çember
+Üstelin bildiğin kuralı. Üsteki sayı öne çıkar; burada o §1’dir.
+Okun değişimi, hep 90° dönmüş kendisidir.
+§1 ile çarpmak çeyrek dönüştür. §2 dersinin tamamı buydu.
+Oka dik hareket etmek yönünü değiştirir, boyunu asla.
+Ok boyunca bir adım onu uzatırdı. Ona dik bir adım yalnızca savurur. Uzunluk §1’daki değerinde, 1’de kalır.
+§1 açısından sonra uç §2’dadır.
+Kosinüs ve sinüs zaten böyle tanımlandı: bir uzunluğundaki okun iki gölgesi.
+§1 al. Yarım dönüş. Ok sola, −1’e bakar:
+§1, §2 ve §3; matematiğin üç köşesinden üç sayı, tek kısa satırda. Üstelik artık neden doğru olduğunu <i>görebiliyorsun</i>.
+Dönen bir dalga
+Açı yere bağlı olsun, §1. O zaman §2, bir çizginin her noktasında duran bir oktur; her biri öncekinden biraz fazla dönmüştür: bir <b>tirbuşon</b>. Yandan kosinüse, üstten sinüse benzer. Serbest elektron kuantum mekaniğinde böyle görünür.
+Her uzunlukta ok
+Her karmaşık sayı, uzunluğu çarpı e üzeri i fi’dir. Çarpmak açıları toplar.
+uzunluk
+saf sayı
+faz
+radyan
+Örnek: Dönen iki ok
+§1, 90°’de bir oktur. Gerçek kısmı §2, sanal kısmı 1’dir. Yani §3.
+Çarp: §1. Bu yine §2; bu kez açıları toplayarak.
+İki oku topla: §1. Gerçek kısım §2.
+Sanal kısım §1. Uzunluğun karesi §2.
+§1: <b>salyangoz</b> (§2), bir <b>pizzanın</b> (§4) üstünde bir <b>mum</b> (§3) taşır ve kenarında dolaşır.
+~“Euler <b>c</b>ana yakındır, <b>i</b>kizi <b>s</b>akindir”: §1 = <b>c</b>os + <b>i</b> <b>s</b>in.
+§1 koy. Sol: §2. Sağ: §3. Demek ki §4’siz olan kosinüstür.
+§1, §2 açısında bir uzunluğunda bir oktur. §3’li büyüme dönmeye döner.
+§2 ne kadar büyürse büyüsün §1 asla büyümez. Bir şeyi yalnız üsteki gerçek kısım büyütür ya da söndürür.
+Belirli enerjisi olan her durum §1 gibi döner.
+§1’ün gerçek kısmı kaçtır?
+§1 kaçtır?
+Açısı ne olursa olsun okun uzunluğu 5’tir. §1.
+§1 neye eşittir?
+çok büyük bir sayıya
+§1 tam turdur. Ok başladığı yere döner.
+§1 neden bir uzunluğunda kalır?
+çünkü §1 birden küçüktür ve büyümeyi tutar
+çünkü §1 bir açıdır, açıların uzunluğu olmaz
+çünkü her değişim oka diktir
+çünkü §1 bir sabittir
+Oka dik adımlar onu döndürür. Uzunluğunu yalnız boyunca atılan adımlar değiştirirdi.
+§1’nin uzunluğunun karesi kaçtır?
+§1, §2.

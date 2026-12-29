@@ -1,0 +1,265 @@
+@add math
+@sec
+T Tools for the university level ¦ Üniversite düzeyinin araçları
+S Slopes in several directions, recipes made of waves, and functions that behave like arrows. ¦ Birçok yöndeki eğimler, dalgalardan yapılan tarifler ve ok gibi davranan fonksiyonlar.
+@lesson math-6.1
+T Slopes in several directions ¦ Birçok yönde eğim
+S On a hill there is not one slope but one for every direction. Two of them are enough to know all. ¦ Bir tepede tek eğim yoktur, her yön için bir eğim vardır. İkisini bilmek hepsini bilmeye yeter.
+< math-3.1 The slope of a line of values. Now the values form a landscape. ¦ Değerlerden oluşan bir çizginin eğimi. Şimdi değerler bir arazi oluşturuyor.
+P Stand on a hillside. Walk east and the ground rises, walk north and it falls. Both are true at the same spot. So a function of two places, $f(x,y)$, has two slopes, and each is found by holding the other direction still. ¦ Bir yamaçta dur. Doğuya yürürsen zemin yükselir, kuzeye yürürsen alçalır. İkisi de aynı noktada doğrudur. Demek ki iki değişkenli $f(x,y)$ fonksiyonunun iki eğimi vardır ve her biri öteki yön sabit tutularak bulunur.
+F
+M \nabla f=\left(\frac{\partial f}{\partial x},\,\frac{\partial f}{\partial y}\right)
+Y The gradient of f is the arrow made of the two slopes. ¦ f’nin gradyanı, iki eğimden yapılan oktur.
+W \frac{\partial f}{\partial x} ; the slope if only x changes ¦ yalnız x değişirken eğim
+W \frac{\partial f}{\partial y} ; the slope if only y changes ¦ yalnız y değişirken eğim
+W \nabla f ; the arrow that points straight uphill ¦ dosdoğru yokuş yukarı bakan ok
+G \nabla f | = | \left(\frac{\partial f}{\partial x}\right. | , | \left.\frac{\partial f}{\partial y}\right)
+L slope f=1
+R Why the arrow points uphill ¦ Ok neden yokuş yukarı bakar
+- df=\frac{\partial f}{\partial x}dx+\frac{\partial f}{\partial y}dy ## A small step east and a small step north add their gains. ¦ Doğuya küçük bir adımla kuzeye küçük bir adımın kazançları toplanır.
+- df=\nabla f\cdot d\vec s ## That sum is a dot product of the gradient with your step. ¦ Bu toplam, gradyanın adımınla skaler çarpımıdır.
+- df=|\nabla f|\,|d\vec s|\cos\theta ## Largest when the angle is zero: when you walk along the gradient. At a right angle you gain nothing: that is a line of equal height. ¦ Açı sıfırken en büyüktür: gradyan boyunca yürürken. Dik açıda kazanç yoktur: orası eşit yükseklik çizgisidir.
+E The slopes of a saddle ¦ Bir eyerin eğimleri
+- $f=x^2-y^2$ at $(3,1)$. Hold y still: $\partial f/\partial x=2x=\ans{6}$. ¦ $f=x^2-y^2$, nokta $(3,1)$. y’yi sabit tut: $\partial f/\partial x=2x=\ans{6}$.
+- Hold x still: $\partial f/\partial y=-2y=\ans{-2}$. ¦ x’i sabit tut: $\partial f/\partial y=-2y=\ans{-2}$.
+- The steepest slope is $\sqrt{6^2+2^2}=\ans{6.32}$. ¦ En dik eğim $\sqrt{6^2+2^2}=\ans{6.32}$.
+Ki Hold one hand still, move the other. The curly $\partial$ says: somebody else is being held. ¦ Bir elini sabit tut, ötekini oynat. Kıvrık $\partial$ şunu der: tutulan biri daha var.
+Kf Gradient = the <b>water’s way, backwards</b>. Water runs against it. ¦ Gradyan = <b>suyun yolu, tersten</b>. Su ona karşı akar.
+I One slope per direction, with the others held still. Together they form an arrow that points to where f grows fastest. ¦ Ötekiler sabit tutulurken her yön için bir eğim. Birlikte, f’nin en hızlı büyüdüğü yönü gösteren bir ok oluştururlar.
+X The gradient does not point up into the air. It lies flat on the map. ¦ Gradyan havaya doğru bakmaz. Haritanın üstünde yatay durur.
+= Every force that comes from an energy is a gradient: $\vec F=-\nabla V$. ¦ Bir enerjiden gelen her kuvvet bir gradyandır: $\vec F=-\nabla V$.
+> math-6.7 Second slopes in all directions, added: the Laplacian. ¦ Bütün yönlerdeki ikinci eğimlerin toplamı: Laplasyen.
+Q1 $f=3x+5y$. What is $\partial f/\partial y$? ¦ $f=3x+5y$. $\partial f/\partial y$ kaçtır? => 5 => Hold x still. Only $5y$ changes. ¦ x’i sabit tut. Yalnız $5y$ değişir.
+Q2 $f=x^2y$ at $(2,3)$. What is $\partial f/\partial x$? ¦ $f=x^2y$, nokta $(2,3)$. $\partial f/\partial x$ kaçtır? => 12 => $2xy=2\times2\times3=12$. ¦ $2xy=2\times2\times3=12$.
+Q3 $V=\tfrac12k(x^2+y^2)$ with $k=4$. How strong is the force at $(3,4)$? ¦ $V=\tfrac12k(x^2+y^2)$, $k=4$. $(3,4)$ noktasında kuvvetin büyüklüğü kaçtır? => 20 => $\nabla V=k(x,y)=(12,16)$, length $20$. ¦ $\nabla V=k(x,y)=(12,16)$, uzunluğu $20$.
+V Along a line of equal height, the gradient ¦ Eşit yükseklik çizgisi boyunca gradyan => stands at a right angle to it ¦ çizgiye diktir // points along it ¦ çizgi boyuncadır // is zero ¦ sıfırdır => No gain along the line means the dot product is zero. ¦ Çizgi boyunca kazanç yoksa skaler çarpım sıfırdır.
+V $\nabla f=0$ at a point. It can be ¦ Bir noktada $\nabla f=0$. Burası ne olabilir? => a top, a bottom or a saddle ¦ zirve, dip ya da eyer // only a top ¦ yalnız zirve // only a place where f is zero ¦ yalnız f’nin sıfır olduğu yer => Flat in every direction says nothing yet about up or down. ¦ Her yönde düz olmak, yukarı ya da aşağı hakkında bir şey söylemez.
+N $f=x^2+y^2$ at $(1,2)$. What is $\partial f/\partial y$? ¦ $f=x^2+y^2$, nokta $(1,2)$. $\partial f/\partial y$ kaçtır? => 4 => $2y=4$. ¦ $2y=4$.
+@lesson math-6.2
+T A curve from its slopes ¦ Eğimlerinden bir eğri
+S Know a function and all its slopes at one place, and you can rebuild it nearby. This is how physics makes hard things simple. ¦ Bir fonksiyonu ve bütün eğimlerini tek bir yerde bilirsen çevresini yeniden kurabilirsin. Fizik zor şeyleri böyle kolaylaştırır.
+< math-3.2 First and second slopes: direction and bend. ¦ Birinci ve ikinci eğim: yön ve bükülme.
+< math-3.3 The function e, whose slope is itself. ¦ Eğimi kendisi olan e fonksiyonu.
+P You sit in a train with closed curtains. You know where you are, how fast you go, and how strongly you speed up. For the next minute you can say where the train will be. Taylor’s idea is just this, with more and more slopes. ¦ Perdeleri kapalı bir trendesin. Nerede olduğunu, hızını ve ne kadar hızlandığını biliyorsun. Önümüzdeki dakika trenin nerede olacağını söyleyebilirsin. Taylor’ın fikri tam da budur, giderek daha çok eğimle.
+F
+M f(x)=f(0)+f'(0)\,x+\tfrac12f''(0)\,x^2+\tfrac16f'''(0)\,x^3+\dots
+Y The value, plus slope times way, plus half the bend times way squared, and so on. ¦ Değer, artı eğim çarpı yol, artı bükülmenin yarısı çarpı yolun karesi, böyle devam eder.
+W f(0) ; the value where you stand ¦ durduğun yerdeki değer
+W f'(0) ; the slope there ¦ oradaki eğim
+W f''(0) ; the bend there ¦ oradaki bükülme
+G f(x) | = | f(0) | + | f'(0)\,x | + | \tfrac12f''(0)\,x^2
+L fourier s=tr n=3
+R Where the one half and one sixth come from ¦ Yarım ve altıda bir nereden gelir
+- f=a+bx+cx^2+dx^3+\dots ## Assume it can be written with powers. We look for the numbers. ¦ Kuvvetlerle yazılabildiğini varsay. Sayıları arıyoruz.
+- f(0)=a,\quad f'(0)=b ## Put in $x=0$: every term with an x falls silent. ¦ $x=0$ koy: içinde x olan her terim susar.
+- f''(0)=2c,\quad f'''(0)=6d ## Each derivative brings down a power: 2, then 3 times 2. Divide by them again. ¦ Her türev bir kuvveti aşağı indirir: 2, sonra 3 çarpı 2. Geri bölersin.
+P Three results are worth gold: $e^x=1+x+\tfrac12x^2+\dots$, $\sin x=x-\tfrac16x^3+\dots$ and $\cos x=1-\tfrac12x^2+\dots$ For small x, keep the first two pieces and forget the rest. ¦ Üç sonuç altın değerindedir: $e^x=1+x+\tfrac12x^2+\dots$, $\sin x=x-\tfrac16x^3+\dots$ ve $\cos x=1-\tfrac12x^2+\dots$ Küçük x için ilk iki parçayı tut, gerisini unut.
+E Einstein becomes Newton ¦ Einstein Newton’a dönüşür
+- $\gamma=1/\sqrt{1-v^2/c^2}$. Call $u=v^2/c^2$. The slope of $(1-u)^{-1/2}$ at $u=0$ is $\ans{0.5}$. ¦ $\gamma=1/\sqrt{1-v^2/c^2}$. $u=v^2/c^2$ de. $(1-u)^{-1/2}$’nin $u=0$’daki eğimi $\ans{0.5}$.
+- So $mc^2\gamma\approx mc^2+\tfrac12mv^2$. The old energy of motion was the second piece all along. ¦ Demek ki $mc^2\gamma\approx mc^2+\tfrac12mv^2$. Eski hareket enerjisi hep ikinci parçaydı.
+Ki <b>Where, how fast, how bent.</b> Each further word makes the forecast reach further. ¦ <b>Nerede, ne hızla, ne kadar bükük.</b> Her yeni kelime tahmini biraz daha uzağa taşır.
+Kr Forgot the $\tfrac12$? Differentiate $x^2$ twice: you get 2, and it must cancel. ¦ $\tfrac12$’yi unuttun mu? $x^2$’nin iki kez türevini al: 2 çıkar ve götürülmesi gerekir.
+I Near a point every smooth function is a line, and a little further away a parabola. ¦ Bir noktanın yakınında her düzgün fonksiyon bir doğrudur, biraz daha uzağında bir parabol.
+X The short form is good only for small x. $\sin x\approx x$ at 0.1 is excellent, at 3 it is nonsense. ¦ Kısa biçim yalnız küçük x için iyidir. $\sin x\approx x$, 0,1’de çok iyi, 3’te saçmadır.
+= The bottom of any valley is a parabola. That is why the spring appears everywhere in physics. ¦ Her vadinin dibi bir paraboldür. Yay bu yüzden fizikte her yerde karşına çıkar.
+> adv-1.1 The same trick for energies: perturbation theory. ¦ Aynı numara enerjiler için: pertürbasyon kuramı.
+Q1 Use $\sin x\approx x$. What is $\sin0.02$? ¦ $\sin x\approx x$ kullan. $\sin0.02$ kaçtır? => 0.02 => The next piece is $x^3/6$, a millionth. ¦ Sonraki parça $x^3/6$, milyonda bir kadardır.
+Q2 $e^{0.1}$ with three pieces? ¦ Üç parçayla $e^{0.1}$? => 1.105 => $1+0.1+0.005=1.105$. ¦ $1+0.1+0.005=1.105$.
+Q3 $\cos0.2$ with two pieces? ¦ İki parçayla $\cos0.2$? => 0.98 => $1-0.02=0.98$. ¦ $1-0.02=0.98$.
+V Near the bottom of a valley, $V(x)$ is well described by ¦ Bir vadinin dibine yakın $V(x)$ en iyi nasıl anlatılır? => $V_0+\tfrac12V''x^2$ ¦ $V_0+\tfrac12V''x^2$ // $V_0+V'x$ ¦ $V_0+V'x$ // $V_0e^x$ ¦ $V_0e^x$ => At the bottom the slope is zero, so the bend is the first thing left. ¦ Dipte eğim sıfırdır; geriye ilk olarak bükülme kalır.
+V Why does $\cos x$ have only even powers? ¦ $\cos x$’te neden yalnız çift kuvvetler var? => it is the same left and right of zero ¦ sıfırın solunda ve sağında aynıdır // it is never negative ¦ hiç eksi olmaz // its slope is always zero ¦ eğimi hep sıfırdır => Odd powers change sign with x. A mirror-like function cannot have them. ¦ Tek kuvvetler x ile işaret değiştirir. Ayna simetrisi olan bir fonksiyonda bulunamazlar.
+N $\sqrt{1+x}\approx1+cx$ for small x. What is c? ¦ Küçük x için $\sqrt{1+x}\approx1+cx$. c kaçtır? => 0.5 => The slope of the root at 1 is one half. ¦ Karekökün 1’deki eğimi yarımdır.
+@lesson math-6.3
+T Every repeating shape is a sum of waves ¦ Tekrarlanan her şekil bir dalga toplamıdır
+S A square, a saw, the sound of a violin: each has a recipe of pure waves. ¦ Kare, testere, keman sesi: hepsinin saf dalgalardan bir tarifi vardır.
+< math-2.3 Waves add. Now many of them at once. ¦ Dalgalar toplanır. Şimdi birçoğu birden.
+< math-5.1 The dot product: how much of one arrow lies in another. ¦ Skaler çarpım: bir okun ne kadarı ötekinin içinde.
+P A piano and a violin play the same note, and you hear the difference. Both make the same basic wave, but each adds its own amounts of double, triple and higher speed. The list of these amounts is the colour of the sound. ¦ Piyano ve keman aynı notayı çalar, yine de farkı duyarsın. İkisi de aynı temel dalgayı üretir, ama her biri iki, üç ve daha çok kat hızlı dalgalardan kendi miktarını ekler. Bu miktarların listesi sesin rengidir.
+F
+M f(x)=\sum_{n=1}^{\infty}b_n\sin(nx),\qquad b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin(nx)\,dx
+Y f is a sum of waves. To find one amount, multiply by that wave and take the area. ¦ f bir dalga toplamıdır. Bir miktarı bulmak için o dalgayla çarp ve alanı al.
+W b_n ; how much of the wave with n humps is in the shape ¦ n kat hızlı dalgadan şekilde ne kadar var
+W \sin(nx) ; the pure wave number n ¦ n numaralı saf dalga
+L fourier s=sq n=5
+R Why multiplying picks out one wave ¦ Çarpmak neden tek dalgayı seçer
+- \int_{-\pi}^{\pi}\sin(nx)\sin(mx)\,dx=0\quad(n\ne m) ## Two different waves agree as often as they disagree. Like two arrows at a right angle. ¦ İki farklı dalga ne kadar uyuşursa o kadar uyuşmaz. Dik açıdaki iki ok gibi.
+- \int_{-\pi}^{\pi}\sin^2(nx)\,dx=\pi ## A wave agrees with itself everywhere. The average of $\sin^2$ is one half, over a length of $2\pi$. ¦ Bir dalga kendisiyle her yerde uyuşur. $\sin^2$’nin ortalaması yarımdır, uzunluk $2\pi$.
+- \int f\sin(nx)\,dx=\pi\,b_n ## So of the whole sum only one term survives. Divide by $\pi$. ¦ Bütün toplamdan yalnız bir terim kalır. $\pi$’ye böl.
+E The square wave ¦ Kare dalga
+- $f=1$ on the right half and $-1$ on the left. $b_n=\frac{4}{\pi n}$ for odd n. So $b_1=\ans{1.273}$. ¦ $f$ sağ yarıda $1$, solda $-1$. Tek n için $b_n=\frac{4}{\pi n}$. Buradan $b_1=\ans{1.273}$.
+- $b_3=\frac{4}{3\pi}=\ans{0.424}$, and $b_2=0$. ¦ $b_3=\frac{4}{3\pi}=\ans{0.424}$, $b_2=0$.
+Ki A <b>cocktail</b>: any drink is a list of amounts. The dot product is the tongue that tastes one ingredient. ¦ Bir <b>kokteyl</b>: her içki bir miktarlar listesidir. Skaler çarpım, tek bir malzemenin tadını alan dildir.
+Kl Sharp corners need many waves: jump → $1/n$, kink → $1/n^2$. ¦ Keskin yerler çok dalga ister: sıçrama → $1/n$, köşe → $1/n^2$.
+I Pure waves are like axes at right angles. The amounts are the shadows of f on them. ¦ Saf dalgalar dik eksenler gibidir. Miktarlar, f’nin onların üzerindeki gölgeleridir.
+X At a jump the sum always overshoots by about 9%, however many waves you take. The overshoot only gets narrower. ¦ Bir sıçramada toplam, kaç dalga alırsan al yaklaşık %9 taşar. Taşma yalnızca daralır.
+= A state in a box is exactly such a sum, and $|b_n|^2$ becomes the chance to measure level n. ¦ Kutudaki bir durum tam olarak böyle bir toplamdır; $|b_n|^2$ de n düzeyini ölçme olasılığı olur.
+> qm-2.3 Mixtures of states use the same idea. ¦ Durumların karışımı aynı fikri kullanır.
+Q1 What is $b_5$ of the square wave? ¦ Kare dalganın $b_5$’i kaçtır? => 0.255 => $4/(5\pi)=0.255$. ¦ $4/(5\pi)=0.255$.
+Q2 $f=3\sin x-2\sin4x$. What is $b_4$? ¦ $f=3\sin x-2\sin4x$. $b_4$ kaçtır? => -2 => Read it off: the recipe is already written down. ¦ Doğrudan oku: tarif zaten yazılı.
+Q3 By which factor is $b_9$ of a triangle wave smaller than $b_3$ (kink: $1/n^2$)? ¦ Üçgen dalgada $b_9$, $b_3$’ten kaç kat küçüktür (köşe: $1/n^2$)? => 9 => $(9/3)^2=9$. ¦ $(9/3)^2=9$.
+V Why are all $b_n$ with even n zero for the square wave? ¦ Kare dalgada çift n’li bütün $b_n$ neden sıfırdır? => its left and right quarters are mirror images, even waves are not ¦ yarısının sol ve sağı ayna görüntüsüdür, çift dalgalarınki değildir // even waves are too weak ¦ çift dalgalar çok zayıftır // the square has no even sides ¦ karenin çift kenarı yoktur => What fits badly on one half cancels against the other. ¦ Yarının bir tarafında uyan, öteki tarafında götürülür.
+V Two waves $\sin2x$ and $\sin3x$ are “at a right angle” means ¦ $\sin2x$ ile $\sin3x$ “dik açıda” demek => the area under their product is zero ¦ çarpımlarının altındaki alan sıfırdır // they cross at 90° ¦ 90° ile kesişirler // one is the slope of the other ¦ biri ötekinin eğimidir => It is the dot product, with a sum over all places. ¦ Bu, bütün yerler üzerinden toplanan skaler çarpımdır.
+N $f=\sin x+\tfrac13\sin3x$. How many pure waves are in it? ¦ $f=\sin x+\tfrac13\sin3x$. İçinde kaç saf dalga var? => 2 => Two terms, two ingredients. ¦ İki terim, iki malzeme.
+@lesson math-6.4
+T From place to waves and back ¦ Yerden dalgalara ve geri
+S Shapes that never repeat need all waves, not only whole numbers. The recipe becomes a function of its own. ¦ Hiç tekrarlanmayan şekiller yalnız tam sayılı değil, bütün dalgaları ister. Tarifin kendisi bir fonksiyon olur.
+< math-6.3 A sum over whole numbers. The numbers now flow together. ¦ Tam sayılar üzerinden bir toplam. Sayılar artık birbirine karışıyor.
+< qm-2.4 Narrow in place, wide in momentum. Here is the machine behind it. ¦ Yerde dar, momentumda geniş. Arkasındaki makine burada.
+P A clap is over in a moment. Which note is it? All of them, a little. A long hum is one note, but it has no moment. Between the two sits a law that no engineer can cheat. ¦ Bir alkış anında biter. Hangi notadır? Hepsi, birazcık. Uzun bir uğultu tek notadır ama belli bir anı yoktur. İkisinin arasında hiçbir mühendisin aldatamayacağı bir yasa durur.
+F
+M \tilde\psi(k)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\psi(x)\,e^{-ikx}\,dx
+Y Psi tilde of k says how much of the wave k is in psi. ¦ Psi tilde k, psi’nin içinde k dalgasından ne kadar olduğunu söyler.
+W \psi(x) ; the shape, told by place ¦ şekil, yere göre anlatılmış
+W \tilde\psi(k) ; the same shape, told by waves ¦ aynı şekil, dalgalara göre anlatılmış
+W e^{-ikx} ; the wave we compare with, turned back ¦ karşılaştırdığımız dalga, geri çevrilmiş
+G \tilde\psi(k) | = | \frac{1}{\sqrt{2\pi}} | \int | \psi(x) | e^{-ikx} | dx
+L corkscrew kind=p s=0.4 k=2
+R Width times width ¦ Genişlik çarpı genişlik
+- \psi=e^{-x^2/4s^2} ## Take a bell of width s, the friendliest shape. ¦ s genişliğinde bir çan al, en dost şekil.
+- \tilde\psi\propto e^{-s^2k^2} ## Complete the square in the exponent: a bell again, but with s upstairs. ¦ Üsteki kareyi tamamla: yine bir çan, ama s bu kez yukarıda.
+- \Delta x=s,\quad\Delta k=\frac{1}{2s} ## Read the widths off the two squares $|\psi|^2$ and $|\tilde\psi|^2$. ¦ Genişlikleri $|\psi|^2$ ve $|\tilde\psi|^2$’den oku.
+- \Delta x\,\Delta k=\tfrac12 ## No s left. With $p=\hbar k$ this is Heisenberg’s limit, and the bell reaches it exactly. ¦ s kalmadı. $p=\hbar k$ ile bu Heisenberg’in sınırıdır ve çan ona tam ulaşır.
+E A short laser flash ¦ Kısa bir lazer çakması
+- A flash has $\Delta t=2$ fs. Then $\Delta\omega\ge\frac{1}{2\Delta t}=\ans{0.25}$ per fs. ¦ Bir çakmada $\Delta t=2$ fs. O hâlde $\Delta\omega\ge\frac{1}{2\Delta t}=\ans{0.25}$ 1/fs.
+- In energy: $\hbar\Delta\omega=0.658\times0.25=\ans{0.165}$ eV. Such a flash cannot have one pure colour. ¦ Enerji olarak: $\hbar\Delta\omega=0.658\times0.25=\ans{0.165}$ eV. Böyle bir çakmanın tek saf rengi olamaz.
+Ki <b>Clap and hum.</b> Clap: sharp in time, all notes. Hum: one note, no time. ¦ <b>Alkış ve uğultu.</b> Alkış: zamanda keskin, bütün notalar. Uğultu: tek nota, zamanı yok.
+Kr Squeeze one side, the other swells. The product stays above one half. ¦ Bir tarafı sık, öteki şişer. Çarpım yarımın üstünde kalır.
+I Place and momentum are two languages for one state. The Fourier transform is the dictionary. ¦ Yer ve momentum tek bir durumun iki dilidir. Fourier dönüşümü sözlüktür.
+X $\tilde\psi$ is not a second wave somewhere in space. It is the same state, described in another way. ¦ $\tilde\psi$ uzayda ikinci bir dalga değildir. Aynı durumun başka türlü anlatımıdır.
+= Pictures from an MRI scanner are measured as waves and turned into places by this very integral. ¦ MR cihazının görüntüleri dalga olarak ölçülür ve tam bu integralle yere çevrilir.
+> math-6.5 What is the shape with all waves in equal amounts? ¦ Bütün dalgaların eşit miktarda olduğu şekil nedir?
+Q1 A bell has $\Delta x=0.25$. What is $\Delta k$? ¦ Bir çanın $\Delta x$’i $0.25$. $\Delta k$ kaçtır? => 2 => $1/(2\times0.25)=2$. ¦ $1/(2\times0.25)=2$.
+Q2 You make a packet four times narrower. By which factor does $\Delta k$ grow? ¦ Paketi dört kat daraltırsan $\Delta k$ kaç kat büyür? => 4 => The product stays. ¦ Çarpım aynı kalır.
+Q3 $\Delta x=0.1$ nm. Smallest $\Delta p$ in units of $\hbar$ per nm? ¦ $\Delta x=0.1$ nm. En küçük $\Delta p$ kaç $\hbar$/nm’dir? => 5 => $1/(2\times0.1)=5$. ¦ $1/(2\times0.1)=5$.
+V $\tilde\psi(k)$ has one sharp peak. Then $\psi(x)$ is ¦ $\tilde\psi(k)$’de tek bir keskin tepe var. $\psi(x)$ nasıldır? => a very long, even wave ¦ çok uzun, düzgün bir dalga // one sharp peak too ¦ o da tek keskin tepe // zero everywhere ¦ her yerde sıfır => One wavelength means no special place. ¦ Tek dalga boyu, belli bir yer yok demektir.
+V $|\tilde\psi(k)|^2$ tells you ¦ $|\tilde\psi(k)|^2$ ne söyler? => how likely each momentum is ¦ her momentumun ne kadar olası olduğunu // where the particle is ¦ parçacığın nerede olduğunu // how much energy the field has ¦ alanın enerjisini => It is Born’s rule in the other language. ¦ Born kuralının öteki dildeki hâlidir.
+N A tone lasts long enough for $\Delta t=0.1$ s. Smallest $\Delta\omega$, per second? ¦ Bir ton $\Delta t=0.1$ s sürüyor. En küçük $\Delta\omega$ kaç 1/s’dir? => 5 => $1/(2\times0.1)$. ¦ $1/(2\times0.1)$.
+@lesson math-6.5
+T The needle: delta function ¦ İğne: delta fonksiyonu
+S Infinitely thin, infinitely high, area one. A strange thing that makes calculations short. ¦ Sonsuz ince, sonsuz yüksek, alanı bir. Hesapları kısaltan tuhaf bir şey.
+< math-5.5 Density: what counts is the area. ¦ Yoğunluk: sayılan alandır.
+< math-6.4 All waves in equal amounts give one needle. ¦ Bütün dalgalar eşit miktarda olunca tek bir iğne çıkar.
+P Where is the mass of a tiny lead ball? “At this point”, we say. But a density at one point must be endless to give a mass. Dirac did not worry. He invented a needle and gave it one rule: its area is one. ¦ Minik bir kurşun bilyenin kütlesi nerede? “Şu noktada” deriz. Ama tek noktada kütle verebilmesi için yoğunluğun sonsuz olması gerekir. Dirac tasalanmadı. Bir iğne icat etti ve ona tek kural verdi: alanı birdir.
+F
+M \int_{-\infty}^{\infty}f(x)\,\delta(x-a)\,dx=f(a)
+Y The needle at a picks out the value of f at a. ¦ a’daki iğne, f’nin a’daki değerini çekip alır.
+W \delta(x-a) ; the needle that stands at a ¦ a’da duran iğne ; 1/length ¦ 1/uzunluk
+W f(a) ; the only value it sees ¦ gördüğü tek değer
+G \int | f(x) | \delta(x-a) | dx | = | f(a)
+L corkscrew kind=p s=0.3 k=0
+R Why it picks one value ¦ Neden tek bir değer seçer
+- \delta_\epsilon(x)=\frac1\epsilon\text{ for }|x|<\frac\epsilon2 ## Start with a real box: width $\epsilon$, height $1/\epsilon$, area 1. ¦ Gerçek bir kutuyla başla: genişlik $\epsilon$, yükseklik $1/\epsilon$, alan 1.
+- \int f\,\delta_\epsilon\,dx=\text{average of }f ## The box takes the average of f over its small width. ¦ Kutu, f’nin küçük genişliği üzerindeki ortalamasını alır.
+- \epsilon\to0:\ \text{average}\to f(0) ## The smaller the box, the closer the average comes to the value itself. ¦ Kutu küçüldükçe ortalama, değerin kendisine yaklaşır.
+E Two needles ¦ İki iğne
+- $\int x^2\,\delta(x-3)\,dx=\ans{9}$. ¦ $\int x^2\,\delta(x-3)\,dx=\ans{9}$.
+- $\int x^2\,\delta(2x-6)\,dx$: the needle in $2x$ is half as wide, so half the area: $\ans{4.5}$. ¦ $\int x^2\,\delta(2x-6)\,dx$: $2x$ içindeki iğne yarı genişliktedir, alanı da yarı: $\ans{4.5}$.
+Ki A <b>pin on a map</b>. It says nothing about the land, except the value where it stands. ¦ <b>Haritaya batırılmış bir iğne</b>. Durduğu yerdeki değer dışında arazi hakkında bir şey söylemez.
+Kf $\int e^{ikx}dk=2\pi\,\delta(x)$: all waves together agree at one point only. ¦ $\int e^{ikx}dk=2\pi\,\delta(x)$: bütün dalgalar yalnız tek noktada uyuşur.
+I The needle is a rule for integrals, not a function you can draw. Area one, no width. ¦ İğne, çizilebilecek bir fonksiyon değil, integraller için bir kuraldır. Alanı bir, genişliği yok.
+X $\delta(x)$ is not “infinite at zero” and nothing more. Twice a needle is also infinite there, but its area is two. ¦ $\delta(x)$ yalnızca “sıfırda sonsuz” değildir. İki iğne de orada sonsuzdur, ama alanı ikidir.
+= A state with an exact place would be a needle. Its momentum is completely open, so no real particle ever has one. ¦ Kesin yeri olan bir durum iğne olurdu. Momentumu tamamen açık olurdu; bu yüzden gerçek hiçbir parçacık böyle değildir.
+> qm-6.7 A needle as a trap: the shortest well there is. ¦ Tuzak olarak iğne: mümkün olan en kısa kuyu.
+Q1 $\int\cos x\,\delta(x)\,dx=$ ? ¦ $\int\cos x\,\delta(x)\,dx=$ ? => 1 => $\cos0=1$. ¦ $\cos0=1$.
+Q2 $\int_0^5x\,\delta(x-7)\,dx=$ ? ¦ $\int_0^5x\,\delta(x-7)\,dx=$ ? => 0 => The needle stands outside the range. ¦ İğne aralığın dışındadır.
+Q3 $\int e^{x}\,\delta(3x)\,dx=$ ? ¦ $\int e^{x}\,\delta(3x)\,dx=$ ? => 0.3333 => The value 1, divided by 3 for the thinner needle. ¦ Değer 1; incelen iğne için 3’e bölünür.
+V The unit of $\delta(x)$ for x in metres is ¦ x metre ise $\delta(x)$’in birimi nedir? => 1/metre ¦ 1/metre // metre ¦ metre // none ¦ birimsiz => Times $dx$ it must give the pure number one. ¦ $dx$ ile çarpılınca saf bir sayı, 1 vermelidir.
+V Which waves are in a needle? ¦ Bir iğnede hangi dalgalar vardır? => all of them, equally strong ¦ hepsi, eşit güçte // only very short ones ¦ yalnız çok kısalar // only one ¦ yalnız biri => The sharpest place needs the widest recipe. ¦ En keskin yer en geniş tarifi ister.
+N $\int(x+1)\,\delta(x-4)\,dx=$ ? ¦ $\int(x+1)\,\delta(x-4)\,dx=$ ? => 5 => Put in 4. ¦ 4’ü koy.
+@lesson math-6.6
+T Functions are arrows ¦ Fonksiyonlar oktur
+S A function is a list of numbers, one for every place. So everything you know about arrows works for ψ. ¦ Fonksiyon, her yer için bir sayı olan bir listedir. Oklar hakkında bildiğin her şey ψ için de geçerlidir.
+< math-5.1 Dot product and length of arrows. ¦ Okların skaler çarpımı ve uzunluğu.
+< math-6.3 Waves at right angles to each other. ¦ Birbirine dik dalgalar.
+P Write an arrow as a list: $(3,1,4)$. Now make the list longer, with one number for every tenth of a millimetre along a line. You have drawn a curve. The jump from arrow to function is only a longer list. ¦ Bir oku liste olarak yaz: $(3,1,4)$. Şimdi listeyi uzat, bir çizginin her onda bir milimetresi için bir sayı koy. Bir eğri çizmiş oldun. Oktan fonksiyona geçmek yalnızca daha uzun bir listedir.
+F
+M \langle\phi|\psi\rangle=\int\phi^*(x)\,\psi(x)\,dx,\qquad\sum_n|n\rangle\langle n|=1
+Y The overlap of phi and psi is the sum of all products. And all shadows together give the whole back. ¦ Phi ile psi’nin örtüşmesi bütün çarpımların toplamıdır. Bütün gölgeler birlikte tümü geri verir.
+W \langle\phi|\psi\rangle ; the dot product of two states ¦ iki durumun skaler çarpımı
+W |n\rangle\langle n| ; the machine that casts the shadow on axis n ¦ n ekseni üzerine gölge düşüren makine
+G \langle\phi|\psi\rangle | = | \int | \phi^* | \psi | dx
+L matrix m=3 a=30
+R Rebuild a state from its shadows ¦ Bir durumu gölgelerinden yeniden kur
+- |\psi\rangle=\sum_nc_n|n\rangle ## Any state is a sum along axes at right angles, if there are enough axes. ¦ Yeterince eksen varsa her durum dik eksenler boyunca bir toplamdır.
+- \langle m|\psi\rangle=c_m ## Dot with one axis: all others are at a right angle and vanish. ¦ Bir eksenle çarp: ötekilerin hepsi diktir ve kaybolur.
+- |\psi\rangle=\sum_n|n\rangle\langle n|\psi\rangle ## Put the result back. The part in front of $|\psi\rangle$ does nothing, so it is the number one in disguise. ¦ Sonucu geri koy. $|\psi\rangle$’nin önündeki kısım hiçbir şey yapmaz; kılık değiştirmiş bir sayısıdır.
+P This disguised one is the most used trick of quantum mechanics. Slip it in wherever you like, and a hard expression falls into a list of easy ones. ¦ Kılık değiştirmiş bu bir, kuantum mekaniğinin en çok kullanılan numarasıdır. İstediğin yere sok; zor bir ifade kolayların listesine ayrılır.
+E Length and shadow ¦ Uzunluk ve gölge
+- $|\psi\rangle=3|1\rangle+4i|2\rangle$. The length is $\sqrt{9+16}=\ans{5}$. ¦ $|\psi\rangle=3|1\rangle+4i|2\rangle$. Uzunluk $\sqrt{9+16}=\ans{5}$.
+- After scaling to one, the chance for 2 is $|4i/5|^2=\ans{0.64}$. ¦ Bire ölçeklenince 2’nin olasılığı $|4i/5|^2=\ans{0.64}$.
+Ki A curve is an <b>arrow with endless many fingers</b>, one on every place. ¦ Eğri, her yere bir parmak koyan <b>sonsuz parmaklı bir oktur</b>.
+Kl Bra-ket: ⟨left| is starred, |right⟩ is not. ¦ Bra-ket: ⟨sol| yıldızlıdır, |sağ⟩ değildir.
+I States are arrows in a space with very many axes. Places, momenta and energies are just different sets of axes. ¦ Durumlar, çok eksenli bir uzayda oklardır. Yer, momentum ve enerji yalnızca farklı eksen takımlarıdır.
+X $\langle\phi|\psi\rangle$ and $\langle\psi|\phi\rangle$ are not the same. They are conjugates of each other. ¦ $\langle\phi|\psi\rangle$ ile $\langle\psi|\phi\rangle$ aynı değildir. Birbirinin eşleniğidirler.
+= Changing the axes is all that a “basis change” means, from the qubit to the hydrogen atom. ¦ Kübitten hidrojen atomuna kadar “baz değiştirmek”, eksenleri değiştirmekten başka bir şey değildir.
+> math-6.8 Machines that act on such arrows. ¦ Bu oklara etki eden makineler.
+Q1 $|\psi\rangle=0.6|1\rangle+c|2\rangle$ has length one. What is $|c|$? ¦ $|\psi\rangle=0.6|1\rangle+c|2\rangle$ uzunluğu bir. $|c|$ kaçtır? => 0.8 => $1-0.36=0.64$. ¦ $1-0.36=0.64$.
+Q2 $\langle1|\psi\rangle=0.5$. What is the chance to find state 1? ¦ $\langle1|\psi\rangle=0.5$. 1 durumunu bulma olasılığı nedir? => 0.25 => Square it. ¦ Karesini al.
+Q3 $|a\rangle=|1\rangle+|2\rangle$, $|b\rangle=|1\rangle-|2\rangle$. What is $\langle a|b\rangle$? ¦ $|a\rangle=|1\rangle+|2\rangle$, $|b\rangle=|1\rangle-|2\rangle$. $\langle a|b\rangle$ kaçtır? => 0 => $1-1=0$: right angle. ¦ $1-1=0$: dik açı.
+V $\sum_n|n\rangle\langle n|$ equals 1 only if ¦ $\sum_n|n\rangle\langle n|$ ne zaman 1’e eşittir? => the axes reach every state ¦ eksenler her duruma ulaşıyorsa // the energies are equal ¦ enerjiler eşitse // there are two axes ¦ iki eksen varsa => One axis too few, and a part of ψ is lost. ¦ Bir eksen eksik olursa ψ’nin bir parçası kaybolur.
+V $\langle\phi|\psi\rangle=0$ means ¦ $\langle\phi|\psi\rangle=0$ ne demek? => a particle in ψ is never found in φ ¦ ψ’deki parçacık φ’de hiç bulunmaz // the two are equal ¦ ikisi eşittir // one of them is zero ¦ biri sıfırdır => Right angle: zero shadow, zero chance. ¦ Dik açı: gölge yok, olasılık yok.
+N The length squared of $|1\rangle+2|2\rangle$? ¦ $|1\rangle+2|2\rangle$’nin uzunluğunun karesi? => 5 => $1+4$. ¦ $1+4$.
+@lesson math-6.7
+T Waves on a ball: the Laplacian ¦ Topun üstünde dalga: Laplasyen
+S The bend in all directions at once, and how to write it for things that are round. ¦ Bütün yönlerdeki bükülme bir arada ve yuvarlak şeyler için nasıl yazılacağı.
+< math-6.1 One slope for every direction. ¦ Her yön için bir eğim.
+< math-3.2 The bend of a curve. ¦ Bir eğrinin bükülmesi.
+P Is this place higher or lower than its surroundings? For a curve the second slope answers. For a landscape, ask along every direction and add. The result has a name, Laplacian, and nearly every law of physics contains it. ¦ Bu yer çevresinden yüksek mi, alçak mı? Eğride cevabı ikinci eğim verir. Arazide her yön için sor ve topla. Sonucun adı Laplasyen; hemen her fizik yasasında geçer.
+F
+M \nabla^2f=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}+\frac{\partial^2f}{\partial z^2}
+Y Del squared f: the bends along x, y and z, added. ¦ Nabla kare f: x, y ve z boyunca bükülmelerin toplamı.
+W \nabla^2f ; how much f lies below the average around it ¦ f’nin çevresindeki ortalamanın ne kadar altında olduğu ; f/length² ¦ f/uzunluk²
+G \nabla^2f | = | \frac{\partial^2f}{\partial x^2} | + | \frac{\partial^2f}{\partial y^2} | + | \frac{\partial^2f}{\partial z^2}
+L sphere th=55 ph=40
+P Atoms are round, so we count with $r,\theta,\varphi$. The price is a longer formula, and the gain is huge: it falls apart into a part for the distance and a part for the direction. ¦ Atomlar yuvarlaktır, bu yüzden $r,\theta,\varphi$ ile sayarız. Bedeli daha uzun bir formüldür, kazancı büyüktür: uzaklık için bir kısma, yön için bir kısma ayrılır.
+R The distance part, for a round f(r) ¦ Yuvarlak f(r) için uzaklık kısmı
+- \text{flow}=4\pi r^2\,f'(r) ## Think of f as a temperature. Through a ball of radius r flows its slope times the surface. ¦ f’yi sıcaklık gibi düşün. r yarıçaplı kürenin yüzeyinden eğim çarpı yüzey kadar akar.
+- \nabla^2f=\frac{1}{4\pi r^2}\frac{d}{dr}\left(4\pi r^2f'\right) ## The Laplacian is what flows out more than in, per volume. ¦ Laplasyen, hacim başına, girenden fazla çıkan miktardır.
+- \nabla^2f=\frac1r\frac{d^2}{dr^2}(r\,f) ## Work out the derivative and compare. This short form makes the hydrogen atom one-dimensional. ¦ Türevi al ve karşılaştır. Bu kısa biçim hidrojen atomunu tek boyuta indirir.
+E Two quick ones ¦ İki hızlı örnek
+- $f=x^2+y^2+z^2$: the Laplacian is $2+2+2=\ans{6}$ everywhere. ¦ $f=x^2+y^2+z^2$: Laplasyen her yerde $2+2+2=\ans{6}$.
+- $f=1/r$: here $r\,f=1$, whose second slope is $\ans{0}$. The potential of a charge has no bend in empty space. ¦ $f=1/r$: burada $r\,f=1$, ikinci eğimi $\ans{0}$. Bir yükün potansiyeli boş uzayda bükülmez.
+Ki The Laplacian is <b>envy</b>: how much better off my neighbours are than I. ¦ Laplasyen <b>kıskançlıktır</b>: komşularım benden ne kadar iyi durumda.
+Kr Volume of a small step: $r^2\sin\theta\,dr\,d\theta\,d\varphi$. At the pole $\sin\theta=0$: no room there. ¦ Küçük adımın hacmi: $r^2\sin\theta\,dr\,d\theta\,d\varphi$. Kutupta $\sin\theta=0$: orada yer yoktur.
+I $\nabla^2$ compares a point with its surroundings. For round problems use $\frac1r(rf)''$. ¦ $\nabla^2$ bir noktayı çevresiyle karşılaştırır. Yuvarlak problemlerde $\frac1r(rf)''$ kullan.
+X In round coordinates $\nabla^2f$ is not just $f''(r)$. The surface grows with r, and that must be counted. ¦ Yuvarlak koordinatlarda $\nabla^2f$ yalnızca $f''(r)$ değildir. Yüzey r ile büyür, bu hesaba katılmalıdır.
+> dyn-2.2 The direction part and its notes: spherical harmonics. ¦ Yön kısmı ve notaları: küresel harmonikler.
+Q1 $f=x^2-y^2$. What is $\nabla^2f$? ¦ $f=x^2-y^2$. $\nabla^2f$ kaçtır? => 0 => $2-2=0$: a saddle. ¦ $2-2=0$: bir eyer.
+Q2 $f=r^2$ in three dimensions, by the short form? ¦ Üç boyutta $f=r^2$, kısa biçimle? => 6 => $\frac1r(r^3)''=\frac{6r}{r}=6$. ¦ $\frac1r(r^3)''=\frac{6r}{r}=6$.
+Q3 $\psi=\sin x\,\sin2y\,\sin3z$. $\nabla^2\psi=-c\,\psi$. What is c? ¦ $\psi=\sin x\,\sin2y\,\sin3z$. $\nabla^2\psi=-c\,\psi$. c kaçtır? => 14 => $1+4+9$. ¦ $1+4+9$.
+V At a warm spot of a plate, $\nabla^2T$ is ¦ Bir levhanın sıcak noktasında $\nabla^2T$ => negative: the neighbours are colder ¦ eksidir: komşular daha soğuktur // positive ¦ artıdır // always zero ¦ hep sıfırdır => And so the spot cools: heat follows the Laplacian. ¦ Bu yüzden nokta soğur: ısı Laplasyeni izler.
+V Why does $\sin\theta$ stand in $dV$? ¦ $dV$’de neden $\sin\theta$ var? => circles around the axis shrink towards the poles ¦ eksen çevresindeki çemberler kutuplara doğru küçülür // the ball is flattened ¦ küre basıktır // to make the volume positive ¦ hacmi artı yapmak için => The radius of such a circle is $r\sin\theta$. ¦ Böyle bir çemberin yarıçapı $r\sin\theta$’dır.
+N $f=5x^2$. What is $\nabla^2f$? ¦ $f=5x^2$. $\nabla^2f$ kaçtır? => 10 => Twice 5. ¦ 5’in iki katı.
+@lesson math-6.8
+T Machines that nature allows ¦ Doğanın izin verdiği makineler
+S Two kinds of matrices rule quantum mechanics: those you can measure and those that move time. ¦ Kuantum mekaniğini iki tür matris yönetir: ölçülebilenler ve zamanı ilerletenler.
+< math-5.3 Eigenvectors keep their direction. ¦ Özvektörler yönlerini korur.
+< math-6.6 States as arrows with complex numbers. ¦ Karmaşık sayılı oklar olarak durumlar.
+P A pointer on a scale shows real numbers, never $3+2i$. And nothing may change the total chance of one. These two everyday demands choose, out of all matrices, the two families that physics needs. ¦ Bir göstergenin ibresi gerçek sayı gösterir, asla $3+2i$ değil. Toplam olasılığı da hiçbir şey birden saptıramaz. Bu iki gündelik istek, bütün matrisler arasından fiziğin ihtiyaç duyduğu iki aileyi seçer.
+F
+M A^\dagger=A\qquad\qquad U^\dagger U=1
+Y Hermitian: equal to its own dagger. Unitary: its dagger undoes it. ¦ Hermitik: kendi hançerine eşit. Üniter: hançeri onu geri alır.
+W A^\dagger ; flip along the diagonal and conjugate every number ¦ köşegene göre çevir ve her sayının eşleniğini al
+W A ; a quantity you can measure ¦ ölçülebilen bir büyüklük
+W U ; a turn: time, a gate, a change of axes ¦ bir dönüş: zaman, kapı, eksen değişimi
+G A^\dagger | = | A
+L bloch th=0
+R Real results, and arrows at right angles ¦ Gerçek sonuçlar ve dik oklar
+- A|a\rangle=a|a\rangle ## Take an eigenvector with its eigenvalue. ¦ Özdeğeriyle birlikte bir özvektör al.
+- \langle a|A|a\rangle=a=a^* ## Read the middle from the right, or from the left. Both give the same number only if a is real. ¦ Ortayı sağdan ya da soldan oku. İkisi ancak a gerçekse aynı sayıyı verir.
+- (a-b)\langle b|a\rangle=0 ## Do the same with two different ones. The bracket must vanish: different results stand at a right angle. ¦ Aynısını iki farklı özvektörle yap. Parantez sıfır olmalı: farklı sonuçlar birbirine diktir.
+- |U\psi|^2=\langle\psi|U^\dagger U|\psi\rangle=|\psi|^2 ## A unitary machine keeps the length, so chance stays one. ¦ Üniter makine uzunluğu korur, olasılık bir kalır.
+E Check a matrix ¦ Bir matrisi denetle
+- $\begin{pmatrix}1&-2i\\2i&4\end{pmatrix}$: flip and conjugate, and it comes back. So it is Hermitian. The sum of its eigenvalues is $1+4=\ans{5}$. ¦ $\begin{pmatrix}1&-2i\\2i&4\end{pmatrix}$: çevir, eşleniğini al; aynısı çıkar. Demek ki Hermitik. Özdeğerlerin toplamı $1+4=\ans{5}$.
+- Their product is $1\times4-(-2i)(2i)=4-4=\ans{0}$. So they are 0 and 5, both real. ¦ Çarpımları $1\times4-(-2i)(2i)=4-4=\ans{0}$. O hâlde 0 ve 5; ikisi de gerçek.
+Ki <b>Hermitian = honest pointer. Unitary = careful hand.</b> One shows, the other turns without spilling. ¦ <b>Hermitik = dürüst ibre. Üniter = dikkatli el.</b> Biri gösterir, öteki dökmeden çevirir.
+Kf They are relatives: $U=e^{-iAt}$ turns by the quantity A. Energy turns in time, momentum shifts in space. ¦ Akrabadırlar: $U=e^{-iAt}$, A büyüklüğüyle çevirir. Enerji zamanda ilerletir, momentum uzayda kaydırır.
+I What you can measure is Hermitian. What can happen without a look is unitary. ¦ Ölçebildiğin şey Hermitiktir. Bakılmadan olabilen şey üniterdir.
+X A real matrix is not automatically Hermitian. $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ has the eigenvalues $\pm i$. ¦ Gerçek sayılı bir matris kendiliğinden Hermitik değildir. $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$’in özdeğerleri $\pm i$’dir.
+> dyn-1.1 Time as a unitary machine. ¦ Üniter bir makine olarak zaman.
+Q1 $\begin{pmatrix}2&c\\3i&1\end{pmatrix}$ shall be Hermitian: $c=x\,i$. What is x? ¦ $\begin{pmatrix}2&c\\3i&1\end{pmatrix}$ Hermitik olsun: $c=x\,i$. x kaçtır? => -3 => The conjugate of $3i$. ¦ $3i$’nin eşleniği.
+Q2 A unitary machine acts on a state of length 1. What is the length afterwards? ¦ Üniter bir makine uzunluğu 1 olan bir duruma etki eder. Sonraki uzunluk? => 1 => It only turns. ¦ Yalnızca döndürür.
+Q3 The largest eigenvalue of $\begin{pmatrix}0&2\\2&3\end{pmatrix}$? ¦ $\begin{pmatrix}0&2\\2&3\end{pmatrix}$’ün en büyük özdeğeri? => 4 => Sum 3, product −4: 4 and −1. ¦ Toplam 3, çarpım −4: 4 ve −1.
+V Why must the energy operator be Hermitian? ¦ Enerji işlemcisi neden Hermitik olmalı? => so that energies are real and chance stays one ¦ enerjiler gerçek olsun ve olasılık bir kalsın diye // so that it is easy to invert ¦ tersi kolay alınsın diye // so that all energies are positive ¦ bütün enerjiler artı olsun diye => Both follow at once, because $e^{-iHt/\hbar}$ is then unitary. ¦ İkisi birden çıkar, çünkü o zaman $e^{-iHt/\hbar}$ üniterdir.
+V Every quantum gate is ¦ Her kuantum kapısı => unitary, so it can be undone ¦ üniterdir, bu yüzden geri alınabilir // Hermitian, so it can be measured ¦ Hermitiktir, bu yüzden ölçülebilir // random ¦ rastgeledir => $U^\dagger$ is the way back. ¦ Dönüş yolu $U^\dagger$’dır.
+N The determinant of a unitary matrix has the size ¦ Üniter bir matrisin determinantının büyüklüğü kaçtır? => 1 => Turns keep volumes. ¦ Dönüşler hacmi korur.

@@ -1,0 +1,157 @@
+# symbols
+Yunan harfleri | alfa | elektromanyetizmanın gücü, yaklaşık 1/137; ayrıca bir helyum çekirdeği ya da yalnızca iki sayının ilki | oltada bir balık
+Yunan harfleri | beta | iki sayının ikincisi; ayrıca beta bozunmasının elektronu | bir arı
+Yunan harfleri | gama | göreliliğin çarpanı; ayrıca yüksek enerjili bir foton | bir yol çatalı
+Yunan harfleri | büyük delta | bir değişim ya da bir yayılma | bir çadır
+Yunan harfleri | epsilon | minik bir adım | minik bir tarak
+Yunan harfleri | epsilon sıfır | boş uzayda elektriğin sabiti | sapı sıfır biçiminde bir tarak
+Yunan harfleri | teta | bir açı | ikiye bölünmüş bir pizza
+Yunan harfleri | kappa | bir dalganın duvarın içinde ne kadar hızlı söndüğü | aşağı çekilmiş bir kep
+Yunan harfleri | lambda | dalga boyu; ayrıca bir özdeğer ya da bozunma sabiti | bacakları açık bir sörfçü
+Yunan harfleri | mü | çan eğrisinin ortası; ayrıca müon ya da milyonda bir | kulplu bir kupa
+Yunan harfleri | nü | nötrino | bir hayaletin sivri uçlu çarşafı
+Yunan harfleri | pi | 3,14159..., radyan olarak yarım tur | taş bir kapı
+Yunan harfleri | ro | bir yoğunluk: metre başına ya da hacim başına ne kadar | şurup dolu bir balon
+Yunan harfleri | sigma | ortanın çevresinde bir yayılma; ayrıca bir sicimin gerilimi | yana yuvarlanmış bir top
+Yunan harfleri | büyük sigma | hepsini topla | üst üste kutular
+Yunan harfleri | tau | bir ömür; ayrıca en ağır elektron | beklediğin bir masa
+Yunan harfleri | fi | bir faz ya da açı; ayrıca bir alanın gücü | bir cep saati
+Yunan harfleri | psi | dalga fonksiyonu, her yerde bir ok | üç dişli bir mızrak
+Yunan harfleri | büyük fi | dolanık bir çiftin adı | bir direğe sarılan iki kişi
+Yunan harfleri | omega | bir şeyin ne kadar hızlı döndüğü, saniyede radyan | iki kovalı bir su çarkı
+Doğa sabitleri | h, “ha” | Planck sabiti, ⟦6.626\times10^{-34}⟧: eylemin en küçük parası | bir sandalye
+Doğa sabitleri | h-bar | ⟦h/2\pi=1.055\times10^{-34}⟧ | kemerli bir sandalye
+Doğa sabitleri | c | ışık hızı, 299.792.458 | bir kuyruklu yıldız
+Doğa sabitleri | büyük G | yerçekimi sabiti, ⟦6.674\times10^{-11}⟧ | bir devin eli
+Doğa sabitleri | k B | Boltzmann sabiti: sıcaklığı enerjiye çevirir | bir çaydanlık
+Doğa sabitleri | k e | elektrik kuvvetinin gücü, ⟦8.99\times10^9⟧ | prizde bir anahtar
+Doğa sabitleri | e | temel yük, ⟦1.602\times10^{-19}⟧; başka yerde Euler sayısı 2,718 | bir salyangoz kabuğu
+Doğa sabitleri | m e | elektronun kütlesi, 0,511 MeV | bir köstebek tepesi
+Doğa sabitleri | m p | protonun kütlesi, 938,3 MeV | bayraklı bir dağ
+Doğa sabitleri | a sıfır | Bohr yarıçapı, 0,0529 nm: hidrojenin boyu | bir ağaç palamudu
+Doğa sabitleri | mü sıfır | boş uzayda manyetizmanın sabiti | üstünde sıfır yazan bir kupa
+Doğa sabitleri | H sıfır | Hubble sabiti: uzayın ne kadar hızlı büyüdüğü | uzayan bir merdiven
+Doğa sabitleri | l P | Planck uzunluğu, ⟦1.6\times10^{-35}⟧ m | bir merdivenin son basamağı
+Büyüklükler | x | bir yer | haritada bir çarpı
+Büyüklükler | t | zaman; ayrıca iki atom arasında atlama kolaylığı | bir saat kulesi
+Büyüklükler | v | hız | V biçiminde uçan kazlar
+Büyüklükler | a | ivme | bir gaz pedalı
+Büyüklükler | F | kuvvet | bir yumruk
+Büyüklükler | m | kütle; atomlarda ayrıca bir orbitalin yönü | bir dağ
+Büyüklükler | p | momentum | sana doğru uçan bir pinpon raketi
+Büyüklükler | E | enerji; üstünde okla elektrik alanı | bir kartal
+Büyüklükler | V | potansiyel enerji: arazi | bir vadi
+Büyüklükler | L | açısal momentum; ayrıca bir uzunluk | bir bumerang
+Büyüklükler | r | merkeze bir uzaklık | bir ip
+Büyüklükler | q | bir elektrik yükü; ayrıca bir kuark | kıvırcık ipte bir balon
+Büyüklükler | B | manyetik alan | bir çubuk mıknatıs
+Büyüklükler | T | sıcaklık; ayrıca bir periyot ya da tünelleme olasılığı | bir termometre
+Büyüklükler | f | frekans: saniyede kaç kez | çırpınan bir bayrak
+Büyüklükler | k | dalga sayısı: metre başına dalga radyanı; ayrıca bir yayın sertliği | bir tekmeci
+Büyüklükler | n | düzeyleri sayan bir tam sayı | bir merdiven basamağı
+Büyüklükler | l | bir orbitalin biçimi: s, p, d, f için 0, 1, 2, 3 | bir lolipop çubuğu
+Büyüklükler | d | bir uzaklık ya da kalınlık; ayrıca aşağı kuark | bir kapı
+Büyüklükler | W | iş fonksiyonu; ayrıca zayıf kuvvetin habercisi | dikenli bir duvar
+Büyüklükler | S | spin; Bell sınamasında dört korelasyonun toplamı | bir yılan
+Büyüklükler | P | 0 ile 1 arasında bir olasılık | zarlı bir korsan
+Büyüklükler | Z | proton sayısı | zikzak dişli bir fermuar
+Büyüklükler | N | bir şeylerin sayısı, çoğu kez nötronlar | yüksüz bir konuk
+Büyüklükler | A | bir genlik; çekirdekte proton ve nötron sayısı | içinde herkesin olduğu bir ev
+Büyüklükler | B | bağlanma enerjisi | bir kemer tokası
+Büyüklükler | z | kırmızıya kayma: ışığın ne kadar gerildiği | gerilmiş bir yay
+Büyüklükler | T mü nü | burada ne kadar enerji ve basınç olduğu | yüklü bir masa
+Büyüklükler | G mü nü | uzay-zamanın burada nasıl büküldüğü | bükülmüş bir ızgara
+İşlemler | eşittir | iki yan aynı ağırlıkta | dengede bir terazi
+İşlemler | yaklaşık | neredeyse eşit | iki dalgacık
+İşlemler | orantılıdır | birlikte büyür | yanında yüzen bir balık
+İşlemler | en az | büyük ya da eşit | tek yöne açılan bir kapı
+İşlemler | karekökü | hangi sayı kendisiyle çarpılınca bunu verir? | bir mağara
+İşlemler | x kare | x çarpı x | ikizler
+İşlemler | i | ⟦i^2=-1⟧ olan sayı: çeyrek dönüş | bir mum
+İşlemler | e üzeri x | kendi eğimi olan eğri | büyüyen bir salyangoz kabuğu
+İşlemler | doğal logaritması | e üzeri kaç bunu verir? | halkaları sayılan kesik bir kütük
+İşlemler | d bölü d x | eğim: x boyunca ne kadar hızlı değiştiği | basamak çıkan bir cüce
+İşlemler | kıvrık d bölü d t | yalnız zamandaki değişim, gerisi sabit tutulur | saate bakan eğilmiş bir d
+İşlemler | integrali | ince şeritlerin toplamı | bir kuğu boynu
+İşlemler | nabla kare | üç yöndeki bükülme, toplanmış | ters çevrilmiş bir çadır
+İşlemler | çarpı | çarp; oklar arasında vektörel çarpım | çapraz kılıçlar
+İşlemler | nokta | çarp; oklar arasında ne kadar uyuştukları | bir el sıkışma
+İşlemler | z’nin uzunluğu | okun ne kadar uzun olduğu | iki yanda birer duvar
+İşlemler | z yıldız | ayna görüntüsü: ⟦i⟧, ⟦-i⟧ olur | zeminde bir ayna
+İşlemler | x’in ortalaması | çok denemede ne çıktığı | tartan iki el
+İşlemler | sonsuz | bitmeyen | bitişi olmayan bir yarış pisti
+İşlemler | artı eksi | iki işaret de mümkün | iki konumlu bir anahtar
+Kuantum mekaniğinin dili | ket psi | ok olarak yazılmış bir durum | bir ok ucu
+Kuantum mekaniğinin dili | bra fi | bir duruma sorulan soru | açık bir ağız
+Kuantum mekaniğinin dili | fi üzerinde psi | ψ’de ne kadar φ olduğu | oku ısıran bir ağız
+Kuantum mekaniğinin dili | A şapka | duruma soru soran bir makine | bir sihirbazın silindir şapkası
+Kuantum mekaniğinin dili | H şapka | enerjiyi soran makine | şapkalı bir aşçı
+Kuantum mekaniğinin dili | p şapka | momentumu soran makine | şapkalı bir raket
+Kuantum mekaniğinin dili | A ile B’nin komütatörü | sıranın ne kadar önemli olduğu | bir boks ringi
+Kuantum mekaniğinin dili | psi’nin uzunluğunun karesi | parçacığı bulma yoğunluğu | ekmekte tereyağı
+# books
+Dil: Sıfırdan Matematik
+Semboller, 10’un kuvvetleri, dalgalar, değişim, karmaşık sayılar, vektörler ve olasılık. Kuantum mekaniğinin yazıldığı her şey.
+Dört işlemden öte matematik gerekmez. Her ders bir alet ekler, onu hareket hâlinde gösterir ve fiziğin nerede kullandığını söyler. Bitirdiğinde Schrödinger denklemi okuyabildiğin bir cümledir.
+Dili okumak
+Denklemler cümledir. Onları sesli okumayı, dev ve minik sayılarla uğraşmayı ve bir cümleyi ters çevirmeyi öğren.
+Çemberler ve dalgalar
+Dönen bir ok dalga çizer. Kuantum mekaniği dalgalardan yapılmıştır; burada acele etme.
+Değişim
+Fizik değişen şeyler hakkındadır. Eğim, bükülme, büyüme ve toplama: her hareket yasasının ardındaki dört fikir.
+Karmaşık sayılar
+Kuantum mekaniği dönebilen sayılar ister. Adları karmaşıktır, ama yalnızca oktur bunlar.
+Vektörler, matrisler ve olasılık
+Durumlar ok, ölçümler oklara etki eden makineler, cevaplar olasılık olacak. Üçü de burada.
+Önce Gereken Fizik
+Hareket, enerji, elektrik alanları ve ışık. Kuantum mekaniğinin ihtiyacı kadar klasik dünya.
+Dolambaçsız dersler. Fizikçilerin 1900’den önce neye inandığını öğrenirsin, çünkü kuantum mekaniği yarısını korur, öteki yarısını devirir.
+Hareket ve enerji
+Nerede, ne kadar hızlı, durdurmak ne kadar zor, ne kadar iş yapabilir? Dört soru, dört büyüklük.
+Elektrik ve ışık
+Atomları tek bir kuvvet bir arada tutar ve ışığı o yapar. Yük, alan, dalga ve ısıyla tanış.
+Kuantum Mekaniği
+1900’deki ilk çatlaktan dolanıklığa. Küçük dünyanın kuralları, birer birer.
+Önce klasik fiziği kıran deneyler, sonra dalga fonksiyonu, Schrödinger denklemi, ölçümün düzeneği, ardından spin, dolanıklık ve bütün bunların ne anlama gelebileceği.
+Klasik fizik nasıl kırıldı
+1900 ile 1927 arasında kimsenin açıklayamadığı beş deney; ta ki biri “porsiyon” demeye cesaret edene kadar.
+Dalga fonksiyonu
+Dalgalanan nedir? Her yerde bir ok. Uzunluğunun karesi parçacığın nerede belireceğini söyler.
+Schrödinger denklemi
+ψ’nin hareket yasası. Önce oku, sonra bir kutuda, bir duvarda ve bir yayda kullan.
+Ölçümün düzeneği
+Ketler, şapkalar ve komütatörler. Fizikçilerin gerçekten konuştuğu dil; oklar ve matrisler hakkında bildiklerinin üstüne kurulu.
+Spin, dolanıklık ve anlamı
+En saf kuantum sistemlerinin yalnız iki durumu vardır. İkisiyle doğa, Einstein’ı sarsan şeyler yapar.
+Atomlar ve Madde
+Bir elektron ve bir protondan element tablosuna, moleküllere, çiplere ve üstün iletkenlere.
+Dokunduğun her şey yaklaşık doksan tür atomdan yapılmıştır. Burada kuantum kurallarını kullanarak neden var olduklarını, neden farklı olduklarını ve birlikte ne yaptıklarını anlarsın.
+Atom
+Bir çekirdek, birkaç elektron, dört kuantum sayısı. Bütün kimya bunlarda gizlidir.
+Madde
+Çok atom birlikte, tek birinin yapamadığını yapar: bağlanır, iletir, açıp kapatır, sürtünmesiz akar.
+Çekirdek ve Parçacıklar
+Çekirdeği aç, sonra protonu. Bildiğimiz bütün parçacıklarla tanış ve bir parçacığın ne olduğunu öğren.
+Radyoaktiflikten Higgs alanına uzanan dersler. Sonunda maddenin yapıldığı her şeyin haritasını okuyabilirsin.
+Çekirdek
+Atomdan yüz bin kat küçük, milyon kat enerjik.
+Standart Model
+On iki madde parçacığı, bir avuç haberci ve kütle veren tek bir alan. Bilinen dünya budur.
+Dört Kuvvet
+Olup biten her şeyi dört kuvvet yapar. Onlarla birer birer tanış ve kuvvetin ne olduğunu öğren.
+Bildiklerini birbirine bağlayan dersler: parçacık alışverişi, güçler ve erimler, korunum yasaları ve tek bir kuvvet düşü.
+Kuvvet nedir
+Önce genel görünüş, sonra ardındaki fikir: haberciler.
+Üç kuantum kuvveti
+Işığın kendisi olan bir haberci, kendine yapışan bir haberci, kimlikleri değiştiren bir haberci.
+Hepsini ne bir arada tutar
+Kuvvetlerin ardında simetriler durur. Neyin olabileceğini, neyin asla olamayacağını onlar söyler.
+Görelilik, Yerçekimi ve Evren
+Yavaşlayan zaman, bükülen uzay ve başlangıcı olan bir evren. Sonunda bilinenin kenarında durursun.
+Önce Einstein’ın iki kuramı, sonra kara delikler ve kütleçekim dalgaları, ardından evrenin hikâyesi, en sonda da büyük açık soru: yerçekimi ile kuantum mekaniği nasıl bir araya gelir.
+Özel görelilik
+Işık hızı herkes için aynıdır. Bu tek inatçı gerçekten, zamanın aynı olmadığı çıkar.
+Yerçekimi
+Newton’un çekiminden Einstein’ın bükülmüş uzay-zamanına ve zamanın durduğu yerlere.
+Evren
+Başlangıcı vardı, bilmediğimiz şeylerden yapılmıştır ve biz yıldızların külüyüz.

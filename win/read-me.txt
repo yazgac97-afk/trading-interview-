@@ -1,0 +1,10 @@
+Quantum from Zero {V}
+
+1. Extract the whole folder.  /  Klasörün tamamını çıkar.
+2. Start "Quantum from Zero.exe".  /  "Quantum from Zero.exe" dosyasını aç.
+
+If Windows shows "Windows protected your PC", choose "More info" and "Run anyway": the program is not signed with a paid certificate.
+Windows "Windows protected your PC" derse "More info" ve "Run anyway" seç: program ücretli bir sertifikayla imzalı değil.
+
+Your progress is kept in your Windows user folder, not in this folder. To update, delete the old folder and extract the new one.
+İlerlemen Windows kullanıcı klasöründe durur, bu klasörde değil. Güncellemek için eski klasörü sil, yenisini çıkar.

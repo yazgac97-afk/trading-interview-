@@ -1,0 +1,589 @@
+# phys-1.1
+Konum, hız, ivme
+Nerede, ne kadar hızlı ve bu ne çabuk değişiyor. Her biri bir öncekinin eğimidir.
+Hız konumun, ivme hızın türevidir.
+Penceresiz bir asansördesin. Hareket ediyor. Anlar mısın? Yalnız kalkarken ve dururken. Arada düzgün hareket, durmakla tamamen aynı hissi verir. Galileo bunu gemilerde fark etti, Einstein üzerine bir kuram kurdu.
+Demek ki hareket eden bir cisim hakkında bilinecek üç ayrı şey vardır ve kolayca karışırlar:
+<b>Konum</b> §1: nerede olduğu.
+<b>Hız</b> §1: konumun ne kadar çabuk ve hangi yönde değiştiği.
+<b>İvme</b> §1: hızın ne kadar çabuk değiştiği.
+Hareket zinciri
+Hız, konumun zamanla değişimidir. İvme, hızın zamanla değişimidir.
+konum
+zaman
+hız: yönü olan sürat
+ivme
+m/s², “her saniye, metre bölü saniye”
+İvmenin de yönü vardır. Fren yapmak geriye doğru bir ivmedir. Sabit süratle viraj dönmek de <b>içeri</b> doğru bir ivmedir, çünkü hızın yönü değişir. Bunu her virajda hissedersin.
+Sabit ivme
+Hız, başlangıç hızı artı ivme çarpı zamandır. Konum, başlangıç artı başlangıç hızı çarpı zaman artı yarım a t karedir.
+başlangıçtaki, §1 anındaki konum ve hız
+sabit ivme
+başlangıçtan beri geçen süre
+Yarım nereden gelir
+Durgun hâlden sabit ivmeyle başla. Hız bir doğru boyunca büyür.
+Yol, ince şeritlerle toplanan hız × zamandır. İntegral buydu.
+Alan bir üçgendir: tabanı §1, yüksekliği §2. Üçgen, dikdörtgenin yarısıdır. Ünlü ½ yalnızca bir üçgenin biçimidir.
+Örnek: 5 metrelik kuleden atlayış
+Yerçekimi §1 m/s² verir. Durgun hâlden §2, buradan §3 s.
+Suya girerken hızın §1 m/s, yaklaşık 36 km/sa.
+Konum <b>haritadır</b>, hız <b>hız göstergesidir</b>, ivme <b>gaz pedalıdır</b> (ya da fren).
+§1 <b>haritadaki bir çarpıdır</b>. §2 <b>V biçiminde uçan kazlardır</b>. §3 bir <b>gaz pedalıdır</b>.
+§1: “<b>neredeydim, nasıl gidiyordum, bir de yarım itiş</b>”.
+Türevini al: §1. Eğim doğruysa formül doğrudur.
+Konum, hız, ivme: her biri bir öncekinin eğimidir.
+Hızın sıfır olması ivmenin sıfır olması demek değildir. Uçuşunun tepesindeki top bir an durur, yerçekimi onu yine de çeker.
+Kuvvetlerin yaptığı şey ivmedir. Newton’un büyük keşfi budur.
+Bir araba 9 s’de 0’dan 27 m/s’ye çıkıyor. İvmesi kaçtır?
+Bir taş 3 s düşüyor. §1 m/s² ile ne kadar derine iner?
+Hangisini gözlerin kapalıyken hissedebilirsin?
+hızı
+konumu
+üçünü de
+ivmeyi
+Düzgün hareket durmak gibi gelir. Seni koltuğa yalnız hız değişimleri bastırır.
+Bir uydu Dünya’nın çevresinde sabit süratle dönüyor. İvmesi
+sıfırdır
+Dünya’ya doğrudur
+ileri doğrudur
+Dünya’dan dışarı doğrudur
+Hızının yönü durmadan değişir, hep merkeze doğru.
+40 m/s ile giden tren 2 m/s² ile fren yapıyor. Kaç saniyede durur?
+# phys-1.2
+Kuvvet ve kütle
+Kuvvetler hareketi yapmaz. Onu değiştirir. Bu tek kelime insanlığa iki bin yıla mal oldu.
+İvme hızın değişimidir. Şimdi buna neyin yol açtığını öğreniyorsun.
+Masada bir kitabı kaydır; durur. Aristoteles şu sonuca vardı: şeylerin hareket etmesi için itilmesi gerekir. O kadar doğru görünür ki on sekiz yüzyıl kimse şüphe etmedi. Sonra Galileo sordu: <i>ya masa kusursuz pürüzsüz olsaydı?</i> Kitap hiç durmazdı.
+Şeyler itme bittiği için durmaz. <b>Başka bir itme</b>, yani sürtünme onlara karşı koyduğu için durur.
+Newton’un hareket yasası
+Kuvvet, kütle çarpı ivmedir.
+toplam kuvvet: ok gibi toplanan bütün itme ve çekmeler
+newton, N = kg·m/s²
+kütle: değişmeye ne kadar inatla direndiği
+kg
+kazandığı ivme
+Neden başka değil de bu biçim
+Bir arabayı bir yayla, sonra iki yayla çek. İvme iki katına çıkar.
+Bu bir deneydir, kanıt değil. §1’nın §2 ile birlikte büyüdüğünü söyler.
+Arabaya iki kat kütle yükle. İvme yarıya iner.
+İkinci deney: §1, §2 ile ters orantılı azalır. Birlikte: §3.
+Çevrilmiş hâli. Önünde sayı yoktur, çünkü newton 1 kg’a 1 m/s² ivme veren kuvvet olarak <i>tanımlandı</i>. Bir doğa yasası hiçten türetilemez. Dünyadan okunur, sonra sınanır.
+Aynı yasa, üç yüz
+<b>Kuvvet yoksa değişim yok.</b> §1 ise hız neyse o kalır, sıfır olsun olmasın.
+<b>Ağırlık.</b> Yerçekimi §1 ile çeker. O zaman §2: kütle sadeleşir ve hava alınırsa çekiç tüy gibi düşer. Bu tuhaf rastlantıyı aklında tut. Einstein tuttu.
+<b>Etki ve tepki.</b> Duvarı itersen duvar da seni iter. Kuvvetler çift gelir; eşit ve zıt, iki ayrı cisim üzerinde.
+Örnek: Kalkan bir asansör
+80 kg’sın. Yerçekimi §1 N ile çeker.
+Asansör 1,2 m/s² ile yukarı hızlanıyor. Bunun için fazladan §1 N gerekir.
+Zemin ikisinin toplamıyla iter: §1 N. Tartı 90 kg gösterirdi.
+Kuvvet hareketin <b>motoru</b> değil, <b>direksiyonu ve pedalıdır</b>.
+§1 bir <b>yumruktur</b>. §2 bir <b>dağdır</b>: zor kıpırdar.
+~<b>Yumruk</b> = <b>dağ</b> × <b>gaz pedalı</b>.
+Aynı yumruk, daha büyük dağ, daha az hareket. Demek ki §1.
+Kuvvet olmadan hiçbir şeyin hızı değişmez. Kuvvet varsa, kuvvet bölü kütle kadar hızlanır.
+Duran bir cisme çok sayıda kuvvet etkiyebilir. Toplamları sıfırdır. “Hareket yok”, “<i>toplam</i> kuvvet yok” demektir.
+Elektronda §1’nın yerini Schrödinger denklemi alır. Rolü aynıdır: sonraki adımın kuralı.
+150 kg’lık kütleye toplam 600 N etkiyor. İvme kaçtır?
+§1 m/s² ile 2 kg’lık bir kitabın ağırlığı kaç newtondur?
+Bütün yıldızlardan uzaktaki bir uzay gemisi motorunu kapatıyor. Sonra
+yavaş yavaş durur
+hızını sonsuza dek korur
+hemen durur
+geri döner
+Kuvvet yoksa hız değişmez. Boş uzayda sözü edilecek bir sürtünme yoktur.
+Ağır ve hafif bir top boşlukta düşüyor. Hangisi önce iner?
+ağır olan
+hafif olan
+boyuna bağlıdır
+ikisi birlikte
+İki kat kütle iki kat çekim demektir, ama iki kat da direnç. İkisi için §1.
+0,5 kg’lık bir top 30 m/s² ivme kazanıyor. Kuvvet kaç newtondu?
+# phys-1.3
+Momentum: durdurmak ne kadar zor
+Kütle çarpı hız. Asla kaybolmaz; kuantum mekaniğinde bir dalga boyu çıkacak.
+Bir kuvvet bir süre etkir. Sonunda neyi değiştirmiştir? Momentumu.
+Hangisi daha çok acıtır: 100 km/sa’lik masa tenisi topu mu, 1 km/sa’lik kamyon mu? Tek başına ne kütle söyler ne hız. İkisine, çarpılmış olarak ihtiyacın var.
+Momentum
+Momentum, kütle çarpı hızdır. Kuvvet, momentumun zamanla değişimidir.
+momentum
+kg·m/s
+kütle
+kg
+hız, yönüyle birlikte
+kuvvet
+Kuvvetten bir doğa yasasına
+Newton yasası, kütle türevin içine alınmış. Şunu der: kuvvet, momentum akışıdır.
+İki cisim birbirini iter: §1.
+Etki ve tepki. Kuvvetler hep eşit ve zıttır.
+Birinin kazandığını öteki her an kaybeder. Demek ki toplam hiç değişmez.
+<b>Momentum korunur.</b> Çarpışmadan önce bütün momentumları topla, sonra da topla; aynı oku bulursun. Bu yasa bilardo topları, galaksiler ve kuarklar için geçerlidir. Fiziğin her devriminden sağ çıktı, kuantum devriminden de.
+Örnek: İki patenci
+50 kg ve 75 kg’lık iki patenci duruyor. Birbirlerini itiyorlar. Hafif olan 3 m/s ile gidiyor. Momentumu §1 kg·m/s.
+Önce toplam sıfırdı, demek ki ötekininki −150’dir. Hızı ters yönde §1 m/s.
+Momentum, <b>elinle durdurmak istemeyeceğin</b> şeydir.
+§1 <b>sana doğru uçan bir pinpon raketidir</b>.
+§1: raket = <b>kazların</b> taşıdığı bir <b>dağ</b>.
+Çok kütleyi durdurmak zordur, çok hızı da. İkisi de üstte, çarpılmış durur.
+Momentum, kütle çarpı hızdır. Kapalı bir sistemde toplamı hiç değişmez.
+Momentumun yönü vardır. Birbirine doğru koşan iki eşit topun toplam momentumu sıfırdır, birininkinin iki katı değil.
+De Broglie’nin büyük fikri: §1. Momentum, bir dalganın kısalığının <i>ta kendisidir</i>.
+§2 m/s ile giden bir elektronun (§1 kg) momentumu kaçtır?
+§1 kg·m/s.
+3 m/s ile giden 2 kg’lık araba, duran 4 kg’lık arabaya çarpıp yapışıyor. Ne hızla devam ederler?
+Önce: §1. Sonra: §2 m/s.
+Bir roket, itecek hiçbir şeyin olmadığı boş uzayda uçuyor. Neden hızlanır?
+gaz geriye momentum alır, roket de ileriye aynısını alır
+sıcak gaz roketin arkasındaki uzayı iter ve orada tutunur
+gaz ne kadar uzakta olursa olsun Dünya’yı iter
+hızlanmaz, bu imkânsızdır
+Toplam sabit kalır. Geriye bir şey at, ileri gidersin.
+Bir cismin hızı iki katına çıkıyor. Momentumu
+aynı kalır
+dört kat büyür
+iki katına çıkar
+yarıya iner
+§1, §2 ile birlikte büyür. Dört kat büyüyen, hareket enerjisidir.
+0,4 kg’lık bir top 25 m/s ile uçuyor. Momentumu kaçtır?
+§1 kg·m/s.
+# phys-1.4
+Enerji: doğanın para birimi
+Biçimi durmadan değişir, miktarı asla. Her kuantum problemi enerjiyle başlar.
+Momentum, bir şeyi durdurmanın ne kadar zor olduğunu sayar. Enerji ne kadar <i>iş yapabileceğini</i> sayar.
+Salıncakta bir çocuk: yüksek ve yavaş, alçak ve hızlı, yüksek ve yavaş. Bir şey yükseklik ile hız arasında gidip gelir. Toplamı aynı kalır, yoksa çocuk direğin üstünden uçardı. Ona <b>enerji</b> deriz.
+Hareket enerjisi ve yer enerjisi
+Toplam enerji, yarım m v kare artı bu yerdeki potansiyel enerjidir.
+toplam enerji. Aynı kalır
+joule, J
+kinetik enerji: hareket enerjisi
+potansiyel enerji: depolanmış, yerine bağlıdır. Yere yakınken §1’dir
+Yarım m v kare nereden gelir
+İş, kuvvet × yoldur: §1.
+Bir şeyi harekete geçirmenin bedeli budur. Daha güçlü ya da daha uzun it, daha çok öde.
+§1’yı ve durgun hâlden alınan yolu, §2’yi yerine koy. İşte yine üçgenimiz.
+§1 son hızdır. Bütün iş artık harekettedir; o şey durunca geri alırsın.
+Fizikçiler onu hız yerine momentumla yazar. Aynı şeydir ve kuantum mekaniğinin kullandığı biçim budur:
+Momentumdan kinetik enerji
+Kinetik enerji, p kare bölü iki m’dir.
+momentum, §1
+kg·m/s
+kütle
+kg
+Arazi gibi düşün
+§1’i tepeler ve vadiler olan bir arazi, toplam enerjiyi §2 yatay bir çizgi olarak çiz. Bir top yalnız çizginin zeminin <b>üstünde</b> olduğu yerde bulunabilir. Çizginin yamaca değdiği yerde geri döner. Çizgi ile zemin arasındaki boşluk hareket enerjisidir.
+Bu resme alış. Her kuantum dersinde bir arazi ve bir çizgi göreceksin. Tek sarsıcı fark şu olacak: <i>kuantum topu zeminin altında da bulunabilir.</i>
+Örnek: Hız treni
+Bir vagon 20 m’den durgun başlıyor. Dipte §1’nin tamamı §2 olmuştur. Kütle sadeleşir: §3 m/s.
+12 m’lik sonraki tepede hareket için kalan enerji 8 m’den gelir: §1 m/s.
+21 m’lik tepe fazla yüksektir. Asla aşamaz, en azından bu kursta. Tünel etkisini bekle.
+Enerji <b>paradır</b>. Kinetik nakit, potansiyel birikimdir. Hesaplar arasında aktarırsın, toplam aynı kalır.
+§1 bir <b>kartaldır</b>: yukarıda birikimi, dalarken hızı vardır. §2 bir <b>vadidir</b>.
+§1: <b>iki dağın</b> (§3) üstünde duran <b>iki pinpon raketi</b> (§2).
+§1’den: §2. Uyuşmak zorundadır.
+Enerji biçim değiştirir, miktar değiştirmez. Hareket, enerji çizgisi ile arazi arasındaki boşluktur.
+İki kat hız, dört kat enerjidir. 100 ile giden arabanın fren yolu bu yüzden 50 ile gideninkinin dört katıdır.
+“Kinetik artı potansiyel enerji”, Schrödinger denkleminin kelimesi kelimesine söylediği şeydir.
+20 m/s ile giden 1000 kg’lık arabanın kinetik enerjisi kaç joule’dür?
+Bir elektronda §1 kg·m/s ve §2 kg. Kinetik enerjisi kaç joule’dür?
+Enerji çizgisi bir tepenin zirvesinin altında. Klasik bir top
+tepenin üstünden, düz zemindekinden yalnızca daha yavaş yuvarlanır
+yamaçta durur ve sonsuza dek orada kalır
+çizgi ile yamacın buluştuğu yerde geri döner
+tepenin içinden geçer
+Buluşma noktasında harekete enerji kalmaz. Bir an durur ve geri yuvarlanır.
+Momentum iki katına çıkıyor. Kinetik enerji
+dört kat büyür
+iki katına çıkar
+aynı kalır
+sekiz kat büyür
+§1: momentum kareli girer.
+Bir şeyin 14 m/s’ye ulaşması için hangi yükseklikten düşmesi gerekir? §1 m/s² kullan.
+# phys-1.5
+Yay: salınan her şey
+Çekersen seni geri çeker. Bu basit yasa atomlarda, ışıkta ve boş uzayın kendisinde gizlidir.
+“Kendime karşı bükülürüm”, §1. Yay, bu denklemin çelikten yapılmışıdır.
+Bir yaya ağırlık as ve çek. Ne kadar uzağa çekersen o kadar güçlü geri çeker. Bırak, salınır: aşağı, yukarı, aşağı, yukarı.
+Bir vadide sakin duran hemen her şey, dürtünce böyle davranır. Gitar teli, köprü, bir moleküldeki iki atom. Yeterince yaklaşırsan <i>her</i> düzgün vadinin dibi parabole benzer. Bu ders bu yüzden çok önemlidir.
+Yay
+Kuvvet eksi k çarpı x’tir. Depolanan enerji yarım k x karedir. Açısal frekans, k bölü m’nin köküdür.
+yay sabiti: ne kadar sert olduğu. Burada dalga sayısı değil!
+durgun yerinden ne kadar çekildiği
+ne kadar hızlı salındığı, saniyede radyan
+salınan kütle
+kg
+Kuvvetten ritme
+Yay kuvvetiyle Newton yasası. Eksi şunu der: hep ortaya geri.
+§1’ye böl. Şimdi bak: “bükülme eksi bir sayı çarpı kendim”. Bu ilanı tanıyorsun.
+Çözüm zamanda bir dalgadır. Sayıları karşılaştır: öndeki çarpan §1 olmalıdır.
+§2’nın içinde §1 geçmez.
+Ritim ne kadar çektiğine bağlı değildir. Büyük salınımlar daha hızlı, küçükler daha yavaştır; ikisi de aynı süreyi alır. Sarkaçlı saatler bu yüzden çalışır.
+Örnek: Yay olarak bir molekül
+Bir moleküldeki iki atom, §2 N/m’lik yaya bağlı §1 kg’lık bir kütle gibi davranır. §3. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+§1 1/s.
+§1 Hz. Bu kızılötesi ışıktır; ılık moleküller bu yüzden kızılötesinde parlar.
+Her sakin <b>vadi</b>, kılık değiştirmiş bir yaydır.
+~§1: üstte <b>k</b>atı yay, altta ağır <b>m</b>ağara taşı; hepsi bir <b>mağaranın</b> (kökün) içinde.
+Daha sert daha hızlı demektir, §1 üsttedir. Daha ağır daha yavaş demektir, §2 alttadır. Birimler: (N/m)/kg, 1/s²’dir; o hâlde karekök al.
+Her durgun noktanın yakınında kuvvetler uzaklıkla orantılı geri çeker. Sonuç düzgün bir salınımdır.
+Yayın §1’sı ile dalganın §2’sı aynı adlı farklı şeylerdir. Farkı birim söyler: N/m ya da 1/m.
+Bu dersin kuantum hâli titreşen molekülleri, sonunda da bir parçacığın ne olduğunu açıklar.
+§1 N/m’lik bir yay 0,1 m çekiliyor. Ne kadar enerji depolanır?
+§1 N/m, §2 kg. §3 kaçtır?
+§1 1/s.
+Yaydaki kütle dört kat büyüyor. Açısal frekans
+iki katına çıkar
+dört kat küçülür
+aynı kalır
+yarıya iner
+§1. Kökün altında dört kat kütle, iki kat demektir.
+İki kat uzağa çekiyorsun. Bir salınım ne kadar sürer?
+iki kat uzun
+eskisi kadar
+yarısı kadar
+dört kat uzun
+İki kat yol, ama iki kat da kuvvet. İkisi götürülür, ritim değişmez.
+§1 N/m’lik bir yay §2 m’de kaç joule depolar?
+# phys-1.6
+Açısal momentum: inatçı dönüş
+Dönen şey dönmeye devam etmek ister. Atomda bu büyüklük §1 basamaklarıyla gelir.
+Düz hareket için momentum. Bu, dönmek için olan ikizidir.
+Bir buz patencisi kolları açık, yavaşça dönüyor. Kollarını çekiyor ve birden bulanıklaşıyor. Onu kimse itmedi. Yalnızca bir şeyi sabit tuttu: <b>açısal momentumunu</b>.
+Açısal momentum
+Açısal momentum, eksene uzaklık çarpı ona dik momentumdur.
+açısal momentum. Ok olarak eksen boyunca durur
+kg·m²/s = J·s
+eksene uzaklık
+§1’ye dik momentum
+kg·m/s
+Patenci neden hızlanır
+Ona yandan etkiyen kuvvet yok, §1 değişemez.
+§1’yi yalnız eksen <i>çevresinde</i> bir itme değiştirir; §2’yi yalnız bir kuvvetin değiştirmesi gibi.
+Bunu ellerindeki kütle için yaz.
+Yarı uzaklık, iki kat hız. Çevredeki yol da yarı uzunlukta; demek ki <i>dört</i> kat sık döner.
+Gezegenler de aynısını yapar. Güneş’e yakınken acele eder, uzaktayken gezinirler. Kepler kuralı 1609’da, nedenini bilmeden buldu.
+Birime bak: J·s. Tam bu birimi olan bir doğa sabiti vardır: Planck sabiti. Bu rastlantı değildir. Kuantum mekaniğinde <b>doğa açısal momentumu §1 porsiyonlarıyla dağıtır</b>.
+Örnek: Patencinin kolları
+Her elde 2 kg’lık kütle, eksenden 0,9 m uzakta, 3 m/s ile gidiyor. Tek el için §1 J·s.
+0,3 m’ye çekiyor. Hız §1 m/s olur.
+Karşılaştırma için, §1 biriminde bu §2 porsiyondur. Basamakları kimsenin fark etmemesine şaşmamalı.
+§1 bir <b>bumerangdır</b> (dönen bir L). §2 ortaya uzanan bir <b>iptir</b>.
+~§1: “<b>m</b>inik <b>v</b>ınlayan <b>r</b>otor”.
+Uzun ip, büyük savurma. Her şey çarpar, hiçbir şey bölmez.
+Dışarıdan bir burma yoksa açısal momentum sabit kalır. Yaklaşmak hızlanmak demektir.
+Düz giden bir cismin de, yolunun yanındaki bir noktadan bakınca, açısal momentumu vardır. Söz konusu olan bir eksendir, çember değil.
+Atomun orbitallerinin biçimleri açısal momentuma göre sıralanır.
+Spin de açısal momentumdur, ama dönmeyen bir şeyin.
+0,5 kg’lık bir kütle 2 m uzakta 4 m/s ile dönüyor. §1 kaçtır?
+Bir kuyruklu yıldız uzak noktasında, 60 km/s ile gittiği yakın noktasına göre Güneş’ten 5 kat uzak. Uzakta kaç km/s ile gider?
+§1 sabittir: §2 km/s.
+Bir patenci kollarını çekiyor. Ne aynı kalır?
+dönme hızı
+açısal momentumu
+hareket enerjisi
+hiçbiri
+Dışarıdan burma yok. Enerjisi büyür bile: bedelini kol kaslarıyla öder.
+Planck sabitinin birimi hangisininkiyle aynıdır?
+enerji, joule
+kuvvet
+hız
+açısal momentum
+J·s = kg·m²/s. Kimse okuyamadan çok önce doğanın verdiği bir ipucu.
+§1 kg, §2 m/s, §3 m. §4 kaçtır?
+# phys-2.1
+Yük: atomları kuran kuvvet
+Aynı yükler iter, zıt yükler çeker. Yerçekiminin yanında korkunç güçlüdür.
+Ters kare, §1; tanıştığın beş biçimden biri.
+Bir balonu saçına sürt, duvara yapışır. Balondaki azıcık elektrik <i>bütün Dünya’nın</i> çekimini yener. Bu seni şüphelendirmeli. Elektrik kuvveti bu kadar güçlüyse neden dünyayı yerçekimi yönetiyor gibi görünüyor?
+Çünkü <b>iki tür yük</b> vardır, artı ve eksi. Çevrendeki her şeyde neredeyse kusursuz götürülürler. Yerçekiminin tek türü vardır, bu yüzden durmadan birikir.
+Coulomb yasası
+Kuvvet, bir sabit çarpı iki yük bölü uzaklığın karesidir.
+kuvvet. Artı: birbirini iterler. Eksi: çekerler
+iki yük, işaretleriyle
+coulomb, C
+uzaklık
+elektriğin gücü, §1
+epsilon sıfır: boş uzayın elektrik alanına ne kadar direndiği
+Uzaklık neden kareli
+Yük yerine bir lamba düşün. Işığı bir küreye yayılır.
+Bir noktanın etkisi her yöne eşit gider. Kaybolmaz, yalnızca seyrelir.
+Kürenin yüzeyi §1’dir.
+İki kat uzaklık, dört kat yüzey.
+Aynı miktar giderek büyüyen bir deriye yayılır. Hem §1 hem §2 buradan gelir. Ters kare yasası, üç boyutlu uzayın imzasıdır.
+Yük porsiyonlarla gelir
+Serbest bir parçacıkta ölçülen her yük, minik bir miktarın tam katıdır: §1 C. Protonda §2, elektronda tam §3 vardır. İkisinin neden bu kadar kusursuz uyduğunun tam açıklaması yoktur; ama uymasalardı patlardın.
+Örnek: Hidrojende elektron ve proton
+Uzaklık §1 m. Kuvvet §2 N. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Aralarındaki yerçekimi: §1 N.
+Elektrik kuvveti §1 kat büyüktür. Atomlarda yerçekimini unut.
+§1 saça sürtülmüş, <b>kıvırcık ipli bir balondur</b>. §2 aralarındaki <b>iptir</b>.
+§1: <b>üstte iki balon, altta iki ip</b>.
+İki yük, iki §1. Küre üzerinde seyrelme, altta §2.
+Yükler §1 ile etkir. Zıtlar çeker. Atomda sayılan tek kuvvet budur.
+İki kat yakın, iki kat güçlü değildir. Dört kat güçlüdür.
+Elektronu çekirdeğe yalnız bu kuvvet bağlar.
+İki yük arasındaki uzaklık üç katına çıkıyor. Kuvvet kaç katı olur?
+1 coulomb’luk yükü kaç elektron yapar?
+Elektrik çok daha güçlü olduğu hâlde gezegenleri neden yerçekimi yönetir?
+artı ile eksi götürülür, kütle ise yalnızca birikir
+elektrik uzayda çalışmaz
+gezegenler elektrik için fazla ağırdır
+yerçekimi uzaklıkla güçlenir
+Bir gezegende elektron kadar proton vardır. Yükü sıfır, kütlesi devasadır.
+İki yük de iki katına, uzaklık da iki katına çıkıyor. Kuvvet
+iki katına çıkar
+dört kat büyür
+aynı kalır
+yarıya iner
+Üstte dört kat, altta dört kat.
+İki yük 1 m’de 36 N hissediyor. 3 m’de kaç newton?
+# phys-2.2
+Alanlar, potansiyel ve elektronvolt
+Bir yük çevresindeki uzayı değiştirir. Arazisi potansiyel, para birimi elektronvolttur.
+Coulomb kuvveti yükten yüke atlar. Şimdi <i>aralarında</i> ne olduğunu öğreniyorsun.
+Tepeler ve vadiler arazisi olarak potansiyel enerji.
+Elektron orada bir proton olduğunu nereden bilir? Newton böyle sorulardan nefret ederdi. Kalıcı resmi Faraday buldu: proton bütün uzayı bir <b>alanla</b> doldurur. Elektron yalnız tam bulunduğu yerdeki alanı hisseder.
+Alan ve potansiyel
+Kuvvet, yük çarpı alandır. İki yükün potansiyel enerjisi k e q bir q iki bölü r’dir.
+elektrik alanı: yük başına kuvvet, her yerde bir ok. Burada enerji değil!
+onu hisseden yük
+çiftin §1 uzaklığındaki potansiyel enerjisi
+J ya da eV
+Potansiyelde neden r var, r kare değil
+Enerji, yol boyunca toplanan kuvvet × uzaklıktır.
+Zıt iki yükü ayırmak için adım adım iş yapmalısın. Adımları toplamak integraldir.
+Üssü bir artır: §1’den §2’e; yeni üsse, −1’e böl.
+§1’nin bir kuvvetini yol tüketir. Zıt yüklerde eksidir: içine düşebileceğin bir huni.
+Küçük dünyanın birimi
+Joule tek elektron için saçma derecede büyüktür. Bu yüzden fizikçiler, bir elektronun 1 voltluk gerilimi geçerken kazandığı enerjiyi kullanır.
+Elektronvolt
+Bir elektronvolt, elektronun yükü çarpı bir volttur.
+eV
+elektronvolt, bir <b>enerji</b> birimi (gerilim değil)
+temel yük
+Enerji
+Ne olduğu
+0,025 eV
+odandaki bir hava molekülünün ısıl titreşimi
+2 ile 3 eV
+görünen ışığın bir fotonu
+13,6 eV
+hidrojen atomundan elektronu koparmak
+511.000 eV
+bir elektronun durgun enerjisi
+938 milyon eV
+bir protonun durgun enerjisi
+Örnek: Eski bir televizyon tüpü
+Bir elektron 20.000 V geçiyor. §1 eV kazanır. Hesap gerekmez: bu birimin güzelliği budur.
+Joule olarak: §1 J.
+Hidrojen hunisi §1 nm’de: §2 eV·nm ile §3 eV.
+Alan <b>rüzgârdır</b>, potansiyel <b>yükseklik haritasıdır</b>. Yükler rüzgârda yaprak, haritada toptur.
+§1 bir <b>vadidir</b>. Elektron ve proton için dipsiz bir hunidir.
+Kuvvette §1, enerjide §2 vardır: “<b>kuvvet daha hızlı düşer</b>”.
+Enerji = kuvvet × uzaklık. §1.
+Bir yük çevresindeki enerji arazisini biçimlendirir. Bir elektronvolt, elektronun bir volt boyunca kazandığıdır.
+§1 hem elektrik alanı <i>hem</i> enerji için, §2 hem yük <i>hem</i> 2,718 için kullanılır. Oka, birime, komşulara bak.
+Hidrojendeki elektron yukarıda gördüğün hunide yaşar. Derinliği 13,6 eV’dir.
+Bir fotonun enerjisi 2,5 eV. Bu kaç joule’dür?
+§1 eV·nm ile: elektron ve protonun 0,1 nm’deki potansiyel enerjisi kaç eV’dir?
+§1 eV.
+Bir protonun yakınındaki elektronun potansiyel enerjisi eksidir. Bu ne demek?
+birbirini iterler
+elektron geri geri gider
+onları ayırmak iş ister
+enerji yoktur
+Sıfır “sonsuz uzakta” demektir. Sıfırın altı yakalanmış demektir: çıkmak için ödemen gerekir.
+Elektronvolt neyin birimidir?
+enerjinin
+gerilimin
+yükün
+kuvvetin
+Yük çarpı gerilim enerjidir. Adındaki volt herkesi bir kez aldatır.
+Bir proton 500 volt geçiyor. Kaç eV kazanır?
+Yükünün büyüklüğü aynıdır, §1; bir volt bir eV verir: 500 eV.
+# phys-2.3
+Manyetizma ve ışığın doğuşu
+Hareketli yükler manyetik alan yapar. Değişen alanlar birbirini yapar. Işık bu danstan çıkar.
+Duran bir yükün elektrik alanını biliyorsun. Şimdi hareket ediyor.
+Ørsted 1820’de bir derste telin yanına pusula tuttu. Akımı açtı, ibre oynadı. Fiziğin iki ayrı bölümü o anda bir oldu.
+Hareketli yüke etkiyen kuvvet
+Kuvvet, yük çarpı (elektrik alanı artı hız çarpı B)’dir.
+manyetik alan
+tesla, T
+yükün hızı
+“vektörel çarpım”: sonuç iki oka da diktir
+Manyetik kuvvet tuhaftır: hep <b>yana</b> etkir. Parçacığı hızlandıramaz, yalnız yolunu büker. Düzgün alanda yol bir çembere kapanır.
+Manyetik alandaki çember
+Çemberde dönmek için bir cismin merkeze doğru §1 büyüklüğünde çekilmesi gerekir. Bunu manyetik kuvvet sağlar.
+Yarıçapı çek. Momentum bölü bilinen şeylerdir. <b>Eğriye bak, momentumu oku</b>: her parçacık dedektörü böyle çalışır, CERN’dekiler de.
+Hiç bitmeyen döngü
+Faraday buldu: <i>değişen</i> manyetik alan elektrik alanı yapar. Elektrik santrali budur. Maxwell 1865’te kâğıt üstünde ekledi: değişen elektrik alanı da manyetik alan yapar.
+Artık ikisi birbirini besleyebilir. Elektrik manyetiği, manyetik elektriği yapar ve bütün bu şey boş uzayda koşup gider. Maxwell ne kadar hızlı olduğunu hesapladı.
+Dansın hızı
+Hız, bir bölü epsilon sıfır çarpı mü sıfırın köküdür.
+elektriğin sabiti
+manyetizmanın sabiti
+dalganın hızı
+Örnek: Maxwell’in anı
+Masada mıknatıs ve kavanozlarla ölçülmüş iki sayıyı çarp: §1. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Bir bölü kök: §1 m/s.
+Bu, ölçülmüş ışık hızıydı. İşin içine kimse ışık koymamıştı. <b>Işık, elektrik ve manyetizmadır.</b>
+§1 önden görülen bir <b>çubuk mıknatıstır</b>, iki kutup üst üste.
+~§1: “<b>q</b>, <b>v</b> ile giderse <b>B</b> büker”: hareketli yük bükülür.
+Yük, hız ya da alan yoksa kuvvet yoktur. Demek ki üçü çarpılır.
+Hareketli yükler manyetizmayı yandan hisseder. Değişen alanlar birbirini yaratır ve çift, ışık olarak uçup gider.
+Mıknatıs serbest bir yüke iş yapmaz. Hızın yönünü çevirir, büyüklüğüne dokunmaz.
+İki alanın dansı yol alır; hızı ışık hızı çıkar.
+Elektron aynı zamanda minik bir mıknatıstır; spini böyle keşfedildi.
+Bir elektron (§1 C) 0,5 T’lik alana dik §2 m/s ile uçuyor. Kuvvet kaç newtondur?
+Aynı alanda A parçacığı, aynı yüklü B’den üç kat büyük bir çember çiziyor. Momentumu kaç kat büyüktür?
+§1, demek ki momentum 3 kat büyüktür.
+Bir yük tam manyetik alan yönünde gidiyor. Manyetik kuvvet
+olabildiğince büyüktür
+geriye doğrudur
+ileriye doğrudur
+sıfırdır
+Yalnız hızın alana dik kısmı sayılır.
+Maxwell §1’dan ne sonuç çıkardı?
+ışık parçacıklardan oluşur
+ışık elektromanyetik bir dalgadır
+mıknatıslar parlar
+elektrik ışıktan hızlıdır
+Masa üstü deneylerinden gelen iki sabit, bilinen ışık hızını verdi.
+§1 kg·m/s, §2 C, §3 T. Yarıçap kaç metredir?
+# phys-2.4
+Dalga olarak ışık
+Radyodan gama ışınına tek dalga. Yalnız dalga boyu değişir; gözün bunun incecik bir dilimini görür.
+İki alan uzayda §1 hızıyla birbirini kovalar.
+§1; bu kez §2.
+Sobanın ılıklığı, telefonundaki resim, dişin röntgeni, denizin rengi. Hepsi aynı şeydir. Yalnız tepeden tepeye uzaklık farklıdır.
+Işık
+Işığın hızı, frekans çarpı dalga boyudur.
+ışığın boş uzaydaki hızı, bütün renklerde aynı
+frekans
+Hz
+dalga boyu
+m, görünen ışıkta nm
+Tür
+Dalga boyu
+Nerede
+radyo
+metreler
+yayın, MR cihazı
+mikrodalga
+santimetreler
+fırın, Wi-Fi
+kızılötesi
+1 μm ile 1 mm
+her ılık cisim
+<b>görünen</b>
+380 ile 750 nm
+mordan kırmızıya
+morötesi
+10 ile 380 nm
+güneş yanığı
+X ışını
+0,01 ile 10 nm
+dişler, kristaller
+gama
+0,01 nm’nin altı
+çekirdekler
+Dalga olduğunun kanıtı
+Thomas Young 1801’de ışığı iki dar yarıktan geçirdi. Işık minik toplar olsaydı iki parlak şerit görürdü. <b>Çok sayıda</b> gördü: aydınlık, karanlık, aydınlık, karanlık. Işık artı ışık karanlık yaptı. Bunu yalnız dalgalar yapabilir.
+İki yarık
+Parlak şeritler, iki yolun farkının tam sayıda dalga boyu olduğu yerde belirir. Aralıkları lambda D bölü d’dir.
+yarıklar arasındaki uzaklık
+parlak şeride olan açı
+radyan
+0, 1, 2 ...: hangi şerit
+tam sayı
+ekrana uzaklık
+parlak şeritler arasındaki uzaklık
+Neden d sin θ
+İki dalga iki yarıktan uyum içinde çıkar ve ekranın bir noktasında buluşur.
+Aynı ışık, aynı başlangıç. Toplanmaları ya da silinmeleri yalnız her birinin ne kadar yol aldığına bağlı olabilir.
+Yollardan biri §1 kadar uzundur.
+Bir ışından ötekine dik bir çizgi indir. Uzun kenarı §1 olan küçük bir üçgen belirir; fazla yol, §2’nın karşısındaki kenardır. Sinüs budur.
+Uyum, fazla yolun §1 olması demektir
+Tam bir dalga kayınca tepe yine tepeyle buluşur. Yarım dalga kayınca tepe vadiyle buluşur: karanlık.
+Örnek: Dalga boyunu cetvelle ölç
+Yarıklar 0,2 mm aralıklı, ekran 2 m uzakta, parlak şeritler 6,5 mm aralıklı. §1 m. <i>Onun kuvveti olarak yaz, 3e8 gibi.</i>
+Bu §1 nm’dir, kırmızı. Saç telinden 100 kat ince bir şeyi cetvelle ölçtün.
+~<b>Ra</b>hat <b>mi</b>safir <b>kı</b>rk <b>gö</b>mlek, <b>mor</b> <b>X</b>-large <b>ga</b>rdırop: radyo, mikrodalga, kızılötesi, görünen, morötesi, X ışını, gama. Uzundan kısaya.
+~§1: <b>uzun</b> dalga ve <b>uzak</b> ekran şeritleri açar, <b>geniş</b> yarık aralığı sıkıştırır.
+Yakın yarıklar <i>daha geniş</i> bir desen verir. Tuhaf, ama Heisenberg ilkesindeki tuhaflığın aynısı.
+Bütün ışık tek tür dalgadır. İki yarığın arkasındaki şeritler bunu kanıtlar ve dalga boyunu ölçer.
+Renk parlaklığa bağlı değildir. Daha parlak kırmızı lamba yine kırmızıdır: genlik büyük, dalga boyu aynı.
+Burada öğrendiğin her şey doğru. Ama tek bir deney bunun gerçeğin tamamı olamayacağını gösterecek.
+Bir radyo istasyonu 100 MHz (§1 Hz) yayın yapıyor. Dalga boyu kaç metredir? §2 m/s kullan.
+500 nm’lik ışığın frekansı kaçtır? §1 m/s kullan.
+§1 Hz.
+Yarıklar birbirine yaklaştırılıyor. Ekrandaki şeritler
+birbirine yaklaşır
+birbirinden uzaklaşır
+yerinde kalır
+kaybolur
+§1; §2 paydadadır.
+Hangisinin frekansı en yüksektir?
+radyo dalgaları
+kırmızı ışık
+kızılötesi
+gama ışınları
+En kısa dalga boyu, en yüksek frekans; çünkü hepsi için §1.
+§1 mm, §2 m, §3 nm. Parlak şeritler kaç milimetre aralıklıdır?
+§1 m = 5 mm.
+# phys-2.5
+Isı: şansla paylaşılan enerji
+Sıcaklık ortalama titreşimdir. Enerjinin nasıl paylaşıldığı, klasik fizikteki ilk çatlağa götürür.
+Ortalamalar ve olasılıklar. Burada milyar kere milyar molekül için.
+Büyük değerleri seyrek yapan üstel, §1.
+Sıcak bir fincan tut. Kıpırdayan bir şey yok gibi, oysa içindeki her atom çılgınca titrer. <b>Isı, gizli harekettir.</b> Sıcaklık, her atomda bundan ortalama ne kadar olduğunu söyler.
+Sıcaklık enerjidir
+Ortalama hareket enerjisi, üç bölü iki k B T’dir.
+mutlak sıfırdan sayılan sıcaklık: °C artı 273
+kelvin, K
+Boltzmann sabiti, kelvin ile enerji arasındaki kur
+§1 eV/K
+bir parçacığın ortalama enerjisi
+eV
+Tek bir sayıyı aklında tut: oda sıcaklığında §1 yaklaşık <b>1/40 eV</b>’dir. Bir atomdaki herhangi bir enerji basamağıyla karşılaştır; ısının onu sıçratıp sıçratamayacağını bilirsin.
+Herkes ortalamayı almaz
+Enerji milyarlarca çarpışmayla elden ele geçer. Salt şansla bazı parçacıklar çok, çoğu az alır. Kuralı Boltzmann buldu.
+Boltzmann çarpanı
+E enerjisine sahip olma olasılığı, e üzeri eksi E bölü k T gibi düşer.
+durumun enerjisi
+eV
+ısının dağıttığı cep harçlığı
+eV
+“birlikte değişir”: sabit bir çarpan dışında eşit
+Neden üstel
+§1, §2 enerjisinin olasılığı olsun. Bağımsız iki parçacıkta ikisinin birden olasılığı §3’dir.
+Bağımsız olasılıklar çarpılır, iki zar gibi.
+Toplam yalnız §1’ye bağlıdır.
+Isı banyosu enerjinin kimde olduğuna aldırmaz, yalnız içinden ne kadar alındığına bakar.
+Hangi fonksiyon toplamı çarpıma çevirir? Yalnız üstel. §1 sabiti §2 çıkar.
+Örnek: Isı elektronu tekmeleyebilir mi?
+Hidrojende ilk sıçrama 10,2 eV ister. 300 K’de §1 eV.
+Oran §1.
+§1 çarpanında virgülden sonra yaklaşık 170 sıfır vardır. Bütün görünür evren oda sıcaklığında olsaydı ısı içindeki tek bir hidrojen atomunu bile uyaramazdı.
+Güneş’in yüzeyinde, 5800 K’de §1 eV ve çarpan §2. Seyrek, ama atom çoktur.
+§1 bir <b>çaydanlıktır</b>: dereceyi enerjiye çevirir. §2 bir <b>termometredir</b>.
+§1: <b>cep harçlığı</b>. Harçlığının 40 katı eden şeyleri neredeyse hiç almazsın.
+Daha sıcak, yüksek enerjiye daha çok şans demektir; bu yüzden §1, §2’nin altındadır.
+Sıcaklık, ortalama gizli harekettir. Yüksek enerjiler §1 çarpanı kadar seyrektir.
+Kelvin kullan. 20 °C 293 K’dir; “20 °C’nin iki katı sıcak” 40 değil, 313 °C’dir.
+Klasik paylaşım sıcak bir fırına sonsuz enerji verir. Planck’ın bundan çıkış yolu kuantum kuramının doğuşuydu.
+Artık 1900’ün en iyi fizikçilerinin bildiğini biliyorsun. Binanın bittiğini sanıyorlardı. Yıkılmak üzereydi.
+1000 K’de §1 kaç eV’dir?
+§1 eV.
+Bir durum taban durumunun §1 üstünde. Taban durumuna göre olasılığı kaçtır?
+Mutlak sıfırda, 0 K’de, <i>klasik</i> hareket enerjisi
+sıfırdır
+eksidir
+sonsuzdur
+§1. Kuantum mekaniği itiraz eder: bir şey hep titremeye devam eder. Onunla sıfır nokta enerjisi olarak tanışacaksın.
+Sıcaklık iki katına çıkıyor. Yüksek bir §1 enerjisinin olasılığı
+o da iki katına çıkar, çünkü ortalama enerji iki katına çıkar
+aynı kalır
+iki kattan çok daha fazla büyür
+yarıya iner
+Sıcaklık üstedir. §1’den §2’a gitmek 22.000 kattır.
+27 °C kaç kelvindir?
