@@ -94,3 +94,9 @@
 - Şirket değerlendirmeleri, türev alıştırmaları ve bilişsel testlerde başlangıç ekranı sitedeki "Pick an exercise" düzeninde.
 - Kalan: oyunların kurallar/puanlama metinlerinin Türkçe karşılıkları (TR modunda şimdilik İngilizce görünüyor).
 - Test: 158 birim testi; Marble, ETF, Basketball, Market of Cards, Make Me a Market ve Fermi tarayıcıda baştan sona oynandı (hata yok).
+
+## 3.4.1 — Türkçe kurallar ve telefon düzeni
+
+- 52 oyunun hepsinde Rules ve Scoring sekmelerindeki sitedeki metinler (Overview, Example, Game Phases, puanlama satırları ve notlar) Türkçeye çevrildi. TR modunda Türkçe görünüyor; üstteki "Orijinal metni göster (EN)" ile tek tıkla İngilizce aslına geçiliyor. Puan rozetleri (+P, 2L, EV…) sitedeki gibi kaldı.
+- Telefon ve katlanabilir ekran (Z Fold) düzeni: ETF Challenge dar ekranda her fon için tek kart (hisseler, ETF kotasyonu, ETF Sat / ETF Al) gösteriyor, böylece fiyatla düğme aynı yerde. Marble Olympics ve Basketball'da piyasa kartı sahadan hemen sonra geliyor (istatistikler ve işlem listesi altta). Market of Cards'ta canlı kotasyon ve Sell / Pass / Buy, Your Market kartının üstünde.
+- Test: 159 birim testi (Türkçe metinlerin her oyunda İngilizce kaynakla aynı yapıda olduğunu kontrol eden test eklendi); 384 px genişlikte 11 yeniden yapılan oyunda yatay taşma yok.
