@@ -2662,3 +2662,4 @@ tr.pb-pos td { background: color-mix(in srgb, var(--o-buy) 8%, transparent); } t
   .bb-game .bb-court { order: 1; } .bb-game .bb-mkt { order: 2; } .bb-game .bb-right > .fr-card:not(.bb-mkt) { order: 3; } .bb-game .bb-stats { order: 4; }
 }
 @media (max-width: 980px) { .mc-right { display: flex; flex-direction: column; } .mc-right .mc-lq { order: -2; } .mc-right .mc-act3 { order: -1; } }
+.o-langnote { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; } .o-langnote button { border: 0; background: none; color: var(--accent, #3b82f6); cursor: pointer; padding: 0; font: inherit; text-decoration: underline; }
