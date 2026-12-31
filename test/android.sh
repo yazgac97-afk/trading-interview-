@@ -35,6 +35,8 @@ here "before the menu"; see "What an equation says" "ready"; tap "text=\"Courses
 here "before the laboratory"; see "What an equation says" "ready"; tap "text=\"Practice\"" last; see "3D lab" "the practice page opens"; tap "text=\"Courses\"" last; see "Search or jump to" "the menu opens again"; tap "text=\"3D lab\""; see "The wave function in space" "the laboratory opens"; shot 11-lab
 tap "The wave function in space"; sleep 8; see "Width Δx" "a 3D scene runs and gives readings"; shot 12-scene; grep -q "cannot draw the 3D scene" shots/u.xml && { echo "FAIL this phone cannot draw the scene"; F=1; }
 sleep 3; shot 13-scene-later; adb shell input swipe 300 900 800 960 500; sleep 1; shot 14-scene-turned; adb shell input swipe 500 1900 500 700 300; sleep 1; shot 15-scene-below
-adb shell input keyevent 4; see "The wave function in space" "back to the laboratory"; for i in 1 2 3 4 5 6 7 8 9; do adb shell input swipe 500 1900 500 400 250; sleep 1; done; see "The life of a star" "the last group of scenes"; tap "The life of a star"; sleep 6; see "Mass is 10" "a scene of 2.1 runs"; shot 16-star
+# one of the scenes of 2.1: scroll until its card is on the screen (far-away cards are in the list without a place)
+adb shell input keyevent 4; see "The wave function in space" "back to the laboratory"; for i in 1 2 3 4 5 6 7; do adb shell input swipe 500 1900 500 400 250; sleep 1; done
+for i in $(seq 1 16); do see "3D lab" "looking for the new scene" >/dev/null; tap "The Mexican hat" 2>/dev/null && break; adb shell input swipe 500 1700 500 800 600; sleep 1; done; sleep 7; see "Push along the valley\|Temperature" "a scene of 2.1 runs"; shot 16-hat
 adb logcat -d > shots/log.txt; grep -A20 -E "FATAL EXCEPTION|chromium.*Uncaught" shots/log.txt | grep -B2 -A20 "$P" && F=1
 pics; exit $F
