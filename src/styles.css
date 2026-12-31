@@ -2663,3 +2663,6 @@ tr.pb-pos td { background: color-mix(in srgb, var(--o-buy) 8%, transparent); } t
 }
 @media (max-width: 980px) { .mc-right { display: flex; flex-direction: column; } .mc-right .mc-lq { order: -2; } .mc-right .mc-act3 { order: -1; } }
 .o-langnote { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; } .o-langnote button { border: 0; background: none; color: var(--accent, #3b82f6); cursor: pointer; padding: 0; font: inherit; text-decoration: underline; }
+/* Refresh confirmation (Ctrl+R / F5) */
+.ref-ask { z-index: 2000; } .ref-ask .o-modal { max-width: 420px; width: 92vw; } .ref-ask .o-mbody p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; } .ref-ask .o-mfoot { display: flex; justify-content: flex-end; gap: 8px; } .ref-ask small { opacity: .65; font-size: 10.5px; margin-left: 4px; }
+.g-refresh { padding: 4px 8px; display: inline-flex; align-items: center; }

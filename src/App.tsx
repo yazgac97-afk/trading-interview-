@@ -156,6 +156,20 @@ export default function App() {
   // desktop zoom: show the new level briefly (not for the level restored when the window opens)
   // keys reach the page only if the desktop shell did not already take them (it normally does); then zoom from here
   useEffect(() => { const h = (e: KeyboardEvent) => { if (!(e.ctrlKey || e.metaKey) || e.altKey) return; const op = e.key === '+' || e.key === '=' || e.code === 'NumpadAdd' ? 'in' : e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract' ? 'out' : e.key === '0' || e.code === 'Numpad0' ? 'reset' : null; if (!op) return; e.preventDefault(); e.stopPropagation(); zoom(op); }; window.addEventListener('keydown', h, true); return () => window.removeEventListener('keydown', h, true); }, []);
+  // Ctrl+R / Cmd+R / F5 (and the Refresh buttons) always ask first: the page reloads and the game in progress starts again from its first screen; saved scores, history and settings stay
+  const [refreshAsk, setRefreshAsk] = useState(false);
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      const isR = (e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'r' || e.key === 'R' || e.code === 'KeyR');
+      if (!isR && e.key !== 'F5') return;
+      e.preventDefault(); e.stopPropagation(); setRefreshAsk(true);
+    };
+    const ask = () => setRefreshAsk(true);
+    window.addEventListener('keydown', k, true); window.addEventListener('ti:refresh-ask', ask);
+    try { if (sessionStorage.getItem('ti.refreshed')) { sessionStorage.removeItem('ti.refreshed'); setToast(loadSettings().lang === 'tr' ? 'Sayfa yenilendi — oyun baştan başladı' : 'Page refreshed — the game started over'); } } catch { /* storage unavailable */ }
+    return () => { window.removeEventListener('keydown', k, true); window.removeEventListener('ti:refresh-ask', ask); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const doRefresh = () => { try { sessionStorage.setItem('ti.refreshed', '1'); } catch { /* storage unavailable */ } window.location.reload(); };
   useEffect(() => { const d = desktop(); if (!d?.onZoom) return; const since = Date.now(); return d.onZoom((z) => { if (Date.now() - since > 1500) setToast(`${loadSettings().lang === 'tr' ? 'Yakınlaştırma' : 'Zoom'}: ${Math.round(z * 100)}%`); }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const restartArm = useRef(0);
   const ai = useAi();
@@ -542,6 +556,7 @@ export default function App() {
   return (
     <LangCtx.Provider value={lang}>
       <div className={`app ${ui.focus ? 'focus' : ''} ${aiOpen ? 'ai-on' : ''} ${view.page === 'game' ? 'in-game' : ''}`} data-glayout={gp.layout} style={{ ['--side-w' as string]: `${sideW}px` }}>
+        {refreshAsk && <RefreshAsk inGame={view.page === 'game'} onCancel={() => setRefreshAsk(false)} onOk={doRefresh} />}
         <header className="topbar tnav">
           <div className="tn-brand" onClick={home} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') home(); }} title={t('Practice', 'Pratik')}>
             <span className="tn-logo">TRADING INTERVIEW</span>
@@ -585,6 +600,7 @@ export default function App() {
             <div className="tn-drop-sep" />
             <div className="tn-drop-row">
               <button className="tn-drop-item" onClick={() => { setMnav(false); setPalette(true); }}>{t('Search', 'Ara')}</button>
+              <button className="tn-drop-item" onClick={() => { setMnav(false); setRefreshAsk(true); }}>{t('Refresh', 'Yenile')}</button>
               <button className="tn-drop-item" onClick={toggleDark}>{dark ? t('Light mode', 'Açık mod') : t('Dark mode', 'Koyu mod')}</button>
               <button className="tn-drop-item" onClick={() => setSettings({ ...settings, lang: lang === 'tr' ? 'en' : 'tr' })}>{lang === 'tr' ? 'English' : 'Türkçe'}</button>
             </div>
@@ -1055,6 +1071,7 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
             <label><input type="checkbox" checked={ui.boardMax} onChange={() => setUi((u) => ({ boardMax: !u.boardMax }))} />{t('Wide table', 'Geniş masa')}</label>
           </div>
         </details>
+        <button className="btn ghost sm g-refresh" onClick={() => window.dispatchEvent(new Event('ti:refresh-ask'))} title={t('Refresh the page and start the game over (Ctrl+R)', 'Sayfayı yenile ve oyunu baştan başlat (Ctrl+R)')} aria-label={t('Refresh', 'Yenile')}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" /></svg></button>
         <FocusSwitch />
       </div> : <div className="g-tabsrow">
         <div className="g-tabs" role="tablist" aria-label={t('Game sections', 'Oyun bölümleri')}>
@@ -1495,6 +1512,24 @@ function Blotter({ gameId, since }: { gameId: string; since: number }) {
       {!rows.length ? <div className="faint" style={{ padding: 10 }}>{t('Answers and trades of this run appear here as you play.', 'Bu oyunun cevapları ve işlemleri oynadıkça burada görünür.')}</div> :
         <div style={{ maxHeight: 220, overflow: 'auto' }}><table className="t dense"><thead><tr><th>{t('time', 'saat')}</th><th>{t('Type', 'Tip')}</th><th>{t('Question', 'Soru')}</th><th className="r">{t('You', 'Siz')}</th><th className="r">{t('Answer', 'Cevap')}</th><th className="r">s</th></tr></thead>
           <tbody>{rows.map((r, i) => <tr key={i}><td className="mono faint">{new Date(r.ts).toLocaleTimeString()}</td><td className="faint">{r.k}</td><td className="mono">{r.q}</td><td className={`r mono ${r.ok ? 'up' : 'down'}`}>{r.u || '—'}</td><td className="r mono">{r.a}</td><td className="r mono">{r.ms > 0 ? fmt(r.ms / 1000, 2) : '–'}</td></tr>)}</tbody></table></div>}
+    </div>
+  );
+}
+
+/** Asked on Ctrl+R / F5 / Refresh: reloading starts the current game over, so it is never done without a yes. */
+function RefreshAsk({ inGame, onCancel, onOk }: { inGame: boolean; onCancel: () => void; onOk: () => void }) {
+  const t = useT();
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onCancel(); } else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); onOk(); } };
+    window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true);
+  }, [onCancel, onOk]);
+  return (
+    <div className="o-modal-bg ref-ask" role="alertdialog" aria-modal="true" aria-labelledby="ref-ask-h" onClick={onCancel}>
+      <div className="o-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="o-mhead"><b id="ref-ask-h">⚠ {t('Refresh the page?', 'Sayfa yenilensin mi?')}</b><button className="o-x" onClick={onCancel} aria-label={t('Cancel', 'Vazgeç')}>×</button></div>
+        <div className="o-mbody"><p>{inGame ? t('The page reloads and the game you are playing starts over from its first screen. The current round is not saved.', 'Sayfa yeniden yüklenir ve oynadığın oyun ilk ekranından baştan başlar. Devam eden tur kaydedilmez.') : t('The page reloads.', 'Sayfa yeniden yüklenir.')}</p><p className="faint">{t('Your saved scores, history, notes and settings are kept.', 'Kayıtlı skorların, geçmişin, notların ve ayarların korunur.')}</p></div>
+        <div className="o-mfoot"><button className="o-btn fr-ghost" onClick={onCancel}>{t('Cancel', 'Vazgeç')} <small>Esc</small></button><button className="o-btn o-primary" autoFocus onClick={onOk}>↻ {t('Refresh', 'Yenile')} <small>Enter</small></button></div>
+      </div>
     </div>
   );
 }
