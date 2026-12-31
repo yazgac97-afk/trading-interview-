@@ -1,0 +1,8 @@
+Animus {V} (yeni sürüm)
+
+1. Açık olan eski Animus penceresini kapat.
+2. Bu zip dosyasını yeni bir klasöre çıkar.
+3. "Animus.exe" dosyasını çalıştır.
+
+İlerlemen, notların ve AI anahtarın yerinde kalır; yeni sürüm onları kendisi bulur.
+Windows "Windows protected your PC" derse: More info, sonra Run anyway.

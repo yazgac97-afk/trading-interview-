@@ -1,0 +1,44 @@
+name: Animus for Windows
+
+# This branch holds only the Windows packing of Animus. Every push: builds the app from the commit in version.json, packs it, starts and
+# uses the program on Windows, and only then publishes it. The newest Trading Interview stays the "Latest" release.
+on:
+  push:
+    branches: [animus]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: The app from its source
+        run: |
+          git config --global core.autocrlf false
+          git clone -q "https://github.com/$(node -p "require('./version.json').source")" src && git -C src checkout -q "$(node -p "require('./version.json').commit")"
+          cd src && npm ci --ignore-scripts && node node_modules/esbuild/install.js && cd animus && node build.mjs --min && sha256sum dist/index.html
+      - run: cd win && npm install --ignore-scripts --no-audit --no-fund && node node_modules/electron/install.js && node pack.mjs
+      - name: Start and use the program on Windows
+        run: cd win && node start.mjs "../out/Animus $(node -p "require('../version.json').version")/Animus.exe" ../shots
+      - name: Version, pictures and the zip
+        if: always()
+        shell: pwsh
+        run: |
+          $v = (Get-Content version.json -Raw | ConvertFrom-Json).version; $e = "out/Animus $v/Animus.exe"; $i = (Get-Item $e).VersionInfo; "$($i.ProductName) $($i.ProductVersion)"; if ($i.ProductVersion -ne $v) { exit 1 }
+          Add-Type -AssemblyName System.Drawing
+          foreach ($f in Get-ChildItem shots/*.png) { $m = [System.Drawing.Image]::FromFile($f); $k = [math]::Min(1, 900 / $m.Width); $s = New-Object System.Drawing.Bitmap $m, ([int]($m.Width * $k)), ([int]($m.Height * $k)); $t = New-Object IO.MemoryStream; $s.Save($t, [System.Drawing.Imaging.ImageFormat]::Jpeg); "PIC $($f.Name) $([Convert]::ToBase64String($t.ToArray()))" }
+          New-Item -ItemType Directory rel | Out-Null; Push-Location out; 7z a -tzip -mx=9 "../rel/Animus-$v-Windows.zip" "Animus $v" | Select-Object -Last 2; Pop-Location; Get-ChildItem rel
+      - name: Publish
+        env: { GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}' }
+        run: |
+          VER=$(node -p "require('./version.json').version"); TAG="animus-v$VER"; sha256sum rel/*
+          gh release delete "$TAG" --repo "$REPO" --yes --cleanup-tag || true
+          gh release create "$TAG" rel/* --repo "$REPO" --target "${{ github.sha }}" --latest=false --title "Animus $VER (Windows)" \
+            --notes "Animus-$VER-Windows.zip dosyasını indir, klasörün tamamını çıkar, içindeki Animus.exe dosyasını aç. Eski sürümü önce kapat; ilerleme ve notlar yerinde kalır. AI varsayılan kapalı. Kişisel kullanım içindir."

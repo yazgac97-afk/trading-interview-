@@ -1,0 +1,1 @@
+{ "name": "animus-win", "private": true, "type": "module", "devDependencies": { "electron": "33.4.11", "playwright-core": "1.56.1", "resedit": "2.0.3" } }
