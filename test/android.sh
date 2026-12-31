@@ -14,8 +14,8 @@ why() { echo "--- on top: $(top)"; echo "dump said: $(tail -2 shots/dump.txt)"; 
 here() { top | grep -q "$P" && return 0; if adb logcat -d | grep -E "Killing [0-9]+:$P/" | tail -1 | grep -q "com.google.android.gms"; then echo "note Play services died and closed the app; started again"; adb logcat -c; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 5; return 0; fi; echo "FAIL the app left the screen: $1"; F=1; why; adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 4; }
 see() { for i in $(seq 1 12); do rm -f shots/u.xml; adb shell rm -f /sdcard/u.xml; adb shell uiautomator dump /sdcard/u.xml > shots/dump.txt 2>&1; adb pull -q /sdcard/u.xml shots/u.xml >/dev/null 2>&1; grep -q "$1" shots/u.xml && { echo "ok   $2"; return 0; }; sleep 2; done; echo "FAIL $2"; F=1; adb exec-out screencap -p > "shots/fail-$F-$(date +%s).png"; why; return 1; }
 tap() { python3 - "$@" <<'P'
-import re, subprocess, sys
-s = open('shots/u.xml', encoding='utf8').read(); box = lambda x: list(map(int, re.findall(r'\d+', re.search(r'bounds="([^"]+)"', x).group(1)))); m = [x for x in re.findall(r'<node [^>]*>', s) if sys.argv[1] in x and box(x)[2] > box(x)[0] and box(x)[3] > box(x)[1]]
+import os, re, subprocess, sys
+s = open('shots/u.xml', encoding='utf8').read(); box = lambda x: list(map(int, re.findall(r'\d+', re.search(r'bounds="([^"]+)"', x).group(1)))); m = [x for x in re.findall(r'<node [^>]*>', s) if sys.argv[1] in x and box(x)[2] > box(x)[0] and box(x)[3] > box(x)[1] and sum(box(x)[1::2]) / 2 < int(os.environ.get('MAXY', 9999))]
 if not m: sys.exit('nothing to tap: ' + sys.argv[1])
 a = box(m[-1] if len(sys.argv) > 2 else m[0]); print('tap', sys.argv[1], a); subprocess.run(['adb', 'shell', 'input', 'tap', str((a[0]+a[2])//2), str((a[1]+a[3])//2)])
 P
@@ -37,6 +37,6 @@ tap "The wave function in space"; sleep 8; see "Width Δx" "a 3D scene runs and 
 sleep 3; shot 13-scene-later; adb shell input swipe 300 900 800 960 500; sleep 1; shot 14-scene-turned; adb shell input swipe 500 1900 500 700 300; sleep 1; shot 15-scene-below
 # one of the scenes of 2.1: scroll until its card is on the screen (far-away cards are in the list without a place)
 adb shell input keyevent 4; see "The wave function in space" "back to the laboratory"; for i in 1 2 3 4 5 6 7; do adb shell input swipe 500 1900 500 400 250; sleep 1; done
-for i in $(seq 1 16); do see "3D lab" "looking for the new scene" >/dev/null; tap "The Mexican hat" 2>/dev/null && break; adb shell input swipe 500 1700 500 800 600; sleep 1; done; sleep 7; see "Push along the valley\|Temperature" "a scene of 2.1 runs"; shot 16-hat
+for i in $(seq 1 16); do see "3D lab" "looking for the new scene" >/dev/null; MAXY=1950 tap "The Mexican hat" 2>/dev/null && break; adb shell input swipe 500 1700 500 800 600; sleep 1; done; sleep 7; see "Push along the valley\|Temperature" "a scene of 2.1 runs"; shot 16-hat
 adb logcat -d > shots/log.txt; grep -A20 -E "FATAL EXCEPTION|chromium.*Uncaught" shots/log.txt | grep -B2 -A20 "$P" && F=1
 pics; exit $F
