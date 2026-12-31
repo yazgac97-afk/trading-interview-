@@ -14,7 +14,7 @@ if __name__=='__main__':
         for i in ids:
             s,t=AT.get(i,({},3))
             g.evaluate("location.hash='#/lab'");g.wait_for_timeout(300);g.evaluate("i=>{location.hash='#/lab/'+i}",i);g.wait_for_selector('.lab3 canvas');g.wait_for_timeout(600)
-            g.evaluate("([i,s])=>{let h=document.querySelector('.l3host');h.replaceChildren();h.style.cssText='position:fixed;left:0;top:0;width:864px;height:540px;z-index:99999;background:#0b0e17';let M=QZLAB.mount(h,i,{set:s,plain:true});if(i==='zoom')M.ctx?.group.traverse(o=>{if(o.isSprite)o.material.opacity=0});let st=h.querySelector('.l3-stage');h.append(st);st.style.cssText='position:absolute;inset:0;width:864px;height:540px;max-height:none';for(const x of st.children)if(x.tagName!=='CANVAS')x.style.display='none'}",[i,s])
+            g.evaluate("([i,s])=>{let h=document.querySelector('.l3host');h.replaceChildren();h.style.cssText='position:fixed;left:0;top:0;width:864px;height:540px;z-index:99999;background:#0b0e17';let M=QZLAB.mount(h,i,{set:s,plain:true});if(i==='zoom')setTimeout(()=>M.ctx.group.traverse(o=>{if(o.isSprite)o.material.opacity=0}),900);let st=h.querySelector('.l3-stage');h.append(st);st.style.cssText='position:absolute;inset:0;width:864px;height:540px;max-height:none';for(const x of st.children)if(x.tagName!=='CANVAS')x.style.display='none'}",[i,s])
             g.wait_for_timeout(int(1200+t*1000))
             im=Image.open(io.BytesIO(g.screenshot(clip={'x':0,'y':0,'width':864,'height':540}))).convert('RGB').resize((432,270),Image.LANCZOS);im.save(D+i+'.webp',quality=74,method=6);print(i,os.path.getsize(D+i+'.webp'))
         b.close()
