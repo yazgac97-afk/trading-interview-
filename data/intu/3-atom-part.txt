@@ -1,0 +1,175 @@
+@atom-1.1
+Pull the electron closer and the wave must wind tighter, which costs energy. Let it go outward and the attraction is wasted. The atom is as large as the best bargain between the two.
+A heavier electron would make smaller atoms. With a muon in its place, about 200 times heavier, hydrogen really shrinks by almost that factor.
+“Empty space” is not quite right. The electron’s wave fills the atom, it only weighs very little.
+Elektronu yaklaştır, dalga daha sık sarılır, bu enerji ister. Dışarı bırak, çekim boşa gider. Atom, ikisinin en iyi pazarlığı kadar büyüktür.
+Daha ağır elektron daha küçük atom yapardı. Yerine yaklaşık 200 kat ağır müonu koyunca hidrojen gerçekten neredeyse o kadar küçülür.
+“Boş uzay” tam doğru değildir. Elektronun dalgası atomu doldurur, yalnızca çok az ağırlığı vardır.
+@atom-1.2
+The arrow is longest in the very middle, but there is hardly any room there. Further out there is more room and a shorter arrow. The most likely distance is where the two balance: $a_0$.
+Twice as far out as $a_0$, still about a quarter of the chance lies beyond. The cloud has no skin.
+The drawings show a border that contains, say, 90 percent. The border was drawn by us.
+Ok tam ortada en uzundur, ama orada neredeyse hiç yer yoktur. Dışarıda yer çoğalır, ok kısalır. En olası uzaklık ikisinin dengelendiği yerdir: $a_0$.
+$a_0$’ın iki katı uzakta bile olasılığın yaklaşık dörtte biri daha dışarıdadır. Bulutun derisi yoktur.
+Çizimlerdeki sınır, örneğin yüzde 90’ı içine alır. O sınırı biz çizdik.
+@atom-1.3
+A wave locked in by a pull can stand only in certain patterns. $n$ counts all quiet surfaces plus one, $l$ those through the middle, $m$ how they lie.
+More quiet surfaces, more bending, higher energy. No surface at all is the plain ball at the bottom.
+The dumbbell is not a track with a gap in the middle. The two halves are one wave, with opposite sign.
+Bir çekimin içine kilitlenmiş dalga yalnızca belli desenlerde durabilir. $n$ bütün sessiz yüzeylerin bir fazlasını, $l$ ortadan geçenleri, $m$ nasıl durduklarını sayar.
+Daha çok sessiz yüzey, daha çok büküm, daha yüksek enerji. Hiç yüzey yoksa en alttaki düz toptur.
+Halter, ortası kopuk bir yol değildir. İki yarım tek dalgadır, işaretleri ters.
+@atom-1.4
+Inner electrons hide the nucleus from the outer ones. Along a row the nucleus grows but the hiding hardly does, so the grip tightens and atoms get smaller.
+Full shell: nobody wants to leave, nobody can come in. One more electron must sit far outside and is easy to steal. Neon and sodium, neighbours and opposites.
+“Filling seats in order” is a rule of thumb. Copper and chromium break it.
+İç elektronlar çekirdeği dıştakilerden gizler. Bir sıra boyunca çekirdek büyür ama gizleme neredeyse artmaz; tutuş sıkılaşır, atomlar küçülür.
+Dolu kabuk: kimse çıkmak istemez, kimse giremez. Bir fazla elektron çok dışarıda oturur, çalması kolaydır. Neon ile sodyum: komşu ve zıt.
+“Koltukları sırayla doldurmak” kaba bir kuraldır. Bakır ve krom onu bozar.
+@atom-1.5
+Light passing an excited atom invites it to give its portion to the same wave, in step and in the same direction. One becomes two, two become four.
+As many atoms below as above: what is copied is swallowed again, nothing gained. You must keep more of them up than down.
+By heat alone this can never happen. Hot atoms are always more often below than above.
+Uyarılmış atomun yanından geçen ışık onu, porsiyonunu aynı dalgaya vermeye çağırır; aynı adımla, aynı yöne. Bir iki olur, iki dört.
+Aşağıda da yukarıda da aynı sayıda atom varsa kopyalanan yeniden yutulur, kazanç olmaz. Yukarıda aşağıdakinden çoğunu tutmalısın.
+Bu yalnızca ısıyla hiç olmaz. Sıcak atomlar her zaman aşağıda daha kalabalıktır.
+@atom-2.1
+Give a wave more room and it can stretch, which is cheaper. Two protons give the electron more room and two places to be liked. That is the bond.
+Added waves pile up between the protons and glue them. Subtracted ones are zero there, and the two push apart.
+Too close, and the protons repel each other. The bond length is the bottom of that valley.
+Dalgaya daha çok yer ver, gevşer, bu daha ucuzdur. İki proton elektrona hem daha çok yer hem sevileceği iki yer verir. Bağ budur.
+Toplanan dalgalar protonların arasında birikir ve onları yapıştırır. Çıkarılanlar orada sıfırdır, ikisi birbirini iter.
+Fazla yaklaşınca protonlar itişir. Bağ uzunluğu bu vadinin dibidir.
+@atom-2.2
+Think of a hall with rows of seats. If a row is half full, people can shift along: current. If every seat is taken, nobody can move, however hard you push.
+Small gap: heat lifts a few people to the balcony. Large gap, as in glass or diamond: practically nobody gets there.
+Nobody is fixed to his seat. A full band has moving electrons too, but for each one to the left there is one to the right.
+Sıra sıra koltuklu bir salon düşün. Sıra yarı doluysa insanlar yana kayabilir: akım. Her koltuk doluysa ne kadar itersen it kimse kımıldayamaz.
+Dar aralık: ısı birkaç kişiyi balkona çıkarır. Cam ya da elmastaki gibi geniş aralık: oraya neredeyse kimse çıkamaz.
+Kimse koltuğuna bağlı değildir. Dolu bantta da elektronlar hareket eder, ama sola giden her birine karşılık sağa giden biri vardır.
+@atom-2.3
+Cold means slow, slow means long waves. When the waves become longer than the distance between the atoms, nobody can say any more who is who, and they step into one wave.
+To slow one of them down you would have to disturb all. A small bump cannot do that, so the flow goes on.
+Only bosons may share a state. Electrons first have to pair up.
+Soğuk yavaş, yavaş uzun dalga demektir. Dalgalar atomlar arası uzaklıktan uzun olunca kimin kim olduğu söylenemez, hepsi tek dalgaya girer.
+Birini yavaşlatmak için hepsini rahatsız etmen gerekirdi. Küçük bir pürüz bunu yapamaz, akış sürer.
+Yalnızca bozonlar bir durumu paylaşabilir. Elektronların önce eşleşmesi gerekir.
+@atom-3.1
+Seats below are taken, so only those near the surface can do anything. A small voltage only ripples the top of a deep sea.
+More electrons in the same space, higher surface. In copper it stands at 7 eV: the fastest electrons race at 1600 km/s, even in the cold.
+They do not lose this energy, because there is nowhere lower to go.
+Aşağıdaki koltuklar dolu, bir şey yapabilen yalnızca yüzeye yakın olanlardır. Küçük bir gerilim derin denizin yalnızca üstünü kırıştırır.
+Aynı yere daha çok elektron, daha yüksek yüzey. Bakırda 7 eV’tadır: en hızlı elektronlar soğukta bile saniyede 1600 km gider.
+Bu enerjiyi kaybetmezler, çünkü inecekleri daha alçak bir yer yoktur.
+@atom-3.2
+Each atom throws back a small echo. In a perfect row the echoes cancel for almost every wavelength, so the wave runs through as if nothing were there.
+Only when half a wave fits exactly between two atoms do all echoes agree. Then the wave is thrown back, and a gap opens.
+What really makes resistance is disorder: foreign atoms, and the trembling of heat. Not the crystal itself.
+Her atom küçük bir yankı geri atar. Kusursuz sırada yankılar neredeyse her dalga boyunda birbirini siler, dalga hiçbir şey yokmuş gibi geçer.
+Ancak yarım dalga iki atomun arasına tam sığarsa bütün yankılar uyuşur. O zaman dalga geri atılır, bir aralık açılır.
+Direnci asıl yapan düzensizliktir: yabancı atomlar ve ısının titremesi. Kristalin kendisi değil.
+@atom-3.3
+At the border electrons fall into holes and leave bare charges behind. These build a step that stops the rest. The battery either lowers the step or raises it.
+Every 60 mV at room temperature gives ten times the current. Backwards there is almost nothing, whatever you do.
+Almost: push hard enough backwards and it breaks through. Some diodes are built for just that.
+Sınırda elektronlar deliklere düşer ve geride çıplak yükler bırakır. Bunlar, gerisini durduran bir basamak kurar. Pil basamağı ya alçaltır ya yükseltir.
+Oda sıcaklığında her 60 mV akımı on katına çıkarır. Ters yönde ne yaparsan yap neredeyse hiçbir şey akmaz.
+Neredeyse: ters yönde yeterince zorlarsan kırılır. Bazı diyotlar tam bunun için yapılır.
+@atom-3.4
+The gate is a finger that never touches. Its charge pulls electrons to the surface, and a channel appears where there was none.
+In the LED the size of the gap is the size of the photon. Wider gap, bluer light: 1.9 eV red, 2.75 eV blue.
+Silicon makes good switches and bad lamps. In it the falling electron would have to change its momentum too, and light cannot help with that.
+Kapı hiç dokunmayan bir parmaktır. Yükü elektronları yüzeye çeker, olmayan yerde bir kanal belirir.
+LED’de aralığın büyüklüğü fotonun büyüklüğüdür. Geniş aralık, daha mavi ışık: 1,9 eV kırmızı, 2,75 eV mavi.
+Silisyum iyi anahtar, kötü lambadır. İçinde düşen elektronun momentumunu da değiştirmesi gerekir, ışık buna yardım edemez.
+@atom-3.5
+One electron runs through and the heavy ions lean a little towards its path. When it is gone, a second one feels the leftover plus. So they pair, a long way apart.
+All pairs beat in step. To disturb one costs a whole gap of energy, and in the cold nobody has that.
+Too much heat, too strong a magnet or too much current, and the common step is lost.
+Bir elektron geçer, ağır iyonlar yoluna doğru biraz eğilir. O gidince ikincisi geride kalan artıyı duyar. Böylece uzaktan uzağa eşleşirler.
+Bütün çiftler aynı adımla vurur. Birini bozmak koca bir enerji aralığı ister, soğukta kimsede o yoktur.
+Fazla ısı, fazla güçlü mıknatıs ya da fazla akım, ortak adımı bozar.
+@atom-3.6
+You can dent a doughnut as you like, half a hole you will never get. What is counted by holes cannot drift.
+Inside, the electrons circle on the spot. At the edge the circle is cut and they skip along it, only one way. A stone in the path is walked round.
+The number changes only if the gap closes. Then the protection is gone, and for a moment the inside conducts.
+Simidi istediğin gibi ez, yarım delik elde edemezsin. Delikle sayılan şey kayamaz.
+İçeride elektronlar yerinde döner. Kenarda çember kesilir, kenar boyunca sekerler, yalnızca tek yöne. Yoldaki taşın çevresinden dolaşırlar.
+Sayı ancak aralık kapanırsa değişir. O zaman koruma gider, bir an için içerisi iletir.
+@part-1.1
+The strong force only reaches the next neighbour, the electric push reaches everybody. In large nuclei the push adds up, so extra neutrons are needed as glue without charge.
+Light nuclei: as many neutrons as protons. Lead: one and a half times as many. Beyond, no mixture holds for ever.
+Too many neutrons do not help either. A neutron in excess turns into a proton.
+Güçlü kuvvet yalnızca yan komşuya, elektrik itmesi herkese ulaşır. Büyük çekirdekte itme birikir, yüksüz yapıştırıcı olarak fazladan nötron gerekir.
+Hafif çekirdekler: proton kadar nötron. Kurşun: bir buçuk katı. Ötesinde hiçbir karışım sonsuza dek tutmaz.
+Fazla nötron da işe yaramaz. Artan nötron protona dönüşür.
+@part-1.2
+Falling into each other’s arms sets energy free, and energy has weight. What has flown away is missing on the scale.
+Nucleons at the surface have fewer neighbours, so small nuclei are bound badly. Very large ones suffer from the electric push. In between lies the best: near iron.
+It is the same with a stone falling to Earth, or with burning coal. There the missing mass is only far too small to weigh.
+Birbirinin kollarına düşmek enerji salar, enerjinin de ağırlığı vardır. Uçup giden, terazide eksik çıkar.
+Yüzeydeki nükleonların komşusu azdır, küçük çekirdekler kötü bağlanır. Çok büyükler elektrik itmesinden çeker. En iyisi aradadır: demir civarı.
+Dünya’ya düşen taşta ya da yanan kömürde de böyledir. Yalnızca eksilen kütle tartılamayacak kadar küçüktür.
+@part-1.3
+Every nucleus rolls the same dice each second and has no memory. Of many, always the same share is hit, and that alone makes the exponential.
+After 1, 2, 3 half-lives: a half, a quarter, an eighth. After ten, a thousandth.
+Half-life is not half a life. A nucleus that has waited ten of them has the same chance as a new one.
+Her çekirdek her saniye aynı zarı atar ve belleği yoktur. Çoğundan hep aynı pay vurulur, üsteli yapan yalnızca budur.
+1, 2, 3 yarı ömür sonra: yarısı, dörtte biri, sekizde biri. Onundan sonra binde biri.
+Yarı ömür, ömrün yarısı değildir. On yarı ömür beklemiş çekirdeğin olasılığı yeninin aynısıdır.
+@part-1.4
+The binding curve is a hill seen from below: both ends would like to get to the iron in the middle. Heavy ones split towards it, light ones join towards it.
+Each split frees two or three neutrons. If exactly one of them hits again, the fire burns evenly. A little more, and it runs away.
+Joining is harder. The nuclei repel each other, and only heat of a hundred million degrees brings enough of them together on Earth.
+Bağlanma eğrisinin iki ucu da ortadaki demire varmak ister. Ağırlar ona doğru bölünür, hafifler ona doğru birleşir.
+Her bölünme iki üç nötron salar. Bunlardan tam biri yeniden vurursa ateş düzgün yanar. Biraz fazlası olursa kontrolden çıkar.
+Birleştirmek daha zordur. Çekirdekler itişir; Dünya’da yeterince çoğunu ancak yüz milyon derecelik ısı buluşturur.
+@part-2.1
+Sort by one question: which forces does it feel? Quarks feel all, electrons all but the strong one, neutrinos only the weak (and gravity).
+Charges come in thirds inside, but outside always whole. Two thirds twice, minus one third, gives the proton’s one.
+Why three families, nobody knows. The two heavier ones look like copies that soon fall apart.
+Tek soruyla sırala: hangi kuvvetleri duyuyor? Kuarklar hepsini, elektronlar güçlü olan dışında hepsini, nötrinolar yalnızca zayıf olanı (ve kütleçekimini).
+İçeride yükler üçte birlerle gelir, dışarıda hep tamdır. İki kez üçte iki, eksi üçte bir, protonun birini verir.
+Neden üç aile var, kimse bilmiyor. Daha ağır ikisi, çabuk dağılan kopyalara benzer.
+@part-2.2
+Red, green and blue light together give white. In the same way three colour charges together show nothing outside, and that is the only way to be left in peace.
+The three quarks bring about one percent of the proton’s mass. The rest is their racing and the field between them: you weigh mostly motion.
+There is nothing coloured in there. The word was chosen only because the adding works the same way.
+Kırmızı, yeşil ve mavi ışık birlikte beyaz verir. Üç renk yükü de birlikte dışarıya hiçbir şey göstermez; rahat bırakılmanın tek yolu budur.
+Üç kuark protonun kütlesinin yaklaşık yüzde birini getirir. Gerisi koşuşmaları ve aralarındaki alandır: ağırlığının çoğu harekettir.
+İçeride renkli bir şey yoktur. Kelime, yalnızca toplama aynı biçimde işlediği için seçildi.
+@part-2.3
+If two pieces fly apart, each always gets the same share. The electron got a different share every time, so there had to be a third.
+It feels only the weak force, whose reach is tiny. To stop half of the Sun’s neutrinos you would need light-years of lead.
+They change their kind on the way. That needs a clock inside, and without mass there is no clock.
+İki parça ayrılıp uçarsa her biri hep aynı payı alır. Elektron her seferinde farklı pay aldı, demek ki bir üçüncü olmalıydı.
+Yalnızca menzili minicik olan zayıf kuvveti duyar. Güneş nötrinolarının yarısını durdurmak için ışık yıllarınca kurşun gerekirdi.
+Yolda tür değiştirirler. Bunun için içeride bir saat gerekir, kütlesiz olanın saati yoktur.
+@part-2.4
+Same mass, everything else reversed. So the two together add up to zero in every account except energy, and energy may leave as light.
+One photon alone would not do: at rest there was no momentum, and a single photon always has some. So two fly off, back to back.
+It does not fall upwards. In 2023 antihydrogen was seen falling down, like everything else.
+Kütle aynı, gerisi ters. İkisi birlikte enerji dışındaki her hesapta sıfır verir, enerji de ışık olarak gidebilir.
+Tek foton yetmezdi: başta momentum yoktu, tek fotonun ise hep vardır. Bu yüzden iki tane sırt sırta uçar.
+Yukarı düşmez. 2023’te antihidrojenin, her şey gibi aşağı düştüğü görüldü.
+@part-2.5
+Take a drum skin as wide as the world. A ripple can be on it with one portion, two, three, never one and a half. Those portions are what we count as particles.
+Two ripples of the same skin cannot be told apart. There are no two electrons with a scratch, there is one electron field.
+A skin needs a room to swing in. The field does not swing in anything, it simply has a value at every place.
+Dünya kadar geniş bir davul derisi düşün. Üstünde bir porsiyonluk, iki, üç porsiyonluk dalgacık olabilir, bir buçuk olamaz. Parçacık diye saydığımız bu porsiyonlardır.
+Aynı derinin iki dalgacığı ayırt edilemez. Çizikli iki elektron yoktur, tek bir elektron alanı vardır.
+Deri sallanmak için oda ister. Alan bir şeyin içinde sallanmaz, yalnızca her yerde bir değeri vardır.
+@part-2.6
+A ball on top of a hill in the middle of a round valley will not stay. It rolls down to some side, and the field has a value different from zero for ever after.
+Round the valley costs nothing, up the wall costs energy. That stiffness of the wall is the Higgs particle, 125 GeV heavy.
+It is not honey that slows things down. A particle in the Higgs field flies on freely, it only has mass.
+Yuvarlak vadinin ortasındaki tepenin üstünde duran top orada kalmaz. Bir yana yuvarlanır, alanın değeri artık hep sıfırdan farklıdır.
+Vadi boyunca dolaşmak bedava, duvara tırmanmak enerji ister. Duvarın bu sertliği Higgs parçacığıdır, 125 GeV ağırlığında.
+Şeyleri yavaşlatan bir bal değildir. Higgs alanındaki parçacık serbestçe uçar, yalnızca kütlesi vardır.
+@part-2.7
+You cannot feel a hair with a boxing glove. The probe has to be finer than the thing, and fine waves are energetic waves.
+Ten times finer, ten times the energy. Magnets can bend only so hard, so more energy needs a larger ring.
+Nothing is “broken out” of the proton. The new particles are made on the spot, out of energy.
+Boks eldiveniyle saç telini duyamazsın. Yoklayan şey nesneden ince olmalı, ince dalgalar da enerjili dalgalardır.
+On kat ince, on kat enerji. Mıknatıslar ancak o kadar bükebilir, daha çok enerji daha büyük halka ister.
+Protondan “kırılıp çıkan” bir şey yoktur. Yeni parçacıklar oracıkta enerjiden yapılır.

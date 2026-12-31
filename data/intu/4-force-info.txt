@@ -1,0 +1,294 @@
+@force-1.1
+Strength alone does not decide who rules. The strong force ends at the edge of the nucleus, electricity cancels itself, and gravity, the weakest, has no opponent and only adds up.
+Between two protons gravity is $10^{36}$ times weaker than the electric push. A star needs about $10^{57}$ of them before gravity wins.
+Four is the count of today. Two of them have already turned out to be one.
+Kimin yöneteceğini yalnızca güç belirlemez. Güçlü kuvvet çekirdeğin kenarında biter, elektrik kendini siler; en zayıfı kütleçekiminin ise rakibi yoktur, hep birikir.
+İki proton arasında kütleçekimi, elektrik itmesinden $10^{36}$ kat zayıftır. Yıldızda kütleçekiminin kazanması için yaklaşık $10^{57}$ tane gerekir.
+Dört, bugünün sayısıdır. İçlerinden ikisinin bir olduğu şimdiden anlaşıldı.
+@force-1.2
+A massless messenger costs as little as you like, so it can go as far as you like. A heavy one costs at least $mc^2$, and the field dies away within $\hbar/mc$.
+Photon: no mass, endless reach. W boson: 80 GeV, a reach of 0.0025 fm, a few thousandths of a proton.
+The ball on the ice explains only pushing. For attraction the picture fails, the mathematics does not.
+Kütlesiz haberci istediğin kadar ucuza gelir, istediğin kadar uzağa gidebilir. Ağırı en az $mc^2$ tutar, alan $\hbar/mc$ içinde söner.
+Foton: kütlesiz, sonsuz menzil. W bozonu: 80 GeV, 0,0025 fm menzil, protonun binde birkaçı.
+Buzdaki top yalnızca itmeyi açıklar. Çekmede benzetme çöker, matematik çökmez.
+@force-2.1
+$\alpha$ is the price of one corner in a Feynman picture. At 1/137 per pair of corners, each more complicated picture counts a hundred times less, so a few pictures already give many digits.
+If $\alpha$ were 1, all pictures would count alike and nobody could compute anything. For the strong force this is nearly so.
+137 is measured, not derived. Nobody knows why it has this value.
+$\alpha$, bir Feynman resmindeki köşenin fiyatıdır. Köşe çifti başına 1/137 olunca, daha karmaşık her resim yüz kat az sayılır; birkaç resim bile pek çok basamak verir.
+$\alpha$ bir olsaydı bütün resimler eşit sayılırdı, kimse bir şey hesaplayamazdı. Güçlü kuvvette durum neredeyse böyledir.
+137 ölçülmüştür, türetilmemiştir. Neden bu değerde olduğunu kimse bilmiyor.
+@force-2.2
+The field lines of electricity spread out and thin. Here the lines attract each other and stay in one tube. The tube is equally strong everywhere, so the pull does not fade.
+Pull until the tube holds enough energy for a new pair, a bit more than a femtometre, and it snaps. Now you have two pairs, and still no single quark.
+Very close together they hardly feel each other. A rubber band that is slack when short is not a bad picture.
+Elektriğin alan çizgileri yayılır ve seyrelir. Burada çizgiler birbirini çeker, tek bir borunun içinde kalır. Boru her yerde eşit güçlüdür, çekim azalmaz.
+Boru yeni bir çift için yeterli enerjiyi tutana kadar çek, bir femtometreden biraz fazla, ve kopar. Artık iki çiftin var, hâlâ tek kuark yok.
+Çok yakınken birbirlerini neredeyse duymazlar. Kısayken gevşek duran bir lastik kötü bir benzetme değildir.
+@force-2.3
+The other forces ask “how are you moving?”. This one asks “who are you?”, and gives a new name. That is why it alone can start the Sun: a proton has to become a neutron.
+At the energy of its messengers, near 100 GeV, it is as strong as electricity. Below, it has to borrow against a wall of mass.
+It knows left from right. Mirror the world, and the weak force would notice.
+Öteki kuvvetler “nasıl hareket ediyorsun?” diye sorar. Bu, “kimsin?” diye sorar ve yeni bir ad verir. Güneş’i yalnızca onun başlatabilmesi bundandır: bir protonun nötrona dönüşmesi gerekir.
+Habercilerinin enerjisinde, 100 GeV civarında, elektrik kadar güçlüdür. Altında bir kütle duvarına karşı çalışır.
+Solu sağdan ayırır. Dünyayı aynada çevir, zayıf kuvvet fark ederdi.
+@force-3.1
+If the ground is equally high everywhere, nothing pushes you, and your momentum stays. “Nothing depends on the place” and “momentum is kept” are the same sentence.
+A slope breaks the sameness, and momentum changes at once. A rule that changed with the days would create energy.
+Not every symmetry counts. A mirror has no small steps, and without small steps there is no such quantity of this kind.
+Zemin her yerde aynı yükseklikteyse seni iten bir şey yoktur, momentumun kalır. “Hiçbir şey yere bağlı değil” ile “momentum korunur” aynı cümledir.
+Eğim bu aynılığı bozar, momentum hemen değişir. Günden güne değişen bir yasa enerji yaratırdı.
+Her simetri sayılmaz. Aynanın küçük adımları yoktur; küçük adım yoksa bu türden bir korunan büyüklük de çıkmaz.
+@force-3.2
+Hot, the ball sits in the middle and all directions look alike: one force. Cooling, it rolls to one side, and the same thing seen from there looks like two.
+One messenger runs along the valley floor and stays massless: the photon. The others have to climb, and are heavy.
+For the strong force nobody has seen this happen. The three strengths nearly meet at huge energies, nearly.
+Sıcakken top ortadadır, bütün yönler aynı görünür: tek kuvvet. Soğurken bir yana yuvarlanır ve aynı şey oradan bakınca iki görünür.
+Habercilerden biri vadi tabanında koşar ve kütlesiz kalır: foton. Ötekiler tırmanmak zorundadır ve ağırdır.
+Güçlü kuvvet için bunu gören olmadı. Üç şiddet dev enerjilerde neredeyse buluşur, neredeyse.
+@force-4.1
+Ways far from the best one have neighbours that point in every direction, so they cancel. Close to the best way the arrows agree. What is left is the path of a ball.
+Make $\hbar$ smaller and only a thinner bundle counts. At $\hbar=0$ one single path would remain: Newton’s.
+Nobody claims that the electron walks every way like a tourist. It is a recipe for the sum, and it works.
+En iyi yoldan uzaktakilerin komşuları her yönü gösterir, birbirini siler. En iyi yolun yakınında oklar uyuşur. Geriye topun yolu kalır.
+$\hbar$’yi küçült, yalnızca daha ince bir demet sayılır. $\hbar=0$’da tek yol kalırdı: Newton’un yolu.
+Kimse elektronun turist gibi her yolu gezdiğini söylemiyor. Bu, toplamın tarifidir ve işler.
+@force-4.2
+Einstein’s energy has a square root. To take it without a root, ordinary numbers are not enough, you need little matrices, and those need a wave with several parts. Two parts are spin, the others are antimatter.
+Slow electron: the extra parts are nearly zero, and Schrödinger’s equation is back, with spin and its magnet included.
+The “sea” of negative energies was Dirac’s crutch. Today one speaks of fields and needs no sea.
+Einstein’ın enerjisinde bir karekök vardır. Onu köksüz yazmak için sıradan sayılar yetmez, küçük matrisler gerekir; onlar da çok parçalı bir dalga ister. İki parça spin, ötekiler antimaddedir.
+Yavaş elektron: fazladan parçalar neredeyse sıfırdır, Schrödinger denklemi geri gelir, spini ve mıknatısı da içinde.
+Eksi enerjiler “denizi” Dirac’ın koltuk değneğiydi. Bugün alanlardan söz edilir, denize gerek yoktur.
+@force-4.3
+Any field can be split into pure notes, and each note swings like a spring. A quantum spring climbs in equal steps. So the energy of a note can be counted, and we count particles.
+Lowest step everywhere: empty space. It is not nothing, every note still trembles.
+Adding up all this trembling gives infinity. For most questions only differences matter, for gravity nobody knows.
+Her alan saf notalara ayrılır, her nota yay gibi salınır. Kuantum yayı eşit basamaklarla tırmanır. Demek ki notanın enerjisi sayılabilir, biz de parçacık sayarız.
+Her yerde en alt basamak: boşluk. Hiçlik değildir, her nota hâlâ titrer.
+Bütün bu titremeleri toplayınca sonsuz çıkar. Çoğu soruda yalnızca farklar önemlidir, kütleçekiminde ise ne olduğunu kimse bilmiyor.
+@force-4.4
+A corner is a price for grabbing a messenger. An inner line is a price for how far the messenger is from being a real particle: the further, the dearer.
+When $q^2$ comes near $m^2c^2$ the factor shoots up. That is a peak in the data, and so new particles are found.
+The picture is not a photo. No line shows a track, and one picture alone never happens.
+Köşe, haberciyi tutmanın fiyatıdır. İç çizgi, habercinin gerçek parçacık olmaktan ne kadar uzak olduğunun fiyatıdır: ne kadar uzak, o kadar pahalı.
+$q^2$, $m^2c^2$’ye yaklaşınca çarpan fırlar. Verideki tepe budur, yeni parçacıklar böyle bulunur.
+Resim bir fotoğraf değildir. Hiçbir çizgi iz göstermez, tek bir resim tek başına hiç gerçekleşmez.
+@force-4.5
+The slope of $\psi$ compares arrows at two places. If everyone may choose his own zero, that comparison means nothing, until a table says how the zeros differ. The table is $\vec A$.
+Choose all zeros smoothly alike and the table can be all zeros. If no choice can remove it, there is a real field.
+The freedom itself is not a thing that can be measured. It is a spare letter in the description.
+$\psi$’nin eğimi iki yerdeki oku karşılaştırır. Herkes kendi sıfırını seçebiliyorsa bu karşılaştırmanın anlamı kalmaz; ta ki bir tablo sıfırların farkını söyleyene dek. Tablo $\vec A$’dır.
+Sıfırları uygun seçince tablo tamamen sıfır olabilir. Hiçbir seçim onu yok edemiyorsa orada gerçek bir alan vardır.
+Bu özgürlüğün kendisi ölçülebilen bir şey değildir. Anlatımdaki fazladan bir harftir.
+@force-4.6
+Around a charge, empty space leans a little: plus in, minus out. From far away you see the charge through this veil. Go closer and the veil gets thinner, so the charge looks stronger.
+From 1/137 at rest to about 1/128 at 91 GeV: small, but measured. The strong force runs the other way, because gluons carry colour themselves.
+Infinity was the answer to a wrong question: how strong is it with no veil at all.
+Yükün çevresinde boşluk hafifçe eğilir: artı içe, eksi dışa. Uzaktan yükü bu tülün ardından görürsün. Yaklaştıkça tül incelir, yük daha güçlü görünür.
+Durgunken 1/137, 91 GeV’de yaklaşık 1/128: az, ama ölçülmüş. Güçlü kuvvet tersine gider, çünkü gluonların kendisi renk taşır.
+Sonsuz, yanlış bir sorunun cevabıydı: tül hiç olmasa ne kadar güçlü?
+@force-4.7
+For every billion pairs there was one extra particle of matter. All the pairs turned to light, the extras had no partner left. You are made of extras.
+With exactly equal numbers, about one proton per billion billion photons would be left. Too few for a single star.
+The known difference between matter and antimatter is far too small to explain this. Something is missing.
+Her bir milyar çifte karşılık bir fazla madde parçacığı vardı. Bütün çiftler ışığa döndü, fazlaların eşi kalmadı. Sen o fazlalardan yapılmışsın.
+Sayılar tam eşit olsaydı milyar kere milyar fotona yaklaşık bir proton kalırdı. Tek bir yıldıza bile yetmez.
+Madde ile antimadde arasında bilinen fark bunu açıklamaya hiç yetmez. Bir şey eksik.
+@force-4.8
+A map can be right in every street and still end at the edge of the paper. The Standard Model is such a map.
+If a new particle is very heavy, at low energy it shows only as a tiny extra effect, smaller with a high power of its mass. So one waits by huge tanks of water for a proton to decay.
+Beautiful is not yet true. Many beautiful ideas have been tested here, and none has been confirmed so far.
+Bir harita her sokağında doğru olup yine de kâğıdın kenarında bitebilir. Standart Model böyle bir haritadır.
+Yeni parçacık çok ağırsa düşük enerjide yalnızca minik bir ek etki olarak görünür, kütlesinin yüksek bir kuvvetiyle küçülür. Bu yüzden dev su tanklarının başında bir protonun bozunması beklenir.
+Güzel olmak henüz doğru olmak değildir. Burada birçok güzel fikir sınandı, şimdiye dek hiçbiri doğrulanmadı.
+@cosmos-1.1
+Speed is distance over time. If everybody must get the same speed for light, then distance and time have to give way. There is nothing else left that could.
+Slow speeds: the correction $uv/c^2$ is nothing, and you just add. Close to $c$ it eats up every attempt: $c$ plus anything is $c$.
+It is not that light is so quick. $c$ is the speed limit of everything, of news too, and light happens to run at it.
+Hız, uzaklık bölü zamandır. Işık için herkes aynı hızı bulmak zorundaysa uzaklık ile zaman boyun eğmelidir. Eğilebilecek başka bir şey kalmaz.
+Yavaş hızlarda $uv/c^2$ düzeltmesi hiçtir, toplar geçersin. $c$ yakınında her çabayı yutar: $c$ artı ne olursa olsun $c$’dir.
+Mesele ışığın çok çabuk olması değildir. $c$ her şeyin, haberin de hız sınırıdır; ışık da o hızda gider.
+@cosmos-1.2
+In a moving clock the light has to run a slanted way between the mirrors. A longer way at the same speed takes more time. Pythagoras does the rest, and out comes $\gamma$.
+At a tenth of $c$: half a percent. At 99.5 percent: ten times slower. At $c$ the clock would stand still.
+Whoever flies along notices nothing. For him it is your clock that is slow, and both are right.
+Hareket eden saatte ışık aynalar arasında eğik bir yol gider. Aynı hızla daha uzun yol daha çok zaman alır. Gerisini Pisagor yapar, $\gamma$ çıkar.
+$c$’nin onda birinde: yüzde yarım. Yüzde 99,5’inde: on kat yavaş. $c$’de saat dururdu.
+Onunla uçan hiçbir şey fark etmez. Ona göre yavaş olan senin saatindir, ikisi de haklıdır.
+@cosmos-1.3
+Energy is the slanted side of a right triangle, mass and momentum are the other two. At rest there is no momentum, and what remains is $mc^2$.
+Very fast: the mass side hardly counts, $E\approx pc$, everything behaves like light. Slow: rest energy plus the old $\tfrac12mv^2$.
+Mass is not “turned into” energy, it is energy, only packed up. A closed box of light weighs something.
+Enerji bir dik üçgenin eğik kenarıdır, kütle ile momentum öteki ikisi. Durgunken momentum yoktur, geriye $mc^2$ kalır.
+Çok hızlıyken kütle kenarı neredeyse sayılmaz, $E\approx pc$, her şey ışık gibi davranır. Yavaşken durgunluk enerjisi artı eski $\tfrac12mv^2$.
+Kütle enerjiye “dönüştürülmez”, kütle enerjidir, yalnızca paketlenmiştir. İçi ışık dolu kapalı kutunun ağırlığı vardır.
+@cosmos-2.1
+Sideways speed carries the Moon away, falling brings it back. In one second it goes 1 km sideways and falls 1.4 mm. Just enough to stay at the same distance.
+Too slow and it comes down. 1.41 times faster and it leaves for ever. In between, ovals.
+In the space station nobody is out of reach of gravity: it still has almost 90 percent. They float because they fall together with the station.
+Yana hız Ay’ı uzaklaştırır, düşüş geri getirir. Bir saniyede 1 km yana gider, 1,4 mm düşer. Aynı uzaklıkta kalmaya tam yeter.
+Fazla yavaşsa iner. 1,41 kat hızlıysa bir daha dönmez. Arası ovaldir.
+Uzay istasyonunda kimse kütleçekiminin dışında değildir: hâlâ neredeyse yüzde 90’ı oradadır. İstasyonla birlikte düştükleri için yüzerler.
+@cosmos-2.2
+Two ants walk straight north from the equator, side by side. They meet at the pole, though nobody pulled them. The surface did it.
+Weak bending gives Newton back. For slow things nearly all of it is the bending of time, not of space.
+The rubber sheet with a ball in it uses gravity to explain gravity. Keep the ants, forget the sheet.
+İki karınca ekvatordan yan yana dümdüz kuzeye yürür. Kutupta buluşurlar, oysa onları çeken yoktu. Bunu yüzey yaptı.
+Zayıf eğrilik Newton’u geri verir. Yavaş şeyler için etkinin neredeyse tamamı uzayın değil, zamanın eğriliğidir.
+Ortasında top duran lastik örtü, kütleçekimini kütleçekimiyle açıklar. Karıncaları tut, örtüyü unut.
+@cosmos-2.3
+Light that climbs arrives with fewer beats per second. But no beat got lost on the way. So the clock below must have ticked more slowly.
+One metre up: one part in $10^{16}$. The best clocks see it over a millimetre by now.
+Nobody down there feels slow. Only when two clocks are compared does the difference show.
+Tırmanan ışık saniyede daha az vuruşla varır. Ama yolda hiçbir vuruş kaybolmadı. Demek ki aşağıdaki saat daha yavaş attı.
+Bir metre yukarı: $10^{16}$’da bir. En iyi saatler bunu artık bir milimetrede görüyor.
+Aşağıda kimse kendini yavaş hissetmez. Fark ancak iki saat karşılaştırılınca görünür.
+@cosmos-2.4
+Imagine a river that flows faster and faster towards a waterfall. At one point it is as quick as the best swimmer. Beyond it, swimming only slows the fall.
+Twice the mass, twice the radius. So very big holes are, on average, thinner than water, and at their edge you would feel nothing special.
+It does not suck. Replace the Sun by a black hole of the same mass, and the Earth would keep its orbit, in the dark.
+Bir şelaleye doğru gitgide hızlanan nehir düşün. Bir noktada en iyi yüzücü kadar hızlıdır. Ötesinde yüzmek yalnızca düşüşü yavaşlatır.
+İki kat kütle, iki kat yarıçap. Bu yüzden çok büyük delikler ortalamada sudan seyrektir, kenarında özel bir şey duymazdın.
+Emmez. Güneş’in yerine aynı kütleli bir kara delik koy, Dünya yörüngesinde kalır, yalnızca karanlıkta.
+@cosmos-2.5
+One direction gets longer while the other gets shorter, then the other way round. A ring of dust becomes an oval, standing, lying, standing.
+Twice as far away, half the stretch, not a quarter. That is why one can listen so deep into space.
+It is not a wave in space like a wave on water. The distances themselves breathe.
+Bir yön uzarken öteki kısalır, sonra tersi olur. Tozdan bir halka oval olur; dik, yatık, dik.
+İki kat uzakta gerilme yarıya iner, dörtte bire değil. Uzayın o kadar derinini dinleyebilmemiz bundandır.
+Suyun üstündeki dalga gibi uzayın içinde bir dalga değildir. Uzaklıkların kendisi nefes alır.
+@cosmos-3.1
+Raisins in rising dough: each sees all the others move away, and the far ones faster, because there is more dough in between. No raisin is the centre.
+Twice as far, twice as fast. Far enough out this passes the speed of light, and no law is broken: nothing overtakes anything there.
+You are not growing, nor is the Earth, nor the galaxy. What is held together does not take part.
+Kabaran hamurdaki üzümler: her biri ötekilerin uzaklaştığını görür, uzaktakiler daha hızlı, çünkü arada daha çok hamur var. Hiçbir üzüm merkez değildir.
+İki kat uzak, iki kat hızlı. Yeterince uzakta bu, ışık hızını geçer ve hiçbir yasa çiğnenmez: orada kimse kimseyi geçmiyor.
+Sen büyümüyorsun, Dünya da, galaksi de. Bir arada tutulan şey buna katılmaz.
+@cosmos-3.2
+Swing a bucket faster and your arm must pull harder. The outer stars swing fast, so something pulls hard, and what shines is not enough for that.
+Flat curve: the mass keeps growing with the distance, where there are hardly any stars left. The dark part is the bigger one.
+It could be that the law is wrong instead. But lenses, clusters and the first light all ask for the same amount of invisible matter.
+Kovayı daha hızlı çevir, kolun daha sert çekmelidir. Dış yıldızlar hızlı döner, demek ki bir şey sert çekiyor ve parlayanlar buna yetmiyor.
+Düz eğri: yıldızların neredeyse bittiği yerde bile kütle uzaklıkla büyümeye devam ediyor. Karanlık kısım daha büyük olanı.
+Yanlış olan yasa da olabilirdi. Ama mercekler, kümeler ve ilk ışık hep aynı miktarda görünmez madde ister.
+@cosmos-3.3
+A heavier star presses harder on its middle, so it must burn hotter to hold out. It has more fuel, but it burns it far faster still.
+Ten times the mass, about 300 times shorter. Little red stars will shine long after the Sun is gone.
+The Sun does not burn like fire and will not explode. It will swell, shed its shell and leave a white dwarf.
+Daha ağır yıldız ortasına daha sert basar, dayanmak için daha sıcak yanmalıdır. Yakıtı daha çoktur ama çok daha hızlı yakar.
+On kat kütle, yaklaşık 300 kat kısa ömür. Küçük kırmızı yıldızlar, Güneş gittikten çok sonra da parlayacak.
+Güneş ateş gibi yanmaz, patlamayacak da. Şişecek, kabuğunu atacak ve geride beyaz cüce bırakacak.
+@cosmos-3.4
+To see something small you need energy, and energy bends space. Look finely enough and your own lamp makes a black hole. That is the Planck length: finer looking has no meaning.
+Between a proton and this length lie as many powers of ten as between you and a proton, and a few more. Nobody has looked there.
+It is a guess from putting three constants together. Whether space really has grains is unknown.
+Küçük bir şeyi görmek enerji ister, enerji uzayı büker. Yeterince ince bak, kendi lamban kara delik yapar. Planck uzunluğu budur: daha ince bakmanın anlamı kalmaz.
+Protonla bu uzunluk arasında, seninle proton arasındakinden bile daha çok onluk basamak vardır. Oraya kimse bakmadı.
+Bu, üç sabiti bir araya koymaktan gelen bir tahmindir. Uzayın gerçekten taneli olup olmadığı bilinmiyor.
+@cosmos-4.1
+Turn a stick, and width goes into depth, but the length stays. Move fast, and some distance goes into time, but the interval stays. Only the sign is different.
+Light has the interval zero: for it, here and there are touching. Inside its cone, everyone agrees what came first. Outside, they do not.
+With a minus in Pythagoras the longest-looking way takes the least time of your own. The traveller comes home younger.
+Çubuğu çevir, eni derinliğe geçer ama boyu kalır. Hızlı git, uzaklığın bir kısmı zamana geçer ama aralık kalır. Yalnızca işaret farklıdır.
+Işığın aralığı sıfırdır. Işık konisinin içinde neyin önce geldiği konusunda herkes anlaşır. Dışında anlaşamazlar.
+Pisagor’da eksi varsa, en uzun görünen yol senin saatinde en kısa süredir. Yolcu eve daha genç döner.
+@cosmos-4.2
+Add the arrows of all particles before the collision, and you have the arrow of everything after it. Its length is the energy that is really available.
+Head-on, the momenta cancel, and all energy counts. Against a wall at rest most of it goes into flying on: it grows only with the root of the beam energy.
+Two photons flying the same way have no mass together. Flying apart, they have.
+Çarpışmadan önceki bütün parçacıkların oklarını topla, sonrasındaki her şeyin okunu bulursun. Boyu, gerçekten kullanılabilen enerjidir.
+Kafa kafaya gelince momentumlar silinir, enerjinin tamamı sayılır. Duran duvara karşı çoğu uçup gitmeye harcanır: kullanılabilen, demet enerjisinin yalnızca kökü ile büyür.
+Aynı yöne uçan iki fotonun birlikte kütlesi yoktur. Farklı yönlere uçuyorlarsa vardır.
+@cosmos-4.3
+$ds^2$ is a price list for steps: what does a second cost here, what does a metre. A falling body takes the way on which its own clock shows the most.
+Far away $r_s/r$ is nothing and the list is that of flat space. Near $r_s$ the price of a second goes to zero, as seen from afar.
+At $r_s$ the numbers run wild, the place does not. Other coordinates pass it smoothly.
+$ds^2$ adımların fiyat listesidir: burada bir saniye ne tutar, bir metre ne tutar. Düşen cisim, kendi saatinin en çok gösterdiği yolu seçer.
+Uzakta $r_s/r$ hiçtir, liste düz uzayınkidir. $r_s$ yakınında, uzaktan bakınca, saniyenin fiyatı sıfıra gider.
+$r_s$’de çıldıran sayılardır, yer değil. Başka koordinatlar oradan pürüzsüz geçer.
+@cosmos-4.4
+Turning honey drags the spoon along. Near a turning hole nobody can stand still, not even light. From this whirl one can take energy.
+A small hole is hot, a large one is cold. One with the mass of the Sun has 60 billionths of a kelvin, far colder than the sky, so it still grows.
+Nobody has seen this glow. The picture of a pair torn apart at the edge is a help for the eye, not the calculation.
+Dönen bal kaşığı da sürükler. Dönen deliğin yanında hiç kimse yerinde duramaz, ışık bile. Bu girdaptan enerji alınabilir.
+Küçük delik sıcak, büyük delik soğuktur. Güneş kütlesinde olanı kelvinin 60 milyarda biri kadardır, gökten çok daha soğuk, bu yüzden hâlâ büyür.
+Bu ışımayı kimse görmedi. Kenarda ayrılan çift resmi göze yardımdır, hesabın kendisi değildir.
+@cosmos-4.5
+While it was hot, light bumped into free electrons everywhere, like headlights in fog. When atoms formed the fog lifted, all at once, and the last scattered light is still under way.
+Space has stretched 1100 times since, and so have the waves: 3000 K became 2.7 K, a glow became a hiss.
+The spots differ by one part in a hundred thousand. In the pictures they look strong because the colours are.
+Sıcakken ışık her yerde serbest elektronlara çarpıyordu, siste far gibi. Atomlar oluşunca sis bir anda kalktı; son saçılan ışık hâlâ yolda.
+Uzay o zamandan beri 1100 kat gerildi, dalgalar da: 3000 K, 2,7 K oldu; ışıltı hışırtıya döndü.
+Lekelerin farkı yüz binde birdir. Resimlerde güçlü görünmeleri, renklerin güçlü olmasındandır.
+@cosmos-4.6
+Blow up a wrinkled balloon to the size of the Earth: from where you stand it is flat and smooth. One region that once sat together now fills all you can see.
+Sixty times “times $e$” is a factor of $10^{26}$. Small tremblings were pulled as wide as the sky and became the seeds of galaxies.
+Tested are the spots and their pattern, and they fit. What drove the stretching is unknown, and not everyone is convinced.
+Buruşuk balonu Dünya kadar şişir: durduğun yerden düz ve pürüzsüzdür. Bir zamanlar bir arada duran bölge şimdi görebildiğin her yeri doldurur.
+Altmış kez “$e$ kat”, $10^{26}$ çarpanıdır. Küçük titremeler gök kadar genişletildi ve galaksilerin tohumu oldu.
+Sınanan, lekeler ve desenidir; uyuyorlar. Gerilmeyi neyin sürdüğü bilinmiyor, herkes de ikna olmuş değil.
+@info-1.1
+A gate never looks. It only turns the arrows, the same way for every part of a sum. So it works on 0 and 1 at once, not because it is fast, but because it is a turn.
+H twice is nothing at all: there and back. If you look in between, it is not nothing any more.
+At the end you read out ordinary bits. All the art lies in making the right answer likely before you look.
+Kapı hiç bakmaz. Yalnızca okları döndürür, toplamın her parçasını aynı biçimde. 0 ile 1 üzerinde birden çalışması hızlı olduğundan değil, dönüş olduğundandır.
+İki kez H hiçbir şeydir: git ve gel. Arada bakarsan artık öyle olmaz.
+Sonunda sıradan bitler okursun. Bütün sanat, bakmadan önce doğru cevabı olası kılmaktır.
+@info-1.2
+A copier that works for 0 and for 1 turns “0 plus 1” into “00 plus 11”. That is an entangled pair, not two copies of “0 plus 1”. So the machine has failed.
+If you know which of 0 or 1 it is, copying is easy. It fails only for what you do not know.
+In teleportation nothing travels faster than light. Without two ordinary bits by an ordinary way, the other side has only noise.
+0 ve 1 için çalışan kopyalayıcı “0 artı 1”i “00 artı 11”e çevirir. Bu dolanık bir çifttir, “0 artı 1”in iki kopyası değil. Makine başaramamıştır.
+0 mı 1 mi olduğunu biliyorsan kopyalamak kolaydır. Yalnızca bilmediğin şeyde çuvallar.
+Işınlamada ışıktan hızlı giden bir şey yoktur. Sıradan yoldan gelen iki sıradan bit olmadan karşı tarafta yalnızca gürültü vardır.
+@info-1.3
+The spy has to guess the direction in which to ask. Half the time he guesses wrong, and then he sends on a coin toss. In half of those cases it shows: one quarter.
+Compare 20 bits, and an unnoticed spy has a chance of $(3/4)^{20}$, about 0.3 percent. With 100, practically none.
+The law protects the photon, not the lamp and the detector. Real attacks go for the devices.
+Casus hangi yönde soracağını tahmin etmek zorundadır. Yarısında yanılır, o zaman yazı tura gönderir. Bunların yarısında belli olur: dörtte bir.
+20 biti karşılaştır, fark edilmeyen casusun şansı $(3/4)^{20}$, yaklaşık binde üçtür. 100 bitte neredeyse sıfır.
+Yasa fotonu korur, lambayı ve dedektörü değil. Gerçek saldırılar cihazları hedefler.
+@info-2.1
+You do not ask “what is $f(0)$, what is $f(1)$”. You ask only “are they equal”. The two arrows answer by adding up or cancelling.
+Equal signs: exit 0 for sure. Different signs: exit 1 for sure. You never learn the two values themselves.
+That is the price in every quantum algorithm. One gets one clever relation, not the whole table.
+“$f(0)$ nedir, $f(1)$ nedir” diye sormazsın. Yalnızca “eşitler mi” diye sorarsın. İki ok toplanarak ya da silinerek cevap verir.
+Aynı işaret: kesin 0 çıkışı. Farklı işaret: kesin 1 çıkışı. İki değerin kendisini hiç öğrenmezsin.
+Her kuantum algoritmasının bedeli budur. Tek bir akıllı ilişki alırsın, tablonun tamamını değil.
+@info-2.2
+At first the arrow of the prize is one among many, of length $1/\sqrt N$. Each round adds about twice this length. So it takes about $\sqrt N$ rounds, not $N$.
+Go on too long and the arrow turns past the goal, and the chance falls again. You must know when to stop.
+A hundred times more boxes, ten times more work. Good, but no miracle.
+Başta ödülün oku, $1/\sqrt N$ boyunda, çoklardan biridir. Her tur bu boyun yaklaşık iki katını ekler. $N$ değil $\sqrt N$ kadar tur gerekmesi bundandır.
+Fazla sürdürürsen ok hedefi geçer, olasılık yine düşer. Ne zaman duracağını bilmelisin.
+Yüz kat kutu, on kat iş. İyi, ama mucize değil.
+@info-2.3
+Powers of $a$ divided by $N$ repeat, like hours on a clock. Finding how long until they repeat is all the work, and hearing a beat is what waves do best.
+$7^1,7^2,7^3,7^4$ leave 7, 4, 13, 1 on division by 15: the beat is 4. From it come 3 and 5.
+Large keys are safe so far, because today’s machines are too noisy. New locks are already being fitted.
+$a$’nın kuvvetlerinin $N$’ye bölümünden kalanlar saatin saatleri gibi tekrar eder. Bütün iş ne zaman tekrar ettiğini bulmaktır; ritim duymak da dalgaların en iyi yaptığı şeydir.
+$7^1,7^2,7^3,7^4$ sayılarının 15’e bölümünden 7, 4, 13, 1 kalır: ritim 4. Ondan 3 ve 5 çıkar.
+Büyük anahtarlar şimdilik güvende, çünkü bugünün makineleri fazla gürültülü. Yeni kilitler takılmaya başladı bile.
+@info-3.1
+Ask three friends whether they agree, pair by pair, never what they think. If one has changed his mind, the two answers tell you who.
+One error among three is repaired, two are not. So it helps only if errors are rare enough to begin with.
+This simple code catches flips only. Phase errors need a second code across it: nine qubits, or more.
+Üç arkadaşa ikişer ikişer aynı fikirde olup olmadıklarını sor, ne düşündüklerini hiç sorma. Biri fikrini değiştirdiyse iki cevap kim olduğunu söyler.
+Üçte bir hata onarılır, iki hata onarılmaz. Yalnızca hatalar baştan yeterince enderse işe yarar.
+Bu basit kod yalnızca ters dönmeleri yakalar. Faz hataları için onu çaprazlayan ikinci bir kod gerekir: dokuz kübit ya da daha fazlası.
+@info-3.2
+You need to call on one step without waking the next. In an ideal spring all steps sound alike, so a qubit needs a bent spring.
+What cannot be touched from outside keeps its state long, but you too have a hard time touching it. Every design is this bargain.
+The number of qubits alone says little. A hundred good ones beat a thousand bad ones.
+Bir basamağı, sonrakini uyandırmadan çağırabilmelisin. Kusursuz yayda bütün basamaklar aynı seste çalar, bu yüzden kübit bükülmüş bir yay ister.
+Dışarıdan dokunulamayan durumunu uzun korur, ama ona senin de dokunman zordur. Her tasarım bu pazarlıktır.
+Kübit sayısı tek başına az şey söyler. Yüz iyi kübit, bin kötüsünü yener.
+@info-3.3
+Each gate keeps 99.9 percent. That sounds good, but it is multiplied, not added: after a thousand gates about 37 percent is left.
+Halve the error and you may go twice as deep. That is why everybody fights for the next digit.
+“More qubits than the other” is not a victory. Ask how deep a circuit can go before it is only noise.
+Her kapı yüzde 99,9’u korur. İyi duyulur, ama bu çarpılır, toplanmaz: bin kapı sonra yaklaşık yüzde 37 kalır.
+Hatayı yarıya indir, iki kat derine gidebilirsin. Herkesin bir sonraki basamak için savaşması bundandır.
+“Ötekinden daha çok kübit” zafer değildir. Yalnızca gürültü kalmadan devrenin ne kadar derine inebildiğini sor.

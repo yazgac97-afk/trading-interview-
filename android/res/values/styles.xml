@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#FFFFFF</color><color name="bar">#131317</color><color name="icon_bg">#FCE3C2</color>
+    <color name="bg">#FFFFFF</color><color name="bar">#131317</color><color name="icon_bg">#010101</color>
     <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/bg</item><item name="android:colorAccent">#EF6C12</item>
         <item name="android:statusBarColor">@color/bar</item><item name="android:navigationBarColor">@color/bar</item><item name="android:windowLightStatusBar">false</item>

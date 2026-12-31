@@ -20,3 +20,6 @@ html.narrow:not(.phone) #app .htop{grid-template-columns:minmax(0,1fr);gap:30px}
 #app article section+section>.gh,#app article section+section>.ghr{margin-top:30px}
 @media(max-width:1000px){html:not(.narrow) #app .crow{grid-template-columns:minmax(0,1fr) 236px 60px;gap:18px}}
 html[lang=tr] .mg .cw-thread:empty:before{content:"Yukarıdan bir buton seç ya da aşağıya soru yaz; sonra sormaya devam et."}
+/* 2.1 intuition */
+#app .qzin{margin:26px 0;padding:18px 20px 6px;border:1px solid var(--line);border-left:4px solid #f07f1b;border-radius:14px}#app .qzin h3{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:1.06em}#app .qzin h3 svg{width:20px;height:20px;color:#d96a07}#app .qzin dl{margin:0}#app .qzin dt{font-weight:650;margin:12px 0 3px}#app .qzin dd{margin:0 0 12px;line-height:1.6}
+#app .four{grid-template-columns:repeat(auto-fit,minmax(clamp(20%,(520px - 100%)*999,45%),1fr))}#app .qzgoal>span:nth-child(2){min-width:104px}#app .qzgoal small,#app .qzgoal b{white-space:nowrap}

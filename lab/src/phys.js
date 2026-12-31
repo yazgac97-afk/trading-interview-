@@ -46,3 +46,24 @@ const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],plus=(a,b)=>[a[0]+b[0
 export function gate(psi,n,g,q,ctrl=[]){let G=GATES[g],m=1<<(n-1-q),o=psi.map(x=>x.slice());for(let i=0;i<psi.length;i++){if(i&m)continue;if(ctrl.some(c=>!(i>>(n-1-c)&1)))continue;let a=psi[i],b=psi[i|m];o[i]=plus(mul(G[0],a),mul(G[1],b));o[i|m]=plus(mul(G[2],a),mul(G[3],b))}return o}
 export const ket0=n=>Array.from({length:1<<n},(_,i)=>[i?0:1,0]);
 export const probs=p=>p.map(a=>a[0]*a[0]+a[1]*a[1]);
+/* ---- 2.1 ---- */
+/* glow of a body of temperature T: Planck, per wavelength (nm), and the old theory; units: W/m²/nm of a black surface */
+export const planck=(l,T)=>{let x=1.438776877e7/(l*T);return x>600?0:3.741771852e20/l**5/Math.expm1(x)},rayleigh=(l,T)=>3.741771852e20/l**5/(1.438776877e7/(l*T));
+/* colour of that glow: analytic eye curves of Wyman, Sloan and Shirley (2013), then sRGB */
+const lobe=(x,m,a,b)=>{let t=(x-m)*(x<m?a:b);return Math.exp(-.5*t*t)};
+export const eye=l=>[1.056*lobe(l,599.8,.0264,.0323)+.362*lobe(l,442,.0624,.0374)-.065*lobe(l,501.1,.049,.0382),.821*lobe(l,568.8,.0213,.0247)+.286*lobe(l,530.9,.0613,.0322),1.217*lobe(l,437,.0845,.0278)+.681*lobe(l,459,.0385,.0725)];
+const rgb=([X,Y,Z])=>{let r=[3.2406*X-1.5372*Y-.4986*Z,-.9689*X+1.8758*Y+.0415*Z,.0557*X-.204*Y+1.057*Z].map(v=>Math.max(0,v)),m=Math.max(...r)||1;return r.map(v=>Math.min(1,(v/m)**(1/2.2)))};
+export const glowRGB=T=>{let s=[0,0,0];for(let l=380;l<=780;l+=5){let e=eye(l),p=planck(l,T);for(let i=0;i<3;i++)s[i]+=e[i]*p}return rgb(s)},lightRGB=l=>{if(l<380)return[.45,.35,.75];if(l>740)return[.45,.12,.12];return rgb(eye(Math.min(670,Math.max(415,l))))};
+/* binding energy of a nucleus in MeV: measured for the lightest, liquid drop for the rest */
+const LIGHT={'1,1':2.2246,'1,2':8.4818,'2,1':7.718,'2,2':28.2957,'3,3':31.9940,'3,4':39.2451,'4,5':58.1649,'5,5':64.7507,'5,6':76.2048,'6,6':92.1618,'6,7':97.1081,'7,7':104.6587,'8,8':127.6193};
+export const bind=(Z,N)=>{let A=Z+N;if(A<2||!Z||!N)return 0;let q=LIGHT[Z+','+N];if(q)return q;let d=Z%2===0&&N%2===0?1:Z%2&&N%2?-1:0;return Math.max(0,15.75*A-17.8*A**(2/3)-.711*Z*(Z-1)/A**(1/3)-23.7*(N-Z)**2/A+d*11.18/Math.sqrt(A))},bestZ=A=>{let b=1,m=-1e9;for(let Z=1;Z<A;Z++){let v=bind(Z,A-Z)-.782*Z;if(v>m){m=v;b=Z}}return b};
+/* fall around a mass, GM = 1: one step of the leapfrog */
+export const kepler=(s,dt)=>{let g=()=>{let r=Math.hypot(s.x,s.y);return-1/r**3},k=g();s.vx+=k*s.x*dt/2;s.vy+=k*s.y*dt/2;s.x+=s.vx*dt;s.y+=s.vy*dt;k=g();s.vx+=k*s.x*dt/2;s.vy+=k*s.y*dt/2;return s};
+/* speed of stars at r (kpc) in km/s: [all, stars and gas alone, dark halo of strength h alone]; the same numbers as the flat chart of the lesson */
+export const starSpeed=(r,h)=>{let v=230*Math.sqrt((1-Math.exp(-r/3)*(1+r/3))*5.2/r),q=205*Math.sqrt(Math.max(0,h*(1-5/r*Math.atan(r/5))));return[Math.hypot(v,q),v,q]};
+/* electron energies in the decay of the neutron: shape without the small pull of the proton */
+export const betaShape=T=>T<=0||T>=.7823?0:Math.sqrt(T*T+2*T*.511)*(T+.511)*(.7823-T)**2;
+/* a star of M suns while it burns hydrogen: the rough power laws of the lesson */
+export const star=M=>{let L=M**3.5,T=Math.max(2600,Math.min(40000,5772*M**.55));return{L,T,R:Math.sqrt(L)*(5772/T)**2,t:1e10*M**-2.5,end:M<.5?0:M<8?1:M<20?2:3}};
+/* pull between quarks: V in GeV, r in fm */
+export const strong=r=>({V:-.4*.1973/r+.9*r,F:.4*.1973/r**2+.9});

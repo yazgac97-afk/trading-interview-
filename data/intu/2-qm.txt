@@ -1,0 +1,385 @@
+@qm-1.1
+Think of a shop where blue coins are sold only in huge packs. With little money you buy none. Heat is the money, $hf$ is the price of one pack.
+Low $f$: tiny packs, everybody buys, the old theory was right there. High $f$: too dear, nothing is sold, and the endless energy never appears.
+The oven wall does not count packs. The portion belongs to the light of that frequency, not to the iron.
+Mavi paraların yalnızca dev paketlerde satıldığı bir dükkân düşün. Az paran varsa hiç alamazsın. Isı paran, $hf$ bir paketin fiyatıdır.
+Küçük $f$: minik paketler, herkes alır; eski kuram orada haklıydı. Büyük $f$: çok pahalı, hiç satılmaz, sonsuz enerji de ortaya çıkmaz.
+Paketleri sayan fırın duvarı değildir. Porsiyon demire değil, o frekanstaki ışığa aittir.
+@qm-1.2
+One electron can take only one photon at a time. Either this one coin pays the exit fee $W$, or the electron stays. Many small coins do not add up.
+Brighter light: more electrons, none of them faster. Bluer light: the same number of coins, each worth more.
+With very strong lasers two photons can be taken at once. Under ordinary light this practically never happens.
+Bir elektron her seferinde tek foton alabilir. Ya bu tek para çıkış ücreti $W$’yi öder ya da elektron kalır. Çok sayıda bozuk para birikmez.
+Daha parlak ışık: daha çok elektron, hiçbiri daha hızlı değil. Daha mavi ışık: para sayısı aynı, her biri daha değerli.
+Çok güçlü lazerlerde iki foton birden alınabilir. Sıradan ışıkta bu neredeyse hiç olmaz.
+@qm-1.3
+Zero is the edge of the well. The electron sits below it, so its energy is negative: it owes that much before it is free.
+The first step is by far the highest, the upper ones crowd together. So jumps down to the ground give ultraviolet, jumps to step two give the colours you see.
+Bohr’s little planet is a wrong picture with the right numbers. Keep the steps, forget the track.
+Sıfır, kuyunun ağzıdır. Elektron onun altında durur, enerjisi bu yüzden eksidir: özgür kalmak için o kadar borcu vardır.
+İlk basamak açık ara en yükseğidir, yukarıdakiler sıklaşır. Tabana atlayışlar morötesi, ikinci basamağa atlayışlar gördüğün renkleri verir.
+Bohr’un küçük gezegeni, sayıları doğru, resmi yanlış bir modeldir. Basamakları tut, yörüngeyi unut.
+@qm-1.4
+Momentum is how tightly the wave is wound. Push harder, wind tighter: $\lambda$ gets shorter as $p$ gets larger.
+You, walking: about $10^{-35}$ m, far smaller than anything that could show it. An electron at 100 eV: about the distance of atoms in a crystal, and there it shows.
+The electron is not spread like jam. The wave says where it may be found; each hit is still one whole electron.
+Momentum, dalganın ne kadar sık sarıldığıdır. Daha sert it, daha sık sarılır: $p$ büyüdükçe $\lambda$ kısalır.
+Yürüyen sen: yaklaşık $10^{-35}$ m, bunu gösterebilecek her şeyden çok küçük. 100 eV’lik elektron: kristaldeki atomların arası kadar, orada görünür.
+Elektron reçel gibi yayılmış değildir. Dalga nerede bulunabileceğini söyler; her vuruş yine tam bir elektrondur.
+@qm-1.5
+First add the arrows, then square. Two arrows of length one give between zero and two, and squared between zero and four.
+Four in the bright places, zero in the dark ones: on average two, just what two slits should give. Nothing is lost, it is only moved.
+Do not imagine that the electron splits. Nobody ever found half an electron. What goes both ways is the arrow.
+Önce okları topla, sonra karesini al. Boyu bir olan iki ok sıfırla iki arası, karesi sıfırla dört arası verir.
+Parlak yerlerde dört, karanlıkta sıfır: ortalaması iki, tam da iki yarıktan beklenen. Hiçbir şey kaybolmaz, yalnızca yer değiştirir.
+Elektronun bölündüğünü düşünme. Yarım elektronu kimse bulmadı. İki yoldan giden, oktur.
+@qm-2.1
+Imagine a corkscrew along the road. How tight it is wound is the momentum, how fast it turns on the spot is the energy.
+A screw wound the other way runs the other way. No winding at all: at rest, and spread everywhere.
+You can never see the arrow itself. Turn all arrows by the same angle and the world looks exactly the same.
+Yol boyunca bir tirbuşon düşün. Ne kadar sık sarıldığı momentum, yerinde ne kadar hızlı döndüğü enerjidir.
+Ters sarılmış tirbuşon ters yöne gider. Hiç sarılmamış: durgun ve her yere yayılmış.
+Okun kendisini asla göremezsin. Bütün okları aynı açı kadar döndür, dünya tıpatıp aynı görünür.
+@qm-2.2
+Brightness of light goes with the square of the wave. Turn the light down to single photons, and brightness can only mean: how often one arrives.
+Twice the arrow, four times the chance. A place where the arrow is zero is never visited, even if the places beside it are.
+In the usual reading this chance is not ignorance about a hidden place. No experiment has ever found more to know.
+Işığın parlaklığı dalganın karesiyle gider. Işığı tek tek fotona kadar kıs, parlaklık artık yalnızca şu olabilir: biri ne sıklıkta geliyor.
+İki kat uzun ok, dört kat olasılık. Okun sıfır olduğu yere hiç uğranmaz, iki yanına uğransa bile.
+Alışılmış yoruma göre bu olasılık, gizli bir yeri bilmemek değildir. Hiçbir deney bilinecek daha fazlasını bulamadı.
+@qm-2.3
+A chord is C plus E, not C or E. You hear both, and you hear them beat against each other. A state can be such a chord.
+If the two parts turn at different speeds, the sum changes shape, back and forth. All motion in quantum mechanics is such a beat.
+On measuring you get only one note of the chord. What the sum was shows only in the pattern of many runs.
+Akor, do artı mi’dir; do ya da mi değil. İkisini de duyarsın, birbirine çarpışlarını da. Bir durum böyle bir akor olabilir.
+İki parça farklı hızda dönüyorsa toplam şekil değiştirir, gider gelir. Kuantum mekaniğindeki her hareket böyle bir vurudur.
+Ölçünce akorun tek notasını alırsın. Toplamın ne olduğu ancak birçok tekrarın deseninde görünür.
+@qm-2.4
+To make a wave short, you must cut it off. Every cut needs other wavelengths to do the cancelling, and each of them is another momentum.
+Halve the place, and the momentum gets twice as wide. An electron squeezed into a nucleus would race out again.
+It is not the clumsy hand of the observer. The two sharp values do not exist at the same time, whether anyone looks or not.
+Dalgayı kısa yapmak için kesmen gerekir. Her kesik, silme işi için başka dalga boyları ister; her biri başka bir momentumdur.
+Yeri yarıya indir, momentum iki kat yayılır. Çekirdeğin içine sıkıştırılan elektron hemen dışarı fırlardı.
+Sorun gözlemcinin sakar eli değildir. İki keskin değer aynı anda yoktur, bakan olsa da olmasa da.
+@qm-3.1
+Where the wave bends hard, it costs energy of motion. Where the ground is high, it costs energy of place. Together they set how fast the arrow turns there.
+Neighbouring arrows that turn at different speeds get out of step. Out of step means wound, and wound means moving.
+The equation is not derived from anything deeper here. It was guessed well, and it has passed every test since 1926.
+Dalganın sert büküldüğü yer hareket enerjisi ister. Zeminin yüksek olduğu yer konum enerjisi ister. İkisi birlikte okun orada ne kadar hızlı döneceğini belirler.
+Farklı hızda dönen komşu oklar uyumu yitirir. Uyumu yitirmek sarılmak, sarılmak hareket etmektir.
+Denklem burada daha derin bir şeyden türetilmez. İyi bir tahmindi ve 1926’dan beri her sınavı geçti.
+@qm-3.2
+In such a state every arrow turns at the same speed. The whole picture turns like a wheel, and lengths never change. So nothing seems to happen.
+Choose an energy slightly wrong and the curve misses the edge and shoots off to infinity. Only a few values land.
+“Stationary” does not mean that the electron sits still. Its energy of motion is not zero.
+Böyle bir durumda her ok aynı hızla döner. Resim tekerlek gibi bir bütün olarak döner, boylar hiç değişmez. Hiçbir şey olmuyor gibi görünmesi bundandır.
+Enerjiyi biraz yanlış seç, eğri kenarı tutturamaz ve sonsuza kaçar. Yalnızca birkaç değer yerine oturur.
+“Durağan”, elektron kımıldamıyor demek değildir. Hareket enerjisi sıfır değildir.
+@qm-3.3
+More bumps in the same room means shorter waves, so more momentum. Energy goes with its square: 1, 4, 9, 16.
+Half the room, four times the energy. That is why tiny crystals glow blue and larger ones of the same stuff red.
+No bump at all would mean no wave, so no electron. The lowest energy is the price for being locked in.
+Aynı odada daha çok tümsek, daha kısa dalga, yani daha çok momentum demektir. Enerji bunun karesiyle gider: 1, 4, 9, 16.
+Oda yarıya inerse enerji dört katına çıkar. Aynı maddenin minik kristalinin mavi, büyüğünün kırmızı parlaması bundandır.
+Hiç tümsek olmaması dalga olmaması, yani elektron olmaması demektir. En düşük enerji, kilitli kalmanın bedelidir.
+@qm-3.4
+Runners of slightly different speed start together. The group has a place and a speed, but it slowly pulls apart.
+Start very sharp and it spreads fast, because a sharp start needs many different speeds. A football would need far longer than the age of the universe.
+The electron is not getting bigger. What grows is the region where you may find it.
+Hızları biraz farklı koşucular birlikte başlar. Grubun bir yeri ve hızı vardır, ama yavaş yavaş açılır.
+Çok keskin başlarsa hızlı yayılır, çünkü keskin başlangıç çok farklı hız ister. Futbol topu için evrenin yaşından çok daha uzun süre gerekirdi.
+Büyüyen elektron değildir. Onu bulabileceğin bölge büyür.
+@qm-3.5
+In the wall the wave cannot swing any more, it can only fade, each step by the same share. If the wall ends before all is gone, the rest swings on.
+Because it fades by shares, thickness counts in the exponent. A wall twice as thick lets through the square of the chance: 1% becomes 0.01%.
+Nothing drills a hole, and no energy is borrowed. What comes out has the same energy as before.
+Duvarın içinde dalga artık salınamaz, yalnızca söner; her adımda aynı payı kaybeder. Hepsi bitmeden duvar biterse kalan salınmaya devam eder.
+Pay pay söndüğü için kalınlık üste girer. İki kat kalın duvar olasılığın karesini geçirir: %1, %0,01 olur.
+Delik açan yok, ödünç alınan enerji de yok. Çıkanın enerjisi öncekiyle aynıdır.
+@qm-3.6
+Higher levels get more room, because the bowl gets wider. In the box the steps grow; here the extra room eats up the growth exactly, and the steps are all equal.
+At the bottom, sitting still in the middle would mean a sharp place and a sharp rest. That is forbidden, so $\tfrac12\hbar\omega$ remains.
+Real bonds are not perfect bowls. High up the steps get closer, and at last the molecule breaks.
+Kâse yukarı doğru genişler, üst düzeylere daha çok yer düşer. Kutuda basamaklar büyürdü; burada fazladan yer büyümeyi tam karşılar, basamakların hepsi eşit olur.
+Dipte, tam ortada hareketsiz durmak keskin yer ve keskin durgunluk demek olurdu. Bu yasak, geriye $\tfrac12\hbar\omega$ kalır.
+Gerçek bağlar kusursuz kâse değildir. Yukarıda basamaklar sıklaşır, sonunda molekül kopar.
+@qm-4.1
+$\langle\phi|\psi\rangle$ asks how long the shadow of $\psi$ is on $\phi$. A long shadow, a likely answer.
+Same arrow: shadow one, certain. At a right angle: shadow zero, never.
+Up and down of a spin are at a right angle here, though in the room they are opposite. The space of states is not the room you sit in.
+$\langle\phi|\psi\rangle$, $\psi$’nin $\phi$ üzerindeki gölgesinin boyunu sorar. Uzun gölge, olası cevap.
+Aynı ok: gölge bir, kesin. Dik açı: gölge sıfır, asla.
+Spinin yukarısı ile aşağısı burada birbirine diktir, oysa odada ters yöndedir. Durumların uzayı, içinde oturduğun oda değildir.
+@qm-4.2
+$\hat p$ asks the wave how tightly it is wound, and finds out by taking the slope. A pure corkscrew comes back unchanged, only multiplied: that number is its momentum.
+Most waves come back as something else. They have no single momentum, so there is no single answer.
+The hat is a question, not the act of measuring. Applying $\hat p$ to $\psi$ does not disturb any electron.
+$\hat p$ dalgaya ne kadar sık sarıldığını sorar, bunu da eğim alarak öğrenir. Saf bir tirbuşon değişmeden, yalnızca bir sayıyla çarpılmış döner: o sayı momentumudur.
+Çoğu dalga başka bir şeye dönüşerek gelir. Tek bir momentumu yoktur, tek bir cevabı da yoktur.
+Şapka bir sorudur, ölçme eylemi değildir. $\hat p$’yi $\psi$’ye uygulamak hiçbir elektronu rahatsız etmez.
+@qm-4.3
+Weigh each possible answer with its chance and add. The sandwich does exactly this, without asking you to list the answers first.
+In a state with a sharp value the average is that value. In a half-and-half state of up and down it is zero, although zero is never measured.
+It is the average over many fresh copies. Measuring the same particle again and again gives something else.
+Her olası cevabı olasılığıyla tart ve topla. Sandviç tam bunu yapar, üstelik cevapları önceden sıralamanı istemez.
+Değeri keskin olan durumda ortalama o değerdir. Yarı yarıya yukarı-aşağı durumda sıfırdır, oysa sıfır hiç ölçülmez.
+Bu, birçok taze kopyanın ortalamasıdır. Aynı parçacığı üst üste ölçmek başka bir şey verir.
+@qm-4.4
+First “multiply by $x$”, then “take the slope”: the slope also hits the $x$ and leaves one extra piece. The other order does not. That leftover is the $i\hbar$.
+If the difference is zero, both questions can have sharp answers at once. The larger it is, the more they get in each other’s way.
+$\hbar$ is tiny, so in daily life the order seems not to matter. The rule is there all the same.
+Önce “$x$ ile çarp”, sonra “eğim al”: eğim $x$’e de değer ve fazladan bir parça bırakır. Ters sırada bırakmaz. $i\hbar$ bu artıktır.
+Fark sıfırsa iki sorunun da aynı anda keskin cevabı olabilir. Fark büyüdükçe birbirlerinin ayağına basarlar.
+$\hbar$ minicik olduğu için gündelik hayatta sıra önemsiz görünür. Kural yine de oradadır.
+@qm-4.5
+Take the state apart into the answers that the question allows. One of them comes out, with its squared share as the chance, and the other parts are gone.
+Ask the same thing again at once: the same answer. Ask something unfitting in between, and the first answer is worth nothing.
+The rule says what happens, not how. Whether the wave really jumps is an open debate, and the numbers do not depend on it.
+Durumu, sorunun izin verdiği cevaplara ayır. İçlerinden biri çıkar, payının karesi kadar olasılıkla; öteki parçalar gider.
+Aynı şeyi hemen yeniden sor: aynı cevap. Araya uymayan bir soru sok, ilk cevabın hükmü kalmaz.
+Kural ne olduğunu söyler, nasıl olduğunu söylemez. Dalganın gerçekten sıçrayıp sıçramadığı açık bir tartışmadır; sayılar buna bağlı değildir.
+@qm-5.1
+Whatever direction you ask, there are only two boxes for the answer. The angle cannot change the answers, so it changes how often each comes.
+At 0° always up, at 180° always down, at 90° a fair coin. $\cos^2(\theta/2)$ is the smooth road between these three.
+Nothing is spinning like a ball. A ball that size would need a surface far faster than light.
+Hangi yönü sorarsan sor, cevap için yalnızca iki kutu vardır. Açı cevapları değiştiremez, her birinin ne sıklıkta geldiğini değiştirir.
+0°’de hep yukarı, 180°’de hep aşağı, 90°’de adil para. $\cos^2(\theta/2)$ bu üçünü birleştiren pürüzsüz yoldur.
+Top gibi dönen bir şey yok. O büyüklükte bir topun yüzeyi ışıktan çok daha hızlı dönmek zorunda kalırdı.
+@qm-5.2
+Two numbers must square to one: that leaves one angle for the mixture. Between them there is a phase: the second angle. Two angles make a globe.
+Poles: sure answers. Equator: half and half, and there the longitude is everything.
+Opposite points of the globe are states at a right angle. That is why half angles stand in the formula.
+İki sayının kareleri toplamı bir olmalı: karışım için geriye bir açı kalır. Aralarında bir faz vardır: ikinci açı. İki açı bir küre yapar.
+Kutuplar: kesin cevap. Ekvator: yarı yarıya, orada boylam her şeydir.
+Kürenin karşılıklı noktaları birbirine dik durumlardır. Formülde yarım açıların durması bundandır.
+@qm-5.3
+The state says only: “both the same”. It does not say which. The answer to a question about one of them alone does not exist yet.
+Look at one alone: a fair coin, whatever the other side does. Put the two lists together: they match.
+It sends no message. Nobody can choose his result, so nobody can write with it.
+Durum yalnızca şunu der: “ikisi aynı”. Hangisi olduğunu söylemez. Yalnız birine sorulan sorunun cevabı henüz yoktur.
+Birine tek başına bak: adil bir para, öteki taraf ne yaparsa yapsın. İki listeyi yan yana koy: uyuşurlar.
+Mesaj göndermez. Kimse kendi sonucunu seçemez, demek ki onunla kimse yazı yazamaz.
+@qm-5.4
+With a fixed list in the pocket, each pair can score at most 2 in this game. Try all sixteen lists, none does better.
+Nature scores $2\sqrt2\approx2.83$. So there was no list, or the two sides knew of each other faster than light.
+Bell does not say which of the two is wrong. He only shows that you cannot keep both.
+Cebindeki hazır listeyle her çift bu oyunda en çok 2 alabilir. On altı listenin hepsini dene, hiçbiri geçemez.
+Doğa $2\sqrt2\approx2{,}83$ alır. Demek ki liste yoktu, ya da iki taraf birbirinden ışıktan hızlı haberdardı.
+Bell hangisinin yanlış olduğunu söylemez. Yalnızca ikisini birden tutamayacağını gösterir.
+@qm-5.5
+If swapping changes nothing you can see, the arrow may only stay or turn round. Plus: bosons. Minus: fermions.
+Put two fermions into the same state. Swapping gives the same thing, and also its negative. Only zero is its own negative, so this never happens.
+There is no force that pushes them apart. The wave simply has no arrow for “both here”.
+Değiş tokuş gözle görülür bir şey değiştirmiyorsa ok ya aynı kalır ya ters döner. Artı: bozon. Eksi: fermiyon.
+İki fermiyonu aynı duruma koy. Yer değiştirince hem aynı şey hem eksisi çıkar. Kendi eksisine eşit tek sayı sıfırdır, demek ki bu hiç olmaz.
+Onları iten bir kuvvet yoktur. Dalganın “ikisi de burada” için oku yoktur, o kadar.
+@qm-5.6
+Interference needs two ways that leave no trace. A grain of dust is hit by countless air molecules, and each one carries off a note: left, or right.
+The more is hit, the faster it goes. For a cat it is over long before you can say “now”.
+It explains why you never see the mixture. It does not explain why you see just this one result.
+Girişim, iz bırakmayan iki yol ister. Bir toz tanesine sayısız hava molekülü çarpar, her biri bir not götürür: sol ya da sağ.
+Çarpan ne kadar çoksa o kadar çabuk biter. Kedi için “şimdi” diyemeden olup bitmiştir.
+Karışımı neden hiç görmediğini açıklar. Neden tam bu sonucu gördüğünü açıklamaz.
+@qm-6.1
+A glancing blow takes almost nothing, a head-on blow takes the most. $1-\cos\theta$ goes from 0 to 2 in just this way.
+The shift is the same for all light, 2.4 pm at 90°. For visible light that is nothing, for X-rays it is a lot.
+The colour changes, not the speed. The photon leaves with a longer wave, and still at $c$.
+Sıyırıp geçen vuruş neredeyse hiçbir şey almaz, tam karşıdan vuruş en çoğunu alır. $1-\cos\theta$ tam böyle 0’dan 2’ye gider.
+Kayma her ışık için aynıdır, 90°’de 2,4 pm. Görünür ışık için hiçtir, X ışını için çoktur.
+Değişen renktir, hız değil. Foton daha uzun dalgayla çıkar ama yine $c$ ile gider.
+@qm-6.2
+Below 4.9 eV the atom has no use for the energy, and the electron just bounces. At 4.9 eV it takes all of it, and the electron has nothing left to climb with.
+At 9.8 V the electron can pay twice on its way, at 14.7 V three times. So the current dips at equal distances.
+The dip is not perfectly sharp. The electrons are warm and do not all start alike.
+4,9 eV’un altında atomun bu enerjiyle işi yoktur, elektron seker gider. 4,9 eV’ta hepsini alır, elektronun tırmanacak hali kalmaz.
+9,8 V’ta elektron yolda iki kez ödeyebilir, 14,7 V’ta üç kez. Akımın eşit aralıklarla düşmesi bundandır.
+Düşüş tam keskin değildir. Elektronlar sıcaktır, hepsi aynı başlamaz.
+@qm-6.3
+Tune the two ways so that one exit stays dark, always. If that exit ever clicks, one of the ways must be blocked. So something is there.
+Half of the photons hit the bomb. A quarter tell you nothing. A quarter tell you that it is there, and they never touched it.
+You learned from something that could have happened and did not. In classical physics that is worth nothing.
+İki yolu öyle ayarla ki bir çıkış hep karanlık kalsın. O çıkış bir kez tıklarsa yollardan biri kapalı demektir. Orada bir şey var.
+Fotonların yarısı bombaya çarpar. Dörtte biri hiçbir şey söylemez. Dörtte biri orada olduğunu söyler ve ona hiç dokunmamıştır.
+Olabilecek ama olmamış bir şeyden bilgi aldın. Klasik fizikte bunun hiçbir değeri yoktur.
+@qm-6.4
+The arrows at neighbouring places are turned a little against each other. The more turned, the stronger the flow, like a steeper river bed.
+A wave with all arrows in line has no winding, so nothing flows, however large it is. Standing waves are of this kind.
+It is a flow of chance, not of little drops. For many electrons it becomes the current that a meter shows.
+Komşu yerlerdeki oklar birbirine göre biraz dönüktür. Dönüklük arttıkça akış güçlenir, dikleşen bir dere yatağı gibi.
+Bütün okları aynı hizada olan dalgada sarım yoktur, ne kadar büyük olursa olsun hiçbir şey akmaz. Duran dalgalar böyledir.
+Akan şey olasılıktır, küçük damlalar değil. Çok sayıda elektronda ise ölçü aletinin gösterdiği akıma dönüşür.
+@qm-6.5
+Walk once round the ring and you must meet yourself. Only whole numbers of waves fit, otherwise the wave argues with itself and dies.
+$m=0$: no wave along the ring, no motion, energy zero. Allowed here, because there is no wall to squeeze it.
+$+m$ and $-m$ have the same energy. A magnetic field through the ring tells them apart.
+Halkayı bir kez dolaş, kendinle karşılaşmalısın. Yalnızca tam sayıda dalga sığar, yoksa dalga kendisiyle çatışır ve söner.
+$m=0$: halka boyunca dalga yok, hareket yok, enerji sıfır. Burada serbesttir, çünkü sıkıştıran duvar yoktur.
+$+m$ ile $-m$ aynı enerjidedir. Halkanın içinden geçen manyetik alan onları ayırır.
+@qm-6.6
+With a soft wall the wave may stick its foot out. It has a bit more room than in the hard box, so its energy lies lower.
+Make the trap shallower and one level after the other slips over the edge. In one dimension the last one always stays.
+In three dimensions this comfort is gone. A trap that is too shallow holds nothing at all.
+Yumuşak duvarda dalga ayağını dışarı uzatabilir. Sert kutudakinden biraz daha çok yeri vardır, enerjisi daha aşağıdadır.
+Tuzağı sığlaştır, düzeyler birer birer kenardan taşar. Bir boyutta sonuncusu hep kalır.
+Üç boyutta bu rahatlık yoktur. Fazla sığ tuzak hiçbir şey tutmaz.
+@qm-6.7
+Outside the needle the wave can only fade. At the needle the two fading sides must meet, so there is a kink, and its sharpness is the strength of the trap.
+Stronger needle: steeper sides, tighter cloud, deeper level. Twice the strength, four times the depth.
+No real trap is a needle. It is a good model whenever the trap is much smaller than the wave around it.
+İğnenin dışında dalga yalnızca sönebilir. Sönen iki yan iğnede buluşur, orada bir kırık olur; kırığın keskinliği tuzağın gücüdür.
+Daha güçlü iğne: daha dik yanlar, daha sıkı bulut, daha derin düzey. İki kat güç, dört kat derinlik.
+Hiçbir gerçek tuzak iğne değildir. Tuzak, çevresindeki dalgadan çok küçükse iyi bir modeldir.
+@qm-6.8
+$\hat a^\dagger$ adds one portion, $\hat a$ takes one away. If you may always go down by one and the energy cannot be negative, there must be a lowest rung.
+On the lowest rung $\hat a$ gives zero: there is nothing left to take. This one line fixes the ground state.
+The ladder is so handy that it is used where nothing swings: for light, for sound in crystals, for particles themselves.
+$\hat a^\dagger$ bir porsiyon ekler, $\hat a$ bir porsiyon alır. Hep bir inebiliyorsan ve enerji eksi olamıyorsa en alt basamak olmak zorundadır.
+En altta $\hat a$ sıfır verir: alınacak bir şey kalmamıştır. Taban durumu bu tek satır belirler.
+Merdiven o kadar kullanışlıdır ki hiçbir şeyin sallanmadığı yerde de kullanılır: ışıkta, kristaldeki seste, parçacıkların kendisinde.
+@qm-6.9
+At a step the wave must stay smooth. One wave alone cannot match two different wavelengths, so a third one has to run back.
+Even a step down throws something back. Make the change gradual, over many wavelengths, and nothing comes back.
+In the clear windows the echoes of both edges cancel. The same trick makes camera lenses look violet and lose less light.
+Basamakta dalga pürüzsüz kalmalıdır. Tek bir dalga iki ayrı dalga boyuna uyamaz, üçüncü bir dalganın geri koşması gerekir.
+Aşağı inen basamak bile bir şeyi geri atar. Değişimi birçok dalga boyuna yay, hiçbir şey geri gelmez.
+Berrak pencerelerde iki kenarın yankısı birbirini siler. Fotoğraf merceklerinin mor görünüp daha az ışık kaybetmesi aynı hiledir.
+@qm-6.10
+The lump feels an average of the slopes under it. If the ground is smooth over its width, that is just the slope in the middle, and Newton is back.
+In the bowl of a spring it is even exact. The middle of any lump swings like a ball, for ever.
+At a wall or a slit the ground changes within the lump. There the average hides everything interesting.
+Yığın, altındaki eğimlerin ortalamasını duyar. Zemin onun genişliği boyunca düzgünse bu, ortadaki eğimdir ve Newton geri gelir.
+Yay kâsesinde bu tamı tamına geçerlidir. Her yığının ortası top gibi salınır, hep.
+Duvarda ya da yarıkta zemin yığının içinde değişir. Orada ortalama, ilginç olan her şeyi gizler.
+@dyn-1.1
+A state of one energy has one hand, turning at the rate $E/\hbar$. Two energies, two hands. What you can see is only the angle between them.
+Equal energies: the angle stands still, nothing happens. Far apart: a fast beat. An atom that shines beats with the frequency of its light.
+There is no friction in this shop. Left alone, a quantum state never settles.
+Tek enerjili durumun tek ibresi vardır, $E/\hbar$ hızıyla döner. İki enerji, iki ibre. Görebildiğin yalnızca aralarındaki açıdır.
+Eşit enerjiler: açı durur, hiçbir şey olmaz. Uzak enerjiler: hızlı vuru. Işıyan atom, ışığının frekansıyla vurur.
+Bu dükkânda sürtünme yoktur. Kendi haline bırakılan kuantum durumu hiç durulmaz.
+@dyn-1.2
+Each beat of the wave turns the state a tiny bit further. In tune, all these turns add up. Out of tune, later ones undo the earlier ones.
+Off resonance the swing is faster but smaller. Never all the way up, however long you wait.
+Push too long and it comes down again. A quarter turn, a half turn: that is how qubits are programmed.
+Dalganın her vuruşu durumu biraz daha döndürür. Ton tutuyorsa bütün bu dönüşler birikir. Tutmuyorsa sonrakiler öncekileri geri alır.
+Rezonans dışında salınım daha hızlı ama daha küçüktür. Ne kadar beklersen bekle tam tepeye çıkmaz.
+Fazla itersen yine aşağı iner. Çeyrek dönüş, yarım dönüş: kübitler böyle programlanır.
+@dyn-2.1
+You can know how long the arrow is and how high it reaches along one axis. The rest of its direction is not hidden, it is undecided.
+$\sqrt{j(j+1)}$ is always a bit more than $j$, so the arrow never stands quite upright. For large $j$ the gap closes and the top of your childhood is back.
+The cone in the picture is an aid. No arrow is really running round on it.
+Okun boyunu ve bir eksen boyunca yüksekliğini bilebilirsin. Yönünün geri kalanı gizli değil, belirlenmemiştir.
+$\sqrt{j(j+1)}$ her zaman $j$’den biraz büyüktür, bu yüzden ok hiç tam dik durmaz. Büyük $j$’de ara kapanır, çocukluğunun topacı geri gelir.
+Resimdeki koni bir yardımcıdır. Üzerinde gerçekten dolaşan bir ok yoktur.
+@dyn-2.2
+$l$ counts all the quiet lines on the ball, $m$ how many of them run through the poles. More lines, more bending, more energy: $l(l+1)$.
+$l=0$: no line, a plain ball. $l=1$: one line, two halves, a dumbbell.
+The list does not know what it is used for. Atoms, the Earth’s field and spots in the sky all use the same one.
+$l$ küredeki bütün sessiz çizgileri, $m$ kutuplardan geçenleri sayar. Daha çok çizgi, daha çok büküm, daha çok enerji: $l(l+1)$.
+$l=0$: çizgi yok, düz bir top. $l=1$: bir çizgi, iki yarım, bir halter.
+Liste ne işe yaradığını bilmez. Atomlar, Dünya’nın alanı ve gökteki lekeler hep aynı listeyi kullanır.
+@dyn-2.3
+The charge pulls in, the turning pushes out. What is left is a dent, and in this dent the wave stands as in a box.
+Without turning ($l=0$) there is no push outward, and the electron may even be found inside the nucleus. That is how some nuclei swallow one.
+That levels with different $l$ fall together is special to $1/r$. In all larger atoms they split.
+Yük içeri çeker, dönme dışarı iter. Geriye bir çukur kalır, dalga bu çukurda kutudaki gibi durur.
+Dönme yoksa ($l=0$) dışarı itme de yoktur, elektron çekirdeğin içinde bile bulunabilir. Bazı çekirdekler elektronu böyle yutar.
+Farklı $l$’lerin aynı düzeye düşmesi $1/r$’ye özgüdür. Daha büyük atomların hepsinde ayrılırlar.
+@dyn-2.4
+Count the heights, that is all. Two halves give the heights $+1, 0, 0, -1$. Three of them form a one, the last is a zero.
+The number of states never changes by adding: $2\times2=3+1$. Good for checking your work.
+In the zero, each spin is completely undecided and yet always opposite to the other. It is the entangled pair again.
+Yükseklikleri say, yeter. İki yarım şu yükseklikleri verir: $+1, 0, 0, -1$. Üçü bir “bir” oluşturur, sonuncusu “sıfır”dır.
+Durum sayısı toplamakla değişmez: $2\times2=3+1$. Hesabını denetlemek için iyidir.
+Sıfırda her spin tamamen belirsizdir, yine de hep ötekine terstir. Yine o dolanık çift.
+@dyn-3.1
+If a turn leaves the drum as it was, it must turn a pattern into another pattern with the same tone. So equal tones come in families, and the family size tells the symmetry.
+Break the symmetry a little and the family splits a little. In a spectrum you can watch a crystal being squeezed.
+Now and then two levels meet by chance. Then the smallest change parts them, and no rule was broken.
+Bir dönüş davulu olduğu gibi bırakıyorsa, bir deseni aynı tonda başka bir desene çevirmek zorundadır. Eşit tonlar bu yüzden aileler halinde gelir, ailenin büyüklüğü simetriyi söyler.
+Simetriyi biraz boz, aile biraz ayrılır. Bir kristalin sıkıştırıldığını tayfta izleyebilirsin.
+Arada bir iki düzey tesadüfen buluşur. O zaman en ufak değişiklik onları ayırır, hiçbir kural da çiğnenmemiştir.
+@dyn-3.2
+With the minus sign the wave is zero where both electrons are at the same place. They keep apart, repel less, and the energy is lower.
+So electrons with parallel spins avoid each other. This is the seed of every magnet on your fridge.
+The spins hardly feel each other as magnets. The electric push does the work, the spins only decide the sign.
+Eksi işaretinde, iki elektron aynı yerdeyken dalga sıfırdır. Uzak dururlar, daha az itişirler, enerji düşer.
+Spinleri paralel elektronlar bu yüzden birbirinden kaçar. Buzdolabındaki her mıknatısın tohumu budur.
+Spinler birbirini mıknatıs olarak neredeyse duymaz. İşi elektrik itmesi yapar, spinler yalnızca işareti belirler.
+@dyn-3.3
+On the diagonal stand the chances, in the corners stands the ability to interfere. Coin tosses have empty corners.
+Turn the measuring device by 90° and the two boxes part: machine A always gives the same, machine B stays a coin.
+A pair can be fully known while each half alone has empty corners. The knowledge then sits only in the relation.
+Köşegende olasılıklar, köşelerde girişim yeteneği durur. Yazı turanın köşeleri boştur.
+Ölçü aletini 90° çevir, iki kutu ayrılır: A makinesi hep aynısını verir, B makinesi yazı tura kalır.
+Bir çift tamamen biliniyor olabilir, ama her yarının köşeleri boştur. Bilgi o zaman yalnızca aralarındaki ilişkidedir.
+@adv-1.1
+A tiny push has no time to change the wave. So first just ask: how much push does the old wave feel on average? That is the shift.
+Next comes the correction: the wave gives way a little. Levels push each other apart, the closer the stronger.
+When the push is as large as the gaps, the series breaks down. A small number then only looks small.
+Minik bir itme dalgayı değiştirmeye fırsat bulamaz. Önce yalnızca şunu sor: eski dalga ortalama ne kadar itme duyuyor? Kayma budur.
+Sonra düzeltme gelir: dalga biraz yol verir. Düzeyler birbirini iter, yakınsa daha güçlü.
+İtme aralıklar kadar büyükse seri çöker. Küçük görünen sayı artık küçük değildir.
+@adv-1.2
+Two equal levels leave the electron free to be any mixture. The smallest push decides which mixtures are quiet, and these two shift apart.
+The splitting is $2|V|$ when the two are really equal. If they already differ by much more, the push hardly matters.
+Do not feel the numbers blow up as nature’s fault. Dividing by zero only says: you started from the wrong pair.
+İki eşit düzey elektronu her karışımda serbest bırakır. En küçük itme hangi karışımların sakin olduğuna karar verir, bu ikisi ayrışır.
+İkisi gerçekten eşitse yarılma $2|V|$’dir. Zaten çok farklıysalar itmenin önemi kalmaz.
+Sayıların patlaması doğanın suçu değildir. Sıfıra bölmek yalnızca şunu söyler: yanlış çiftle başladın.
+@adv-1.3
+Two small effects of the same size: a fast electron is a bit heavier, and it feels its own motion as a magnet on its spin.
+Both go with $(v/c)^2$, about 1/19000. In heavy atoms the inner electrons are much faster, and there it is no longer fine: gold gets its colour from it.
+Even this print has a finer print. The Lamb shift needs the trembling of empty space.
+Aynı büyüklükte iki küçük etki: hızlı elektron biraz daha ağırdır ve kendi hareketini spinine etkiyen bir mıknatıs olarak duyar.
+İkisi de $(v/c)^2$ ile gider, yaklaşık 1/19000. Ağır atomlarda iç elektronlar çok daha hızlıdır, orada etki ince değildir: altın rengini buna borçlu.
+Bu küçük yazının da daha küçüğü var. Lamb kayması, boşluğun titremesini ister.
+@adv-1.4
+An electron that goes round is a small current, so a small magnet. In a field one sense of turning is cheaper, the other dearer, and the middle one does not care.
+The step is the same everywhere: 58 µeV per tesla. The colour of the line does not matter.
+Spin counts double as a magnet. That is why most real atoms show more than three lines.
+Dönen elektron küçük bir akımdır, yani küçük bir mıknatıs. Alanda bir dönüş yönü ucuzlar, öteki pahalanır, ortadaki aldırmaz.
+Basamak her yerde aynıdır: tesla başına 58 µeV. Çizginin renginin önemi yoktur.
+Spin, mıknatıs olarak iki kat sayılır. Gerçek atomların çoğunun üçten fazla çizgi göstermesi bundandır.
+@adv-2.1
+Any wave is a mixture of the true levels. An average of levels cannot lie below the lowest of them. So no guess can cheat.
+A shape wrong by ten percent gives an energy wrong by about one percent. You are standing near the bottom of a valley, where the ground is flat.
+You know that you are above, not how far. Only a better guess tells you.
+Her dalga gerçek düzeylerin bir karışımıdır. Düzeylerin ortalaması en alttakinin altına inemez. Hiçbir tahmin hile yapamaz.
+Yüzde on yanlış bir şekil, yaklaşık yüzde bir yanlış enerji verir. Zeminin düz olduğu vadi dibine yakın duruyorsun.
+Yukarıda olduğunu bilirsin, ne kadar yukarıda olduğunu bilmezsin. Bunu ancak daha iyi bir tahmin söyler.
+@adv-2.2
+In every place the wave has the wavelength that belongs to its local speed. Add up the waves along the way there and back, and they must fit.
+In a wall you add up fading instead. A bit thicker or higher, and the chance drops by powers of ten. That is why some nuclei live for microseconds and others for billions of years.
+Right at the turning point the wavelength becomes endless and the recipe fails. The extra $\tfrac12$ repairs that spot.
+Dalga her yerde, oradaki hıza ait dalga boyunu taşır. Gidiş dönüş yolundaki dalgaları topla, sığmaları gerekir.
+Duvarda bunun yerine sönmeyi toplarsın. Biraz daha kalın ya da yüksek, olasılık onun kuvvetleriyle düşer. Kimi çekirdeğin mikrosaniyeler, kiminin milyarlarca yıl yaşaması bundandır.
+Tam dönüş noktasında dalga boyu sonsuz olur ve tarif tökezler. Fazladan $\tfrac12$ o noktayı onarır.
+@adv-3.1
+The push opens the door, the number of rooms outside decides how fast you are gone. Hence matrix element squared, times density of states.
+Twice the push, four times the rate. No rooms at that energy, no decay at all: an atom in the right cage stops shining.
+The rule needs patience. In the first instant the decay is not steady, and after a very long time it is not either.
+İtme kapıyı açar, dışarıdaki oda sayısı ne kadar çabuk gideceğini belirler. Matris elemanının karesi çarpı durum yoğunluğu bundandır.
+İki kat itme, dört kat hız. O enerjide oda yoksa bozunma da yok: doğru kafesteki atom ışımayı keser.
+Kural sabır ister. İlk anda bozunma düzenli değildir, çok uzun süre sonra da değildir.
+@adv-3.2
+Carry a full cup slowly and nothing spills: the state stays on its level. But the path was curved, and curvature leaves a turn behind.
+The extra phase is half the solid angle of the loop. Go there and back on the same way: no area, no phase.
+“Slow” means slow against the gap. Where two levels nearly touch, no walk is slow enough.
+Dolu bardağı yavaş taşı, dökülmez: durum düzeyinde kalır. Ama yol eğriydi, eğrilik geride bir dönüş bırakır.
+Fazladan faz, döngünün katı açısının yarısıdır. Aynı yoldan git ve dön: alan yok, faz yok.
+“Yavaş”, aralığa göre yavaş demektir. İki düzeyin neredeyse değdiği yerde hiçbir yürüyüş yeterince yavaş değildir.
+@adv-4.1
+Round and round without a wall, the wave must still close on itself. So only circles are allowed whose area holds whole portions of flux.
+A stronger field packs the circles tighter and lifts the steps. At one tesla the step is 0.12 meV, so it needs deep cold to be seen.
+Outside the coil there is no force on the electron. Only the comparison of the two ways shows the field in between.
+Duvar olmadan döner durur, yine de dalga kendi üstüne kapanmalıdır. Bu yüzden yalnızca alanı tam porsiyon akı taşıyan çemberlere izin vardır.
+Daha güçlü alan çemberleri sıkıştırır, basamakları yükseltir. Bir teslada basamak 0,12 meV’tir, görmek için derin soğuk gerekir.
+Bobinin dışında elektrona etkiyen kuvvet yoktur. Aradaki alanı yalnızca iki yolun karşılaştırması gösterir.
+@adv-4.2
+Far away, a round wave can remember only one thing about its visit: it is a bit ahead or a bit behind. That delay is the phase shift.
+Slow particles feel only $l=0$, so they scatter equally in all directions. Fast ones see details as small as their wavelength.
+The size you measure is not the size of the ball. At a resonance a tiny target can look enormous.
+Yuvarlak dalga uzakta, ziyaretinden tek bir şey hatırlayabilir: biraz önde mi, biraz geride mi. Bu gecikme faz kaymasıdır.
+Yavaş parçacıklar yalnızca $l=0$’ı duyar, her yöne eşit saçılır. Hızlılar, dalga boyları kadar küçük ayrıntıları görür.
+Ölçtüğün büyüklük topun büyüklüğü değildir. Rezonansta minicik bir hedef dev gibi görünebilir.

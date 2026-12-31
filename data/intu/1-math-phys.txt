@@ -1,0 +1,322 @@
+@math-1.1
+Both sides of an equation are the same thing said twice. That is why whatever you do to one side you must do to the other.
+In $F=ma$, double the mass and keep the push: the acceleration halves. Let the mass become huge and nothing moves any more. The formula knew that before you did.
+A scale shows balance, not cause. $F=ma$ does not say which side came first.
+Eşitliğin iki yanı, aynı şeyin iki kez söylenmesidir. Bir yana ne yaparsan öteki yana da yapman bundandır.
+$F=ma$ içinde kütleyi iki katına çıkar, itmeyi aynı tut: ivme yarıya iner. Kütle dev gibi olursa artık hiçbir şey kımıldamaz. Formül bunu senden önce biliyordu.
+Terazi dengeyi gösterir, nedeni göstermez. $F=ma$ hangi yanın önce geldiğini söylemez.
+@math-1.2
+The exponent is a counter: how many times did I multiply by ten? Counters add up, so multiplying numbers becomes adding exponents.
+$10^0$ is 1, because you have not multiplied yet. Go below zero and you divide: $10^{-3}$ is a thousandth.
+One step looks small on paper, from $10^{8}$ to $10^{9}$. In the world it is ten times everything you had.
+Üs bir sayaçtır: kaç kez onla çarptım? Sayaçlar toplanır, bu yüzden sayıları çarpmak üsleri toplamaya dönüşür.
+$10^0$ birdir, çünkü henüz hiç çarpmadın. Sıfırın altına inince bölersin: $10^{-3}$ binde birdir.
+Kâğıtta $10^{8}$ ile $10^{9}$ arası küçük bir adım gibi durur. Dünyada ise elindeki her şeyin on katıdır.
+@math-1.3
+A unit is a letter that stands for “one of these”. Letters multiply and cancel, so units do too.
+If metres stand on the left and seconds on the right, no number can repair it. You find the mistake without computing anything.
+Matching units do not prove a formula. They cannot see a missing $2$ or $\pi$.
+Birim, “bunlardan bir tane” diyen bir harftir. Harfler çarpılır ve sadeleşir, birimler de öyle.
+Solda metre, sağda saniye kalıyorsa hiçbir sayı bunu düzeltemez. Hatayı tek hesap yapmadan bulursun.
+Birimlerin tutması formülü kanıtlamaz. Unutulmuş bir $2$ ya da $\pi$ gözden kaçar.
+@math-1.4
+In $y=mx+b$, $b$ is where you start and $m$ is how much you climb with each step to the right. Nothing else can happen on a straight line.
+$m=0$: flat road. $m$ very large: a wall. $m$ negative: downhill.
+A machine may give the same drink for two codes. It may never give two drinks for one code.
+$y=mx+b$ içinde $b$ başladığın yer, $m$ sağa her adımda ne kadar tırmandığındır. Düz bir çizgide başka bir şey olamaz.
+$m=0$: düz yol. $m$ çok büyük: duvar. $m$ eksi: yokuş aşağı.
+Makine iki ayrı koda aynı içeceği verebilir. Ama tek koda iki ayrı içecek veremez.
+@math-1.5
+A formula wraps your letter in layers, like a parcel. You open it in the reverse order in which it was wrapped.
+Check with easy numbers: 100 km in 2 h gives $v=50$. Put 50 and 2 back in and you must get 100 again.
+One thing is forbidden: dividing by something that may be zero. The parcel then is empty and anything would fit.
+Formül, aradığın harfi paket gibi kat kat sarar. Paketi, sarıldığı sıranın tersine açarsın.
+Kolay sayılarla dene: 2 saatte 100 km, $v=50$ verir. 50 ile 2’yi geri koyunca yine 100 çıkmalı.
+Tek yasak var: sıfır olabilecek bir şeye bölmek. O zaman paketin içi boştur ve her cevap uyar.
+@math-2.1
+The arrow has a fixed length. If its shadow on one wall grows, the shadow on the other must shrink. That is all $\sin^2+\cos^2=1$ says.
+Near 0° the height grows almost as fast as the angle itself. Near 90° you turn and turn, and the height hardly changes.
+A shadow hides something: at the same height the arrow may be on its way up or on its way down. You need both shadows to know.
+Okun boyu sabittir. Bir duvardaki gölgesi uzarsa ötekindeki kısalmak zorundadır. $\sin^2+\cos^2=1$ yalnızca bunu söyler.
+0° civarında yükseklik neredeyse açı kadar hızlı büyür. 90° civarında döner durursun, yükseklik kıpırdamaz.
+Gölge bir şey saklar: aynı yükseklikte ok yukarı da çıkıyor olabilir, aşağı da iniyor. Bilmek için iki gölge gerekir.
+@math-2.2
+In one beat the wave moves on by exactly one wavelength. Length per beat, times beats per second, is length per second: $v=f\lambda$.
+If the speed is fixed, a faster beat needs shorter waves. That is why a high tone has a short wave.
+The formula does not make waves fast. The material sets the speed; frequency and length only share it out.
+Bir vuruşta dalga tam bir dalga boyu ilerler. Vuruş başına uzunluk, çarpı saniyedeki vuruş, saniyedeki uzunluktur: $v=f\lambda$.
+Hız sabitse daha hızlı vuruş daha kısa dalga ister. Tiz sesin dalgası bu yüzden kısadır.
+Dalgayı hızlı yapan bu formül değildir. Hızı ortam belirler; frekans ile dalga boyu onu paylaşır.
+@math-2.3
+Height plus height, at every point, nothing more. Two hills make a higher hill, a hill and a valley cancel.
+Fix both ends and only waves that come home in step survive. All others trip over their own echo, so only whole halves are left.
+Where two waves cancel, energy is not destroyed. It sits in the places where they add up.
+Her noktada yükseklik artı yükseklik, hepsi bu. İki tepe daha yüksek bir tepe yapar, tepe ile çukur birbirini siler.
+İki ucu sabitle, yalnızca eve aynı adımla dönen dalgalar kalır. Ötekiler kendi yankısına takılır; geriye tam sayıda yarım dalga kalır.
+Dalgaların silindiği yerde enerji yok olmaz. Toplandıkları yerlerde durur.
+@math-3.1
+Take a short piece of the road and ask: how much up for how much forward? Make the piece so short that it has no time to bend.
+Zoom in far enough and every smooth curve is a straight line. The derivative is the slope of that line.
+At a sharp corner this fails. However close you look, it stays a corner and has no single slope.
+Yolun kısa bir parçasını al ve sor: ne kadar ileri için ne kadar yukarı? Parçayı bükülmeye vakit bulamayacak kadar kısalt.
+Yeterince yaklaşınca her pürüzsüz eğri düz bir çizgi olur. Türev o çizginin eğimidir.
+Keskin bir köşede bu işlemez. Ne kadar yaklaşırsan yaklaş köşe kalır, tek bir eğimi yoktur.
+@math-3.2
+Compare a point with the average of its two neighbours. Is it lower, the curve holds water; is it higher, water runs off. That difference is the second derivative.
+A wiggle twice as tight bends four times as hard, because both the slope and its change double. Hence the square in $-k^2$.
+A steep hill can have no bend at all. Steep and bent are two different things.
+Bir noktayı iki komşusunun ortalamasıyla karşılaştır. Alçaksa eğri su tutar, yüksekse su akar gider. İkinci türev bu farktır.
+İki kat sık bir dalga dört kat fazla bükülür, çünkü hem eğim hem eğimin değişimi iki katına çıkar. $-k^2$ içindeki kare buradan gelir.
+Dik bir yokuşun hiç bükümü olmayabilir. Dik olmak ile bükülmek ayrı şeylerdir.
+@math-3.3
+Ask for a curve whose climb equals its height. At height 1 it climbs by 1, at height 5 by 5. Only one curve can do this, and $e$ is its step for one unit.
+Decay is the same film run backwards. Every equal wait takes away the same share, so it never quite reaches zero.
+Real growth stops. Milk ends, money ends, the curve bends. $e^{kx}$ is only the early part.
+Tırmanışı yüksekliğine eşit bir eğri iste. Yükseklik 1 iken 1, 5 iken 5 tırmansın. Bunu yalnızca bir eğri yapabilir; bir birimlik adımı da $e$ kattır.
+Azalma, aynı filmin geri sarılmasıdır. Her eşit bekleyiş aynı payı alır, bu yüzden tam sıfıra hiç inmez.
+Gerçek büyüme bir yerde durur. Süt biter, para biter, eğri bükülür. $e^{kx}$ yalnızca başlangıç kısmıdır.
+@math-3.4
+Each strip is height times a tiny width. Thin strips have almost no jagged top, so their sum becomes the true area.
+Stretch the width to twice as much and the total doubles. Let the height be zero and you may walk as far as you like, nothing is added.
+Area below the axis counts negative. An integral of zero does not mean that nothing happened.
+Her şerit, yükseklik çarpı minicik genişliktir. İnce şeritlerin tepesinde pürüz kalmaz, toplamları gerçek alana döner.
+Genişliği iki katına çıkar, toplam iki katına çıkar. Yükseklik sıfırsa istediğin kadar yürü, hiçbir şey eklenmez.
+Eksenin altındaki alan eksi sayılır. İntegralin sıfır çıkması, hiçbir şey olmadığı anlamına gelmez.
+@math-3.5
+$f''=-k^2f$ says: the further from the middle, the harder you are bent back. Whoever obeys that can only swing.
+Turn the minus into a plus and the push goes outward. Now the curve runs away, as an exponential.
+The rule alone fits endless many curves. Only the start or the edges tell which one is yours.
+$f''=-k^2f$ şunu der: ortadan ne kadar uzaksan o kadar sert geri bükülürsün. Buna uyan ancak salınabilir.
+Eksiyi artı yap, itme dışarı döner. Artık eğri üstel olarak kaçar gider.
+Kural tek başına sonsuz sayıda eğriye uyar. Hangisinin seninki olduğunu ancak başlangıç ya da kenarlar söyler.
+@math-4.1
+Multiplying by $-1$ turns the number line round by 180°. So what must be done twice to get that? A turn by 90°. That step is $i$.
+Go on: $i, -1, -i, 1$. After four steps you are home, and the game starts again.
+“Imaginary” is a bad old name. $i$ is as real as “left”. It is only not on the line, but beside it.
+$-1$ ile çarpmak sayı doğrusunu 180° döndürür. Bunu iki adımda yapan nedir? 90°’lik bir dönüş. O adım $i$’dir.
+Devam et: $i, -1, -i, 1$. Dört adımda evdesin, oyun baştan başlar.
+“Sanal” kötü, eski bir addır. $i$, “sol” kadar gerçektir. Yalnızca çizginin üstünde değil, yanındadır.
+@math-4.2
+Multiplying two arrows does two simple jobs: stretch by the length, turn by the angle. That is why lengths multiply and angles add.
+$z^*$ is the mirror arrow. Turn there and turn back, no turn is left, only length times length: $|z|^2$.
+A single arrow does not show its direction. Turn all arrows together and nobody notices. Only the angle between two of them counts.
+İki oku çarpmak iki basit iş yapar: boy kadar uzat, açı kadar döndür. Boyların çarpılıp açıların toplanması bundandır.
+$z^*$ aynadaki oktur. Git ve geri dön, dönüş kalmaz, geriye yalnız boy çarpı boy kalır: $|z|^2$.
+Tek bir ok yönünü ele vermez. Bütün okları birlikte döndür, kimse fark etmez. Yalnızca ikisi arasındaki açı önemlidir.
+@math-4.3
+Normal growth pushes forward, along the arrow. Growth with $i$ pushes at a right angle to it. Always pushed sideways, you do not get longer, you go in a circle.
+After $\pi$ of pushing you are on the other side: $e^{i\pi}=-1$. After $2\pi$ you are home.
+The arrow turns, but nothing in space has to turn. It is the direction of a number, not of a thing.
+Olağan büyüme okun yönünde, ileri iter. $i$’li büyüme oka dik iter. Hep yana itilen uzamaz, çember çizer.
+$\pi$ kadar itilince karşı taraftasın: $e^{i\pi}=-1$. $2\pi$’de evdesin.
+Ok döner, ama uzayda bir şeyin dönmesi gerekmez. Dönen, bir sayının yönüdür, bir nesnenin değil.
+@math-5.1
+Hold a lamp above one arrow and look at the shadow of the other on it. Shadow times length is the dot product.
+Same direction: full product. At a right angle: no shadow, zero. Opposite: negative.
+For lists of a hundred numbers no angle can be drawn, but the recipe “multiply in pairs and add” still works. So we keep the word.
+Bir okun üstüne lamba tut, ötekinin onun üzerindeki gölgesine bak. Gölge çarpı boy, skaler çarpımdır.
+Aynı yön: tam çarpım. Dik açı: gölge yok, sıfır. Ters yön: eksi.
+Yüz sayılık listeler için açı çizilemez, ama “sırayla çarp ve topla” tarifi yine işler. Bu yüzden kelimeyi koruruz.
+@math-5.2
+You only have to ask where the two building blocks go. Every other arrow is made of them, so it must follow.
+Turn, then stretch: you get something else than stretch, then turn. So $AB$ and $BA$ are different machines.
+Such a machine keeps the middle in place and straight lines straight. A bend or a shift it cannot do.
+Yalnızca iki yapı taşının nereye gittiğini sorman yeter. Öteki oklar bunlardan yapılmıştır, peşlerinden gitmek zorundadır.
+Önce döndür sonra ger, önce ger sonra döndürden farklı çıkar. Yani $AB$ ile $BA$ ayrı makinelerdir.
+Böyle bir makine ortayı yerinde, düz çizgileri düz tutar. Bükmek ya da kaydırmak elinden gelmez.
+@math-5.3
+Most arrows are thrown off course by the machine. A few lie exactly along its grain and only get longer or shorter. Those show what the machine is really doing.
+Stretch factor 1: untouched. Factor 0: squashed flat. Factor −1: turned round, but still on the same line.
+A pure rotation of the plane has no such arrow at all, unless you allow complex numbers. That is one more reason why quantum mechanics needs $i$.
+Makine çoğu oku yolundan saptırır. Birkaçı tam onun damarı boyunca durur, yalnızca uzar ya da kısalır. Makinenin asıl ne yaptığını bunlar gösterir.
+Çarpan 1: dokunulmamış. Çarpan 0: ezilip yok olmuş. Çarpan −1: ters dönmüş, ama hâlâ aynı doğru üzerinde.
+Düzlemde saf bir dönmenin böyle bir oku yoktur, karmaşık sayılara izin vermedikçe. Kuantum mekaniğinin $i$ istemesinin bir nedeni daha.
+@math-5.4
+Put each result on a seesaw, with its chance as the weight. The average is the point where it balances.
+Two crowds can balance at the same point, one narrow, one wide. That is why the spread is needed as a second number.
+The average may be a value that never occurs. No die shows 3.5.
+Her sonucu, olasılığı kadar ağırlıkla bir tahterevalliye koy. Ortalama, dengede durduğu noktadır.
+İki kalabalık aynı noktada dengelenebilir, biri dar biri geniş. Yayılımın ikinci sayı olarak gerekmesi bundandır.
+Ortalama, hiç çıkmayan bir değer olabilir. Hiçbir zar 3,5 göstermez.
+@math-5.5
+Spread one spoon of butter over the bread. The total is fixed, so where it lies thicker, less is left for the rest.
+Make the stretch narrower and the chance shrinks with it. A stretch with no width has no chance, even at the thickest spot.
+Density is not a chance. It can be larger than one; only the area must not.
+Bir kaşık tereyağını ekmeğe yay. Toplam sabittir, bir yerde kalınsa başka yere az kalır.
+Aralığı daralt, olasılık da küçülür. Eni sıfır olan aralığın olasılığı, en kalın yerde bile sıfırdır.
+Yoğunluk olasılık değildir. Birden büyük olabilir; birden büyük olmaması gereken alandır.
+@math-6.1
+Each partial slope is a walk in one compass direction. Put the two together as an arrow, and it points straight uphill.
+Walk at a right angle to that arrow and you stay level. Those are the contour lines on a hiking map.
+The arrow knows only the ground under your feet. It leads to the next top, not to the highest one.
+Her kısmi eğim, pusulanın tek yönünde bir yürüyüştür. İkisini bir okta birleştir, dosdoğru yokuş yukarı gösterir.
+Bu oka dik yürü, aynı yükseklikte kalırsın. Yürüyüş haritasındaki eş yükselti çizgileri bunlardır.
+Ok yalnızca ayağının altını bilir. En yakın tepeye götürür, en yüksek tepeye değil.
+@math-6.2
+First copy the height, then the slope, then the bend. Each new term repairs what the earlier ones got wrong further out.
+Very close to the point, one term is enough. That is why small swings all look like springs.
+Some curves cannot be reached beyond a certain distance, however many terms you take. The series has a range.
+Önce yüksekliği kopyala, sonra eğimi, sonra bükümü. Her yeni terim, öncekilerin uzakta yaptığı hatayı onarır.
+Noktanın hemen yanında tek terim yeter. Küçük salınımların hepsinin yaya benzemesi bundandır.
+Bazı eğrilere belli bir uzaklıktan sonra kaç terim alırsan al ulaşamazsın. Serinin bir menzili vardır.
+@math-6.3
+To find how much of one wave is inside, multiply the shape by that wave and add up. Where they agree the sum grows, all other waves average out to nothing.
+Soft shapes need few waves. A sharp corner needs very fast ones, and many of them.
+At a jump the sum always overshoots by about nine percent of the jump. More waves make the spike thinner, not lower.
+Bir dalgadan içeride ne kadar olduğunu bulmak için şekli o dalgayla çarp ve topla. Uyuştukları yerde toplam büyür, öteki dalgalar birbirini götürür.
+Yumuşak şekle az dalga yeter. Keskin köşe çok hızlı dalgalar ister, hem de çok sayıda.
+Sıçrama yerinde toplam hep sıçramanın yüzde dokuzu kadar taşar. Daha çok dalga çıkıntıyı inceltir, alçaltmaz.
+@math-6.4
+To be somewhere, many waves must agree there and cancel everywhere else. The sharper the place, the more different waves you must hire.
+One single wave: known perfectly, but everywhere. All waves equally: one point, but no wavelength at all.
+Going there and back loses nothing. Both pictures hold the same information, only sorted differently.
+Bir yerde olmak için birçok dalganın orada uyuşması, başka her yerde silinmesi gerekir. Yer ne kadar keskinse o kadar farklı dalga tutmalısın.
+Tek bir dalga: tam bilinir ama her yerdedir. Bütün dalgalar eşit: tek nokta, ama dalga boyu diye bir şey yok.
+Gidip gelmek hiçbir şey kaybettirmez. İki resimde aynı bilgi vardır, yalnızca dizilişi farklıdır.
+@math-6.5
+Squeeze a hill of area one until it is a needle. Whatever stands under it gets weight one, all the rest gets zero. So the integral just reads off the value.
+Half as wide, twice as high, and so on for ever. The area never changes, and only that counts.
+It is not a function. Asking for its value at the point makes no sense; asking for its effect in an integral does.
+Alanı bir olan tepeyi iğneye dönene kadar sıkıştır. Altında kalan bir ağırlık alır, gerisi sıfır. Bu yüzden integral yalnızca oradaki değeri okur.
+Yarı genişlik, iki kat yükseklik, böyle sonsuza dek. Alan hiç değişmez, önemli olan da budur.
+Fonksiyon değildir. O noktadaki değerini sormak anlamsızdır; integraldeki etkisini sormak anlamlıdır.
+@math-6.6
+A list of three numbers is an arrow in a room. A curve is a list with a number for every place, so it is an arrow in a room with very many walls.
+“Multiply place by place and add up” is the old dot product with a finer list. Zero still means nothing in common.
+You cannot picture this room, and nobody can. Picture three axes and trust the rules, they do not change.
+Üç sayılık liste odadaki bir oktur. Eğri ise her yer için bir sayı taşıyan listedir, yani çok ama çok duvarlı bir odadaki oktur.
+“Yer yer çarp ve topla”, eski skaler çarpımın daha ince listeyle yapılanıdır. Sıfır yine ortak bir şey yok demektir.
+Bu odayı gözünde canlandıramazsın, kimse canlandıramaz. Üç eksen düşün ve kurallara güven, onlar değişmez.
+@math-6.7
+Ask a place: are you above or below the average of all your neighbours? Heat flows by this answer, and so does a wave.
+On a round thing the shell at distance $r$ grows with $r^2$, so the same amount gets thinner outward. That is the extra $r$ in the formula.
+At $r=0$ the round recipe seems to divide by zero. The place is harmless, only the coordinates are bad there.
+Bir yere sor: bütün komşularının ortalamasından yukarıda mısın, aşağıda mı? Isı bu cevaba göre akar, dalga da öyle.
+Yuvarlak bir şeyde $r$ uzaklığındaki kabuk $r^2$ ile büyür, aynı miktar dışarı doğru incelir. Formüldeki fazladan $r$ budur.
+$r=0$’da yuvarlak tarif sıfıra bölüyor gibidir. Yerin bir kusuru yok, kötü olan oradaki koordinatlar.
+@math-6.8
+A pointer shows ordinary numbers, so what we measure must have real stretch factors. The total chance must stay one, so what happens in time may only turn arrows, never stretch them.
+A turn can always be taken back. So every step of time without a look can be undone.
+A measurement is neither of the two. It throws parts away and cannot be undone.
+Gösterge sıradan sayılar gösterir, demek ki ölçülen şeyin çarpanları gerçek olmalı. Toplam olasılık bir kalmalı, demek ki zaman okları yalnızca döndürebilir, uzatamaz.
+Dönüş her zaman geri alınabilir. Bakılmadığı sürece zamanın her adımı geri çevrilebilir.
+Ölçüm bu ikisinden biri değildir. Bir kısmı atar ve geri alınamaz.
+@phys-1.1
+Speed counts how fast the place changes. Acceleration counts how fast the speed changes. It is the same question asked twice.
+Constant acceleration: every second adds the same speed, so the way grows with the square of the time. Twice the time, four times as far.
+Zero speed does not mean zero acceleration. A ball at its highest point stands still and is still being pulled down.
+Hız, yerin ne kadar çabuk değiştiğini sayar. İvme, hızın ne kadar çabuk değiştiğini. Aynı soru iki kez sorulur.
+Sabit ivmede her saniye aynı hız eklenir, yol da zamanın karesiyle büyür. İki kat süre, dört kat yol.
+Hızın sıfır olması ivmenin sıfır olması demek değildir. Top en tepede durur, ama hâlâ aşağı çekilir.
+@phys-1.2
+Mass is how much a thing dislikes change. The same push on a pram and on a lorry: the pram is off, the lorry shrugs.
+Take the force away and the thing does not stop. It simply keeps the speed it has.
+What stops the book on the table is a force too, only a quiet one: friction. Aristotle overlooked it.
+Kütle, bir şeyin değişimi ne kadar sevmediğidir. Bebek arabasına ve kamyona aynı itme: araba gider, kamyon omuz silker.
+Kuvveti kaldır, cisim durmaz. Elindeki hızı korur, hepsi bu.
+Masadaki kitabı durduran da bir kuvvettir, yalnızca sessizdir: sürtünme. Aristoteles onu gözden kaçırdı.
+@phys-1.3
+When two things push each other, both feel the same push for the same time, in opposite directions. What one gains the other loses, so the sum cannot change.
+To stop something softly, take more time. Airbags do not reduce the momentum, they stretch the stopping.
+The sum has a direction. Two equal cars head-on have zero momentum together, and still plenty of energy.
+İki şey birbirini iterken ikisi de aynı itmeyi, aynı süre, ters yönde duyar. Birinin kazandığını öteki kaybeder, toplam değişemez.
+Yumuşak durdurmak için süreyi uzat. Hava yastığı momentumu azaltmaz, duruşu zamana yayar.
+Toplamın yönü vardır. Kafa kafaya gelen iki eşit arabanın toplam momentumu sıfırdır, ama enerjileri yerindedir.
+@phys-1.4
+Speed has to be squared, because a car at twice the speed also covers twice the way while braking with the same force. Twice times twice.
+At the turning point all energy is place, at the bottom all is motion. In between it is shared, and the sum is a flat line.
+Only differences count. Where you put the zero of height is your choice.
+Hız karelenir, çünkü iki kat hızlı araba aynı frenle iki kat uzun süre durur ve bu sırada iki kat hızlıdır. İki çarpı iki.
+Dönüş noktasında enerjinin tamamı yerdedir, dipte tamamı harekette. Arada paylaşılır, toplam düz bir çizgidir.
+Yalnızca farklar önemlidir. Yüksekliğin sıfırını nereye koyacağın sana kalmış.
+@phys-1.5
+Pull twice as far and it pulls back twice as hard. The longer way is made up for by the higher speed, so every swing takes the same time.
+A stiffer spring swings faster, a heavier weight slower. Only their ratio counts, under a root.
+Pull too far and a real spring bends for good. Every valley is a spring only near its bottom.
+İki kat uzağa çek, iki kat sert geri çeker. Uzayan yolu artan hız karşılar, bu yüzden her salınım aynı sürer.
+Sert yay daha hızlı, ağır yük daha yavaş salınır. Yalnızca oranları önemlidir, o da kök içinde.
+Çok fazla çekersen gerçek yay kalıcı bükülür. Her vadi ancak dibine yakınken yaydır.
+@phys-1.6
+Far from the middle a small mass has a long way to run per turn. Bring it in, the way gets short, and to keep $mvr$ it must run faster.
+Half the distance, twice the speed, four times the turns per second.
+The skater does get energy: her arms have to pull. What stays is the spin, not the energy.
+Ortadan uzaktaki küçük kütle her turda uzun yol koşar. İçeri çek, yol kısalır; $mvr$ korunsun diye daha hızlı koşmalıdır.
+Uzaklık yarıya inerse hız iki katına, saniyedeki tur dört katına çıkar.
+Patenci enerji kazanır, çünkü kolları çekmek zorundadır. Korunan dönmedir, enerji değil.
+@phys-2.1
+Light from a lamp thins out over a growing ball, four times the area at twice the distance. The electric pull thins out in the same way: $1/r^2$.
+Three times as far, one ninth of the pull. Never zero, but soon forgotten.
+Large things are neutral, plus and minus hide each other. That is why feeble gravity rules the sky.
+Lambanın ışığı büyüyen bir kürenin üstüne yayılır, iki kat uzakta dört kat alan. Elektrik çekimi de aynı biçimde seyrelir: $1/r^2$.
+Üç kat uzakta dokuzda bir çekim. Hiç sıfır olmaz, ama çabuk unutulur.
+Büyük şeyler yüksüzdür, artı ile eksi birbirini gizler. Zayıf kütleçekiminin göğü yönetmesi bundandır.
+@phys-2.2
+Think of a landscape: the potential is the height, the field is the slope. A charge rolls where the ground falls.
+An electron near a proton sits in a funnel. Close in, the walls get steep and escape gets expensive.
+The electronvolt sounds like a voltage and is an energy. One electron, one volt, one portion.
+Bir arazi düşün: potansiyel yükseklik, alan eğimdir. Yük, zeminin alçaldığı yöne yuvarlanır.
+Protonun yanındaki elektron bir huninin içindedir. İçeride duvarlar dikleşir, çıkış pahalanır.
+Elektronvolt gerilim gibi duyulur ama enerjidir. Bir elektron, bir volt, bir porsiyon.
+@phys-2.3
+A magnetic field never pushes forward or back, only sideways. So it changes the direction, never the speed, and the path closes to a circle.
+Faster means a wider circle, but the time for one round stays the same. The first particle accelerators lived on this.
+Light needs no air and no ether. The two fields carry each other, like two people climbing hand over hand.
+Manyetik alan ileri ya da geri itmez, yalnızca yana iter. Bu yüzden yönü değiştirir, hızı değiştirmez, yol çembere kapanır.
+Daha hızlı olan daha geniş çember çizer, ama bir tur aynı sürer. İlk parçacık hızlandırıcıları bununla çalıştı.
+Işık hava da istemez, esir de. İki alan birbirini taşır, el ele tırmanan iki kişi gibi.
+@phys-2.4
+At a bright stripe the way from one slit is longer by exactly one whole wave. Then hills meet hills. Half a wave more, and hills meet valleys.
+Slits closer together make the stripes wider. The finer the grid, the larger the picture.
+Your eye sees less than one octave out of dozens. The rest is not dark, you are only not built for it.
+Parlak şeritte bir yarıktan gelen yol tam bir dalga daha uzundur. O zaman tepe tepeyle buluşur. Yarım dalga fazlasında tepe çukurla.
+Yarıklar yaklaşınca şeritler genişler. Izgara ne kadar inceyse resim o kadar büyür.
+Gözün onlarca oktavdan bir oktavı bile görmez. Gerisi karanlık değildir, sen ona göre yapılmamışsın.
+@phys-2.5
+Energy is handed round at random, and there are very many ways to share a little and few ways to give one molecule a lot. So large portions are rare.
+At twice the energy the chance is not half but squared. That is how exponentials kill.
+One molecule has no temperature. It is a property of a crowd.
+Enerji rastgele elden ele geçer; az az paylaşmanın pek çok yolu vardır, tek moleküle çok vermenin ise az. Büyük porsiyonlar bu yüzden enderdir.
+İki kat enerjide olasılık yarıya inmez, karesi alınır. Üsteller böyle öldürür.
+Tek bir molekülün sıcaklığı yoktur. Sıcaklık kalabalığın özelliğidir.
+@phys-3.1
+At the bottom of a valley a small step sideways changes the height hardly at all. The true path sits at such a flat spot, only in the world of paths.
+Change the path a little and $S$ stays the same. Change any other path and it rises or falls at once.
+“Lazy” is a nickname. The action need not be the smallest, it only has to stand still.
+Vadinin dibinde yana atılan küçük adım yüksekliği neredeyse değiştirmez. Gerçek yol böyle düz bir yerde durur, yalnızca yolların dünyasında.
+Yolu azıcık değiştir, $S$ aynı kalır. Başka bir yolu değiştir, hemen artar ya da azalır.
+“Tembel” bir takma addır. Eylemin en küçük olması gerekmez, durağan olması yeter.
+@phys-3.2
+One point holds place and momentum, so it holds the whole future. Two paths can never cross, or the future would not know which way to go.
+A swing draws closed ovals. Little energy, small oval; push harder and it goes over the top and never closes.
+In quantum mechanics a point is too sharp. The smallest patch you may draw has the size $h$.
+Bir nokta hem yeri hem momentumu taşır, yani bütün geleceği taşır. İki yol hiç kesişemez, yoksa gelecek hangi yola gideceğini bilemezdi.
+Salıncak kapalı ovaller çizer. Az enerji, küçük oval; daha sert itersen tepeyi aşar, bir daha kapanmaz.
+Kuantum mekaniğinde nokta fazla keskindir. Çizebileceğin en küçük lekenin büyüklüğü $h$ kadardır.
+@phys-3.3
+Two laws count: electric lines begin and end on charges, magnetic lines never end. The other two say that each field, when it changes, wraps the other around itself.
+Changing makes changing. The disturbance cannot stay, so it runs, and its speed comes out of two numbers measured on a bench.
+Nothing swings up and down in space. The arrows in the picture show strength, not places.
+İki yasa sayar: elektrik çizgileri yüklerde başlar ve biter, manyetik çizgiler hiç bitmez. Öteki ikisi, değişen her alanın ötekini çevresine doladığını söyler.
+Değişim değişim doğurur. Tedirginlik yerinde duramaz, koşar; hızı da masa başında ölçülen iki sayıdan çıkar.
+Uzayda yukarı aşağı sallanan bir şey yoktur. Resimdeki oklar yer değil, şiddet gösterir.
+@phys-3.4
+A filter lets only the shadow of the arrow through. The shadow has the length $\cos\theta$, and brightness is length squared.
+Crossed filters: no shadow, dark. A third one in between, slanted, turns the arrow in two small steps, and a quarter of the light comes back.
+A filter does not only sort. What comes out points in a new direction, and that is why adding glass can add light.
+Filtre, okun yalnızca gölgesini geçirir. Gölgenin boyu $\cos\theta$, parlaklık boyun karesidir.
+Çapraz filtreler: gölge yok, karanlık. Araya eğik bir üçüncüsü girince ok iki küçük adımda döner, ışığın dörtte biri geri gelir.
+Filtre yalnızca ayıklamaz. Çıkan ışığın yönü yenidir; cam eklemenin ışık ekleyebilmesi bundandır.
+@phys-3.5
+A tidy desk is one way of lying around, an untidy one is a million ways. Shake it, and you will not hit the one.
+Four molecules return to one side every few seconds. Six hundred never do, not in the age of the universe.
+The law is not a ban. A return is possible, it is only so rare that nobody will ever wait for it.
+Toplu masa tek bir duruştur, dağınık masa bir milyon duruş. Salla, o bir taneyi tutturamazsın.
+Dört molekül birkaç saniyede bir aynı yana döner. Altı yüz molekül dönmez, evrenin yaşı yetmez.
+Yasa bir yasak değildir. Geri dönüş mümkündür, yalnızca kimsenin bekleyemeyeceği kadar enderdir.
+@phys-3.6
+$k_BT$ is the pocket money of each particle. States that cost much more stay empty, states that cost less are open to all.
+Cold: everybody sits at the bottom. Very hot: all states are equally full, and none is preferred.
+It gives the average of a crowd in balance. A laser or a living cell is not in balance, and the rule does not hold there.
+$k_BT$ her parçacığın cep harçlığıdır. Çok daha pahalı durumlar boş kalır, ucuzlar herkese açıktır.
+Soğukta herkes dipte oturur. Çok sıcakta bütün durumlar eşit doludur, hiçbiri kayırılmaz.
+Dengedeki kalabalığın ortalamasını verir. Lazer ya da canlı hücre dengede değildir, kural orada geçmez.

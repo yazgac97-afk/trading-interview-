@@ -1,7 +1,7 @@
 """data + base + src -> out/app (the folder that goes into app.asar)"""
 import json,shutil,os,sys,re,glob
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';sys.path.insert(0,R+'tools')
-from walk import walk,needs,part;import lessons
+from walk import walk,needs,part;import lessons,intu
 V=json.load(open(R+'package.json'))['version'];s=open(R+'base/app.tpl.js',encoding='utf8').read();d=json.load(open(R+'data/course.json',encoding='utf8'))
 Ls=lambda bs:{l['id']:l for b in bs for x in b['sections'] for l in x['lessons']}
 L=Ls(d['books'])
@@ -67,6 +67,11 @@ LABS=json.load(open(R+'data/labs.json',encoding='utf8'))
 for i,x in LABS.items():
     b=All[i]['b'];k=next((j for j,y in enumerate(b) if y['t']=='chart'),len(b)-1);
     for q in reversed(x if isinstance(x[0],list) else [x]):b.insert(k+1,{'t':'lab','lab':q[0],'set':q[1] if len(q)>1 else {}})
+# intuition: after the first formula, else before the key idea. The block holds no text of its own, so no place of a translated line moves.
+IN=intu.load(R);assert set(IN)==set(All),set(IN)^set(All)
+for i,l in All.items():
+    b=l['b'];k=next((j+1 for j,y in enumerate(b) if y['t']=='box' and y.get('k')=='formula'),None);k=k if k is not None else next((j for j,y in enumerate(b) if y['t']=='box' and y.get('k')=='key'),len(b));b.insert(k,{'t':'intu','id':i})
+d['intu']=IN
 VA=json.load(open(R+'data/vals.json',encoding='utf8'))
 for x in d['books']:x['vals']=VA[x['id']][0]
 d['tr']={'l':TR,'b':btr,'v':{k:v[1] for k,v in VA.items()},**BT}
@@ -82,12 +87,12 @@ sub('p("td",{html:ce(!n[s]||n[s]==="-"?"":n[s])})','p("td",{html:ce(!n[s]||n[s]=
 # 2.0
 sub('s=o=>t?.[o]?{p:t[o],x:""}','s=o=>t?.[o]?{p:QZPT(t[o]),x:""}');sub('d?" with its twin":"")','d?QZPT(" with its twin"):"")');sub('p:s(o[1]).p+" with a top hat"','p:s(o[1]).p+QZPT(" with a top hat")');sub('p:"a cave",x:"the root"','p:QZPT("a cave"),x:QZPT("the root")')
 sub('function Q0(e,t){if(t===0)return null;','function Q0(e,t){if(t===0)return null;if(QZLANG==="tr")return QZQ0(e,t);')
-sub('return g6({title:a.title,ctl:a.c,','return g6({title:QZC(a.title),ctl:a.c.map(s=>({...s,l:QZC(s.l),u:QZC(s.u),act:QZC(s.act),...(s.o?{o:s.o.map(r=>[r[0],QZC(r[1])])}:{})})),')
+sub('return g6({title:a.title,ctl:a.c,','return g6({title:QZC(a.title),ctl:QZPL(a.c).map(s=>({...s,l:QZC(s.l),u:QZC(s.u),act:QZC(s.act),...(s.o?{o:s.o.map(r=>[r[0],QZC(r[1])])}:{})})),')
 sub('goals:a.g.map(s=>[s.q,r=>','goals:a.g.map(s=>[QZC(s.q),r=>');sub('.x,r),s.hint])','.x,r),QZC(s.hint)])')
 sub('j=s(u)}catch(P){console.error(e,P);return}I=j,','j=s(u)}catch(P){console.error(e,P);return}QZLANG==="tr"&&(j={...j,r:j.r.map(P=>[QZC(P[0]),QZC(P[1]),P[2]]),note:QZC(j.note),chart:QZH(j.chart),html:QZH(j.html)});I=j,')
 sub('(Le>0?"More: ":"Less: ")+P.l','v(Le>0?"More":"Less")+": "+P.l')
-sub('case"chart":return Ey(t,e.i);','case"chart":return Ey(t,e.i);case"lab":return QZB(e,t);')
-sub('case"chart":return _5(','case"lab":return QZBM(e);case"chart":return _5(')
+sub('case"chart":return Ey(t,e.i);','case"chart":return Ey(t,e.i);case"lab":return QZB(e,t);case"intu":return QZIN(e.id);')
+sub('case"chart":return _5(','case"lab":return QZBM(e);case"intu":return QZINM(e.id);case"chart":return _5(')
 sub('"w"+(t?t.b.indexOf(e):v6++)','"w"+(t?e.wi??t.b.indexOf(e):v6++)')
 sub('le.t==="chart")),Exercises','le.t==="chart"||le.t==="lab")),Exercises')
 sub('["#/notes","note","Notes"],["#/done"','["#/lab","cube","3D lab"],["#/work","tools","Problem workshop"],["#/notes","note","Notes"],["#/done"')
@@ -99,8 +104,10 @@ i0,i1=s.index('B6=()=>'),s.index('function fl(');s=s[:i0]+s[i0:i1].replace('.toL
 sub('case"path":return w6(e,t)','case"path":return QZW(w6(e,t),"path")');sub('case"work":return T6(e,t)','case"work":return QZW(T6(e,t),"work")')
 sub('(_.X[i]={ok:w.ok,n:w.n,p:w.p})}Ze()','(_.X[i]={ok:w.ok,n:w.n,p:w.p})}QZM(i,w);Ze()')
 e=open(R+'src/ext.js',encoding='utf8').read().replace('/*@PICS@*/[]',open(R+'data/pics.json',encoding='utf8').read())
-lab=''.join(open(R+f'lab/src/{x}.js',encoding='utf8').read() for x in'abc')
+lab=''.join(open(R+f'lab/src/{x}.js',encoding='utf8').read() for x in'abcde')
 NM={m[0]:[m[1],m[2]] for m in re.findall(r"^scene\('(\w+)',\{title:\['([^']*)','([^']*)'\]",lab,re.M)};assert len(NM)==lab.count("\nscene("),(len(NM),lab.count("\nscene("))
+_x=open(R+'src/ext2.js',encoding='utf8').read();_g=re.search(r'const GR=(\[.*\]);',_x)[1];_g=[i for q in json.loads(_g) for i in q[2]]
+assert sorted(_g)==sorted(NM),('lab page',set(NM)^set(_g));assert all(os.path.exists(R+f'base/www/lab/{i}.webp') for i in NM),'tools/thumbs.py'
 e+='\n'+open(R+'src/work.js',encoding='utf8').read()+'\n'+open(R+'src/ext2.js',encoding='utf8').read().replace('/*@NAMES@*/{}',json.dumps(NM,ensure_ascii=False))
 sub('gd();bd();iw();Promise',e+'\ngd();bd();iw();Promise')
 sub('(!_.P[w]||f.P[w].k>_.P[w].k)&&(_.P[w]=f.P[w]);dd(),','(!_.P[w]||f.P[w].k>_.P[w].k)&&(_.P[w]=f.P[w]);globalThis.QZEM?.(f.E);dd(),')
@@ -109,6 +116,8 @@ sub('"Add your API key first (the key button in the top bar)":"Önce API anahtar
 sub('ae("Add your API key first (the key button in the top bar)")','(Gs(),ae("Add your AI key here first"))',s.count('ae("Add your API key first (the key button in the top bar)")'))
 sub('xt("**Add your API key** (the key button in the top bar) to use AI.")','xt(QZLANG==="tr"?"AI için önce **AI anahtarını** ekle: Ayarlar → Anahtarın.":"**Add your AI key** in Settings first.")')
 sub('`Chat about ${t.source||"this course"} — ask anything. To ask about a passage, select it and choose “Chat”.`','QZLANG==="tr"?`${t.source||"Bu kurs"} üzerine sohbet. Ne istersen sor; belirli bir yeri sormak için onu seçip “Chat”e bas.`:`Chat about ${t.source||"this course"}. Ask anything. To ask about a passage, select it and choose “Chat”.`')
+# every chart can move by itself; goals are only reached by hand
+sub('u[P.k]=Ye(Le),Ot(u[P.k]),W(),D(),F.id=','u[P.k]=Ye(Le),Ot(u[P.k]),W(),P.auto||D(),F.id=')
 sub('_a.lang="en"','_a.lang=QZLANG')
 sub('"1.0.0"',f'"{V}"',s.count('"1.0.0"'))
 o=R+'out/app';shutil.rmtree(o,ignore_errors=True);shutil.copytree(R+'base',o,ignore=shutil.ignore_patterns('app.tpl.js'))
