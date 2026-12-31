@@ -42,6 +42,7 @@ import { dailyPlan, typeLabel } from './Analytics';
 import { exportAll, importAll, restoreSnapshot, runMigrations, snapshotInfo, storageReport } from './lib/backup';
 import FixRoundPage, { startRound } from './FixRound';
 import { latestOpenMathMistake, loadRound, skillName } from './lib/fixround';
+import { ErrorBoundary } from './ui/ErrorBoundary';
 import { clearActive, collectInterrupted, dailyDiskBackup, desktop, loadNav, mirrorToIdb, recoverFromIdb, saveNav } from './lib/persist';
 
 runMigrations();
@@ -130,7 +131,8 @@ const ago = (ts: number, tr: boolean) => {
 export default function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings);
   // the place you were last is restored at start-up (a game opens on its setup screen, never mid-run)
-  const [stack, setStack] = useState<View[]>(() => loadNav<View[]>() ?? [{ page: 'home' }]);
+  // a saved page that no longer exists (a game or category renamed or removed in an update) is dropped instead of breaking the start-up
+  const [stack, setStack] = useState<View[]>(() => { const ok = (v: View) => !!v && typeof v === 'object' && (v.page === 'game' ? !!gameById((v as { id: string }).id) : v.page === 'cat' ? !!catById((v as { cat: string }).cat) : true); const s = (loadNav<View[]>() ?? []).filter(ok); return s.length ? s : [{ page: 'home' }]; });
   useEffect(() => { saveNav(stack); }, [stack]);
   const [notice, setNotice] = useState<string | null>(null);
   useEffect(() => {
@@ -609,6 +611,7 @@ export default function App() {
         <div className="body">
           {mnav && <div className="mnav-scrim" onClick={() => setMnav(false)} />}
           <main className="main">
+            <ErrorBoundary resetKey={JSON.stringify(view)} lang={lang} onHome={home}>
             {stack.length > 1 && <button className="page-back" onClick={back} aria-label={t('Back', 'Geri')} title={`${t('Back', 'Geri')} (Alt+←)`}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M13 8H3M7 4L3 8l4 4" /></svg></button>}
             {notice && <div className="banner warn" style={{ marginBottom: 12 }}>{t('The app was closed during a session. It is kept as an interrupted session; no extra time was added to the test.', 'Uygulama bir oturum sırasında kapandı. Oturum yarıda kalmış olarak saklandı; teste ek süre verilmedi.')} <span className="muted">{notice}</span> <button className="btn sm ghost" onClick={() => setNotice(null)}>×</button></div>}
             {view.page === 'home' && <PracticeHub history={history} open={(id) => openGame(id)} openQuestions={() => libRoot({ page: 'iq', tab: 'cats' })} openCompanyCourse={() => { const c = COMPANY_COURSE; if (c >= 0) libRoot({ page: 'course', c }); else libRoot({ page: 'courses' }); }} openDash={() => root({ page: 'dash' })} />}
@@ -673,6 +676,7 @@ export default function App() {
               {view.page === 'formulas' && <Formulas openGame={openGame} />}
               {view.page === 'mshort' && <MShort practise={() => openGame('mm-full', 'coach')} />}
             </Suspense>
+            </ErrorBoundary>
           </main>
         </div>
         <TableDefs /><DiceDefs />

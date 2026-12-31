@@ -2666,3 +2666,4 @@ tr.pb-pos td { background: color-mix(in srgb, var(--o-buy) 8%, transparent); } t
 /* Refresh confirmation (Ctrl+R / F5) */
 .ref-ask { z-index: 2000; } .ref-ask .o-modal { max-width: 420px; width: 92vw; } .ref-ask .o-mbody p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; } .ref-ask .o-mfoot { display: flex; justify-content: flex-end; gap: 8px; } .ref-ask small { opacity: .65; font-size: 10.5px; margin-left: 4px; }
 .g-refresh { padding: 4px 8px; display: inline-flex; align-items: center; }
+.eb-card { max-width: 640px; gap: 10px; border-color: color-mix(in srgb, var(--o-sell, #dc2626) 40%, var(--line)); } .eb-msg { font-size: 11.5px; background: var(--o-soft, rgba(0,0,0,.04)); padding: 8px 10px; border-radius: 5px; white-space: pre-wrap; word-break: break-word; }
