@@ -100,3 +100,11 @@
 - 52 oyunun hepsinde Rules ve Scoring sekmelerindeki sitedeki metinler (Overview, Example, Game Phases, puanlama satırları ve notlar) Türkçeye çevrildi. TR modunda Türkçe görünüyor; üstteki "Orijinal metni göster (EN)" ile tek tıkla İngilizce aslına geçiliyor. Puan rozetleri (+P, 2L, EV…) sitedeki gibi kaldı.
 - Telefon ve katlanabilir ekran (Z Fold) düzeni: ETF Challenge dar ekranda her fon için tek kart (hisseler, ETF kotasyonu, ETF Sat / ETF Al) gösteriyor, böylece fiyatla düğme aynı yerde. Marble Olympics ve Basketball'da piyasa kartı sahadan hemen sonra geliyor (istatistikler ve işlem listesi altta). Market of Cards'ta canlı kotasyon ve Sell / Pass / Buy, Your Market kartının üstünde.
 - Test: 159 birim testi (Türkçe metinlerin her oyunda İngilizce kaynakla aynı yapıda olduğunu kontrol eden test eklendi); 384 px genişlikte 11 yeniden yapılan oyunda yatay taşma yok.
+
+## 3.4.2 — Ctrl+R ile yenileme (her zaman uyarıyla) ve sağlamlık
+
+- Ctrl+R, Cmd+R, Ctrl+Shift+R ve F5 artık sayfayı hemen yenilemiyor: önce "Sayfa yenilensin mi?" uyarısı çıkıyor. Oyundayken uyarı, oyunun ilk ekranından baştan başlayacağını ve devam eden turun kaydedilmeyeceğini söylüyor; kayıtlı skorlar, geçmiş, notlar ve ayarlar korunuyor. Enter yeniler, Esc vazgeçer. Yenilemeden sonra "Sayfa yenilendi — oyun baştan başladı" bildirimi çıkıyor.
+- Aynı şey oyun çubuğundaki ↻ düğmesiyle ve telefon menüsündeki "Yenile" ile de yapılabiliyor (telefonda klavye kısayolu olmadığı için). Masaüstü uygulamasında (Electron) da denendi.
+- Hata koruması: bir ekranda hata olursa artık tüm uygulama boş beyaz kalmıyor; o ekranda "Bu ekranda bir hata oluştu" kartı, "Yeniden dene" ve "Ana sayfaya dön" düğmeleri çıkıyor; diğer ekranlar ve kayıtlı veriler etkilenmiyor.
+- Güncellemeden sonra kayıtlı son sayfa artık var olmayan bir oyunu ya da kategoriyi gösteriyorsa uygulama açılışta çökmüyor; o sayfa atlanıp ana sayfa açılıyor.
+- Gözden geçirme: 54 oyunun hepsi Türkçe ve İngilizce olarak Rules / Scoring / Top Scores sekmeleri, başlatma ve rastgele oynama ile tarandı (hata yok); 384 px telefon genişliğinde hepsinde yatay taşma yok.
