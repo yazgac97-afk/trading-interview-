@@ -3,6 +3,7 @@
 // Game Settings (Easy / Medium / Hard / Custom), the pre-game "pay to see the first card" question, rounds with a
 // market on the sum of face-down cards, Shares 1 / 5 / 10, Buy / Sell / No Trade, the timed reveal, the P&L question
 // with the site's scoring (+P, −L, 0, −2L), the final-score bonus question, the per-round Evaluation and Final Score.
+import { usePractice } from '../lib/practice';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameProps } from '../catalog';
 import { type Card, deck, rankLabel } from '../lib/cards';
@@ -104,6 +105,7 @@ export default function CardsMM({ gameId, onFinish }: GameProps) {
 }
 
 function Game({ p, onDone, onAgain, onSetup }: { p: Prefs; onDone: GameProps['onFinish']; onAgain: () => void; onSetup: () => void }) {
+  const practice = usePractice();
   const t = useT();
   const hist = useContext(GameHistoryCtx);
   const ranks = RANGE_RANKS[p.range];
@@ -162,7 +164,7 @@ function Game({ p, onDone, onAgain, onSetup }: { p: Prefs; onDone: GameProps['on
       return;
     }
     sfx.fill(); setCur(log); setPhase('reveal');
-    setTimeout(() => setPhase('pnl'), p.visSec * 1000);
+    setTimeout(() => setPhase((ph) => (ph === 'reveal' ? 'pnl' : ph)), p.visSec * 1000);
   };
   const next = (log: RoundLog) => {
     setLogs((l) => [...l, log]); setBalance(log.start + log.booked); setCur(null); setAns('');
@@ -251,6 +253,7 @@ function Game({ p, onDone, onAgain, onSetup }: { p: Prefs; onDone: GameProps['on
       <OHead title={title} chips={chips} onRestart={onSetup} />
       {phase === 'trade' && <OTimer seconds={p.answerSec} k={`t${roundIdx}`} onEnd={() => trade('pass')} paused={!!modal} />}
       {phase === 'pnl' && <OTimer seconds={p.answerSec} k={`p${roundIdx}`} onEnd={() => submitPnl(true)} paused={!!modal} />}
+      {phase === 'reveal' && practice && <div style={{ textAlign: 'center', margin: '6px 0' }}><button className="o-btn o-primary" data-enter="1" onClick={() => setPhase((ph) => (ph === 'reveal' ? 'pnl' : ph))}>{t('Continue', 'Devam')} ↵</button></div>}
       {market.ev && evOpen && (phase === 'trade' || phase === 'reveal') && <OEvent onClose={() => setEvOpen(false)}>{t('Market Event', 'Piyasa Olayı')}: {t(market.ev.en, market.ev.tr)}</OEvent>}
       <OBoard>
         <div className="o-cards">

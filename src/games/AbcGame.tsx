@@ -2,6 +2,7 @@
 // Akuna Capital ABC Game: a 13 × 2 letter grid (A–M, N–Z). A plus bet X+ pays row(X) − winning row; a minus bet
 // X− pays winning row − row(X). 18 questions, each on its own 25–60 s clock; later questions scramble or hide the
 // letters (original positions still count). +1 right, 0 wrong or timed out.
+import { usePractice } from '../lib/practice';
 import { answerNow } from '../lib/gameplay';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { B, GameProps } from '../catalog';
@@ -70,6 +71,7 @@ export default function AbcGame({ onFinish }: GameProps) {
 }
 
 function Game({ conf, onDone, onAgain }: { conf: { timeMul: number; coach: boolean }; onDone: GameProps['onFinish']; onAgain: () => void }) {
+  const practice = usePractice();
   const t = useT();
   const log$ = useAttemptLog();
   const qs = useMemo(makeQs, []);
@@ -94,7 +96,7 @@ function Game({ conf, onDone, onAgain }: { conf: { timeMul: number; coach: boole
     if (conf.coach) { setCard({ given, ok }); return; }
     advance();
   };
-  useEffect(() => { if (!done && !card && now >= endAt) submit(''); }, [now]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!practice && !done && !card && now >= endAt) submit(''); }, [now]); // eslint-disable-line react-hooks/exhaustive-deps
   const score = res.filter((r) => r.ok).length;
   useEffect(() => { if (done && !reported.current) { reported.current = true; onDone({ score, label: conf.timeMul === 1 ? '18 questions' : `18 questions · time×${conf.timeMul}`, detail: `${score}/18` }); } }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
   if (done) {

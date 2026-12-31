@@ -5,6 +5,7 @@
 // Leaderboard — with the news bar and the expandable Trade History; and the end: "You Won!" / final standings,
 // Results Overview (P&L, trades, news P&L, normal P&L, accuracy), P&L Over Time and a board replay.
 // One click trades one unit of the ETF against one of each component (the site's P&L is per unit).
+import { usePractice } from '../lib/practice';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameProps } from '../catalog';
 import { loadPrefs, savePrefs, useT } from '../lib/store';
@@ -113,6 +114,7 @@ export default function ETFChallenge({ gameId, onFinish }: GameProps) {
 }
 
 function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['onFinish']; onAgain: () => void; onReset: () => void }) {
+  const practice = usePractice();
   const t = useT();
   const tick = p.tick; const total = p.minutes * 60;
   const sHalf = tick === 0.01 ? 0.01 : 0.025, eHalf = tick === 0.01 ? 0.02 : 0.1; // spreads 2c / 4c or 5c / 20c
@@ -129,6 +131,9 @@ function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['on
   const players = useRef<Player[]>([{ name: 'You', bot: false, pnl: 0, trades: 0, news: 0, normal: 0, wins: 0, curve: [{ s: 0, v: 0 }] }, ...Array.from({ length: p.bots }, (_, k) => ({ name: `Bot ${k + 1}`, bot: true, pnl: 0, trades: 0, news: 0, normal: 0, wins: 0, curve: [{ s: 0, v: 0 }] }))]);
   const history = useRef<{ s: number; b: Board }[]>([{ s: 0, b: board }]);
   const start = useRef(Date.now()); const reported = useRef(false);
+  // practice: Pause freezes the clock, the prices and the bots; the game clock moves on by the paused time
+  const [paused, setPaused] = useState(false); const pausedRef = useRef(false); const pausedAt = useRef(0);
+  const togglePause = () => { if (pausedRef.current) { start.current += Date.now() - pausedAt.current; pausedRef.current = false; setPaused(false); } else { pausedAt.current = Date.now(); pausedRef.current = true; setPaused(true); } };
   const [replay, setReplay] = useState<number | null>(null); const [playing, setPlaying] = useState(false);
   const narrow = useNarrow();
 
@@ -152,6 +157,7 @@ function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['on
     if (over) return;
     const react = { easy: 0.08, medium: 0.25, hard: 0.55 }[p.level];
     const id = setInterval(() => {
+      if (pausedRef.current) return;
       const s = Math.min(total, (Date.now() - start.current) / 1000);
       for (const e of etfs) {
         for (const st of e.stocks) st.fair = Math.max(1, st.fair * (1 + gauss() * 0.0009));
@@ -174,13 +180,13 @@ function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['on
       for (const pl of players.current) if (pl.bot && pl.curve[pl.curve.length - 1].s < s - 5) pl.curve.push({ s, v: pl.pnl });
       if (fresh.length) setTrades((x) => [...fresh, ...x]);
     }, p.update * 1000);
-    const clk = setInterval(() => { const s = (Date.now() - start.current) / 1000; setElapsed(Math.min(total, s)); if (s >= total) { setOver(true); setModal(true); } }, 250);
+    const clk = setInterval(() => { if (pausedRef.current) return; const s = (Date.now() - start.current) / 1000; setElapsed(Math.min(total, s)); if (s >= total) { setOver(true); setModal(true); } }, 250);
     return () => { clearInterval(id); clearInterval(clk); };
   }, [over]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const me = players.current[0];
   const trade = (i: number, dir: 'buyETF' | 'sellETF') => {
-    if (over) return;
+    if (over || pausedRef.current) return;
     const tr = book(me, i, dir, elapsed); setTrades((x) => [tr, ...x]); setBoard((prev) => snap(etfs, prev));
     if (tr.pnl > 0) sfx.fill(); else sfx.bad();
     const k = `${etfs[i].tk}:${dir}`; setFlash((f) => ({ ...f, [k]: dir === 'buyETF' ? 'Bought!' : 'Sold!' })); setTimeout(() => setFlash((f) => { const n = { ...f }; delete n[k]; return n; }), 900);
@@ -205,7 +211,8 @@ function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['on
     <div className="fr-game et-game">
       <div className="fr-reset"><button className="o-btn fr-ghost sm" onClick={onReset}>↺ {t('Reset Game', 'Oyunu Sıfırla')}</button></div>
       <div className="fr-head"><div><h3>ETF Trading Challenge</h3><small>{over ? t('Game Finished!', 'Oyun Bitti!') : t('Find and trade arbitrage opportunities', 'Arbitraj fırsatlarını bulun ve işlem yapın')}</small></div>
-        <div className="et-hd">{!over && <div><small>{t('Time', 'Süre')}</small><b className={total - elapsed < 30 ? 'o-down' : ''}>{mmss(elapsed)} <span>/ {mmss(total)}</span></b></div>}<div><small>{t('Your P&L', 'K/Z\'niz')}</small><b className={me.pnl >= 0 ? 'o-up' : 'o-down'}>{usd(me.pnl)}</b></div>{over && <button className="o-btn o-primary sm" data-go="1" onClick={onAgain}>{t('Play Again', 'Tekrar Oyna')}</button>}</div></div>
+        <div className="et-hd">{!over && <div><small>{t('Time', 'Süre')}</small><b className={total - elapsed < 30 ? 'o-down' : ''}>{mmss(elapsed)} <span>/ {mmss(total)}</span></b></div>}<div><small>{t('Your P&L', 'K/Z\'niz')}</small><b className={me.pnl >= 0 ? 'o-up' : 'o-down'}>{usd(me.pnl)}</b></div>{practice && !over && <button className={`o-btn sm mo-pause ${paused ? 'on' : ''}`} onClick={togglePause}>{paused ? t('Resume', 'Devam') : t('Pause', 'Duraklat')}</button>}{over && <button className="o-btn o-primary sm" data-go="1" onClick={onAgain}>{t('Play Again', 'Tekrar Oyna')}</button>}</div></div>
+      {paused && <div className="o-event" role="status"><span className="o-etext">{t('Paused — the clock, prices and bots are frozen.', 'Duraklatıldı — saat, fiyatlar ve botlar durdu.')}</span></div>}
       {p.news && <div className="et-news"><span>NEWS</span><div>{news.length ? news.map((n, i) => <div key={i}><small>[{mmss(n.at)}]</small> {t(n.text[0], n.text[1])}</div>) : <div className="faint">{t('No news yet', 'Henüz haber yok')}</div>}</div></div>}
       {over && <>
         <div className="fr-card"><b>{t('Results Overview', 'Sonuç Özeti')}</b><table className="o-rtable"><thead><tr><th>#</th><th>{t('Player', 'Oyuncu')}</th><th>P&L</th><th>{t('Trades', 'İşlem')}</th><th>{t('News P&L', 'Haber K/Z')}</th><th>{t('Normal P&L', 'Normal K/Z')}</th><th>{t('Accuracy', 'İsabet')}</th></tr></thead>

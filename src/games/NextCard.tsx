@@ -197,12 +197,12 @@ function Game({ p, onDone, onAgain }: { p: Prefs; onDone: GameProps['onFinish'];
         : q && <div className="nc-grid">
           <div className="fr-card nc-q">
             <small>{texts[0]}</small><b className="nc-qt">{texts[1]}</b>
-            <div className="nc-sides">{q.sides.map((s, i) => <button key={s} className={side === i ? 'on' : ''} onClick={() => { setSide(i as 0 | 1); setSkipArm(false); }}>{t(s, sideTr[s])}</button>)}
-              <button className={skipArm ? 'arm' : ''} onClick={() => (skipArm ? resolve(null, 0) : (setSkipArm(true), setSide(null)))}>{skipArm ? t('Skip (No Bet)', 'Atla (Bahis Yok)') : t('Skip', 'Atla')}</button></div>
+            <div className="nc-sides">{q.sides.map((s, i) => <button key={s} className={side === i ? 'on' : ''} data-key={i === 0 ? 'ArrowUp ArrowLeft h' : 'ArrowDown ArrowRight l'} title={i === 0 ? '↑' : '↓'} onClick={() => { setSide(i as 0 | 1); setSkipArm(false); }}>{t(s, sideTr[s])}</button>)}
+              <button className={skipArm ? 'arm' : ''} data-key="n" title="N" onClick={() => (skipArm ? resolve(null, 0) : (setSkipArm(true), setSide(null)))}>{skipArm ? t('Skip (No Bet)', 'Atla (Bahis Yok)') : t('Skip', 'Atla')}</button></div>
             {p.timer && <OTimer seconds={15} k={`${cycle}-${kind}-${bets.length}`} onEnd={() => resolve(null, 0)} />}
             <div className="nc-amt"><span>{t('Bet Amount', 'Bahis Tutarı')}</span><b>${amt.toLocaleString('en-US')} <small>/ ${bal.toLocaleString('en-US')}</small></b></div>
             <input type="range" min={0} max={bal} value={amt} onChange={(e) => setAmt(+e.target.value)} aria-label={t('Bet Amount', 'Bahis Tutarı')} className="nc-range" />
-            <div className="nc-quick">{quick.map((f) => <button key={f} onClick={() => setAmt(Math.round(bal * f))}>{f === 1 ? t('All', 'Hepsi') : `${f * 100}%`}</button>)}</div>
+            <div className="nc-quick">{quick.map((f, qi) => <button key={f} data-key={String(qi + 1)} title={String(qi + 1)} onClick={() => setAmt(Math.round(bal * f))}>{f === 1 ? t('All', 'Hepsi') : `${f * 100}%`}</button>)}</div>
             <button className="o-btn o-primary nc-betbtn" disabled={side === null || amt <= 0} onClick={() => side !== null && resolve(side, amt)}>{side === null ? t('Choose a side', 'Bir taraf seçin') : t(`Bet $${amt.toLocaleString('en-US')} on ${q.sides[side]}`, `${t(q.sides[side], sideTr[q.sides[side]])} için $${amt.toLocaleString('en-US')} yatır`)}</button>
           </div>
           {history}

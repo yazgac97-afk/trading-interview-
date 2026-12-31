@@ -2,6 +2,7 @@
 // the Game Settings panel with Easy / Medium / Hard / Custom presets, the round header with grey chips, the
 // "Time remaining" bar, the yellow market-event banner, the centred white board, the Result dialog,
 // the per-round Evaluation, the Final Score table and "Play again".
+import { usePractice } from '../lib/practice';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useT } from '../lib/store';
 import { type Card, isRed, rankLabel, SUITS } from '../lib/cards';
@@ -56,13 +57,14 @@ export function OHead({ title, chips = [], onRestart }: { title: ReactNode; chip
 }
 /** "Time remaining": a line that shrinks over `seconds`; calls onEnd once. Restart it by changing `k`. */
 export function OTimer({ seconds, k, onEnd, paused }: { seconds: number; k: string | number; onEnd?: () => void; paused?: boolean }) {
-  const t = useT(); const [left, setLeft] = useState(1); const ended = useRef(false); const end = useRef(onEnd); end.current = onEnd;
+  const t = useT(); const practice = usePractice(); const [left, setLeft] = useState(1); const ended = useRef(false); const end = useRef(onEnd); end.current = onEnd;
   useEffect(() => {
-    ended.current = false; setLeft(1); if (paused || seconds <= 0) return;
+    ended.current = false; setLeft(1); if (paused || seconds <= 0 || practice) return;
     const t0 = performance.now(); let raf = 0;
     const tick = () => { const f = Math.max(0, 1 - (performance.now() - t0) / (seconds * 1000)); setLeft(f); if (f <= 0) { if (!ended.current) { ended.current = true; end.current?.(); } return; } raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
-  }, [k, seconds, paused]);
+  }, [k, seconds, paused, practice]);
+  if (practice) return <div className="o-timer o-prac" role="timer"><div className="o-tlabel">{t('Practice — no time limit', 'Pratik — süre sınırı yok')}</div><div className="o-track"><div className="o-fill" style={{ width: '100%', opacity: 0.35 }} /></div></div>;
   return <div className="o-timer" role="timer" aria-label={t('Time remaining', 'Kalan süre')}><div className="o-tlabel">{t('Time remaining', 'Kalan süre')}</div><div className="o-track"><div className={`o-fill ${left < 0.2 ? 'low' : ''}`} style={{ width: `${left * 100}%` }} /></div></div>;
 }
 export function OEvent({ children, onClose }: { children: ReactNode; onClose?: () => void }) {
@@ -84,9 +86,9 @@ export function OTrade({ onBuy, onSell, onPass, disabled, buyLabel, sellLabel }:
   const t = useT();
   return (
     <div className="o-trade">
-      <button className="o-btn o-buy" onClick={onBuy} disabled={disabled}><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" /></svg>{buyLabel ?? t('Buy', 'Al')}</button>
-      <button className="o-btn o-sell" onClick={onSell} disabled={disabled}><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" /></svg>{sellLabel ?? t('Sell', 'Sat')}</button>
-      {onPass && <button className="o-btn o-pass" onClick={onPass} disabled={disabled}><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="8" cy="8" r="6" /><path d="M6.5 5.5v5M9.5 5.5v5" /></svg>{t('No Trade', 'İşlem Yok')}</button>}
+      <button className="o-btn o-buy" onClick={onBuy} disabled={disabled}><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" /></svg>{buyLabel ?? t('Buy', 'Al')}<kbd className="o-kbd" aria-hidden="true">{t('B', 'A')}</kbd></button>
+      <button className="o-btn o-sell" onClick={onSell} disabled={disabled}><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" /></svg>{sellLabel ?? t('Sell', 'Sat')}<kbd className="o-kbd" aria-hidden="true">S</kbd></button>
+      {onPass && <button className="o-btn o-pass" onClick={onPass} disabled={disabled}><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="8" cy="8" r="6" /><path d="M6.5 5.5v5M9.5 5.5v5" /></svg>{t('No Trade', 'İşlem Yok')}<kbd className="o-kbd" aria-hidden="true">N</kbd></button>}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 /** @jsxImportSource ../mathjsx */
 // Sequences Practice (Easy / Medium / Hard) and the firm Sequences Tests (Akuna Capital typed with letters,
 // All Options and Flow Traders multiple choice). Free navigation, skip = 0, +1 / −1.
+import { usePractice } from '../lib/practice';
 import { answerNow } from '../lib/gameplay';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameProps } from '../catalog';
@@ -122,6 +123,7 @@ const LV: Level[] = ['easy', 'medium', 'hard'];
 
 /** Coach / custom drill: one sequence at a time, the rule after every answer, optional adaptive level. */
 function Drill({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GameProps['onFinish']; onAgain: () => void; onSetup: () => void }) {
+  const practice = usePractice();
   const t = useT();
   const log$ = useAttemptLog();
   const [lvl, setLvl] = useState<Level>(conf.levels[0]);
@@ -139,7 +141,7 @@ function Drill({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GamePro
   const pen = conf.penalty ?? 1;
   const nOk = log.filter((x) => x.ok).length;
   const score = nOk - pen * (log.length - nOk);
-  useEffect(() => { if (!over && !card && (log.length >= conf.count || now >= endAt)) setOver(true); }, [log.length, now, card]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!over && !card && (log.length >= conf.count || (!practice && now >= endAt))) setOver(true); }, [log.length, now, card]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (over && !reported.current) { reported.current = true; onDone({ score, label: `drill · ${conf.count}q · ${conf.levels.join('/')}${conf.letters ? ' · letters' : ''}${conf.typed ? ' · typed' : ' · MC'}`, detail: `${nOk} ✓ / ${log.length - nOk} ✗` }); }
   }, [over]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -195,6 +197,7 @@ function Drill({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GamePro
 }
 
 function Test({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GameProps['onFinish']; onAgain: () => void; onSetup: () => void }) {
+  const practice = usePractice();
   const t = useT();
   const qs = useMemo<{ q: SeqQ; opts: string[] }[]>(() => {
     const seen = new Set<string>();
@@ -223,7 +226,7 @@ function Test({ conf, onDone, onAgain, onSetup }: { conf: Conf; onDone: GameProp
   const spent = useRef<number[]>(qs.map(() => 0));
   const since = useRef(Date.now());
   const setCur = (n: number | ((c: number) => number)) => setCurRaw((c) => { spent.current[c] += Date.now() - since.current; since.current = Date.now(); return typeof n === 'function' ? n(c) : n; });
-  useEffect(() => { if (!over && now >= endAt) setOver(true); }, [now, endAt, over]);
+  useEffect(() => { if (!practice && !over && now >= endAt) setOver(true); }, [now, endAt, over, practice]);
 
   const correct = (i: number) => {
     const a = ans[i]; if (!a.trim()) return null;

@@ -1,3 +1,4 @@
+import { usePractice } from '../lib/practice';
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { autoMath, valueTex } from '../lib/automath';
 import { isCompleteNumber, stepValue, useGameplay, withAnswerTime } from '../lib/gameplay';
@@ -185,6 +186,8 @@ export function useNow(ms = 200, active = true) {
 }
 
 export function Countdown({ endAt, now, warn = 10 }: { endAt: number; now: number; warn?: number }) {
+  const practice = usePractice();
+  if (practice) return <span className="timer" title="Practice / Pratik">∞</span>;
   const left = Math.max(0, (endAt - now) / 1000);
   return <span className={`timer ${left <= warn ? 'low' : ''}`}><Tex src={mmss(left).replace(':', '{:}')} /></span>;
 }

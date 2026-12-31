@@ -5,6 +5,7 @@
 // Market Prices (red bid "Market buys at", green ask "Market sells at"), the Next Market Update bar and the big
 // SELL / BUY buttons; the right column with Market Event, My Stats, Game Settings and Trade History; and the
 // end: "Practice Complete!", "Game Over!" and the market-by-market Game Replay.
+import { usePractice } from '../lib/practice';
 import { useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../catalog';
 import { loadPrefs, savePrefs, useT } from '../lib/store';
@@ -138,20 +139,24 @@ export default function Fruit({ gameId, onFinish }: GameProps) {
 }
 
 function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['onFinish']; onAgain: () => void; onReset: () => void }) {
+  const practice = usePractice();
   const t = useT();
-  const [t0] = useState(() => Date.now());
+  const [t0, setT0] = useState(() => Date.now());
   const end = t0 + p.minutes * 60_000;
+  // practice: Pause stops the clock; on Resume every deadline moves on by the paused time
+  const [paused, setPaused] = useState(false); const pausedAt = useRef(0);
   const [markets, setMarkets] = useState<Market[]>(() => [makeMarket(1, null, p, t0)]);
   const [fills, setFills] = useState<Fill[]>([]);
   const [flash, setFlash] = useState<string>('');
   const [over, setOver] = useState(false);
   const [modal, setModal] = useState(false);
   const [replay, setReplay] = useState<number | null>(null);
-  const now = useNow(100, !over);
+  const now = useNow(100, !over && !paused);
+  const togglePause = () => { if (paused) { const d = Date.now() - pausedAt.current; setT0((x) => x + d); setMarkets((l) => l.map((mk) => ({ ...mk, openAt: mk.openAt + d, closeAt: mk.closeAt + d }))); setPaused(false); } else { pausedAt.current = Date.now(); setPaused(true); } };
   const reported = useRef(false);
   const m = markets[markets.length - 1];
   useEffect(() => {
-    if (over) return;
+    if (over || paused) return;
     if (now >= end) { setOver(true); setModal(true); return; }
     if (now >= m.closeAt + GAP && m.closeAt + GAP < end) setMarkets((l) => [...l, makeMarket(m.id + 1, m, p, m.closeAt + GAP)]);
   }, [now]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -160,7 +165,7 @@ function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['on
   const firsts = fills.filter((f) => f.first); const acc = firsts.length ? firsts.filter((f) => f.right).length / firsts.length : 0;
   const score = Math.round(raw * acc * 100) / 100;
   const trade = (side: 'buy' | 'sell') => {
-    if (over || updating) { setFlash(t('Trading is disabled during the market update', 'Piyasa güncellenirken işlem yapılamaz')); return; }
+    if (over || paused || updating) { setFlash(t('Trading is disabled during the market update', 'Piyasa güncellenirken işlem yapılamaz')); return; }
     const mine = fills.filter((f) => f.market === m.id); const goodBefore = mine.filter((f) => f.right).length;
     const pnl = fruitPayoff(side, m, (m.closeAt - Date.now()) / WINDOW, goodBefore);
     const right = (side === 'buy' ? m.value - m.ask : m.bid - m.value) > 0;
@@ -168,7 +173,7 @@ function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['on
     right ? sfx.fill() : sfx.bad(); setFlash('');
   };
   useEffect(() => {
-    const h = (e: KeyboardEvent) => { if ((e.target as HTMLElement)?.closest('input,textarea,select')) return; const k = e.key.toLowerCase(); if (k === 'b') trade('buy'); if (k === 's') trade('sell'); };
+    const h = (e: KeyboardEvent) => { if ((e.target as HTMLElement)?.closest('input,textarea,select')) return; const k = e.key.toLowerCase(); if (k === 'b' || k === 'a') { e.preventDefault(); trade('buy'); } if (k === 's') { e.preventDefault(); trade('sell'); } };
     window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h);
   });
   useEffect(() => {
@@ -187,8 +192,9 @@ function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['on
       <div className="fr-reset"><button className="o-btn fr-ghost sm" onClick={onReset}>↺ {t('Reset Game', 'Oyunu Sıfırla')}</button></div>
       <div className="fr-head">
         <div><h3>{t('Fruit Market Game', 'Meyve Piyasası Oyunu')}</h3><small>{t(`Market #${view.id} · Practice Mode`, `Piyasa #${view.id} · Pratik Modu`)}</small></div>
-        <div className="fr-clock"><small>{t('Time Remaining', 'Kalan Süre')}</small><b className={left === 0 ? 'zero' : ''}>{mm}:{String(ss).padStart(2, '0')}</b>{(p.live || over) && <span className={raw >= 0 ? 'o-up' : 'o-down'}>{sign(raw)}</span>}{!p.live && !over && <span className="faint">---</span>}</div>
+        <div className="fr-clock"><small>{t('Time Remaining', 'Kalan Süre')}</small><b className={left === 0 ? 'zero' : ''}>{mm}:{String(ss).padStart(2, '0')}</b>{(p.live || over) && <span className={raw >= 0 ? 'o-up' : 'o-down'}>{sign(raw)}</span>}{!p.live && !over && <span className="faint">---</span>}{practice && !over && <button className={`o-btn sm mo-pause ${paused ? 'on' : ''}`} onClick={togglePause}>{paused ? t('Resume', 'Devam') : t('Pause', 'Duraklat')}</button>}</div>
       </div>
+      {paused && <div className="o-event" role="status"><span className="o-etext">{t('Paused — the clock and the market are frozen; trading is off.', 'Duraklatıldı — saat ve piyasa durdu; işlem kapalı.')}</span></div>}
       <div className="fr-grid">
         <div className="fr-main">
           {over && <div className="fr-card fr-over"><b>{t('Game Over!', 'Oyun Bitti!')}</b><span className="grow" /><button className="o-btn fr-ghost sm" onClick={() => setReplay(0)}>{t('Review Game', 'Oyunu İncele')}</button><button className="o-btn o-primary sm" data-go="1" onClick={onAgain}>{t('Play Again', 'Tekrar Oyna')}</button></div>}

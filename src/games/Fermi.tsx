@@ -3,6 +3,7 @@
 // facts) and a 7-step tutorial; each round: time remaining, Fact / Guesstimate badge, the question, unit
 // conversions, your estimate and Submit; then the correct answer, the explanation, All Answers (answer, factor,
 // points) and Next Question; the leaderboard; Game Over (game points, average factor) and Review All Rounds.
+import { usePractice } from '../lib/practice';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameProps } from '../catalog';
 import { sampleFresh } from '../lib/fresh';
@@ -55,6 +56,7 @@ export default function Fermi({ gameId, onFinish }: GameProps) {
 }
 
 function Game({ p, onDone, onReset, onAgain }: { p: Prefs; onDone: GameProps['onFinish']; onReset: () => void; onAgain: () => void }) {
+  const practice = usePractice();
   const t = useT();
   const qs = useMemo(() => { const nf = Math.round((p.rounds * p.mix) / 100); const f = sampleFresh('fermi-f', BANK.filter((x) => x.k === 'f'), nf, (x) => String(x.id)); const g = sampleFresh('fermi-g', BANK.filter((x) => x.k === 'g'), p.rounds - nf, (x) => String(x.id)); return shuffle([...f, ...g]); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [i, setI] = useState(0); const [answers, setAnswers] = useState<Ans[]>([]); const [val, setVal] = useState(''); const [shown, setShown] = useState(false);
@@ -75,7 +77,7 @@ function Game({ p, onDone, onReset, onAgain }: { p: Prefs; onDone: GameProps['on
     setAnswers((x) => [...x, a]); setShown(true);
   };
   const submitRef = useRef(submit); submitRef.current = submit;
-  useEffect(() => { if (shown || done) return; const id = setInterval(() => { tick((k) => k + 1); if (Date.now() >= deadline) submitRef.current(true); }, 250); return () => clearInterval(id); }, [shown, deadline, done]);
+  useEffect(() => { if (shown || done) return; const id = setInterval(() => { tick((k) => k + 1); if (!practice && Date.now() >= deadline) submitRef.current(true); }, 250); return () => clearInterval(id); }, [shown, deadline, done]);
   useEffect(() => { const on = () => { if (document.hidden && !shown) tabbed.current = true; }; document.addEventListener('visibilitychange', on); return () => document.removeEventListener('visibilitychange', on); }, [shown]);
   const nextQ = () => { setShown(false); setVal(''); tabbed.current = false; setConv(false); if (i + 1 < qs.length) { setI(i + 1); setDeadline(Date.now() + p.secs * 1000); } else { setModal(true); sfx.end(); } };
   useEffect(() => { if (done && !reported.current) { reported.current = true; onDone({ score: total, label: `${p.rounds} rounds · ${p.secs}s · ${p.mix}% facts`, detail: `average factor ${Number.isFinite(avgF) ? avgF.toFixed(1) : '—'}x` }); } }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -94,7 +96,7 @@ function Game({ p, onDone, onReset, onAgain }: { p: Prefs; onDone: GameProps['on
       <div className="fe-grid">
         <div className="fr-card fe-main">
           {!done && !shown && sc && <>
-            <div className="fe-time"><small>{t('Time remaining', 'Kalan süre')}</small><b className={left <= 10 ? 'o-down' : ''}>{left}s</b><div className="o-track"><div className="o-fill" style={{ width: `${(100 * left) / p.secs}%` }} /></div></div>
+            <div className="fe-time"><small>{t('Time remaining', 'Kalan süre')}</small>{practice ? <b>∞</b> : <b className={left <= 10 ? 'o-down' : ''}>{left}s</b>}<div className="o-track"><div className="o-fill" style={{ width: practice ? '100%' : `${(100 * left) / p.secs}%`, opacity: practice ? 0.35 : 1 }} /></div></div>
             <Badge s={sc} /><b className="fe-q">{sc.q}</b>
             <button className="fe-conv" onClick={() => setConv(!conv)} aria-expanded={conv}>{conv ? '▾' : '▸'} {t('Unit conversions', 'Birim dönüşümleri')}</button>
             {conv && <div className="fe-convbox">1 km = 0.62 mi · 1 m = 3.28 ft · 1 kg = 2.2 lbs · 1 tonne = 1,000 kg · °C × 1.8 + 32 = °F</div>}

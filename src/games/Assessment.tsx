@@ -2,6 +2,7 @@
 // Generic online-assessment runner for the Company Assessments: sections with their own clock (whole section or
 // per question), free or one-way navigation, typed or multiple-choice answers, +1 / −1 / 0 scoring and a full
 // review with solutions.
+import { usePractice } from '../lib/practice';
 import { ruleText, tally } from '../lib/firmscore';
 import { answerNow } from '../lib/gameplay';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -62,6 +63,7 @@ export default function Assessment({ gameId, onFinish }: GameProps) {
 interface Ans { given: string; ok: boolean | null; secs: number }
 
 function Runner({ conf, opts, label, onDone, onAgain, onSetup }: { conf: FirmConf; opts: Opts; label: string; onDone: GameProps['onFinish']; onAgain: () => void; onSetup: () => void }) {
+  const practice = usePractice();
   const t = useT();
   const log$ = useAttemptLog();
   const sections = useMemo(() => conf.sections.filter((_, i) => opts.include[i] !== false).map((s0) => {
@@ -102,7 +104,7 @@ function Runner({ conf, opts, label, onDone, onAgain, onSetup }: { conf: FirmCon
   };
   // timeouts
   useEffect(() => {
-    if (done || card || now < endAt) return;
+    if (practice || done || card || now < endAt) return;
     if (def.clock.kind === 'per') advance(); else nextSection();
   }, [now]); // eslint-disable-line react-hooks/exhaustive-deps
 

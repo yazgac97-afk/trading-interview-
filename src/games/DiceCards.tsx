@@ -4,6 +4,7 @@
 // three pre-game questions (standard deviation, its change with the other Ace value, value of the first card),
 // rounds quoted as "Buy at X, Sell at Y" on the PRODUCT of cards and dice, the P&L question with the site's
 // scoring, "You started with 500,000 points. What is your final score?", Extra Information and the Game Review.
+import { usePractice } from '../lib/practice';
 import { useMemo, useRef, useState, useEffect } from 'react';
 import type { GameProps } from '../catalog';
 import { type Card, deck } from '../lib/cards';
@@ -71,6 +72,7 @@ export default function DiceCards({ gameId, onFinish }: GameProps) {
 }
 
 function Game({ p, onDone, onAgain, onSetup }: { p: Prefs; onDone: GameProps['onFinish']; onAgain: () => void; onSetup: () => void }) {
+  const practice = usePractice();
   const t = useT();
   const val = (c: Card) => (c.r === 14 ? p.ace : c.r);
   const [rem, setRem] = useState<Card[]>(() => shuffle(deck()));
@@ -115,7 +117,7 @@ function Game({ p, onDone, onAgain, onSetup }: { p: Prefs; onDone: GameProps['on
     const pnl = side === 'buy' ? (product - market.ask) * sz : (market.bid - product) * sz;
     setRem(market.pool.slice(p.cards));
     setCur({ cards: market.cards, dice: market.dice, bid: market.bid, ask: market.ask, fair: market.fair, side, size: sz, product, pnl, said: null, ok: false, booked: 0 });
-    sfx.fill(); setPhase('reveal'); setTimeout(() => setPhase('pnl'), p.visSec * 1000);
+    sfx.fill(); setPhase('reveal'); setTimeout(() => setPhase((ph) => (ph === 'reveal' ? 'pnl' : ph)), p.visSec * 1000);
   };
   const submitPnl = () => {
     if (!cur) return;
@@ -169,6 +171,7 @@ function Game({ p, onDone, onAgain, onSetup }: { p: Prefs; onDone: GameProps['on
         {showCards && <>
           <div className="o-cards">{(up && cur ? cur.cards : market.cards).map((c, i) => <OCard key={i} card={c} back={!(up || (phase === 'trade' && i < market.shown))} aceLow={p.ace === 1} />)}</div>
           <div className="o-dice">{(up && cur ? cur.dice : market.dice).map((d, i) => <ODie key={i} value={d} back={!up} />)}</div>
+          {phase === 'reveal' && practice && <div style={{ textAlign: 'center', margin: '6px 0' }}><button className="o-btn o-primary" data-enter="1" onClick={() => setPhase((ph) => (ph === 'reveal' ? 'pnl' : ph))}>{t('Continue', 'Devam')} ↵</button></div>}
         </>}
         {phase === 'q1' && <><div className="o-q">{t('What is the standard deviation with these settings?', 'Bu ayarlarla standart sapma nedir?')}</div><OAnswer value={ans} onChange={setAns} onSubmit={() => answerPre('q1', sd)} placeholder={t('Your answer (2 decimals)', 'Cevabınız (2 ondalık)')} decimals /></>}
         {phase === 'q2' && <><div className="o-q">{p.ace === 14 ? t('How much does the standard deviation change if the Ace counts as 1 instead of 14?', 'As 14 yerine 1 sayılırsa standart sapma ne kadar değişir?') : t('How much does the standard deviation change if the Ace counts as 14 instead of 1?', 'As 1 yerine 14 sayılırsa standart sapma ne kadar değişir?')}</div><div className="o-sub">{t('Write a minus (-) sign for a decrease.', 'Azalma için eksi (-) işareti yazın.')}</div><OAnswer value={ans} onChange={setAns} onSubmit={() => answerPre('q2', sd2)} placeholder={t('Your answer (2 decimals)', 'Cevabınız (2 ondalık)')} decimals /></>}

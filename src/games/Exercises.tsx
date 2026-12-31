@@ -1,5 +1,6 @@
 /** @jsxImportSource ../mathjsx */
 // Derivatives Exercises: quick sets of 10 with instant feedback and a worked solution after every answer.
+import { usePractice } from '../lib/practice';
 import { answerNow } from '../lib/gameplay';
 import { useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../catalog';
@@ -53,6 +54,7 @@ export default function Exercises({ gameId, onFinish }: GameProps) {
 }
 
 function Run({ gen, conf, label, setId, onDone, onAgain, onSetup }: { gen: () => DQ; conf: XConf; label: string; setId: string; onDone: GameProps['onFinish']; onAgain: () => void; onSetup: () => void }) {
+  const practice = usePractice();
   const t = useT();
   const log$ = useAttemptLog();
   const [qs, setQs] = useState(() => Array.from({ length: conf.n }, gen));
@@ -73,7 +75,7 @@ function Run({ gen, conf, label, setId, onDone, onAgain, onSetup }: { gen: () =>
     setShown({ given: s, ok, ms });
     if (i < first) log$({ k: `deriv:${setId}`, q: qs[i].q[0].slice(0, 140), a: String(qs[i].ans), u: s, ok, ms, c: label });
   };
-  useEffect(() => { if (conf.perQ && !shown && now >= endAt) answer(val, true); }, [now]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!practice && conf.perQ && !shown && now >= endAt) answer(val, true); }, [now]); // eslint-disable-line react-hooks/exhaustive-deps
   const next = () => {
     if (!shown) return;
     if (conf.retry && !shown.ok) setQs((q) => [...q, q[i]]); // the miss comes back at the end

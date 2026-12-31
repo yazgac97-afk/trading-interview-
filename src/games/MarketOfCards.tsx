@@ -7,6 +7,7 @@
 // Buy, your hand and its value, game settings; a missed quote deadline costs 50 unless a market is pre-filled;
 // the end: Game Over (table value, your rank and final P/L, final rankings with every player's activity, centre
 // cards, all hands).
+import { usePractice } from '../lib/practice';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameProps } from '../catalog';
 import { type Card, deck, cardLabel, isRed } from '../lib/cards';
@@ -75,6 +76,7 @@ export default function MarketOfCards({ gameId, onFinish }: GameProps) {
 }
 
 function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['onFinish']; onAgain: () => void; onReset: () => void }) {
+  const practice = usePractice();
   const t = useT();
   const N = p.bots + 1; const R = p.rounds; const C = R - 1;
   const val = (c: Card) => mocValue(c, p.aceHighest);
@@ -157,7 +159,7 @@ function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['on
   };
   const submitRef = useRef(submit); submitRef.current = submit; // the clock reads the latest inputs
   // the clock: deadlines for bot quoting, reacting, quoting and the break between rounds
-  useEffect(() => { later(600, startTurn); const id = setInterval(() => { const G = g.current; if (Date.now() < G.deadline) { if (G.phase === 'react' || G.phase === 'quote' || G.phase === 'between' || G.phase === 'prep') rerender(); return; }
+  useEffect(() => { later(600, startTurn); const id = setInterval(() => { const G = g.current; if (practice && (G.phase === 'react' || G.phase === 'quote' || G.phase === 'between')) return; if (Date.now() < G.deadline) { if (G.phase === 'react' || G.phase === 'quote' || G.phase === 'between' || G.phase === 'prep') rerender(); return; }
     if (G.phase === 'prep') postBot(order(G.round)[G.turn]); else if (G.phase === 'react') respond('pass'); else if (G.phase === 'quote') submitRef.current(true); else if (G.phase === 'between') nextRound(); }, 250);
   return () => clearInterval(id); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -165,7 +167,7 @@ function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['on
   const pnl = (i: number) => G.cash[i] + G.pos[i] * table - G.pen[i] * PENALTY;
   const ranked = Array.from({ length: N }, (_, i) => i).sort((a, b) => pnl(b) - pnl(a));
   useEffect(() => { if (done && !reported.current) { reported.current = true; onDone({ score: pnl(0), label: `${p.bots} bots · ${R} rounds · ace ${p.aceHighest ? '±140' : '+10'}`, detail: `table ${table} · rank ${ranked.indexOf(0) + 1}/${N} · ${G.evs.filter((e) => e.kind === 'trade' && e.who === 0).length} trades` }); } }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
-  const left = Math.max(0, Math.ceil((G.deadline - Date.now()) / 1000));
+  const left: number | string = practice && (G.phase === 'react' || G.phase === 'quote' || G.phase === 'between') ? '∞' : Math.max(0, Math.ceil((G.deadline - Date.now()) / 1000));
   const whose = G.phase === 'done' ? -1 : order(G.round)[G.turn];
   const buyL = p.lingo ? 'Mine' : t('Buy', 'Al'), sellL = p.lingo ? 'Yours' : t('Sell', 'Sat');
   const q = G.live;
@@ -218,7 +220,7 @@ function Game({ p, onDone, onAgain, onReset }: { p: Prefs; onDone: GameProps['on
               <div className="mc-in"><label><small>{t('Bid', 'Alış')}</small><input inputMode="numeric" placeholder="e.g., 450" value={bid} onChange={(e) => setBid(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') submit(); }} /></label><label><small>{t('Ask', 'Satış')}</small><input inputMode="numeric" placeholder="e.g., 470" value={ask} onChange={(e) => setAsk(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') submit(); }} /></label></div>
               <div className="mc-in">{[[bs, setBs], [asz, setAsz]].map(([v, set], k) => <div key={k} className="mc-step"><small>{t('Size', 'Miktar')}</small><button onClick={() => (set as (n: number) => void)(Math.max(1, (v as number) - 1))} aria-label={t('Smaller size', 'Daha az')}>−</button><b>{v as number}</b><button onClick={() => (set as (n: number) => void)(Math.min(Math.max(1, N - 1), (v as number) + 1))} aria-label={t('Larger size', 'Daha çok')}>+</button></div>)}</div>
               <small className="mc-spr">{t('Spread', 'Fark')}: {bid && ask && Number.isFinite(Number(ask) - Number(bid)) ? Number(ask) - Number(bid) : '—'} ({t('max', 'en çok')} {MAXSPREAD})</small>
-              <button className="o-btn mc-sub" disabled={G.phase !== 'quote'} onClick={() => submit()}>{t('Submit Quote', 'Kotasyonu Gönder')}</button>{err && <small className="o-down">{err}</small>}
+              <button className="o-btn mc-sub" data-enter="1" disabled={G.phase !== 'quote'} onClick={() => submit()}>{t('Submit Quote', 'Kotasyonu Gönder')}</button>{err && <small className="o-down">{err}</small>}
               <small className="faint">{t('Quick quotes (spread 20):', 'Hızlı kotasyonlar (fark 20):')}</small><div className="mc-qq">{quick.map(([b, a]) => <button key={b} onClick={() => { setBid(String(b)); setAsk(String(a)); }}>{b}/{a}</button>)}</div>
               {G.phase !== 'quote' && <small className="faint">{t('You can pre-fill your market now; it is submitted when your turn\u2019s timer runs out.', 'Piyasanızı şimdiden doldurabilirsiniz; sıranızın süresi dolunca gönderilir.')}</small>}</div>
             <div className={`fr-card mc-lq ${q ? 'on' : ''}`}>{q ? <><div><small>{t('BID', 'ALIŞ')}</small><b>{q.bid}</b><small>×{q.bidLeft} {t('left', 'kaldı')}</small></div><span><b>{nm(q.by)}</b><small>{t('is quoting', 'kotasyon veriyor')}</small></span><div><small>{t('ASK', 'SATIŞ')}</small><b>{q.ask}</b><small>×{q.askLeft} {t('left', 'kaldı')}</small></div></> : <small className="faint">{t('No live market', 'Canlı piyasa yok')}</small>}</div>

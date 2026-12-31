@@ -4,6 +4,7 @@
 // Reference mode: one question at a time, no skipping, +1 / −1, the original durations and counts.
 // Coach mode (enhancement): fastest method after each answer, clock paused while reading, hints, adaptive ranges.
 // Custom mode (enhancement): every parameter open, saved configurations.
+import { usePractice } from '../lib/practice';
 import { answerNow } from '../lib/gameplay';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { GameProps } from '../catalog';
@@ -235,6 +236,7 @@ export default function MentalMath({ gameId, onFinish }: GameProps) {
 }
 
 function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDone: (r: { score: number; label: string; detail: string }) => void; onAgain: () => void; onSetup: () => void; onReview: (qs: MathQ[]) => void }) {
+  const practice = usePractice();
   const t = useT();
   const log$ = useAttemptLog();
   const [lvl, setLvl] = useState(1);
@@ -276,7 +278,7 @@ function Runner({ conf, onDone, onAgain, onSetup, onReview }: { conf: Conf; onDo
   const refUI = useMode() === 'reference';
 
   useEffect(() => { if (conf.format === 'mc') setOpts(choices(q)); }, [q, conf.format]);
-  const finished = over || now >= endAt || (conf.count !== undefined && log.length >= conf.count);
+  const finished = over || (!practice && now >= endAt) || (conf.count !== undefined && log.length >= conf.count);
   useEffect(() => { if (finished && !over && !card) setOver(true); }, [finished, over, card]);
 
   const nOk = log.filter((a) => a.ok).length;

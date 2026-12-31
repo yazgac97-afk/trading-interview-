@@ -4,6 +4,7 @@
 // type (multiple choice or typed). +1 for a right answer, 0 for wrong, skipped or unanswered. Each session ends with
 // accuracy, correct answers per minute, pace per question and a full review with worked solutions; every attempt
 // goes to the progress chart and to your own top scores per difficulty mode (Easy, Medium, Hard, Mixed).
+import { usePractice } from '../lib/practice';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameProps } from '../catalog';
 import raw from '../content/library/trainer.json';
@@ -172,6 +173,7 @@ export default function Trainer({ onFinish }: GameProps) {
 }
 
 function Session({ qs, s, onDone, onAgain, onSetup, hist }: { qs: TItem[]; s: Settings; onDone: (a: Attempt, label: string) => void; onAgain: () => void; onSetup: () => void; hist: Attempt[] }) {
+  const practice = usePractice();
   const t = useT(); const tr = useLang() === 'tr';
   const log$ = useAttemptLog();
   const [i, setI] = useState(0);
@@ -200,7 +202,7 @@ function Session({ qs, s, onDone, onAgain, onSetup, hist }: { qs: TItem[]; s: Se
     setAns(next); setVal(''); setSel(null); setShownAt(Date.now());
     if (i + 1 >= qs.length) setOver(Date.now()); else setI(i + 1);
   };
-  useEffect(() => { if (over === null && paused === null && now >= endAt) setOver(endAt); }, [now]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!practice && over === null && paused === null && now >= endAt) setOver(endAt); }, [now]); // eslint-disable-line react-hooks/exhaustive-deps
   const correct = ans.filter((a) => a.ok).length;
   const activeMs = (over ?? now) - startedAt - pausedMs;
   const stats = useMemo(() => {

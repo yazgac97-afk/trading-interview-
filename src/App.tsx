@@ -43,6 +43,8 @@ import { exportAll, importAll, restoreSnapshot, runMigrations, snapshotInfo, sto
 import FixRoundPage, { startRound } from './FixRound';
 import { latestOpenMathMistake, loadRound, skillName } from './lib/fixround';
 import { ErrorBoundary } from './ui/ErrorBoundary';
+import { PRACTICE_TAG, PracticeCtx, isPracticeLabel, loadPractice, savePractice } from './lib/practice';
+import { GameKeys } from './ui/GameKeys';
 import { clearActive, collectInterrupted, dailyDiskBackup, desktop, loadNav, mirrorToIdb, recoverFromIdb, saveNav } from './lib/persist';
 
 runMigrations();
@@ -193,6 +195,7 @@ export default function App() {
   const scaleSeen = useRef(ui.type.scale);
   useEffect(() => { if (desktop()?.zoom || scaleSeen.current === ui.type.scale) return; scaleSeen.current = ui.type.scale; setToast(`${loadSettings().lang === 'tr' ? 'Yakınlaştırma' : 'Zoom'}: ${Math.round(ui.type.scale * 100)}%`); }, [ui.type.scale]); // eslint-disable-line react-hooks/exhaustive-deps
   const view = stack[stack.length - 1];
+  useEffect(() => { const on = aiOpen && view.page === 'game'; document.body.classList.toggle('ai-game', on); return () => document.body.classList.remove('ai-game'); }, [aiOpen, view.page]);
 
 
   useEffect(() => { document.documentElement.dataset.theme = settings.theme; document.documentElement.lang = settings.lang; saveSettings(settings); setSound(settings.sound); }, [settings]);
@@ -826,7 +829,7 @@ function Watchlist({ catId, games, history, open, showHead = true, title, onHove
       case 'trains': return <span key={id} className="ms">{g.measures.map((m) => t(m[0], m[1])).join(', ')}</span>;
       case 'length': return <span key={id} className="tm">{t(g.time[0], g.time[1])}</span>;
       case 'runs': return <span key={id} className="rn r">{rs.length || '–'}</span>;
-      case 'best': { const b = bestOf(g, rs); return <span key={id} className="best r">{b !== null ? fmtAuto(b, 1) : <span className="faint">–</span>}</span>; }
+      case 'best': { const b = bestOf(g, rs.filter((r) => !isPracticeLabel(r.label))); return <span key={id} className="best r">{b !== null ? fmtAuto(b, 1) : <span className="faint">–</span>}</span>; }
       case 'avg': return <span key={id} className="r">{sc.length ? fmtAuto(mean(sc), 1) : '–'}</span>;
       case 'last': return <span key={id} className="r">{sc.length ? fmtAuto(sc[sc.length - 1], 1) : '–'}</span>;
       case 'lastPlayed': return <span key={id} className="lp">{rs.length ? ago(rs[rs.length - 1].ts, lang === 'tr') : '–'}</span>;
@@ -873,7 +876,7 @@ function Inspector({ id, history, open }: { id: string; history: History; open: 
       {r && <p style={{ fontSize: 12.5 }}><MathText text={t(r.summary[0], r.summary[1])} /></p>}
       <table className="t dense"><tbody>
         <tr><td>{t('Runs', 'Oyun')}</td><td className="r">{rs.length}</td></tr>
-        <tr><td>{t('Best', 'En iyi')}</td><td className="r gold">{rs.length ? fmtAuto(bestOf(g, rs)!, 2) : '–'}</td></tr>
+        <tr><td>{t('Best', 'En iyi')}</td><td className="r gold">{rs.some((r) => !isPracticeLabel(r.label)) ? fmtAuto(bestOf(g, rs.filter((r) => !isPracticeLabel(r.label)))!, 2) : '–'}</td></tr>
         <tr><td>{t('Last 5 average', 'Son 5 ortalama')}</td><td className="r">{sc.length ? fmtAuto(mean(sc.slice(-5)), 2) : '–'}</td></tr>
       </tbody></table>
       {sc.length > 1 && <LineChart series={[{ name: 's', pts: sc.slice(-30), color: 'var(--gold)' }]} height={90} />}
@@ -1007,7 +1010,11 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
   const [modeKey, setModeKey] = useState(0);
   const setMode = (m: Mode) => { if (m === mode) return; setModeState(m); savePrefs(`mode.${meta.id}`, { m }); setModeKey((k) => k + 1); };
   useEffect(() => { if (initialMode) savePrefs(`mode.${meta.id}`, { m: initialMode }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const modeHist = history.filter((r) => (mode === 'reference' ? !/^(Coach|Custom) · /.test(r.label) : r.label.startsWith(`${mode === 'coach' ? 'Coach' : 'Custom'} · `)));
+  // Practice (3.4.3): every game; no time limits, Pause in real-time games, results kept apart from the scored runs
+  const [practice, setPracticeState] = useState(() => loadPractice(meta.id));
+  const [askPractice, setAskPractice] = useState(false);
+  const setPractice = (on: boolean) => { setAskPractice(false); if (on === practice) return; setPracticeState(on); savePractice(meta.id, on); setModeKey((k) => k + 1); };
+  const modeHist = history.filter((r) => isPracticeLabel(r.label) === practice && (mode === 'reference' ? !/^(Coach|Custom) · /.test(r.label) : r.label.startsWith(`${mode === 'coach' ? 'Coach' : 'Custom'} · `)));
   const best = bestOf(meta, modeHist);
   const last = modeHist[modeHist.length - 1];
   const bkey = `g:${meta.id}`;
@@ -1066,6 +1073,16 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
         {!NO_MODES.has(meta.id) && !ORIG_UI.has(meta.id) && <div className="g-modes" role="radiogroup" aria-label={t('Training mode', 'Çalışma modu')}>
           {MODES.map((x) => <button key={x.id} role="radio" aria-checked={mode === x.id} className={`mode-btn m-${x.id} ${mode === x.id ? 'on' : ''}`} onClick={() => setMode(x.id)} title={t(x.desc[0], x.desc[1])}>{t(x.name[0], x.name[1])}</button>)}
         </div>}
+        <div className="g-prac-wrap">
+          <button className={`btn sm g-prac ${practice ? 'on' : ''}`} role="switch" aria-checked={practice} onClick={() => (running ? setAskPractice(true) : setPractice(!practice))} title={t('Practice mode: no time limits, Pause in real-time games; results are not added to Best or Top Scores. Switching starts the game over.', 'Pratik modu: süre sınırı yok, gerçek zamanlı oyunlarda Duraklat var; sonuçlar En iyi ve En İyi Skorlar’a eklenmez. Değiştirince oyun baştan başlar.')}>
+            <span className="g-prac-dot" aria-hidden="true" />{t('Practice', 'Pratik')}
+          </button>
+          {askPractice && <div className="g-prac-ask" role="alertdialog" aria-label={t('Start over?', 'Baştan başlasın mı?')}>
+            <b>⚠ {practice ? t('Leave practice mode?', 'Pratik modundan çıkılsın mı?') : t('Switch to practice mode?', 'Pratik moduna geçilsin mi?')}</b>
+            <span>{t('The game starts over from its first screen; the current round is not saved.', 'Oyun ilk ekranından baştan başlar; devam eden tur kaydedilmez.')}</span>
+            <div className="row" style={{ gap: 6, justifyContent: 'flex-end' }}><button className="btn sm ghost" onClick={() => setAskPractice(false)}>{t('Cancel', 'Vazgeç')}</button><button className="btn sm primary" autoFocus onClick={() => setPractice(!practice)}>{t('Switch', 'Değiştir')}</button></div>
+          </div>}
+        </div>
         <details className="view-menu hide-m">
           <summary className="btn ghost sm">{t('View', 'Görünüm')} ▾</summary>
           <div className="view-menu-pop" role="group" aria-label={t('Table layout', 'Masa düzeni')}>
@@ -1086,6 +1103,7 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
         {RULES[meta.id] && <button className="btn sm ghost" onClick={() => setWatch(true)} title={t('Animated walkthrough of the rules, scoring and strategy', 'Kuralların, puanlamanın ve stratejinin animasyonlu anlatımı')}>▶ {t('Watch & learn', 'İzle ve öğren')}</button>}
         <button className="btn g-play" onClick={() => setTab('play')}><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>{t('Play Now', 'Şimdi Oyna')}</button>
       </div>}
+      {practice && tab === 'play' && <div className="mode-note m-practice" style={{ marginBottom: 10 }}><b>{t('Practice', 'Pratik')}</b><span>{t('No time limits on your answers and decisions; real-time games can be paused. Results are kept in History as “Practice” and are not added to Best or Top Scores. Keyboard: Enter confirms / goes on, B or A = Buy, S = Sell, N = No Trade, digits = shares.', 'Cevap ve kararlarında süre sınırı yok; gerçek zamanlı oyunlar duraklatılabilir. Sonuçlar Geçmiş’te “Pratik” olarak saklanır, En iyi ve En İyi Skorlar’a eklenmez. Klavye: Enter onaylar / ilerler, B veya A = Al, S = Sat, N = İşlem yok, rakamlar = adet.')}</span></div>}
       {generic && tab === 'play' && <div className={`mode-note m-${mode}`} style={{ marginBottom: 10 }}><b>{t(m.name[0], m.name[1])}</b><span>{mode === 'coach'
         ? t('In this game Coach mode keeps the rules, formulas and strategy docked next to the board and adds the decision analysis at the end; the game itself runs with its original rules.', 'Bu oyunda Koç modu kuralları, formülleri ve stratejiyi tahtanın yanında açık tutar ve sonda karar analizini ekler; oyunun kendisi orijinal kurallarıyla çalışır.')
         : t('In this game Custom mode uses every parameter of the game’s own setup screen; results are stored separately from Reference runs.', 'Bu oyunda Özel mod, oyunun kendi ayar ekranındaki tüm parametreleri kullanır; sonuçlar Referans oyunlarından ayrı saklanır.')}</span></div>}
@@ -1096,7 +1114,9 @@ function GamePage({ meta, tab, setTab, history, playKey, restart, onFinish, onCl
             <ModeCtx.Provider value={{ mode, gameId: meta.id }}>
               <GameHistoryCtx.Provider value={{ scores: modeHist.map((r) => r.score), lower: meta.higherIsBetter === false }}>
               <Suspense fallback={<div className="muted">{t('Loading…', 'Yükleniyor…')}</div>}>
-                <Comp key={`${playKey}-${modeKey}`} gameId={meta.id} onFinish={(r) => onFinish(mode, r)} />
+                <PracticeCtx.Provider value={practice}><GameKeys>
+                <Comp key={`${playKey}-${modeKey}`} gameId={meta.id} onFinish={(r) => onFinish(mode, practice ? { ...r, label: PRACTICE_TAG + r.label } : r)} />
+                </GameKeys></PracticeCtx.Provider>
               </Suspense>
               </GameHistoryCtx.Provider>
             </ModeCtx.Provider>
@@ -1244,7 +1264,7 @@ function Progress({ history, open }: { history: History; open: (id: string) => v
               const h = history[g.id]; const last = h[h.length - 1]; const c = catById(g.cat);
               return (
                 <tr key={g.id} style={{ cursor: 'pointer' }} onClick={() => open(g.id)}>
-                  <td>{g.name}</td><td className="muted">{lang === 'tr' ? c.tr : c.name}</td><td className="r">{h.length}</td><td className="r gold">{fmtAuto(bestOf(g, h)!, 2)}</td>
+                  <td>{g.name}</td><td className="muted">{lang === 'tr' ? c.tr : c.name}</td><td className="r">{h.length}</td><td className="r gold">{h.some((r) => !isPracticeLabel(r.label)) ? fmtAuto(bestOf(g, h.filter((r) => !isPracticeLabel(r.label)))!, 2) : '–'}</td>
                   <td className="r">{fmtAuto(last.score, 2)}</td><td className="r muted">{ago(last.ts, lang === 'tr')}</td>
                 </tr>
               );

@@ -8,6 +8,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useT } from '../lib/store';
+import { usePractice } from '../lib/practice';
 
 const DESK_Q = '(min-width: 1000px) and (min-height: 560px)';
 /** true on a wide screen, where the games use the site's in-page test layout instead of the full-screen phone stage */
@@ -39,6 +40,8 @@ export function PlayStage({ time, score, scoreLabel, onExit, pause, children, su
 }) {
   const t = useT();
   const desk = useDeskStage();
+  const practice = usePractice();
+  if (practice && countdown) { countdown = false; progress = undefined; }
   const [ask, setAsk] = useState(false);
   useEffect(() => { const c = desk ? 'playing-desk' : 'playing'; document.body.classList.add(c); return () => document.body.classList.remove(c); }, [desk]);
   // the wide layout starts at the top of the page, under the menu, like the site after Start Test
@@ -47,7 +50,7 @@ export function PlayStage({ time, score, scoreLabel, onExit, pause, children, su
   useEffect(() => { document.querySelector('.stage-qnav .cur')?.scrollIntoView({ block: 'nearest', inline: 'center' }); });
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
+      if (e.key !== 'Escape' || (e.target as HTMLElement | null)?.closest?.('.ai-drawer')) return;
       e.preventDefault(); e.stopPropagation();
       if (ask) setAsk(false); else if (pause && !pause.paused) pause.toggle(); else setAsk(true);
     };
@@ -70,7 +73,7 @@ export function PlayStage({ time, score, scoreLabel, onExit, pause, children, su
     return (
       <div className="stage desk" role="region" aria-label={t('Game in progress', 'Oyun sürüyor')}>
         <div className="sd-status" data-plain="1">
-          <div className="sd-timer" data-plain="1">{time !== undefined && <><span data-plain="1">{countdown ? t('Time remaining', 'Kalan süre') : t('Time', 'Süre')}</span><b>{time}</b></>}</div>
+          <div className="sd-timer" data-plain="1">{time !== undefined && <><span data-plain="1">{practice ? t('Practice — no limit', 'Pratik — sınırsız') : countdown ? t('Time remaining', 'Kalan süre') : t('Time', 'Süre')}</span><b>{time}</b></>}</div>
           <div className="sd-stats">
             {qLabel && <span className="sd-stat sd-q" data-plain="1">{qLabel}</span>}
             {score !== undefined && <span className="sd-stat" data-plain="1">{scoreLabel ?? t('Score', 'Skor')} <b data-plain="1">{score}</b></span>}
@@ -115,9 +118,12 @@ export function PlayStage({ time, score, scoreLabel, onExit, pause, children, su
 
 /** Clock text for the bar: m:ss, red in the last seconds; plain text, never typeset. */
 export function StageClock({ endAt, now, warn = 15, elapsed }: { endAt?: number; now: number; warn?: number; elapsed?: number }) {
+  const practice = usePractice();
+  const desk0 = useDeskStage();
+  if (practice && endAt !== undefined && Number.isFinite(endAt)) return <span data-plain="1" title="Practice / Pratik">∞</span>;
   const secs = endAt !== undefined && Number.isFinite(endAt) ? Math.max(0, (endAt - now) / 1000) : (elapsed ?? 0);
   const s = Math.floor(secs);
-  const desk = useDeskStage();
+  const desk = desk0;
   const mm = Math.floor(s / 60);
   const txt = `${desk ? String(mm).padStart(2, '0') : mm}:${String(s % 60).padStart(2, '0')}`;
   return <span data-plain="1" className={endAt !== undefined && Number.isFinite(endAt) && secs <= warn ? 'low' : ''}>{txt}</span>;

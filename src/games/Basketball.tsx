@@ -56,7 +56,7 @@ export default function Basketball({ gameId, onFinish }: GameProps) {
       <div className="fr-setup bb-setup">
         <b className="bb-selh">{t('Select Mode', 'Mod Seçin')}</b>
         <div className="bb-modes">
-          {(['easy', 'hard'] as Mode[]).map((m) => <button key={m} className={`bb-mode ${mode === m ? 'on' : ''}`} onClick={() => setMode(m)} aria-pressed={mode === m}><b>{m === 'easy' ? t('Easy Mode', 'Kolay Mod') : t('Hard Mode', 'Zor Mod')}</b><small>{m === 'easy' ? t('See P&L and expected values', 'K/Z ve beklenen değerleri görün') : t('Hidden P&L during gameplay', 'Oyun sırasında K/Z gizli')}</small></button>)}
+          {(['easy', 'hard'] as Mode[]).map((m) => <button key={m} className={`bb-mode ${mode === m ? 'on' : ''}`} data-key={m === 'easy' ? '1' : '2'} {...(!mode && m === 'easy' ? { 'data-enter': '1' } : {})} onClick={() => setMode(m)} aria-pressed={mode === m}><b>{m === 'easy' ? t('Easy Mode', 'Kolay Mod') : t('Hard Mode', 'Zor Mod')}</b><small>{m === 'easy' ? t('See P&L and expected values', 'K/Z ve beklenen değerleri görün') : t('Hidden P&L during gameplay', 'Oyun sırasında K/Z gizli')}</small></button>)}
         </div>
         <div className="fr-card bb-startbox"><button className="o-btn o-go" data-go="1" disabled={!mode} onClick={() => { savePrefs(`${gameId}.o`, { mode }); setRun(1); }}>▷ {t('Start Test', 'Testi Başlat')}</button><small>{mode ? (mode === 'easy' ? t('Easy mode: live P&L and expected values.', 'Kolay mod: canlı K/Z ve beklenen değerler.') : t('Hard mode: P&L is revealed at the final whistle.', 'Zor mod: K/Z maç sonunda açıklanır.')) : t('Select a mode to begin.', 'Başlamak için bir mod seçin.')}</small></div>
       </div>

@@ -1,6 +1,7 @@
 /** @jsxImportSource ../mathjsx */
 // Cognitive tests, part 1: All Options Reaction Test, Arctic Shores Arrow / Balloon / Security Door,
 // NeurOlympics Connect and Attention. Keyboard and touch both work.
+import { usePractice } from '../lib/practice';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAttemptLog } from '../lib/mode';
 import type { GameProps } from '../catalog';
@@ -44,6 +45,7 @@ export function ReactionTest({ gameId, onFinish }: GameProps) {
   return <ReactionRun key={run} mins={mins} onDone={onFinish} onAgain={() => setRun((k) => k + 1)} />;
 }
 function ReactionRun({ mins, onDone, onAgain }: { mins: number; onDone: GameProps['onFinish']; onAgain: () => void }) {
+  const practice = usePractice();
   const t = useT();
   const log$ = useAttemptLog();
   const [endAt] = useState(() => Date.now() + mins * 60_000);
@@ -51,7 +53,8 @@ function ReactionRun({ mins, onDone, onAgain }: { mins: number; onDone: GameProp
   const [shown, setShown] = useState(Date.now());
   const [st, setSt] = useState({ score: 0, ok: 0, bad: 0, miss: 0, streak: 0, rts: [] as number[] });
   const now = useNow(100, true);
-  const over = now >= endAt;
+  const [stop, setStop] = useState(false);
+  const over = stop || (!practice && now >= endAt);
   const reported = useRef(false);
   const next = () => { setTr(reactionTrial()); setShown(Date.now()); };
   const answer = (m: boolean) => {
@@ -61,13 +64,13 @@ function ReactionRun({ mins, onDone, onAgain }: { mins: number; onDone: GameProp
     setSt((s) => ({ ...s, score: s.score + (ok ? 1 : 0), ok: s.ok + (ok ? 1 : 0), bad: s.bad + (ok ? 0 : 1), streak: 0, rts: [...s.rts, Date.now() - shown] }));
     ok ? sfx.tick() : sfx.bad(); next();
   };
-  useEffect(() => { if (!over && now - shown > 2500) { setSt((s) => { const k = s.streak + 1; return { ...s, score: s.score - (k * (k + 1)) / 2, miss: s.miss + 1, streak: k }; }); next(); } }, [now]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!practice && !over && now - shown > 2500) { setSt((s) => { const k = s.streak + 1; return { ...s, score: s.score - (k * (k + 1)) / 2, miss: s.miss + 1, streak: k }; }); next(); } }, [now]); // eslint-disable-line react-hooks/exhaustive-deps
   useKeys((k) => { if (k === 'm' || k === 'M') answer(true); if (k === 'z' || k === 'Z') answer(false); }, [tr, over]);
   useEffect(() => { if (over && !reported.current) { reported.current = true; onDone({ score: st.score, label: `${mins} min`, detail: `${st.ok} ✓ / ${st.bad} ✗ / ${st.miss} timeouts · target ${mins * 60}` }); } }, [over]); // eslint-disable-line react-hooks/exhaustive-deps
   if (over) return <ResultScreen score={st.score} scoreLabel={`${t('Target', 'Hedef')} ${mins * 60}`} onAgain={onAgain} tiles={[{ k: t('Correct', 'Doğru'), v: st.ok, cls: 'up' }, { k: t('Wrong', 'Yanlış'), v: st.bad, cls: 'down' }, { k: t('Timeouts', 'Süre aşımı'), v: st.miss }, { k: t('Median ms', 'Medyan ms'), v: fmt(median(st.rts)) }]} />;
   return (
     <div className="col" style={{ maxWidth: 560, margin: '0 auto' }}>
-      <div className="row" style={{ justifyContent: 'space-between' }}><Countdown endAt={endAt} now={now} /><span className="mono">{t('Score', 'Skor')} {st.score} / {mins * 60}</span></div>
+      <div className="row" style={{ justifyContent: 'space-between' }}><Countdown endAt={endAt} now={now} />{practice && <button className="btn sm" data-noenter="1" onClick={() => setStop(true)}>{t('Finish', 'Bitir')}</button>}<span className="mono">{t('Score', 'Skor')} {st.score} / {mins * 60}</span></div>
       <div className="panel col" style={{ alignItems: 'center' }}>
         <div className="row" style={{ justifyContent: 'center' }}>{tr.refs.map((f, i) => <div key={i} style={{ background: 'var(--panel2)', borderRadius: 6, padding: 6 }}><FigSvg f={f} /></div>)}</div>
         <div style={{ background: 'var(--panel3)', borderRadius: 8, padding: 10, marginTop: 10 }}><FigSvg f={tr.target} size={84} /></div>

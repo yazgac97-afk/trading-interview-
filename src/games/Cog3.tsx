@@ -1,5 +1,6 @@
 /** @jsxImportSource ../mathjsx */
 // Cognitive tests, part 3: Arctic Shores Expressions and Order, SHL Inductive Reasoning, All Options Multitasking.
+import { usePractice } from '../lib/practice';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameProps } from '../catalog';
 import { loadPrefs, savePrefs, useLang, useT } from '../lib/store';
@@ -41,13 +42,14 @@ export function Expressions({ gameId, onFinish }: GameProps) {
   return <ExprRun key={run} mode={mode} onDone={onFinish} onAgain={() => setRun((k) => k + 1)} />;
 }
 function ExprRun({ mode, onDone, onAgain }: { mode: string; onDone: GameProps['onFinish']; onAgain: () => void }) {
+  const practice = usePractice();
   const t = useT();
   const n = mode === 'full' ? 50 : mode === 'learn' ? 14 : 21;
   const faces = useMemo(() => { const base = shuffle(Array.from({ length: Math.ceil(n / 7) * 7 }, (_, i) => i % 7)).slice(0, n); return base.map((e, i) => ({ e, k: mode === 'subtle' ? 0.35 + Math.random() * 0.2 : mode === 'learn' ? 1 : i < n / 2 ? 0.95 : 0.4 + Math.random() * 0.3 })); }, [n, mode]);
   const [endAt] = useState(() => Date.now() + (mode === 'full' ? 180_000 : 600_000));
   const [i, setI] = useState(0); const [res, setRes] = useState<number[]>([]);
   const now = useNow(250, i < n);
-  const done = i >= n || now >= endAt; const reported = useRef(false);
+  const done = i >= n || (!practice && now >= endAt); const reported = useRef(false);
   const pickE = (e: number) => { if (done) return; setRes((r) => [...r, e]); setI(i + 1); sfx.tick(); };
   useEffect(() => { const f = (ev: KeyboardEvent) => { const d = +ev.key; if (d >= 1 && d <= 7) pickE(d - 1); }; window.addEventListener('keydown', f); return () => window.removeEventListener('keydown', f); });
   const ok = res.filter((e, k) => e === faces[k].e).length; const acc = res.length ? ok / res.length : 0;
@@ -112,6 +114,7 @@ function InductionGame({ gameId, onFinish, kind }: GameProps & { kind: 'order' |
   return <InductionRun key={run} kind={kind} mode={mode} onDone={onFinish} onAgain={() => setRun((k) => k + 1)} />;
 }
 function InductionRun({ kind, mode, onDone, onAgain }: { kind: 'order' | 'shl'; mode: string; onDone: GameProps['onFinish']; onAgain: () => void }) {
+  const practice = usePractice();
   const t = useT(); const lang = useLang();
   const n = mode === 'full' ? 15 : 10;
   const [rules, setRules] = useState(kind === 'shl' ? 2 : mode === 'single' ? 1 : mode === 'combined' ? 3 : 1);
@@ -121,7 +124,7 @@ function InductionRun({ kind, mode, onDone, onAgain }: { kind: 'order' | 'shl'; 
   const [globalEnd] = useState(() => Date.now() + 18 * 60_000);
   const [itemEnd, setItemEnd] = useState(() => Date.now() + 60_000);
   const now = useNow(250, i < n);
-  const timeUp = kind === 'shl' ? mode === 'full' && now >= globalEnd : false;
+  const timeUp = kind === 'shl' ? !practice && mode === 'full' && now >= globalEnd : false;
   const done = i >= n || timeUp; const reported = useRef(false);
   const answer = (k: number | null) => {
     if (done) return; const ok = k !== null && item.key(item.opts[k]) === item.key(item.ans);
@@ -159,6 +162,7 @@ export function Multitasking({ gameId, onFinish }: GameProps) {
 }
 type MQ = { id: number; text: [string, string]; ans: string; opts: string[]; until: number; timed?: number };
 function MultiRun({ mins, hard, speak, onDone, onAgain }: { mins: number; hard: boolean; speak: boolean; onDone: GameProps['onFinish']; onAgain: () => void }) {
+  const practice = usePractice();
   const t = useT(); const lang = useLang();
   const [start] = useState(Date.now()); const endAt = start + mins * 60_000;
   const book = useMemo(() => PEOPLE.map((n) => ({ n, ext: randInt(200, 899), room: randInt(1, 40) })), []);
@@ -167,7 +171,7 @@ function MultiRun({ mins, hard, speak, onDone, onAgain }: { mins: number; hard: 
   const [list, setList] = useState(mkList); const [sel, setSel] = useState<number[]>([]); const [listPts, setListPts] = useState(0); const [lists, setLists] = useState(0);
   const [q, setQ] = useState<MQ | null>(null); const [qPts, setQPts] = useState(0); const [qid, setQid] = useState(0);
   const [open, setOpen] = useState<'book' | 'agenda' | null>(null);
-  const now = useNow(200, true); const over = now >= endAt; const reported = useRef(false);
+  const now = useNow(200, true); const [stop, setStop] = useState(false); const over = stop || (!practice && now >= endAt); const reported = useRef(false);
   const elapsed = (now - start) / 1000;
   const say = (s: string) => { if (!speak) return; try { const u = new SpeechSynthesisUtterance(s); u.lang = lang === 'tr' ? 'tr-TR' : 'en-GB'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { /* no speech */ } };
   const newQ = () => {
@@ -199,7 +203,7 @@ function MultiRun({ mins, hard, speak, onDone, onAgain }: { mins: number; hard: 
   if (over) return <ResultScreen score={total} onAgain={onAgain} tiles={[{ k: t('Lists', 'Listeler'), v: `${listPts} (${lists})` }, { k: t('Questions', 'Sorular'), v: qPts }]} />;
   return (
     <div className="col">
-      <div className="row" style={{ justifyContent: 'space-between' }}><span className="timer">{mmss(elapsed)}</span><Countdown endAt={endAt} now={now} /><span className="mono">{t('Score', 'Skor')} {total}</span></div>
+      <div className="row" style={{ justifyContent: 'space-between' }}><span className="timer">{mmss(elapsed)}</span><Countdown endAt={endAt} now={now} />{practice && <button className="btn sm" data-noenter="1" onClick={() => setStop(true)}>{t('Finish', 'Bitir')}</button>}<span className="mono">{t('Score', 'Skor')} {total}</span></div>
       <div className="grid2" style={{ alignItems: 'start' }}>
         <div className="panel">
           <div className="panel-h"><span>{t('Click the numbers that appear twice', 'İki kez geçen sayılara tıklayın')}</span></div>
