@@ -1,0 +1,16 @@
+// What is known by heart: one record per question (deck:card:direction) with its review plan.
+import { store } from '../../core.js'; import * as M from '../mem.js'; import { DECKS, keysOf, exists, split } from './decks.js';
+export const mem = () => store.get('lab.rep', {}); let ds = null; const dayOf = () => new Date().toDateString();
+export function note(key, ok, ms) { const m = mem(); m[key] = M.review(m[key], ok, ms, Date.now()); store.set('lab.rep', m); const c = store.get('lab.repd', {}); const d = dayOf(); store.set('lab.repd', c.d === d ? { d, n: c.n + 1, ok: c.ok + (ok ? 1 : 0) } : { d, n: 1, ok: ok ? 1 : 0 }); ds = null; }
+export const today = () => { const c = store.get('lab.repd', {}); return c.d === dayOf() ? c : { n: 0, ok: 0 }; };
+export const due = (deck) => { const m = mem(), t = Date.now(); return Object.keys(m).filter((k) => m[k].due <= t && (!deck || k.startsWith(deck + ':')) && exists(k)).sort((a, b) => m[a].due - m[b].due || m[a].b - m[b].b); };
+// state of cards: seen = asked once, firm = box 3 or higher in every direction asked
+export const stat = (d, ids = d.ids, m = mem()) => { let seen = 0, firm = 0; for (const id of ids) { const l = keysOf(d, [id]).map((k) => m[k]).filter(Boolean); if (l.length) { seen++; if (l.every((x) => x.b >= 3)) firm++; } } return { seen, firm, n: ids.length }; };
+export const cardState = (d, id, m = mem()) => { const l = keysOf(d, [id]).map((k) => m[k]).filter(Boolean); return !l.length ? 'new' : l.every((x) => x.b >= 3) ? 'ok' : 'work'; };
+export const cfg = (id) => ({ neu: 5, ans: 'pick', ...store.get('lab.repc', {}), ...(store.get('lab.repc', {})['d:' + id] || {}) }); export const save = (x) => store.set('lab.repc', { ...store.get('lab.repc', {}), ...x }); export const saveDeck = (id, x) => { const c = store.get('lab.repc', {}); store.set('lab.repc', { ...c, ['d:' + id]: { ...(c['d:' + id] || {}), ...x } }); };
+export const fresh = (d, ids, k) => { const m = mem(); const nw = ids.filter((id) => !keysOf(d, [id]).some((x) => m[x])); if (nw.length) return nw.slice(0, k); const b = (id) => { const l = keysOf(d, [id]).map((x) => m[x]?.b || 0); return Math.min(...l); }; return ids.slice().sort((p, q) => b(p) - b(q)).slice(0, k); };
+export const nextSet = (d) => { const m = mem(); return d.sets.find((s) => s.ids.some((id) => !keysOf(d, [id]).some((x) => m[x]))) || null; };
+export const totals = () => { const m = mem(); let n = 0, seen = 0, firm = 0; for (const d of DECKS) { const s = stat(d, d.ids, m); n += s.n; seen += s.seen; firm += s.firm; } return { n, seen, firm }; };
+// weakest first, for one-by-one practice without end
+// cards never seen come in order, at most eight open per deck: hydrogen before darmstadtium
+const OPEN = 8; export const weakKeys = (keys) => { const m = mem(); const c = (k) => k.slice(0, k.lastIndexOf(':')), known = new Set(keys.filter((k) => m[k]).map(c)), neu = {}; const use = keys.filter((k) => { const x = c(k); if (known.has(x)) return true; const d = k.slice(0, k.indexOf(':')), s = (neu[d] ||= new Set()); if (!s.has(x) && s.size >= OPEN) return false; s.add(x); return true; }); return use.map((k) => { const x = m[k]; return [x ? 1 + (x.b || 0) * 1.2 - (x.n - x.c) * 0.5 : 2.2, k]; }); }; void split;

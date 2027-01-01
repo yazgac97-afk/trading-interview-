@@ -1,7 +1,7 @@
 """python3 test/shot.py out.png '#/l/x' [width] [height] [lang] [full] [progress] : a picture of one page, and its errors"""
 import sys,json,http.server,threading,functools,os
 from playwright.sync_api import sync_playwright
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/out/app/www'
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/out/app/www/classic'
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 def serve():

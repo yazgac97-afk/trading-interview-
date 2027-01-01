@@ -1,0 +1,6 @@
+// Prerequisites, formula in the language of the app.
+import { ltx } from './mx.js';
+export const KIND = {}, MORE = {}, REVERSE = [];
+export const PRE = { 'n-sci': ['n-pow'], 'n-pre': ['n-pow'], 'n-ev': ['n-sci'], 'a-pwr': ['a-slo'], 'a-max': ['a-pwr'], 'a-int': ['a-pwr'], 'a-per': ['a-sin'], 'l-mul': ['l-i'], 'l-eul': ['l-i', 'a-sin'], 'l-add': ['l-eul'], 'l-nor': ['l-mod'], 'l-mat': ['l-dot'], 'l-eig': ['l-mat'], 'p-amp': ['l-mod'], 'p-sd': ['p-mean'], 'm-ke': ['m-f'], 'm-ene': ['m-ke'], 'm-int': ['m-wav', 'l-add'], 'q-ph': ['n-ev', 'm-wav'], 'q-pe': ['q-ph'], 'q-cnt': ['q-ph'], 'q-db': ['n-rt'], 'q-unc': ['q-db'], 'q-comp': ['q-ph'], 'w-sup': ['p-amp'], 'w-nor': ['l-nor'], 'w-pha': ['l-add'], 'w-eav': ['p-mean', 'w-sup'], 'w-nod': ['m-std'], 'w-box': ['w-nod', 'p-den'], 'b-box': ['m-std'], 'b-trn': ['b-box', 'q-ph'], 'b-deg': ['b-box'], 'b-tun': ['b-kap', 'a-exp'], 's-ev': ['s-ang', 'p-mean'], 's-bra': ['l-dot'], 's-bel': ['s-ang'], 's-ent': ['s-dim'], 'h-trn': ['h-en'], 'h-rad': ['h-en'], 'h-nod': ['h-qn'], 'h-con': ['h-deg'], 'h-val': ['h-con'], 'h-mos': ['h-trn'], 'k-bin': ['k-neu', 'k-emc'], 'k-hl': ['a-exp'], 'k-dec': ['k-neu'], 'r-tim': ['r-gam'], 'r-len': ['r-gam'], 'r-ene': ['r-gam'], 'r-cmb': ['r-hub'] };
+export { symbols } from './signs.js';
+export const ftex = (s) => ltx(s.f);

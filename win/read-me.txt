@@ -8,3 +8,6 @@ Windows "Windows protected your PC" derse "More info" ve "Run anyway" seç: prog
 
 Your progress is kept in your Windows user folder, not in this folder. To update, delete the old folder and extract the new one.
 İlerlemen Windows kullanıcı klasöründe durur, bu klasörde değil. Güncellemek için eski klasörü sil, yenisini çıkar.
+
+Version 2.1 is still inside: Settings, "Open version 2.1".
+Sürüm 2.1 içinde duruyor: Ayarlar, "Sürüm 2.1'i aç".

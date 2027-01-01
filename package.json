@@ -1,1 +1,6 @@
-{ "name": "quantum-from-zero", "version": "2.1.0", "private": true, "description": "Quantum from Zero - quantum mechanics from the first symbol (Eray)" }
+{
+  "name": "quantum-from-zero",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Quantum from Zero - quantum mechanics from the first symbol (Eray)"
+}

@@ -1,6 +1,6 @@
 import json,re
 from playwright.sync_api import sync_playwright
-N='file:///home/claude/qz/out/app/www/index.html';st=open('/home/claude/qz/test/progress-1.0.0.json').read()
+N='file:///home/claude/qz/out/app/www/classic/index.html';st=open('/home/claude/qz/test/progress-1.0.0.json').read()
 def nums(s):
     s=s.replace('{,}','').replace('−','-').replace('\\,','');o=[]
     for a,b in re.findall(r'(-?\d[\d,]*(?:\.\d+)?)(?:\s*\\times\s*10\^\{?(-?\d+)\}?)?',s):

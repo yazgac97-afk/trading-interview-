@@ -155,7 +155,7 @@ public class MainActivity extends Activity {
 
     private class Files extends WebViewClient {
         private final Map<String, String> types = new HashMap<String, String>();
-        Files() { types.put("html", "text/html"); types.put("js", "text/javascript"); types.put("css", "text/css"); types.put("woff2", "font/woff2"); types.put("svg", "image/svg+xml"); types.put("webp", "image/webp"); }
+        Files() { types.put("html", "text/html"); types.put("js", "text/javascript"); types.put("css", "text/css"); types.put("woff2", "font/woff2"); types.put("svg", "image/svg+xml"); types.put("webp", "image/webp"); types.put("png", "image/png"); }
 
         @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
             if (HOST.equals(r.getUrl().getHost())) {
@@ -181,6 +181,17 @@ public class MainActivity extends Activity {
                 @Override public void run() {
                     int c = Color.parseColor("#131317"); getWindow().setStatusBarColor(c); getWindow().setNavigationBarColor(c);
                     View d = getWindow().getDecorView(); d.setSystemUiVisibility(d.getSystemUiVisibility() & ~(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | 0x10));
+                }
+            });
+        }
+
+        /** the bars follow the theme of the page: its colour, and dark signs on a light bar */
+        @JavascriptInterface public void look(final String color, final boolean dark) {
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    int c; try { c = Color.parseColor(color); } catch (Exception e) { return; }
+                    getWindow().setStatusBarColor(c); getWindow().setNavigationBarColor(c); web.setBackgroundColor(c);
+                    View d = getWindow().getDecorView(); int light = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | 0x10, v = d.getSystemUiVisibility(); d.setSystemUiVisibility(dark ? v & ~light : v | light);
                 }
             });
         }

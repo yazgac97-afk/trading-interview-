@@ -1,6 +1,6 @@
 import json
 from playwright.sync_api import sync_playwright
-O='file:///home/claude/quantum-src/www/index.html';N='file:///home/claude/qz/out/app/www/index.html'
+O='file:///home/claude/quantum-src/www/index.html';N='file:///home/claude/qz/out/app/www/classic/index.html'
 d=json.load(open('/home/claude/qz/data/course.json'));ids=[l['id'] for b in d['books'] for s in b['sections'] for l in s['lessons']]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')

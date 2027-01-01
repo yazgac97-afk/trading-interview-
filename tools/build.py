@@ -119,8 +119,36 @@ sub('`Chat about ${t.source||"this course"} — ask anything. To ask about a pas
 # every chart can move by itself; goals are only reached by hand
 sub('u[P.k]=Ye(Le),Ot(u[P.k]),W(),D(),F.id=','u[P.k]=Ye(Le),Ot(u[P.k]),W(),P.auto||D(),F.id=')
 sub('_a.lang="en"','_a.lang=QZLANG')
+sub('if(i=String(i),h==="sim-lab"&&l==="middle"','if(i=globalThis.QZLANG==="tr"?QZC(String(i)):String(i),h==="sim-lab"&&l==="middle"') # a long line is translated before it is broken in two
 sub('"1.0.0"',f'"{V}"',s.count('"1.0.0"'))
-o=R+'out/app';shutil.rmtree(o,ignore_errors=True);shutil.copytree(R+'base',o,ignore=shutil.ignore_patterns('app.tpl.js'))
-open(o+'/www/app.js','w',encoding='utf8').write(s);open(o+'/www/app.css','a',encoding='utf8').write(''.join(open(f,encoding='utf8').read() for f in(R+'src/ext.css',R+'src/lab.css',R+'src/ext2.css')))
+o=R+'out/app';shutil.rmtree(o,ignore_errors=True);shutil.copytree(R+'base',o,ignore=shutil.ignore_patterns('app.tpl.js'));k=o+'/www/classic';os.makedirs(k)
+for f in('index.html','app.css','fonts'):shutil.move(f'{o}/www/{f}',f'{k}/{f}')
+open(k+'/app.js','w',encoding='utf8').write(s);open(k+'/app.css','a',encoding='utf8').write(''.join(open(f,encoding='utf8').read() for f in(R+'src/ext.css',R+'src/lab.css',R+'src/ext2.css')))
 p=json.load(open(o+'/package.json'));p['version']=V;json.dump(p,open(o+'/package.json','w'))
-print(V,len(All),'lessons,',len(TR),'in Turkish,',sum(len(l['ex'])+len(l['quiz']) for l in All.values()),'questions,',len(LABS),'old lessons with a scene, app.js',os.path.getsize(o+'/www/app.js'))
+print(V,len(All),'lessons,',len(TR),'in Turkish,',sum(len(l['ex'])+len(l['quiz']) for l in All.values()),'questions,',len(LABS),'old lessons with a scene, app.js',os.path.getsize(k+'/app.js'))
+# 3.0: the same lessons as plain data for the new app (app/src/data/course.json)
+import copy
+def both(i):
+    l=All[i];e={k:copy.deepcopy(l[k]) for k in PART if k in l};t=copy.deepcopy(e);p=TR.get(i)
+    if p:
+        w=list(walk(part(t)));top=part(t);w=list(walk(top));assert len(w)==len(p),i
+        for (c,k,v),x in zip(w,p):
+            if x is not None:c[k]=x
+        t=top
+    return [e,t]
+from walk import PART
+bt={};it=iter(BT['books'])
+for b in d['books']:
+    if b['id'] not in btr:bt[b['id']]=[next(it),next(it),next(it)]
+    for k,x in enumerate(b['sections']):
+        if f"{b['id']}:{k}" not in btr:bt[f"{b['id']}:{k}"]=[next(it),next(it)]
+bt.update(btr)
+sy=[]
+for x,y in zip(d['symbols'],BT['symbols']):
+    q=y.split(' | ');sy.append({'s':x['s'].strip('⟦⟧'),'u':x['u'],'l':x['l'],'g':[x['g'],q[0]],'say':[x['say'],q[1] or x['say']],'x':[x['x'],q[2]],'p':[x['p'],q[3]]})
+out={'b':[{'id':b['id'],'n':[b['title'],bt[b['id']][0]],'d':[b['desc'][0],bt[b['id']][1]],'s':[{'n':[x['title'],bt[f"{b['id']}:{k}"][0]],'l':[l['id'] for l in x['lessons']]} for k,x in enumerate(b['sections'])]} for b in d['books']],'l':{i:both(i) for i in All},'in':IN,'sy':sy,'scn':NM}
+os.makedirs(R+'app/src/data',exist_ok=True);json.dump(out,open(R+'app/src/data/course.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'));print('course.json',os.path.getsize(R+'app/src/data/course.json'))
+# the new app around it (needs: cd app && npm ci)
+import subprocess
+v=re.search(r"VERSION = '([^']+)'",open(R+'app/src/shell.js',encoding='utf8').read())[1];assert v==V,(v,V)
+subprocess.run(['node','build.mjs','--min',f'--out={o}/www'],cwd=R+'app',check=True)

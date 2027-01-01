@@ -1,0 +1,23 @@
+{
+  "name": "quantum-from-zero-app",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Quantum from Zero, the page of the app.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "katex": "^0.16.47"
+  },
+  "devDependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/roboto": "^5.3.1",
+    "esbuild": "^0.24.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2"
+  }
+}

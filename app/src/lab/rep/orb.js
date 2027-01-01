@@ -1,0 +1,12 @@
+// Real pictures of hydrogen orbitals: |ψ|² in the plane through the nucleus, computed point by point. Bright = likely, blue and red = sign of ψ.
+const fac = (n) => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; };
+const lag = (k, a, x) => { let p = 1, q = 1 + a - x; if (!k) return p; for (let i = 1; i < k; i++) [p, q] = [q, ((2 * i + 1 + a - x) * q - (i + a) * p) / (i + 1)]; return q; };
+// real angular parts in the x–z plane (y = 0), s = sin θ with sign of x, c = cos θ
+const ANG = { s: () => 1, pz: (s, c) => c, px: (s) => s, dz2: (s, c) => (3 * c * c - 1) / 2, dxz: (s, c) => 1.732 * s * c, dx2: (s) => 0.866 * s * s, fz3: (s, c) => (5 * c ** 3 - 3 * c) / 2, fxz2: (s, c) => 0.6124 * s * (5 * c * c - 1) };
+export const ORB = [['1s', 1, 0, 's'], ['2s', 2, 0, 's'], ['2p', 2, 1, 'pz'], ['3s', 3, 0, 's'], ['3p', 3, 1, 'pz'], ['3d', 3, 2, 'dz2'], ['3d ', 3, 2, 'dxz'], ['4s', 4, 0, 's'], ['4p', 4, 1, 'pz'], ['4d', 4, 2, 'dz2'], ['4d ', 4, 2, 'dxz'], ['4f', 4, 3, 'fz3'], ['4f ', 4, 3, 'fxz2']];
+export const SIZE = { 1: 5, 2: 13, 3: 26, 4: 44 };
+export const rad = (n, l, r) => { const x = (2 * r) / n; return Math.sqrt((2 / n) ** 3 * (fac(n - l - 1) / (2 * n * fac(n + l)))) * Math.exp(-x / 2) * x ** l * lag(n - l - 1, 2 * l + 1, x); };
+const memo = {};
+export function draw(cv, n, l, a, { px = 220, half } = {}) { const H = half || SIZE[n], k = `${n}${l}${a}${px}${H}`; cv.width = cv.height = px; const g = cv.getContext('2d'); if (memo[k]) return g.putImageData(memo[k], 0, 0); const im = g.createImageData(px, px), v = new Float32Array(px * px), f = ANG[a]; let m = 0; for (let j = 0; j < px; j++) for (let i = 0; i < px; i++) { const x = ((i + 0.5) / px - 0.5) * 2 * H, z = (0.5 - (j + 0.5) / px) * 2 * H, r = Math.hypot(x, z) || 1e-6, y = rad(n, l, r) * f(x / r, z / r); v[j * px + i] = y; if (r > H * 0.06) m = Math.max(m, Math.abs(y)); } for (let q = 0; q < v.length; q++) { const t = Math.min(1, (Math.abs(v[q]) / m) ** 0.8 * 1.25), pos = v[q] > 0; const c = pos ? [90, 190, 255] : [255, 150, 90]; im.data[q * 4] = 10 + (c[0] - 10) * t + (t > 0.85 ? (t - 0.85) * 600 : 0); im.data[q * 4 + 1] = 13 + (c[1] - 13) * t + (t > 0.85 ? (t - 0.85) * 400 : 0); im.data[q * 4 + 2] = 22 + (c[2] - 22) * t; im.data[q * 4 + 3] = 255; } memo[k] = im; g.putImageData(im, 0, 0); }
+// r²R² : where the electron is found, as a polyline; r in units of a₀
+export const shellCurve = (n, l, N = 120, H = SIZE[n] * 1.25) => Array.from({ length: N + 1 }, (_, i) => { const r = (H * i) / N; return [r, r * r * rad(n, l, r) ** 2]; });

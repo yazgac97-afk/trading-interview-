@@ -1,6 +1,6 @@
 import json
 from playwright.sync_api import sync_playwright
-N='file:///home/claude/qz/out/app/www/index.html';S=json.load(open('/home/claude/qz/test/progress-1.0.0.json'))
+N='file:///home/claude/qz/out/app/www/classic/index.html';S=json.load(open('/home/claude/qz/test/progress-1.0.0.json'))
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for th,la in(('light','tr'),('dark','en')):

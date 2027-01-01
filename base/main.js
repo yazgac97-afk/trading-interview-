@@ -7,6 +7,9 @@ const file = n => path.join(app.getPath('userData'), n), read = n => { try { ret
 const write = (n, s) => { try { fs.mkdirSync(app.getPath('userData'), { recursive: true }); fs.writeFileSync(file(n + '.new'), s); fs.renameSync(file(n + '.new'), file(n)) } catch (e) { console.error(e.message) } }
 ipcMain.on('load', e => { let s = read('progress.json'); try { JSON.parse(s) } catch { s = read('progress.bak.json') } e.returnValue = s })
 let saved = 0; ipcMain.on('save', (e, s) => { if (typeof s === 'string' && s.startsWith('{')) { if (Date.now() - saved > 36e5) { const o = read('progress.json'); if (o) write('progress.bak.json', o); saved = Date.now() } write('progress.json', s) } })
+ipcMain.on('load3', e => { let s = read('progress3.json'); try { JSON.parse(s) } catch { s = read('progress3.bak.json') } e.returnValue = s })
+let saved3 = 0; ipcMain.on('save3', (e, s) => { if (typeof s === 'string' && s.startsWith('{')) { if (Date.now() - saved3 > 36e5) { const o = read('progress3.json'); if (o) write('progress3.bak.json', o); saved3 = Date.now() } write('progress3.json', s) } })
+let look = ''; ipcMain.on('bg', (_e, c) => { if (/^#[0-9a-f]{6}$/.test(c)) { look = c; win?.setBackgroundColor(c) } })
 let win
 // the AI key, encrypted by Windows for this user
 const vault = () => { try { return JSON.parse(read('secrets.json')) || {} } catch { return {} } }
@@ -34,9 +37,9 @@ const outside = u => { if (/^https:\/\//.test(u)) shell.openExternal(u) }
 function open() {
   let b = {}; try { b = JSON.parse(read('window.json')) || {} } catch { }
   const d = screen.getDisplayMatching({ x: b.x || 0, y: b.y || 0, width: b.width || 1360, height: b.height || 900 }).workArea, inside = b.x !== undefined && b.x < d.x + d.width - 80 && b.y < d.y + d.height - 80 && b.x + b.width > d.x + 80 && b.y >= d.y - 10
-  win = new BrowserWindow({ width: Math.min(b.width || 1360, d.width), height: Math.min(b.height || 900, d.height), ...(inside ? { x: b.x, y: b.y } : {}), minWidth: 380, minHeight: 520, show: false, title: 'Quantum from Zero', backgroundColor: '#131317', icon: path.join(__dirname, process.platform === 'win32' ? 'icon.ico' : 'icon.png'), webPreferences: { spellcheck: false, preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false } })
+  win = new BrowserWindow({ width: Math.min(b.width || 1360, d.width), height: Math.min(b.height || 900, d.height), ...(inside ? { x: b.x, y: b.y } : {}), minWidth: 380, minHeight: 520, show: false, title: 'Quantum from Zero', backgroundColor: look = /^#[0-9a-f]{6}$/.test(b.bg) ? b.bg : '#f4efec', icon: path.join(__dirname, process.platform === 'win32' ? 'icon.ico' : 'icon.png'), webPreferences: { spellcheck: false, preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false } })
   if (b.max) win.maximize()
-  win.once('ready-to-show', () => win.show()); win.on('close', () => { const n = win.getNormalBounds(); write('window.json', JSON.stringify({ ...n, max: win.isMaximized() })) })
+  win.once('ready-to-show', () => win.show()); win.on('close', () => { const n = win.getNormalBounds(); write('window.json', JSON.stringify({ ...n, max: win.isMaximized(), bg: look })) })
   win.webContents.setWindowOpenHandler(({ url }) => { outside(url); return { action: 'deny' } }); win.webContents.on('will-navigate', (e, u) => { if (!u.startsWith('file:')) { e.preventDefault(); outside(u) } })
   win.webContents.on('before-input-event', (e, i) => { if (i.type !== 'keyDown') return; const z = win.webContents, c = i.control || i.meta; if (c && i.key === '0') return z.setZoomLevel(0) /* the page does the zooming; this only undoes the whole-window zoom of older versions */; if (i.key === 'F11') win.setFullScreen(!win.isFullScreen()); else if (i.alt && i.key === 'ArrowLeft') z.navigationHistory.goBack(); else if (i.alt && i.key === 'ArrowRight') z.navigationHistory.goForward(); else return; e.preventDefault() })
   win.on('app-command', (e, c) => { if (c === 'browser-backward') win.webContents.navigationHistory.goBack(); if (c === 'browser-forward') win.webContents.navigationHistory.goForward() })

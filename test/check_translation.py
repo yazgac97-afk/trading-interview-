@@ -2,7 +2,7 @@
 import json,sys,re,os
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';sys.path.insert(0,R+'tools')
 from walk import *
-s=open(R+'out/app/www/app.js',encoding='utf8').read()
+s=open(R+'out/app/www/classic/app.js',encoding='utf8').read()
 d=json.load(open(R+'data/course.json',encoding='utf8'));L={l['id']:l for b in d['books'] for x in b['sections'] for l in x['lessons']}
 import glob
 src={}

@@ -1,0 +1,12 @@
+import { make, SK } from '../src/lab/dsl.js';
+import '../src/lab/skills.js';
+let bad = {}, N = 0; const no = (id, d, m) => { const k = id + ' d' + d + ' ' + m.slice(0, 150); bad[k] = (bad[k] || 0) + 1; };
+const ev = (x) => { let t = String(x).replace(/−/g, '-').replace(/×/g, '*').replace(/,(?=\d{3})/g, '').replace(/²/g, '**2').replace(/³/g, '**3'); t = t.replace(/√\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g, 'Math.sqrt($1)').replace(/√(-?[\d.]+)/g, 'Math.sqrt($1)').replace(/\^/g, '**'); t = t.replace(/(^|[*/+(] ?)-([\d.]+)\*\*/g, '$1-1*$2**'); if (!/^[\d\s.+\-*/()eMathsqrt]*$/.test(t)) return null; try { return Function('return ' + t)(); } catch { return NaN; } };
+for (const s of SK) { const seen = new Set(); for (const d of [1, 2, 3]) for (let i = 0; i < 400; i++) { N++; let q; try { q = make(s.id, 1000 + i * 77, d); } catch (e) { no(s.id, d, 'THROW ' + e.message); continue; } seen.add(JSON.stringify(q.q) + JSON.stringify(q.ctx || ''));
+  const txt = JSON.stringify([q.q, q.ctx || "", q.s, q.e, q.opt || "", q.why || ""]); if (/undefined|NaN|null(?!\])|Infinity|∞/.test(txt)) no(s.id, d, 'TEXT ' + txt.match(/.{30}(undefined|NaN|null|Infinity|∞).{20}/)?.[0]);
+  if (q.opt) { if (!(q.a >= 0 && q.a < q.opt.length && Number.isInteger(q.a))) no(s.id, d, 'OPT ' + q.a); const t = q.opt.map((o) => o[0]); if (new Set(t).size !== t.length) no(s.id, d, 'DUPOPT ' + t.join('|')); if (!q.why) no(s.id, d, 'NOWHY'); } else { if (!Number.isFinite(q.a)) no(s.id, d, 'ANS'); const l = q.s.at(-1); if (!l) no(s.id, d, 'NOSTEP'); else if (Math.abs(l[2] - q.a) > Math.max(q.tol * 1.01, 1e-9)) no(s.id, d, `LAST ${l[2]} vs ${q.a} tol ${q.tol} ${q.q[0]}`); }
+  for (const [l, x, v] of q.s) { const y = ev(x); if (y === null) continue; if (!Number.isFinite(y)) no(s.id, d, 'EXPR ' + x); else { const rel = Math.abs(y - v) / Math.max(1e-12, Math.abs(v)); if (rel > 0.006 && Math.abs(y - v) > 0.0011 * Math.max(1, Math.abs(v))) no(s.id, d, `STEP ${x} = ${y} not ${v}`); } }
+  for (const [v] of q.e) if (Math.abs(v - q.a) <= q.tol) no(s.id, d, 'ERR=ANS');
+  for (const p of [q.q, q.ctx, q.why, ...(q.s || []).map((x) => x[0]), ...(q.e || []).map((x) => x[1]), ...(q.opt || [])]) if (p && (!p[0] || !p[1])) no(s.id, d, 'EMPTY ' + JSON.stringify(p));
+ } if (seen.size < 12) no(s.id, 0, 'FEW ' + seen.size); }
+console.log(SK.length, 'topics', N, 'questions'); console.log(Object.entries(bad).map(([k, v]) => v + '× ' + k).join('\n') || 'no problems');

@@ -1,0 +1,30 @@
+// One question screen for the whole app: while a question runs only the question is on the page; the same top line, the same three helpers, the same end of a round.
+// Also here: small repairs that every page needs (one red button on a screen, the unit inside the answer box).
+import { L, h, clear, put, store } from './core.js'; import { on } from './opt.js';
+let cur = null, key = null; export const setKey = (k) => { key = k; }; export const keyNow = () => key;
+// ---- a question of this module was answered: "Finished" may then be used, before that the page counts as read
+export const answered = (k = key) => { if (!k) return; const a = store.get('lab.tr', {}); if (a[k]) return; a[k] = Date.now(); store.set('lab.tr', a); dispatchEvent(new Event('mod-try')); };
+// ---- only the question
+const bare = () => { document.querySelectorAll('.qz-p,.qz-c').forEach((e) => e.classList.remove('qz-p', 'qz-c')); document.body.classList.remove('inq'); };
+export const asking = () => document.body.classList.contains('inq');
+export function qmode(el) { const was = asking(), old = cur; cur = el || null; if (!el) { bare(); if (was && old?.isConnected) old.scrollIntoView({ block: 'center' }); return; } if (!on('q.focus')) return bare(); const go = () => { if (cur !== el || !el.isConnected) return; bare(); el.classList.add('qz-c'); for (let p = el.parentElement; p && !p.matches('.main'); p = p.parentElement) p.classList.add('qz-p'); document.body.classList.add('inq'); if (!was) window.scrollTo(0, 0); }; if (el.isConnected) go(); else queueMicrotask(go); }
+export const qreset = () => { cur = null; bare(); };
+// ---- the line above a question. i counts from 0
+export const qTop = ({ quit, i, n: N, ok, clock, extra }) => h('div.lb-top', quit ? h('button.txtb.q-x', { type: 'button', onclick: quit }, '✕ ' + L('Finish', 'Bitir')) : null, h('div.lb-prog' + (N ? '' : '.nil'), N ? h('i', { style: { width: Math.min(100, (100 * i) / N) + '%' } }) : null), extra, i == null ? null : h('span.lb-m', N ? `${Math.min(i + 1, N)} / ${N}` : String(i + 1)), clock ? h('span.lb-m.' + clock, '') : null, ok == null ? null : h('span.lb-m.pos', '✓ ' + ok));
+// ---- the three helpers: same names, same order, same place
+const coarse = () => matchMedia('(pointer:coarse)').matches;
+export const HINT = () => L('Hint', 'İpucu'), SHOW = () => L('Show the way', 'Yolu göster'), SKIP = () => L('Skip', 'Geç');
+export function qHelp({ hint, show, skip, more, hintT }) { const b = (c, t, f, tt) => h('button.txtb.' + c, { type: 'button', onclick: f, title: tt || null }, t); const el = h('div.lb-help', hint && on('q.hint') ? b('q-h', hintT || HINT(), hint) : null, show && on('q.show') ? b('q-s', SHOW(), show) : null, skip && on('q.skip') ? b('q-k', SKIP(), skip, on('q.enter') && !coarse() ? L('Enter on an empty box does the same', 'Kutu boşken Enter da geçer') : null) : null, more); return el.childNodes.length ? el : null; }
+// ---- the steps stay closed under one sentence; the choice is remembered
+export function qSteps(f, t) { const b = h('div.q-sb'), o = !!store.get('lab.sto', 0); const d = h('details.q-st', { open: o, ontoggle: () => { if (d.isConnected && d.open !== !!store.get('lab.sto', 0)) store.set('lab.sto', d.open ? 1 : 0); } }, h('summary', t || L('Step by step', 'Adım adım')), b); put(b, f()); return d; }
+// ---- the end of a round. tags: name of the topic of every missed question
+const top1 = (l) => { const c = {}; for (const x of l || []) if (x) c[x] = (c[x] || 0) + 1; const e = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; return e ? e[0] : null; };
+export function qEnd({ ok, n: N, ms, t, tags, body, redo, again, againT, next, back, backT, extra, note }) { const w = top1(tags), miss = N - ok; const c = (a, b, k = '') => h('div' + k, h('span', a), h('b', b)); const el = h('section.pc.qe', h('h2', t || (!N ? L('No answer given', 'Cevap verilmedi') : miss ? L('Round over', 'Tur bitti') : L('No mistakes', 'Hatasız'))), N ? h('div.lb-big', c(L('Right', 'Doğru'), `${ok} / ${N}`), ms ? c(L('Per question', 'Soru başına'), (ms / N / 1000).toFixed(1) + L(' s', ' sn')) : null, w ? c(L('Weakest point', 'En zayıf nokta'), w, '.qe-w') : null) : null, note ? h('p.lb-p', note) : null, h('div.lb-acts', redo && miss ? h('button.pbtn.pri2.qe-r', { type: 'button', onclick: redo }, L('Solve the missed ones again', 'Yanlışları tekrar çöz')) : null, next, again ? h('button.pbtn.qe-a' + (redo && miss ? '' : '.pri2'), { type: 'button', onclick: again }, againT || L('Again', 'Bir daha')) : null, extra, back ? (typeof back === 'string' ? h('a.txtb.qe-b', { href: back }, backT || L('Back', 'Geri dön')) : h('button.txtb.qe-b', { type: 'button', onclick: back }, backT || L('Close', 'Kapat'))) : null), body); setTimeout(() => el.isConnected && el.querySelector('.lb-acts .pri2,.lb-acts .pbtn')?.focus({ preventScroll: true }), 30); return el; }
+// ---- repairs after every change of the page
+const vis = (e) => e.offsetParent !== null && (!e.checkVisibility || e.checkVisibility({ contentVisibilityAuto: true })); let raf = 0;
+function tidy() { raf = 0; const m = document.querySelector('.main'); if (!m) return; const q = m.querySelector('.qz-c'); if (asking() && !q) bare();
+  const all = [...m.querySelectorAll('.pbtn.pri2,.st-go')].filter((e) => !e.matches('.me-d')); const keep = all.find((e) => vis(e) && !e.disabled && (!q || q.contains(e))); all.forEach((e) => e.classList.toggle('npr', e !== keep));
+  m.querySelectorAll('.lb-ans>.lb-u,.lb-ans>.dimc').forEach((u) => { const i = u.previousElementSibling; if (!i || !i.matches('input') || !vis(u)) return; const w = u.offsetWidth; if (!w || u.dataset.w === String(w)) return; u.dataset.w = w; i.style.paddingRight = w + 14 + 'px'; i.style.boxSizing = 'border-box'; u.style.marginLeft = -(w + 16) + 'px'; }); }
+export const tidyNow = () => { if (!raf) raf = requestAnimationFrame(tidy); };
+export function initTidy() { new MutationObserver(tidyNow).observe(document.body, { childList: true, subtree: true }); addEventListener('resize', tidyNow); }
+void clear;

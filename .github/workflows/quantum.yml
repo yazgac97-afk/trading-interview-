@@ -19,9 +19,9 @@ jobs:
       - uses: actions/checkout@v5
       - name: The app from the source, and the same app in the signed APK
         run: |
-          (cd lab && npm ci && npm test && npm run build) && git diff --exit-code base/www/lab.js
-          python3 tools/fix1.py && python3 tools/pics.py && python3 tools/build.py --strict
-          VER=$(node -p "require('./package.json').version"); cp "apk/Quantum-from-Zero-$VER.apk" Quantum-signed.apk
+          (cd lab && npm ci && npm test && npm run build) && git diff --exit-code base/www/lab.js && (cd app && npm ci)
+          python3 tools/fix1.py && python3 tools/pics.py && python3 tools/build.py --strict && (cd app && npm test)
+          VER=$(node -p "require('./package.json').version"); cp "apk/Quantum-from-Zero-$VER.apk" Quantum-signed.apk; [ "$VER" = 2.1.0 ] || cp apk/Quantum-from-Zero-2.1.0.apk Quantum-old.apk || true
           for f in $(cd out/app/www && find . -type f); do unzip -p Quantum-signed.apk "assets/www/${f#./}" | cmp - "out/app/www/$f"; done
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); "$BT/apksigner" verify --print-certs Quantum-signed.apk | grep -qi 4e9bb1f03bbf233c9d4aaa65d4e4b5b355b635120e37b8f9b357ecda67810015
           "$BT/aapt" dump badging Quantum-signed.apk | grep -q "versionName='$VER'"
@@ -81,4 +81,4 @@ jobs:
           VER=$(node -p "require('./package.json').version"); TAG="quantum-from-zero-v$VER"; cp "apk/Quantum-from-Zero-$VER.apk" rel/; ls -l rel; sha256sum rel/*
           gh release delete "$TAG" --repo "$REPO" --yes --cleanup-tag || true
           gh release create "$TAG" rel/* --repo "$REPO" --target "${{ github.sha }}" --latest=false --title "Quantum from Zero $VER (Windows, Android)" \
-            --notes "Telefon: Quantum-from-Zero-$VER.apk dosyasını indirip aç; eskisinin üstüne kurulur, ilerleme kalır. Windows: Quantum-from-Zero-$VER-Windows.zip dosyasını indir, klasörün tamamını çıkar, içindeki Quantum from Zero.exe dosyasını aç. Dersler internetsiz çalışır. Kişisel kullanım içindir."
+            --notes "Yeni: tek tek tekrar kartları (formül, element, kabuk, orbital, parçacık, işaret, sabit), her seferinde yeni sayılı 98 hesap konusu, periyodik tablo ve günün turu. Dersler, 3B sahneler ve eski ilerleme içinde. Telefon: Quantum-from-Zero-$VER.apk dosyasını indirip aç; eskisinin üstüne kurulur, ilerleme kalır. Windows: Quantum-from-Zero-$VER-Windows.zip dosyasını indir, klasörün tamamını çıkar, içindeki Quantum from Zero.exe dosyasını aç. Dersler internetsiz çalışır. Kişisel kullanım içindir."
