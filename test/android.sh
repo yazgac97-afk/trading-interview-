@@ -33,7 +33,7 @@ fi
 adb install -r Quantum-signed.apk || exit 1
 open; see "Choose your language" "the new version starts" || { shot 1-home; adb logcat -d | grep -A25 "FATAL EXCEPTION" | head -60; adb logcat -d | grep -i "chromium\|quantumfrom" | tail -30; exit 1; }; shot 1-start
 tap "text=\"English\""; see "Your 10-minute round" "the page of today"; shot 10-today
-find1 "Elements"; see "I do not know" "one element card"; shot 11-card; tap "I do not know"; see "text=\"Continue\"" "the answer with the card"; shot 12-answer; tap "text=\"Continue\""; see "I do not know" "the next card"
+find1 "Elements"; see "I do not know" "one element card"; shot 11-card; tap "I do not know"; see "text=\"Go on\"" "the answer with the card"; shot 12-answer; tap "text=\"Go on\""; see "I do not know" "the next card"
 adb shell input keyevent 4; sleep 2; shot 3-result; adb shell input keyevent 4; see "Your 10-minute round" "back ends the cards, then leaves the page"
 tab "Repeat"; see "1 learned\|1604 cards" "all decks"; tab "Atom"; see "Tap an element" "the periodic table"; shot 13-atom
 adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 4; here "after turning"; see "Tap an element" "still there after turning the phone"; shot 4-turned
