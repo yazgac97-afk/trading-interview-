@@ -35,14 +35,16 @@ open; see "Choose your language" "the new version starts" || { shot 1-home; adb 
 tap "text=\"English\""; see "Your 10-minute round" "the page of today"; shot 10-today
 find1 "Elements"; see "I do not know" "one element card"; shot 11-card; tap "I do not know"; see "text=\"Go on\"" "the answer with the card"; shot 12-answer; tap "text=\"Go on\""; see "I do not know" "the next card"
 adb shell input keyevent 4; sleep 2; shot 3-result; adb shell input keyevent 4; see "Your 10-minute round" "back ends the cards, then leaves the page"
-tab "Repeat"; see "1 learned\|1604 cards" "all decks"; tab "Atom"; see "Tap an element" "the periodic table"; shot 13-atom
+tab "Repeat"; see "1 learned\|1702 cards" "all decks"; tab "Atom"; see "Tap an element" "the periodic table"; shot 13-atom
 adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 4; here "after turning"; see "Tap an element" "still there after turning the phone"; shot 4-turned
 adb shell settings put system user_rotation 0; sleep 3; adb shell wm size 1812x2176; adb shell wm density 330; sleep 5; here "after unfolding"; see "Tap an element" "fits an unfolded phone"; shot 14-unfolded; adb shell wm size reset; adb shell wm density reset; sleep 4; here "after folding"
+see "More: the whole menu" "the menu button"; tap "More: the whole menu" last; see "text=\"Paradoxes\"" "the menu has the paradoxes"; tap "text=\"Paradoxes\""; see "98 paradoxes" "the tab Paradoxes"; tap "text=\"Start\""; see "Achilles and the tortoise" "the first paradox"; find1 "Show the way out"; see "text=\"The way out\"" "its answer"; shot 16-paradox
+tap "Türkçe"; see "text=\"Çıkış\"" "the same page in Turkish"; shot 17-turkish; tap "English"; see "text=\"The way out\"" "and back in English"
 tab "Learn"; see "Lessons" "the topics"; tap "text=\"Lessons\""; see "of 168 read" "the lessons"; tap "text=\"Start\""; see "before anything else\|Before anything else" "the first lesson"; shot 5-lesson
 for i in 1 2 3 4 5 6 7 8; do look "text=\"Reset\"" && break; adb shell input swipe 500 1700 500 700 400; sleep 2; done; see "text=\"Reset\"" "a moving picture inside the lesson"; shot 15-picture
 adb shell am force-stop $P; open; see "Your 10-minute round" "starts again"; tab "Repeat"; see "1 learned\|2 learned" "remembers the card after a restart"; shot 6-restart
-adb shell cmd uimode night yes; sleep 4; here "in dark mode"; see "1604 cards" "still there in dark mode"
-tap "Chat with the coach"; see "AI settings\|Ask the coach" "the AI panel opens"; shot 9-ai; adb shell input keyevent 4; see "1604 cards" "back closes the AI first"
+adb shell cmd uimode night yes; sleep 4; here "in dark mode"; see "1702 cards" "still there in dark mode"
+tap "Chat with the coach"; see "AI settings\|Ask the coach" "the AI panel opens"; shot 9-ai; adb shell input keyevent 4; see "1702 cards" "back closes the AI first"
 tab "Learn"; see "3D laboratory" "learn again"; tap "text=\"3D laboratory\""; see "The wave function in space" "the laboratory"; shot 7-lab; tap "The wave function in space"; sleep 8; see "Width Δx" "a 3D scene runs and gives readings"; grep -q "cannot draw the 3D scene" shots/u.xml && { echo "FAIL this phone cannot draw the scene"; F=1; }; shot 16-scene
 see "More: the whole menu" "the menu button"; tap "More: the whole menu" last; see "text=\"Settings\"" "the menu"; tap "text=\"Settings\""; see "Dil / Language" "the settings"; find1 "Open version 2.1" 14; sleep 4; see "What an equation says" "version 2.1 opens and still knows its lesson"; shot 17-old; see "Back to the new version" "the way back"; tap "Back to the new version"; see "Your 10-minute round" "and back in the new version"
 adb logcat -d > shots/log.txt; grep -A20 -E "FATAL EXCEPTION|chromium.*Uncaught" shots/log.txt | grep -B2 -A20 "$P" && F=1

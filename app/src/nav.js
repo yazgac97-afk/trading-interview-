@@ -1,5 +1,5 @@
 // The menu: six groups. The pages of the open group stand under it in the menu (as tabs on the phone); every older address keeps working.
-import { on } from './opt.js';
+import { on } from './opt.js'; import { PG } from './lab/px/data.js';
 const P = (en, tr) => [en, tr];
 // [id, icon, name, first page, pages: [address, option, name, one line, module key for the state dot]]
 export const GROUPS = [
@@ -8,10 +8,11 @@ export const GROUPS = [
   ['rep', 'flash', P('Repeat', 'Tekrar'), '#/lab/rep', [['#/lab/rep', '', P('All decks', 'Bütün desteler')], ['#/lab/rep/fo', 'nav.decks', P('Formulas', 'Formüller')], ['#/lab/rep/el', 'nav.decks', P('Elements', 'Elementler')], ['#/lab/rep/sh', 'nav.decks', P('Shells', 'Kabuklar')], ['#/lab/rep/pt', 'nav.decks', P('Particles', 'Parçacıklar')], ['#/lab/rep/sy', 'nav.decks', P('Signs', 'İşaretler')]]],
   ['atom', 'atom', P('Atom', 'Atom'), '#/lab/atom', [['#/lab/atom', '', P('Periodic table', 'Periyodik tablo')], ['#/lab/atom/fill', 'nav.atom', P('Fill an atom', 'Atomu doldur')], ['#/lab/atom/light', 'nav.atom', P('Light of hydrogen', 'Hidrojenin ışığı')], ['#/lab/atom/orb', 'nav.atom', P('Orbitals', 'Orbitaller')]]],
   ['num', 'calc', P('Maths', 'Hesap'), '#/lab/g/num', [['#/lab/fast', 'nav.fast', P('Fast maths', 'Hızlı matematik'), P('Short ways to multiply, divide, estimate and chain.', 'Çarpma, bölme, tahmin ve zincir işlem için kısa yollar.')], ['#/lab/arith', '', P('Arithmetic', 'İşlemler'), P('Ten kinds of exercise, solved underneath.', 'On tür alıştırma, çözümü altında.'), 'tool:arith'], ['#/lab/rep/mf', '', P('Maths by heart', 'Ezbere matematik'), P('Derivatives, integrals, powers of i.', 'Türev, integral, i\'nin kuvvetleri.'), 'deck:mf'], ['#/lab/rep/cs', '', P('Constants', 'Sabitler'), P('The numbers of nature and of the atom.', 'Doğanın ve atomun sayıları.'), 'deck:cs'], ['#/lab/rep/pr', '', P('Prefixes and units', 'Ön ek ve birim'), P('From exa to atto.', 'Eksadan attoya.'), 'deck:pr']]],
+  ['px', 'px', P('Paradoxes', 'Paradokslar'), '#/lab/px', [['#/lab/px', '', P('All paradoxes', 'Bütün paradokslar')], ...PG.map(([id, n]) => ['#/lab/px/' + id, 'nav.px', n])]],
   ['form', 'lib', P('Formulas', 'Formüller'), '#/lab/formulas', [['#/lab/formulas', '', P('Formulas', 'Formüller')]]],
   ['me', 'prog', P('My work', 'Benim'), '#/lab/me', [['#/lab/me', '', P('Overview', 'Özet')], ['#/lab/progress', 'nav.progress', P('Progress', 'İlerleme')], ['#/lab/done', 'nav.done', P('Finished', 'Bitirdiklerim')], ['#/lab/mistakes', '', P('Mistakes', 'Hatalar')], ['#/lab/notes', 'nav.notes', P('Notebook', 'Defter')]]],
 ];
 export const byG = (id) => GROUPS.find((g) => g[0] === id);
 export const pagesOf = (g) => g[4].filter((x) => !x[1] || on(x[1]));
-const PRE = { learn: 'learn', read: 'learn', l3: 'learn', work: 'today', plan: 'today', c: 'learn', s: 'learn', a: 'learn', run: 'today', rep: 'rep', atom: 'atom', fast: 'num', arith: 'num', formulas: 'form', me: 'me', progress: 'me', done: 'me', sum: 'me', mistakes: 'me', notes: 'me', settings: '', options: '' };
+const PRE = { learn: 'learn', read: 'learn', l3: 'learn', work: 'today', plan: 'today', c: 'learn', s: 'learn', a: 'learn', run: 'today', rep: 'rep', atom: 'atom', fast: 'num', arith: 'num', formulas: 'form', px: 'px', me: 'me', progress: 'me', done: 'me', sum: 'me', mistakes: 'me', notes: 'me', settings: '', options: '' };
 export const groupOf = (hs) => { const [, , a = '', b = ''] = (hs || '').split('?')[0].split('/'); if (a === 'g') return GROUPS.find((g) => g[0] === b) || null; if (a === 'rep' && ['mf', 'cs', 'pr'].includes(b)) return byG('num'); const id = a ? PRE[a] : 'today'; return GROUPS.find((g) => g[0] === id) || null; };

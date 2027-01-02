@@ -1,7 +1,7 @@
 // All decks for single repetitions. A deck knows its cards, its directions, how to ask one card and how to show the whole card.
 // ask(id, dir, R) -> { t?:[en,tr], tx?:tex, cv?:[n,l,a], o:[{t}|{tx}|{cv}], a:index, typ?:{ok(txt), ph:[en,tr]} } ; full(id) -> { t, tx, rows, hook, l, cv }
 import { SETS as FS } from './d_form.js'; import { SHELL, HYD, ELH } from './d_atom.js'; import { PT, PFAM, FORCE } from './d_part.js'; import { CST, PRE, UNIT, MATH } from './d_num.js'; import { ORB } from './orb.js';
-import { EL, conf, confOf, block, valence, fam, FAM, shells } from '../el.js'; import { BOOKS, both, SYM, quiz, LIDS } from '../course.js';
+import { EL, conf, confOf, block, valence, fam, FAM, shells } from '../el.js'; import { BOOKS, both, SYM, quiz, LIDS } from '../course.js'; import { PX, PG, pxOf, short } from '../px/data.js';
 const P = (a, b) => [a, b ?? a]; const pr = (x) => { const [a, b] = x.split('~'); return P(a.trim(), (b ?? a).trim()); }; const key = (o) => o.tx || (o.cv ? o.cv.join() : o.t[0]);
 // four different answers, the right one among them
 const four = (R, right, pool) => { const o = [right], had = new Set([key(right)]); for (const x of pool) { if (o.length > 3) break; if (had.has(key(x)) || (x.t && right.t && x.t[1] === right.t[1])) continue; had.add(key(x)); o.push(x); } const s = R.shuffle(o); return { o: s, a: s.indexOf(right) }; };
@@ -62,6 +62,11 @@ factDeck({ id: 'fc', g: 'part', n: P('Forces, nucleus, decay', 'Kuvvet, çekirde
 { const C = {}; const txt = (b) => b.map((x) => plain(x.x ?? '')).join(' ');
   const sets = BOOKS.map((b) => { const ids = []; b.s.forEach((s) => s.l.forEach((l) => quiz(l).forEach(({ q: [e, t], k }) => { if (!e.o || e.q.some((x) => !['p', 'math'].includes(x.t)) || e.o.some((x) => typeof x !== 'string')) return; const id = `${l}.${k}`; C[id] = { q: P(txt(e.q), txt(t.q)), o: e.o.map((x, i) => P(plain(x), plain(t.o[i]))), a: e.a, w: P(txt(e.w || []), txt(t.w || [])), l }; ids.push(id); }))); return { id: 'q' + b.id, n: b.n, ids }; }).filter((s) => s.ids.length);
   deck({ id: 'cq', g: 'idea', n: P('What is the idea?', 'Fikir soruları'), d: P('Short questions on every lesson, without any calculation.', 'Her dersten hesapsız kısa sorular.'), sets, C, dirs: [{ k: '>', n: P('Question', 'Soru') }], ask: (id, k, R) => { const c = C[id], s = R.shuffle(c.o.map((t, i) => ({ t, i }))); return { t: c.q, sm: 1, o: s.map((x) => ({ t: x.t })), a: s.findIndex((x) => x.i === c.a) }; }, full: (id) => ({ t: C[id].q, ans: C[id].o[C[id].a], hook: C[id].w, l: C[id].l, sm: 1 }) });
+}
+// ---------- paradoxes ----------
+{ const C = pxOf; const sets = PG.map(([id, n]) => ({ id: 'px' + id, n, ids: PX.filter((x) => x.g === id).map((x) => x.id) })); const others = (id, R) => { const s = byD.px.setOf[id].ids.filter((x) => x !== id); return [...R.shuffle(s), ...R.shuffle(PX.map((x) => x.id).filter((x) => x !== id && !s.includes(x)))]; }; const sol = (id) => C[id].st !== 'o';
+  deck({ id: 'px', g: 'idea', n: P('Paradoxes', 'Paradokslar'), d: P('The claim, its name and the way out.', 'İddia, adı ve çıkış yolu.'), sets, C, dirs: [{ k: '>', n: P('Claim → name', 'İddia → isim') }, { k: 'w', n: P('What is the way out?', 'Çıkış nerede?'), ok: sol }], ask(id, k, R) { const c = C[id], l = others(id, R); return k === '>' ? { s: P('Which paradox is this?', 'Bu hangi paradoks?'), t: c.H, sm: 1, ...four(R, { t: c.T }, l.map((x) => ({ t: C[x].T }))) } : { s: P('What is the way out?', 'Çıkış nerede?'), t: c.T, sx: c.H, sm: 1, ...four(R, { t: short(c) }, l.filter(sol).map((x) => ({ t: short(C[x]) }))) }; },
+    full: (id) => { const c = C[id]; return { t: c.T, sm: 1, rows2: [[P('It says', 'Ne diyor'), c.S], [P('Why it clashes', 'Neden çelişki'), c.C], [c.st === 'o' ? P('Known so far', 'Bilinen') : P('The way out', 'Çıkış'), c.A]], l: c.l[0] }; } });
 }
 void LIDS;
 export const dirsOf = (d, id) => d.dirs.filter((x) => !x.ok || x.ok(id)).map((x) => x.k); export const keysOf = (d, ids = d.ids, dirs) => ids.flatMap((id) => dirsOf(d, id).filter((k) => !dirs || dirs.includes(k)).map((k) => `${d.id}:${id}:${k}`));

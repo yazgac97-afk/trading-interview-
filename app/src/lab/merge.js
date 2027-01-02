@@ -12,7 +12,7 @@ export function mergeLab(key, curTxt, newTxt) { const cur = curTxt ? JSON.parse(
   if (key === 'qz.lab.notes') { const s = new Map(cur.map((x) => [x.id, x])); for (const x of nw) if (!s.has(x.id)) s.set(x.id, x); return JSON.stringify([...s.values()].sort((a, b) => b.t - a.t)); }
   if (key === 'qz.lab.pp') { for (const [id, b] of Object.entries(nw)) if (!cur[id] || b[1] > cur[id][1]) cur[id] = b; return JSON.stringify(cur); }
   if (key === 'qz.lab.ppgh') { const s = new Set(cur.map((x) => x.t)); return JSON.stringify(cur.concat(nw.filter((x) => !s.has(x.t))).sort((a, b) => a.t - b.t).slice(-600)); }
-  if (key === 'qz.lab.skp' || key === 'qz.lab.tr' || key === 'qz.lab.rd') return JSON.stringify({ ...nw, ...cur });
+  if (key === 'qz.lab.px' || key === 'qz.lab.skp' || key === 'qz.lab.tr' || key === 'qz.lab.rd') return JSON.stringify({ ...nw, ...cur });
   if (key === 'qz.lab.sv') return JSON.stringify({ ...nw, ...cur });
   if (key === 'qz.lab.cgs') { for (const [id, b] of Object.entries(nw)) if (!cur[id] || (b.t || 0) > (cur[id].t || 0)) cur[id] = b; return JSON.stringify(cur); }
   if (key === 'qz.lab.cgr') { const s = new Set(cur.map((x) => x.t)); return JSON.stringify(cur.concat(nw.filter((x) => !s.has(x.t))).sort((a, b) => a.t - b.t).slice(-500)); }
