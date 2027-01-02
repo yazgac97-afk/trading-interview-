@@ -24,7 +24,7 @@ shot() { adb exec-out screencap -p > shots/$1.png; }
 open() { adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 6; }
 # scrolls until a text can be tapped
 look() { adb shell rm -f /sdcard/u.xml; adb shell uiautomator dump /sdcard/u.xml > shots/dump.txt 2>&1; adb pull -q /sdcard/u.xml shots/u.xml >/dev/null 2>&1; grep -q "$1" shots/u.xml; }
-find1() { for i in $(seq 1 ${2:-9}); do look "$1" && MAXY=2150 tap "text=\"$1\"" 2>/dev/null && return 0; adb shell input swipe 500 1700 500 900 500; sleep 1; done; echo "FAIL cannot find $1"; F=1; why; return 1; }
+find1() { for i in $(seq 1 ${2:-9}); do look "$1" && MAXY=2080 tap "text=\"$1\"" 2>/dev/null && return 0; adb shell input swipe 500 1700 500 900 500; sleep 1; done; echo "FAIL cannot find $1"; F=1; why; return 1; }
 tab() { see "text=\"$1\"" "the menu has $1" >/dev/null; tap "text=\"$1\"" last; sleep 2; }
 sleep 20; adb logcat -c
 if [ -f Quantum-old.apk ]; then
@@ -43,7 +43,7 @@ tap "Türkçe"; see "text=\"Çıkış\"" "the same page in Turkish"; shot 17-tur
 tab "Learn"; see "Lessons" "the topics"; tap "text=\"Lessons\""; see "of 168 read" "the lessons"; tap "text=\"Start\""; see "before anything else\|Before anything else" "the first lesson"; shot 5-lesson
 for i in 1 2 3 4 5 6 7 8; do look "text=\"Reset\"" && break; adb shell input swipe 500 1700 500 700 400; sleep 2; done; see "text=\"Reset\"" "a moving picture inside the lesson"; shot 15-picture
 adb shell am force-stop $P; open; see "Your 10-minute round" "starts again"; tab "Repeat"; see "1 learned\|2 learned" "remembers the card after a restart"; shot 6-restart
-adb shell cmd uimode night yes; sleep 4; here "in dark mode"; see "1702 cards" "still there in dark mode"
+adb shell cmd uimode night yes; sleep 4; here "in dark mode"; adb shell input swipe 500 1500 500 1250 500; sleep 1; adb shell input swipe 500 1250 500 1500 500; sleep 1; see "1702 cards" "still there in dark mode"
 tap "Chat with the coach"; see "AI settings\|Ask the coach" "the AI panel opens"; shot 9-ai; adb shell input keyevent 4; see "1702 cards" "back closes the AI first"
 tab "Learn"; see "3D laboratory" "learn again"; tap "text=\"3D laboratory\""; see "The wave function in space" "the laboratory"; shot 7-lab; tap "The wave function in space"; sleep 8; see "Width Δx" "a 3D scene runs and gives readings"; grep -q "cannot draw the 3D scene" shots/u.xml && { echo "FAIL this phone cannot draw the scene"; F=1; }; shot 16-scene
 see "More: the whole menu" "the menu button"; tap "More: the whole menu" last; see "text=\"Settings\"" "the menu"; tap "text=\"Settings\""; see "Dil / Language" "the settings"; find1 "Open version 2.1" 14; sleep 4; see "What an equation says" "version 2.1 opens and still knows its lesson"; shot 17-old; see "Back to the new version" "the way back"; tap "Back to the new version"; see "Your 10-minute round" "and back in the new version"

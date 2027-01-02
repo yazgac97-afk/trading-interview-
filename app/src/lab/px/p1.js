@@ -85,7 +85,7 @@ T The coin that turns twice | İki kez dönen para
 H Roll a coin once around an equal coin. It turns two times, not one. | Bir parayı eşit bir paranın çevresinde dolaştır. Bir değil iki kez döner.
 S Both coins have the same circumference. Unrolled, one lap is one circumference, so one turn. | İki paranın çevresi eşittir. Açılmış haliyle bir tur bir çevredir, yani tek dönüş.
 C Try it: the head on the coin stands upright twice. | Dene: paranın üstündeki baş iki kez dik durur.
-A One turn comes from rolling. A second one comes from walking around a circle. The centre travels a circle of radius $2r$, and that is twice the circumference. | Bir dönüş yuvarlanmadan gelir. İkincisi, çember etrafında dolaşmaktan. Merkez $2r$ yarıçaplı bir çember çizer; bu da çevrenin iki katıdır.
+A One turn comes from rolling. A second one comes from walking around a circle. The centre of the coin travels a circle of radius $2r$, and that path is twice the circumference of the coin. | Bir dönüş yuvarlanmadan gelir. İkincisi, çember etrafında dolaşmaktan. Paranın merkezi $2r$ yarıçaplı bir çember çizer; bu yol, paranın çevresinin iki katıdır.
 U The same bookkeeping gives the Earth one more turn against the stars per year than there are days. And an electron needs two full turns to come back to itself. | Aynı hesap yüzünden Dünya yıldızlara göre yılda, gün sayısından bir fazla döner. Elektron ise kendine dönmek için iki tam tur ister.
 X L ; math-2.1 qm-5.2 ; wheel
 
