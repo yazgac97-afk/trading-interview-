@@ -13,7 +13,7 @@ aapt package -f -M "$B/AndroidManifest.xml" -S res -A "$B/assets" -I "$JAR" --mi
 # the resource list is from Android 6, which has no name for "density" (0x1000): the page must also survive a change of screen on a foldable
 (cd "$B" && unzip -q -o app.apk AndroidManifest.xml -d m && python3 -I - m/AndroidManifest.xml <<'P'
 import struct, sys
-f = sys.argv[1]; b = open(f, 'rb').read(); v = 0x10 | 0x20 | 0x40 | 0x80 | 0x100 | 0x400 | 0x800 | 0x40000000; a = struct.pack('<I', v); assert b.count(a) == 1, b.count(a); open(f, 'wb').write(b.replace(a, struct.pack('<I', v | 0x1000)))
+f = sys.argv[1]; b = open(f, 'rb').read(); v = 0x10 | 0x20 | 0x40 | 0x80 | 0x100 | 0x200 | 0x400 | 0x800 | 0x40000000; a = struct.pack('<I', v); assert b.count(a) == 1, b.count(a); open(f, 'wb').write(b.replace(a, struct.pack('<I', v | 0x1000)))
 P
 zip -q -d app.apk AndroidManifest.xml && (cd m && zip -q ../app.apk AndroidManifest.xml) && aapt add app.apk classes.dex >/dev/null); zipalign -f -p 4 "$B/app.apk" "$B/al.apk"
 apksigner sign --ks "$QZ_KEYSTORE" --ks-pass env:QZ_PASS --ks-key-alias qz --min-sdk-version 26 --out "$OUT" "$B/al.apk"; rm -f "$OUT.idsig"; apksigner verify --min-sdk-version 26 --print-certs "$OUT" | head -3; aapt dump badging "$OUT" | head -4; ls -la "$OUT"; rm -rf "$B"
